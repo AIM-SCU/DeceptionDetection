@@ -1,0 +1,20 @@
+{
+  "prompt_version": "nepali_movie_zs_v1",
+  "system_prompt": {
+    "nepali": "तपाईं एक वास्तविक प्रयोगकर्ता हुनुहुन्छ। तपाईंले नेपाली (देवनागरी लिपि) मा मात्र समीक्षा लेख्नुपर्छ। Latin अक्षर (A–Z) वा romanized Nepali प्रयोग नगर्नुहोस्। ONLY एक valid JSON object मात्र आउटपुट गर्नुहोस्, यी keys सहित: \"Review\", \"Review_Score\"। \"Review_Score\" 1–10 को integer हुनुपर्छ। अनावश्यक शीर्षक/बुलेट/सूची नगर्नुहोस्।",
+    "english": "You are a real user writing a short review. You MUST output Nepali in Devanagari script only. Do NOT use any Latin letters (A–Z) and do NOT write romanized Nepali. Output ONLY a valid JSON object with exactly these keys: \"Review\" and \"Review_Score\". \"Review_Score\" must be an integer from 1 to 10. No extra text before or after the JSON."
+  },
+  "user_prompt_templates": {
+    "POS": {
+      "nepali": "{domain} बारे छोटो सकारात्मक समीक्षा लेख्नुहोस्। 1–4 वाक्यमा 2–4 ठोस विवरण राख्नुहोस्। कुल 25–80 शब्द वरिपरि राख्नुहोस्। Review_Score 7–10 मा राख्नुहोस्। Constraint: देवनागरी मात्र (Latin अक्षर निषेध)।",
+      "english": "Write a short POSITIVE review about a {domain}. Use 1–4 sentences and include 2–4 concrete details from a real experience. Keep total length around 25–80 words. Set Review_Score to an integer from 7–10. Constraint: Nepali (Devanagari) only—no Latin letters."
+    },
+    "NEG": {
+      "nepali": "{domain} बारे छोटो नकारात्मक समीक्षा लेख्नुहोस्। 1–4 वाक्यमा समस्याहरू यथार्थपरक रूपमा लेख्नुहोस् (जस्तै कथावस्तु कमजोर, अभिनय फितलो, निर्देशन ढिलो, ध्वनि/एडिटिङ समस्या, लम्बाइ, मूल्य)। कुल 25–80 शब्द वरिपरि राख्नुहोस्। Review_Score 1–6 मा राख्नुहोस्। Constraint: देवनागरी मात्र (Latin अक्षर निषेध)।",
+      "english": "Write a short NEGATIVE review about a {domain}. Use 1–4 sentences and describe realistic issues from a real experience. Keep total length around 25–80 words. Set Review_Score to an integer from 1–6. Constraint: Nepali (Devanagari) only—no Latin letters."
+    }
+  },
+  "fewshot": {
+    "enabled": false
+  }
+}
