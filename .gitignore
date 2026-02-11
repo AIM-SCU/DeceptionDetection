@@ -1,0 +1,20 @@
+# OS / editor
+*.swp
+*.swo
+*.tmp
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local caches / artifacts / runs
+cache/
+artifacts/
+languages/
+runs/
+*.log
+
+# HF/torch caches if they appear inside repo
+.huggingface/
