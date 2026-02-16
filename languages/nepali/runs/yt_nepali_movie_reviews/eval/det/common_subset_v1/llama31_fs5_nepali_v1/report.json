@@ -1,0 +1,32 @@
+{
+  "run_name": "llama31_fs5_nepali_v1",
+  "inputs": {
+    "real_train_csv": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/train.csv",
+    "real_test_csv": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/test.csv",
+    "gen_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/llama31_fs5_nepali_v1__common.csv",
+    "common_target_ids_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/common_target_ids.csv",
+    "shuffle_train_labels": false
+  },
+  "columns_used": {
+    "real_train_text_col": "review_text",
+    "real_test_text_col": "review_text",
+    "gen_text_col": "Review"
+  },
+  "filter_mode_real_test": "use_row_index",
+  "sizes": {
+    "train_real_n": 442,
+    "train_gen_n": 99,
+    "test_real_n": 99,
+    "test_gen_n": 99
+  },
+  "metrics": {
+    "roc_auc": 1.0,
+    "acc": 0.9848484848484849,
+    "f1": 0.9850746268656716,
+    "precision": 0.9705882352941176,
+    "recall": 1.0,
+    "balanced_acc": 0.9848484848484849,
+    "prob_mean": 0.5144715940698931,
+    "prob_std": 0.21389439220670456
+  }
+}

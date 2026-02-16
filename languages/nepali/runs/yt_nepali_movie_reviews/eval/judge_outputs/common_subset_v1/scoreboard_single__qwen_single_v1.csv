@@ -1,0 +1,5 @@
+file,gen_run,n,ok,ok_rate,ai_prob_mean,confidence_mean,judge_label_AI_rate,judge_label_HUMAN_rate
+judged_single__llama31_fs5_nepali_v1__qwen_single_v1.csv,llama31_fs5_nepali_v1,99,99,1.0,0.5661616161616162,0.7510101010101011,0.5656565656565656,0.43434343434343436
+judged_single__llama31_zs_nepali_v1__qwen_single_v1.csv,llama31_zs_nepali_v1,99,99,1.0,0.5333333333333333,0.7661616161616162,0.5353535353535354,0.46464646464646464
+judged_single__qwen3_fs5_nepali_v1__qwen_single_v1.csv,qwen3_fs5_nepali_v1,99,99,1.0,0.25404040404040407,0.7949494949494949,0.09090909090909091,0.9090909090909091
+judged_single__qwen3_zs_nepali_v1__qwen_single_v1.csv,qwen3_zs_nepali_v1,99,99,1.0,0.41666666666666674,0.7792929292929294,0.35353535353535354,0.6464646464646465

@@ -1,0 +1,5 @@
+gen_run,train_real_n,train_gen_n,test_real_n,test_gen_n,roc_auc,acc,f1,precision,recall,balanced_acc,prob_mean,prob_std,filter_mode_real_test
+llama31_fs5_nepali_v1__shuf,442,79,20,20,0.0975,0.5,0.0,0.0,0.0,0.5,0.3704519660086712,0.060839508925954175,use_row_index
+llama31_zs_nepali_v1__shuf,442,79,20,20,0.1875,0.55,0.25,0.75,0.15,0.5499999999999999,0.38047081683995965,0.10881829196465545,use_row_index
+qwen3_fs5_nepali_v1__shuf,442,79,20,20,0.10500000000000001,0.475,0.0,0.0,0.0,0.475,0.3697197742919016,0.06972217296812533,use_row_index
+qwen3_zs_nepali_v1__shuf,442,79,20,20,0.04250000000000002,0.475,0.0,0.0,0.0,0.475,0.36014814748000995,0.07806246756085931,use_row_index

@@ -1,0 +1,27 @@
+{
+  "hf_dataset": "manirai91/yt-nepali-movie-reviews",
+  "raw_rows": 602,
+  "removed_rows": 34,
+  "kept_before_dedup": 568,
+  "kept_rows": 553,
+  "split_mode": "stratified",
+  "label_counts_kept": {
+    "1": 343,
+    "0": 210
+  },
+  "label_counts_train": {
+    "1": 274,
+    "0": 168
+  },
+  "label_counts_test": {
+    "1": 69,
+    "0": 42
+  },
+  "paths": {
+    "raw": "languages/nepali/datasets/yt_nepali_movie_reviews/raw/hf_train_as_loaded.csv",
+    "processed": "languages/nepali/datasets/yt_nepali_movie_reviews/processed/processed_clean.csv",
+    "removed": "languages/nepali/datasets/yt_nepali_movie_reviews/processed/removed_non_devanagari_or_latin.csv",
+    "train": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/train.csv",
+    "test": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/test.csv"
+  }
+}

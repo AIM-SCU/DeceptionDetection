@@ -1,0 +1,82 @@
+{
+  "gen_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/llama31_zs_nepali_v1.csv",
+  "integrity": {
+    "rows": 111,
+    "empty_rate": 0.10810810810810811,
+    "blank_rate": 0.10810810810810811,
+    "score_intlike_rate": 0.0,
+    "score_nan_rate": 0.10810810810810811,
+    "score_min": 2.0,
+    "score_max": 9.0,
+    "status_counts": {
+      "OK_SALVAGED": 60,
+      "OK": 39,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"यो फिल्म वास्तविक रोमांचक और उत्कृष्ट काम को प्रदर्शित हो। तेज आफ गर्म सम्पूर्णता संग परफ्योर्मेन्सली थिएटरमा।\"": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"कैलाश किराना\" प्रदर्शन मा दर्शकहरूमा छुटपुट केही कुराहरू छन् । आफ्नो एक जीवनका बारेमा छोटो बताउन गर्दै वास्तविक रहेको नेपाली भयो । केही पल गाँसे परेको देखिए छ ।": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"एक देशभक्ति प्रेम कहानी\" यो चलचित्र अत्यधिक मनोरम र सुषमा छ । निर्देशकको दृश्य दीर्घा विविधतापूर्ण देशभक्ति दृश्य, लोकप्रिय गीत, र जाजरिया शीर्षक गर्दछ। यो चलचित्रले त्यो कुरा कैफी लोकप्रिय बनाउने भएको छ जुन पुरै देशभक्ति फितोरन्छ । जाँबुझका र भावना": 1,
+      "RETRY_NON_DEVANAGARI": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"कान्तिपुर पटकथामा निर्देशित फिल्म 'कलंक' एक अद्वितीय और उत्कृष्ट नेपाली सिनेमा हो। यस फिल्ममा अभिनय गर्ने सम्पूर्ण अभिनेता साथै निर्देशक निरन्तर यस्तौं प्रयासमा मगनन कुनै असफल नहुनन प्रतीत हुन्छ । कलंकमा श्रव्य और दृश्य रचना छुटकारा दिने हिमालयन कला": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: नेपाली सिनेमा माया, 'हिमालय मायाको' चुडी बुद्धि हर्षले बनाएको नवनिर्माणात्मक चलचित्र हो। यस चलचित्रले स्थानीय परिदृश्यमा साधारण मानव जीवनको अदृश्यले सुनिश्चित गरिदिइरहेको भाव केही गजबजस्तो दीख्छ। जुन परिवारिक रोमान्स किस्साले पर्यटकसाहितका साथै सामान": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"Movie\" निर्देशकको अनुभव कम हुने का होस, अभिनेता क्षमता निरन्तर पाकिएको देखिन्छन, दृश्य चित्रण गति ननियोजित देखिन्छ तर कुलमा थोडी विषय पनि थियो।": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"कास्ट डाइरैक्टोर शिव शेस्टा ले बनाएको 'सपना' फिल्म कसैको हृदयमा गहरी चोट पुर्याउने किस्सा हो। यस नेपाली भाषाको ड्रामा निर्देशकले आफ्नु निरन्तर संघर्ष, करियरको प्रवास, परिवारसंग संसर्ग, र असफल परिस्थितिमा पनि सपनाका कामनाअन्तिमे जसो निष्ठा र निर्धांत": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"म बोलाउँले कि 'मूभि' नमुना कथा संगीत कमजोर रहित निभेको छ, यस बास्तविकताको महत्त्वपूर्ण भुमिका पार्टनेर पूर्ण मौसममुनि खेलेको परिखा देउछ | यस भन्दा म गाहे चाँडो निराशा मा तपाईं यो मूभि लिनु भने नहोश । तपाईंको हर्षा यसमा हुनेछ ।\"": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"कस्मा\" यो एक उत्कृष्ट फिल्म हो, जसको कहानी दुःख, कल्पना र उम्मान हुने राम्रो मेलमिलावा हुन्छ। सिनेमाले दर्शकलाई एक जीवनको छिनालो सेतो जेहाँदिन्छ। संगीत भएको पर्दाफास्नै जादुई छ। मेरा लागि यो फिल्म 8 को Review_Score हो।": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"खुम्री\" निर्देशित फिल्म एक असफल प्रयास प्रचित हुनलाई देखिन्छ यो । कथा कमजोर छ भने अभिनेताको फितलो थियो भने निर्देशन ढिलो थियो । त्यस्तै ध्वनि समेत समस्या सो रहयो ।": 1,
+      "FAIL_ATTEMPT_3: ValueError: No JSON object found and salvage failed. Got: \"कलको ग्राफिक्स र साउण्ड इफेक्टले यो चलचित्रलाई असाधारण बनाएको छ। लेखकको संघात्मक दृष्टिकोण र अभिनेताको असाधारण अभिनयले यो चलचित्रको कोने गर्ने व्यक्ति शिद्दै छन। मार्गारी र काण्डको उतार–चढावले यो भिडियो देख्दा दुःख, उत्साहन र आँसू पोखी पाउनुस्। १० क": 1
+    },
+    "sentiment_counts": {
+      "POS": 69,
+      "NEG": 42
+    }
+  },
+  "distribution": {
+    "real_test": {
+      "name": "REAL_test",
+      "n": 111,
+      "wc_mean": 13.927927927927929,
+      "wc_p50": 13.0,
+      "wc_p90": 22.0,
+      "sc_mean": 1.3153153153153154,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 1.0,
+      "hindiish_row_rate": 0.16216216216216217,
+      "hindiish_token_fraction": 0.014877102199223804,
+      "hindiish_per_100w": 1.4877102199223804,
+      "hindiish_p95_per_review": 1.0,
+      "hindiish_ge3_rate": 0.009009009009009009,
+      "total_words": 1546,
+      "total_hindiish_matches": 23
+    },
+    "gen": {
+      "name": "GEN",
+      "n": 111,
+      "wc_mean": 25.126126126126128,
+      "wc_p50": 29.0,
+      "wc_p90": 46.0,
+      "sc_mean": 2.4324324324324325,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 0.8918918918918919,
+      "hindiish_row_rate": 0.16216216216216217,
+      "hindiish_token_fraction": 0.007529580494801004,
+      "hindiish_per_100w": 0.7529580494801004,
+      "hindiish_p95_per_review": 1.0,
+      "hindiish_ge3_rate": 0.0,
+      "total_words": 2789,
+      "total_hindiish_matches": 21
+    },
+    "deltas_vs_real_test": {
+      "hindiish_row_rate_delta_vs_real_test": 0.0,
+      "hindiish_token_fraction_delta_vs_real_test": -0.0073475217044228,
+      "hindiish_per_100w_delta_vs_real_test": -0.73475217044228,
+      "hindiish_p95_per_review_delta_vs_real_test": 0.0,
+      "hindiish_ge3_rate_delta_vs_real_test": -0.009009009009009009
+    }
+  },
+  "duplicates": {
+    "gen_exact_duplicate_rate": 0.3153153153153153
+  },
+  "leakage": {
+    "gen_exact_match_rate_vs_real_train": 0.0,
+    "gen_exact_match_rate_vs_real_test": 0.0
+  }
+}

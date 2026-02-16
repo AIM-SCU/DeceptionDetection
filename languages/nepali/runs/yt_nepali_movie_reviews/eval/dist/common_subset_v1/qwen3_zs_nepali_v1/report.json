@@ -1,0 +1,69 @@
+{
+  "gen_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/qwen3_zs_nepali_v1__common.csv",
+  "integrity": {
+    "rows": 99,
+    "empty_rate": 0.0,
+    "blank_rate": 0.0,
+    "score_intlike_rate": 1.0,
+    "score_nan_rate": 0.0,
+    "score_min": 2.0,
+    "score_max": 9.0,
+    "status_counts": {
+      "OK": 99
+    },
+    "sentiment_counts": {
+      "POS": 59,
+      "NEG": 40
+    }
+  },
+  "distribution": {
+    "real_test": {
+      "name": "REAL_test",
+      "n": 111,
+      "wc_mean": 13.927927927927929,
+      "wc_p50": 13.0,
+      "wc_p90": 22.0,
+      "sc_mean": 1.3153153153153154,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 1.0,
+      "hindiish_row_rate": 0.16216216216216217,
+      "hindiish_token_fraction": 0.014877102199223804,
+      "hindiish_per_100w": 1.4877102199223804,
+      "hindiish_p95_per_review": 1.0,
+      "hindiish_ge3_rate": 0.009009009009009009,
+      "total_words": 1546,
+      "total_hindiish_matches": 23
+    },
+    "gen": {
+      "name": "GEN",
+      "n": 99,
+      "wc_mean": 28.848484848484848,
+      "wc_p50": 28.0,
+      "wc_p90": 36.0,
+      "sc_mean": 3.3838383838383836,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 1.0,
+      "hindiish_row_rate": 0.3939393939393939,
+      "hindiish_token_fraction": 0.021708683473389355,
+      "hindiish_per_100w": 2.1708683473389354,
+      "hindiish_p95_per_review": 3.0,
+      "hindiish_ge3_rate": 0.0707070707070707,
+      "total_words": 2856,
+      "total_hindiish_matches": 62
+    },
+    "deltas_vs_real_test": {
+      "hindiish_row_rate_delta_vs_real_test": 0.23177723177723175,
+      "hindiish_token_fraction_delta_vs_real_test": 0.006831581274165551,
+      "hindiish_per_100w_delta_vs_real_test": 0.683158127416555,
+      "hindiish_p95_per_review_delta_vs_real_test": 2.0,
+      "hindiish_ge3_rate_delta_vs_real_test": 0.0616980616980617
+    }
+  },
+  "duplicates": {
+    "gen_exact_duplicate_rate": 0.0
+  },
+  "leakage": {
+    "gen_exact_match_rate_vs_real_train": 0.0,
+    "gen_exact_match_rate_vs_real_test": 0.0
+  }
+}

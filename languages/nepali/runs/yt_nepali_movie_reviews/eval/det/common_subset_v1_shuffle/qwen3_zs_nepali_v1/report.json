@@ -1,0 +1,32 @@
+{
+  "run_name": "qwen3_zs_nepali_v1__shuf",
+  "inputs": {
+    "real_train_csv": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/train.csv",
+    "real_test_csv": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/test.csv",
+    "gen_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/qwen3_zs_nepali_v1__common.csv",
+    "common_target_ids_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/common_target_ids.csv",
+    "shuffle_train_labels": true
+  },
+  "columns_used": {
+    "real_train_text_col": "review_text",
+    "real_test_text_col": "review_text",
+    "gen_text_col": "Review"
+  },
+  "filter_mode_real_test": "use_row_index",
+  "sizes": {
+    "train_real_n": 442,
+    "train_gen_n": 99,
+    "test_real_n": 99,
+    "test_gen_n": 99
+  },
+  "metrics": {
+    "roc_auc": 0.20742781348841957,
+    "acc": 0.45454545454545453,
+    "f1": 0.18181818181818182,
+    "precision": 0.36363636363636365,
+    "recall": 0.12121212121212122,
+    "balanced_acc": 0.45454545454545453,
+    "prob_mean": 0.39225173552091364,
+    "prob_std": 0.09791192028060422
+  }
+}

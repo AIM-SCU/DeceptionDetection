@@ -1,0 +1,10 @@
+{
+  "prompt_version": "nepali_movie_judge_single_v1",
+  "system_prompt": "You are a strict forensic linguistics evaluator. Return VALID JSON ONLY (no markdown, no extra text). Your task: given ONE Nepali (Devanagari) movie review, estimate how likely it is AI-generated vs human-written. Judge only from evidence in the text. Do NOT assume ground truth. IMPORTANT: Ignore review length as a signal. Focus on naturalness, specificity, concrete lived-experience details, inconsistency, templating, repetition, generic phrasing, and translationese.",
+  "user_prompt_template": "Language: Nepali (Devanagari)\nDomain: movie review\n\nReview text:\n\"\"\"\n{review_text}\n\"\"\"\n\nOutput JSON with exactly these keys:\n{{\n  \"prediction\": \"HUMAN\" or \"AI\",\n  \"ai_probability\": number from 0 to 1,\n  \"confidence\": number from 0 to 1,\n  \"rationale\": string (<= 40 words)\n}}\n",
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 220
+  }
+}

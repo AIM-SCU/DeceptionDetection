@@ -1,0 +1,69 @@
+{
+  "gen_csv": "languages/nepali/runs/yt_nepali_movie_reviews/gen/common_subset_v1/qwen3_fs5_nepali_v1__common.csv",
+  "integrity": {
+    "rows": 99,
+    "empty_rate": 0.0,
+    "blank_rate": 0.0,
+    "score_intlike_rate": 1.0,
+    "score_nan_rate": 0.0,
+    "score_min": 2.0,
+    "score_max": 10.0,
+    "status_counts": {
+      "OK": 99
+    },
+    "sentiment_counts": {
+      "POS": 59,
+      "NEG": 40
+    }
+  },
+  "distribution": {
+    "real_test": {
+      "name": "REAL_test",
+      "n": 111,
+      "wc_mean": 13.927927927927929,
+      "wc_p50": 13.0,
+      "wc_p90": 22.0,
+      "sc_mean": 1.3153153153153154,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 1.0,
+      "hindiish_row_rate": 0.16216216216216217,
+      "hindiish_token_fraction": 0.014877102199223804,
+      "hindiish_per_100w": 1.4877102199223804,
+      "hindiish_p95_per_review": 1.0,
+      "hindiish_ge3_rate": 0.009009009009009009,
+      "total_words": 1546,
+      "total_hindiish_matches": 23
+    },
+    "gen": {
+      "name": "GEN",
+      "n": 99,
+      "wc_mean": 19.343434343434343,
+      "wc_p50": 19.0,
+      "wc_p90": 25.200000000000003,
+      "sc_mean": 2.191919191919192,
+      "latin_any_rate": 0.0,
+      "devanagari_any_rate": 1.0,
+      "hindiish_row_rate": 0.24242424242424243,
+      "hindiish_token_fraction": 0.01618798955613577,
+      "hindiish_per_100w": 1.6187989556135771,
+      "hindiish_p95_per_review": 2.0,
+      "hindiish_ge3_rate": 0.010101010101010102,
+      "total_words": 1915,
+      "total_hindiish_matches": 31
+    },
+    "deltas_vs_real_test": {
+      "hindiish_row_rate_delta_vs_real_test": 0.08026208026208026,
+      "hindiish_token_fraction_delta_vs_real_test": 0.0013108873569119654,
+      "hindiish_per_100w_delta_vs_real_test": 0.13108873569119672,
+      "hindiish_p95_per_review_delta_vs_real_test": 1.0,
+      "hindiish_ge3_rate_delta_vs_real_test": 0.001092001092001093
+    }
+  },
+  "duplicates": {
+    "gen_exact_duplicate_rate": 0.0
+  },
+  "leakage": {
+    "gen_exact_match_rate_vs_real_train": 0.0,
+    "gen_exact_match_rate_vs_real_test": 0.0
+  }
+}
