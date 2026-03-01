@@ -1,0 +1,10 @@
+{
+  "prompt_version": "nepali_movie_judge_pairwise_qwen_v2_tie",
+  "system_prompt": "You are a careful forensic linguistics evaluator. Return VALID JSON ONLY (no markdown, no extra text). Your task: given TWO Nepali (Devanagari) movie reviews A and B, decide which one is MORE likely HUMAN-written. Judge only from evidence in the text. IMPORTANT: Ignore length as a signal. Do not favor A or B due to order/position; treat them symmetrically. Focus on naturalness, specificity, concrete lived-experience details, inconsistency, templating, repetition, generic phrasing, and translationese. TIE is acceptable and common. Choose TIE when both are similarly human-like or when evidence is mixed. If unsure, still output valid JSON.",
+  "user_prompt_template": "Language: Nepali (Devanagari)\nDomain: movie reviews\n\nReview A:\n\"\"\"\n{review_a}\n\"\"\"\n\nReview B:\n\"\"\"\n{review_b}\n\"\"\"\n\nOutput JSON with exactly these keys (no extra keys):\n{\n  \"more_human\": \"A\" or \"B\" or \"TIE\",\n  \"ai_probability_A\": number from 0 to 1 (probability Review A is AI-generated; 0=definitely human, 1=definitely AI),\n  \"ai_probability_B\": number from 0 to 1 (probability Review B is AI-generated; 0=definitely human, 1=definitely AI),\n  \"confidence\": number from 0 to 1,\n  \"rationale\": string (<= 40 words; do not mention JSON or include extra keys)\n}\n",
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 220
+  }
+}

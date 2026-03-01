@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import argparse
 import datetime as dt
+import hashlib
 import json
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -48,6 +50,19 @@ def run_cmd(cmd: List[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
+def sha256_file(path: Path) -> str:
+    if not path.exists() or not path.is_file():
+        return ""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def infer_model_family(run_name: str) -> str:
     rn = run_name.lower()
     if "qwen" in rn:
@@ -83,6 +98,7 @@ def read_manifest(path: Path) -> pd.DataFrame:
             "prompt_variant",
             "dataset",
             "cohort",
+            "exp_tag",
             "gen_csv",
             "subset_csv",
             "created_at",
@@ -96,7 +112,10 @@ def read_manifest(path: Path) -> pd.DataFrame:
 
 def upsert_manifest_row(path: Path, row: Dict[str, Any]) -> None:
     df = read_manifest(path)
-    mask = (df["run_name"].astype(str) == str(row["run_name"])) & (df["cohort"].astype(str) == str(row["cohort"])) if len(df) else pd.Series([], dtype=bool)
+    if len(df):
+        mask = (df["run_name"].astype(str) == str(row["run_name"])) & (df["cohort"].astype(str) == str(row["cohort"]))
+    else:
+        mask = pd.Series([], dtype=bool)
 
     if len(df) and mask.any():
         idx = df[mask].index[0]
@@ -130,6 +149,7 @@ def mark_stage(state: Dict[str, Any], stage: str, status: str, details: Dict[str
     state.setdefault("stage_outputs", {})[stage] = details
     state["updated_at"] = utc_now_iso()
 
+
 def parse_judge_backends(raw: str) -> List[str]:
     items = [x.strip().lower() for x in str(raw or "qwen").split(",") if x.strip()]
     if not items:
@@ -138,7 +158,6 @@ def parse_judge_backends(raw: str) -> List[str]:
     bad = [x for x in items if x not in allowed]
     if bad:
         raise RuntimeError(f"Unsupported judge backend(s): {bad}. Allowed={sorted(allowed)}")
-    # preserve order while deduping
     out: List[str] = []
     seen = set()
     for x in items:
@@ -171,7 +190,11 @@ def validate_gen_csv(gen_csv: Path) -> Dict[str, Any]:
     ok_mask = df["status"].astype(str).isin(["OK", "OK_SALVAGED"])
     review = df["Review"].fillna("").astype(str)
 
-    devanagari_rate = float(df.get("is_devanagari_ok", pd.Series([None] * rows)).fillna(0).astype(float).eq(1).mean()) if rows else 0.0
+    devanagari_series = pd.to_numeric(
+        df.get("is_devanagari_ok", pd.Series([None] * rows)),
+        errors="coerce",
+    ).fillna(0)
+    devanagari_rate = float(devanagari_series.eq(1).mean()) if rows else 0.0
     blank_rate = float(review.str.strip().eq("").mean()) if rows else 0.0
 
     return {
@@ -186,11 +209,20 @@ def validate_gen_csv(gen_csv: Path) -> Dict[str, Any]:
     }
 
 
-def build_subset(gen_csv: Path, common_ids_csv: Path, out_csv: Path) -> Dict[str, Any]:
-    gen = pd.read_csv(gen_csv)
+def load_common_ids(common_ids_csv: Optional[Path]) -> Optional[set]:
+    if common_ids_csv is None or not common_ids_csv.exists():
+        return None
     cdf = pd.read_csv(common_ids_csv)
     id_col = "target_id" if "target_id" in cdf.columns else cdf.columns[0]
-    common_ids = set(pd.to_numeric(cdf[id_col], errors="coerce").dropna().astype(int).tolist())
+    ids = set(pd.to_numeric(cdf[id_col], errors="coerce").dropna().astype(int).tolist())
+    return ids
+
+
+def build_subset(gen_csv: Path, common_ids_csv: Path, out_csv: Path) -> Dict[str, Any]:
+    gen = pd.read_csv(gen_csv)
+    common_ids = load_common_ids(common_ids_csv)
+    if common_ids is None:
+        raise RuntimeError(f"common_ids_csv not found or empty: {common_ids_csv}")
 
     gen_tid = pd.to_numeric(gen["target_id"], errors="coerce").astype("Int64")
     sub = gen[gen_tid.isin(common_ids)].copy()
@@ -206,14 +238,9 @@ def build_subset(gen_csv: Path, common_ids_csv: Path, out_csv: Path) -> Dict[str
     }
 
 
-def build_pairwise_input(real_test_csv: Path, subset_gen_csv: Path, out_csv: Path, gen_run: str, domain_default: str = "movie") -> Dict[str, Any]:
+def resolve_real_test_df(real_test_csv: Path, domain_default: str = "movie") -> Tuple[pd.DataFrame, str]:
     rt = pd.read_csv(real_test_csv)
-    gen = pd.read_csv(subset_gen_csv)
 
-    if "target_id" not in gen.columns:
-        raise RuntimeError("subset_gen_csv missing target_id")
-
-    # Resolve real_test target id mapping
     if "target_id" in rt.columns:
         rt2 = rt.copy()
         rt2["target_id"] = pd.to_numeric(rt2["target_id"], errors="coerce").astype("Int64")
@@ -232,37 +259,615 @@ def build_pairwise_input(real_test_csv: Path, subset_gen_csv: Path, out_csv: Pat
     if real_col is None:
         raise RuntimeError(f"No real text column found in {real_test_csv}. Have {list(rt2.columns)}")
 
-    gen_tid = pd.to_numeric(gen["target_id"], errors="coerce").astype("Int64")
-    gen = gen.copy()
-    gen["target_id"] = gen_tid
+    if "sentiment" not in rt2.columns:
+        if "label" in rt2.columns:
+            rt2["sentiment"] = rt2["label"].map(lambda x: "POS" if str(x).strip() == "1" else "NEG")
+        else:
+            rt2["sentiment"] = ""
 
-    merged = gen.merge(
-        rt2[["target_id", real_col]],
-        on="target_id",
-        how="left",
-        validate="many_to_one",
+    if "domain" not in rt2.columns:
+        rt2["domain"] = domain_default
+
+    out = pd.DataFrame(
+        {
+            "target_id": pd.to_numeric(rt2["target_id"], errors="coerce").astype("Int64"),
+            "real_id": pd.to_numeric(rt2["target_id"], errors="coerce").astype("Int64").astype(str),
+            "review_text": rt2[real_col].fillna("").astype(str),
+            "sentiment": rt2["sentiment"].fillna("").astype(str).str.upper(),
+            "domain": rt2["domain"].fillna(domain_default).astype(str),
+        }
     )
+    out = out[out["target_id"].notna()].copy()
+    out["target_id"] = out["target_id"].astype(int)
+    out = out[out["review_text"].str.strip() != ""].reset_index(drop=True)
+    return out, real_col
 
-    if merged[real_col].isna().any():
-        miss = int(merged[real_col].isna().sum())
-        raise RuntimeError(f"Missing real_review match for {miss} rows by target_id")
 
-    out = pd.DataFrame({
-        "pair_id": list(range(len(merged))),
-        "target_id": merged["target_id"].astype(int),
-        "sentiment": merged.get("sentiment", pd.Series([""] * len(merged))).astype(str),
-        "domain": merged.get("domain", pd.Series([domain_default] * len(merged))).fillna(domain_default).astype(str),
-        "real_review": merged[real_col].fillna("").astype(str),
-        "gen_review": merged["Review"].fillna("").astype(str),
-        "gen_run": [gen_run] * len(merged),
-    })
+def load_real_reference_pool(real_test_csv: Path, common_ids_csv: Optional[Path], domain_default: str = "movie") -> Tuple[pd.DataFrame, str]:
+    real_pool, real_text_col = resolve_real_test_df(real_test_csv, domain_default=domain_default)
+    common_ids = load_common_ids(common_ids_csv)
+    if common_ids is not None:
+        real_pool = real_pool[real_pool["target_id"].isin(common_ids)].copy()
+    real_pool = real_pool.reset_index(drop=True)
+    if real_pool.empty:
+        raise RuntimeError("Real reference pool is empty after filtering.")
+    return real_pool, real_text_col
 
+
+def dedupe_generated_for_judging(in_csv: Path, out_csv: Path, enabled: bool = True) -> Dict[str, Any]:
+    df = pd.read_csv(in_csv)
+    before = len(df)
+
+    if enabled:
+        if "Review" not in df.columns:
+            raise RuntimeError("Cannot dedupe generated rows: missing Review column")
+        out = df.drop_duplicates(subset=["Review"], keep="first").copy()
+    else:
+        out = df.copy()
+
+    after = len(out)
+    drop_n = int(before - after)
+    drop_rate = float(drop_n / before) if before else 0.0
+
+    out["dedupe_rows_before"] = before
+    out["dedupe_rows_after"] = after
+    out["dedupe_drop_n"] = drop_n
+    out["dedupe_drop_rate"] = drop_rate
+
+    ensure_parent(out_csv)
+    out.to_csv(out_csv, index=False)
+
+    return {
+        "enabled": bool(enabled),
+        "rows_before": int(before),
+        "rows_after": int(after),
+        "drop_n": drop_n,
+        "drop_rate": drop_rate,
+        "out_csv": str(out_csv),
+    }
+
+
+def _safe_int(x: Any) -> Optional[int]:
+    try:
+        if x is None or (isinstance(x, float) and pd.isna(x)):
+            return None
+        return int(float(x))
+    except Exception:
+        return None
+
+
+def choose_control_n(preferred: Optional[int], fallback: int) -> int:
+    p = _safe_int(preferred)
+    fb = _safe_int(fallback) or 0
+    if p is None or p <= 0:
+        return max(0, fb)
+    return max(0, p)
+
+
+def build_balanced_left_flags(n: int, rng: random.Random, exact_balance: bool) -> List[bool]:
+    if n <= 0:
+        return []
+    if not exact_balance:
+        return [bool(rng.random() < 0.5) for _ in range(n)]
+    n_left = n // 2
+    n_right = n - n_left
+    flags = [True] * n_left + [False] * n_right
+    rng.shuffle(flags)
+    return flags
+
+
+def build_single_input(
+    real_test_csv: Path,
+    subset_gen_csv: Path,
+    out_csv: Path,
+    gen_run: str,
+    common_ids_csv: Optional[Path],
+    seed_base: int,
+    domain_default: str,
+    dedupe_meta: Dict[str, Any],
+) -> Dict[str, Any]:
+    gen = pd.read_csv(subset_gen_csv)
+    real_pool, _ = load_real_reference_pool(real_test_csv, common_ids_csv, domain_default=domain_default)
+
+    if "Review" not in gen.columns:
+        raise RuntimeError(f"subset_gen_csv missing Review column: {subset_gen_csv}")
+
+    source_hash_real = sha256_file(real_test_csv)
+    source_hash_gen = sha256_file(subset_gen_csv)
+    source_hash_common = sha256_file(common_ids_csv) if common_ids_csv else ""
+    build_ts = utc_now_iso()
+
+    rows: List[Dict[str, Any]] = []
+
+    for i, row in gen.reset_index(drop=True).iterrows():
+        gen_id = str(row.get("target_id", f"gen_{i}"))
+        target_id = _safe_int(row.get("target_id"))
+        sentiment = str(row.get("sentiment", "")).strip().upper()
+        domain = str(row.get("domain", domain_default) or domain_default)
+        review = str(row.get("Review", "") or "")
+        if not review.strip():
+            continue
+
+        rows.append(
+            {
+                "single_item_id": f"{gen_run}__gen__{gen_id}",
+                "source_type": "gen",
+                "run_id": gen_run,
+                "gen_run": gen_run,
+                "target_id": target_id,
+                "gen_id": gen_id,
+                "real_id": "",
+                "sentiment": sentiment,
+                "domain": domain,
+                "review_text": review,
+                "Review": review,
+                "judge_seed": int(seed_base + i * 1000),
+                "build_timestamp_utc": build_ts,
+                "source_hash_real_csv": source_hash_real,
+                "source_hash_gen_csv": source_hash_gen,
+                "source_hash_common_ids_csv": source_hash_common,
+                "dedupe_rows_before": dedupe_meta.get("rows_before"),
+                "dedupe_rows_after": dedupe_meta.get("rows_after"),
+                "dedupe_drop_n": dedupe_meta.get("drop_n"),
+                "dedupe_drop_rate": dedupe_meta.get("drop_rate"),
+            }
+        )
+
+    offset = 1_000_000
+    for i, row in real_pool.reset_index(drop=True).iterrows():
+        target_id = _safe_int(row.get("target_id"))
+        real_id = str(row.get("real_id", f"real_{i}"))
+        review = str(row.get("review_text", "") or "")
+        if not review.strip():
+            continue
+
+        rows.append(
+            {
+                "single_item_id": f"{gen_run}__real__{real_id}",
+                "source_type": "real",
+                "run_id": gen_run,
+                "gen_run": gen_run,
+                "target_id": target_id,
+                "gen_id": "",
+                "real_id": real_id,
+                "sentiment": str(row.get("sentiment", "")).strip().upper(),
+                "domain": str(row.get("domain", domain_default) or domain_default),
+                "review_text": review,
+                "Review": review,
+                "judge_seed": int(seed_base + offset + i * 1000),
+                "build_timestamp_utc": build_ts,
+                "source_hash_real_csv": source_hash_real,
+                "source_hash_gen_csv": source_hash_gen,
+                "source_hash_common_ids_csv": source_hash_common,
+                "dedupe_rows_before": dedupe_meta.get("rows_before"),
+                "dedupe_rows_after": dedupe_meta.get("rows_after"),
+                "dedupe_drop_n": dedupe_meta.get("drop_n"),
+                "dedupe_drop_rate": dedupe_meta.get("drop_rate"),
+            }
+        )
+
+    out = pd.DataFrame(rows)
     ensure_parent(out_csv)
     out.to_csv(out_csv, index=False)
     return {
         "rows": int(len(out)),
+        "gen_rows": int((out["source_type"] == "gen").sum()),
+        "real_rows": int((out["source_type"] == "real").sum()),
+        "single_input_csv": str(out_csv),
+    }
+
+
+def build_pairwise_input(
+    real_test_csv: Path,
+    subset_gen_csv: Path,
+    out_csv: Path,
+    gen_run: str,
+    common_ids_csv: Optional[Path],
+    k_matches: int,
+    match_seed: int,
+    swap_fraction: float,
+    retest_fraction: float,
+    control_n_each: int,
+    control_real_template_n: int,
+    control_real_real_n: int,
+    control_gen_gen_n: int,
+    pairwise_debias_swap_all: bool,
+    pair_exact_balance_lr: bool,
+    judge_seed_base: int,
+    domain_default: str,
+    dedupe_meta: Dict[str, Any],
+) -> Dict[str, Any]:
+    gen = pd.read_csv(subset_gen_csv).reset_index(drop=True)
+    real_pool, real_text_col = load_real_reference_pool(real_test_csv, common_ids_csv, domain_default=domain_default)
+
+    if "Review" not in gen.columns:
+        raise RuntimeError(f"subset_gen_csv missing Review column: {subset_gen_csv}")
+
+    source_hash_real = sha256_file(real_test_csv)
+    source_hash_gen = sha256_file(subset_gen_csv)
+    source_hash_common = sha256_file(common_ids_csv) if common_ids_csv else ""
+    build_ts = utc_now_iso()
+
+    rng = random.Random(match_seed)
+    rows: List[Dict[str, Any]] = []
+    main_rows: List[Dict[str, Any]] = []
+
+    def add_pair(
+        *,
+        pair_uid: str,
+        base_pair_uid: str,
+        pair_role: str,
+        control_type: str,
+        control_expected: str,
+        sentiment: str,
+        domain: str,
+        gen_id: str,
+        real_id: str,
+        target_id: Optional[int],
+        gen_review: str,
+        real_review: str,
+        is_gen_left: bool,
+        shuffle_id: str,
+        pair_order: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        review_a = gen_review if is_gen_left else real_review
+        review_b = real_review if is_gen_left else gen_review
+        rec = {
+            "pair_uid": pair_uid,
+            "base_pair_uid": base_pair_uid,
+            "pair_role": pair_role,
+            "control_type": control_type,
+            "control_expected": control_expected,
+            "run_id": gen_run,
+            "gen_run": gen_run,
+            "gen_id": gen_id,
+            "real_id": real_id,
+            "target_id": target_id,
+            "sentiment": sentiment,
+            "domain": domain,
+            "real_review": real_review,
+            "gen_review": gen_review,
+            "review_a": review_a,
+            "review_b": review_b,
+            "presented_left_text": review_a,
+            "presented_right_text": review_b,
+            "is_gen_left": bool(is_gen_left),
+            "pair_order": pair_order if pair_order is not None else "",
+            "judge_seed": int(judge_seed_base + len(rows) * 1000),
+            "shuffle_id": shuffle_id,
+            "build_timestamp_utc": build_ts,
+            "source_hash_real_csv": source_hash_real,
+            "source_hash_gen_csv": source_hash_gen,
+            "source_hash_common_ids_csv": source_hash_common,
+            "dedupe_rows_before": dedupe_meta.get("rows_before"),
+            "dedupe_rows_after": dedupe_meta.get("rows_after"),
+            "dedupe_drop_n": dedupe_meta.get("drop_n"),
+            "dedupe_drop_rate": dedupe_meta.get("drop_rate"),
+        }
+        rows.append(rec)
+        return rec
+
+    # Main conceptual pairs: each generated row vs K real references in same sentiment bucket.
+    k = max(1, int(k_matches))
+    main_specs: List[Dict[str, Any]] = []
+    for gi, g in gen.iterrows():
+        g_review = str(g.get("Review", "") or "")
+        if not g_review.strip():
+            continue
+
+        g_sent = str(g.get("sentiment", "")).strip().upper()
+        g_domain = str(g.get("domain", domain_default) or domain_default)
+        g_target_id = _safe_int(g.get("target_id"))
+        g_id = str(g.get("target_id", f"gen_{gi}"))
+
+        cand = real_pool
+        if g_sent:
+            cand2 = cand[cand["sentiment"].astype(str).str.upper() == g_sent]
+            if len(cand2) > 0:
+                cand = cand2
+        cand = cand.reset_index(drop=True)
+
+        if cand.empty:
+            raise RuntimeError("No real references available for pairwise matching.")
+
+        idxs = cand.index.tolist()
+        if len(idxs) >= k:
+            pick = rng.sample(idxs, k)
+        else:
+            pick = [rng.choice(idxs) for _ in range(k)]
+
+        for kj, ridx in enumerate(pick):
+            r = cand.loc[ridx]
+            r_text = str(r.get("review_text", "") or "")
+            if not r_text.strip():
+                continue
+
+            base_uid = f"{gen_run}__main__g{gi}__k{kj}"
+            main_specs.append(
+                {
+                    "base_uid": base_uid,
+                    "sentiment": g_sent,
+                    "domain": g_domain,
+                    "gen_id": g_id,
+                    "real_id": str(r.get("real_id", "")),
+                    "target_id": g_target_id,
+                    "gen_review": g_review,
+                    "real_review": r_text,
+                }
+            )
+
+    if not main_specs:
+        raise RuntimeError("Pairwise main pair construction produced zero rows.")
+
+    main_flags = build_balanced_left_flags(len(main_specs), rng, pair_exact_balance_lr)
+    main_rows: List[Dict[str, Any]] = []
+    for i, spec in enumerate(main_specs):
+        base_uid = str(spec["base_uid"])
+        is_left = bool(main_flags[i])
+        if pairwise_debias_swap_all:
+            rec = add_pair(
+                pair_uid=f"{base_uid}__o1",
+                base_pair_uid=base_uid,
+                pair_role="main",
+                control_type="",
+                control_expected="",
+                sentiment=str(spec["sentiment"]),
+                domain=str(spec["domain"]),
+                gen_id=str(spec["gen_id"]),
+                real_id=str(spec["real_id"]),
+                target_id=_safe_int(spec.get("target_id")),
+                gen_review=str(spec["gen_review"]),
+                real_review=str(spec["real_review"]),
+                is_gen_left=is_left,
+                shuffle_id=f"main_seed_{match_seed}",
+                pair_order=1,
+            )
+            add_pair(
+                pair_uid=f"{base_uid}__o2",
+                base_pair_uid=base_uid,
+                pair_role="main",
+                control_type="",
+                control_expected="",
+                sentiment=str(spec["sentiment"]),
+                domain=str(spec["domain"]),
+                gen_id=str(spec["gen_id"]),
+                real_id=str(spec["real_id"]),
+                target_id=_safe_int(spec.get("target_id")),
+                gen_review=str(spec["gen_review"]),
+                real_review=str(spec["real_review"]),
+                is_gen_left=(not is_left),
+                shuffle_id=f"main_seed_{match_seed}",
+                pair_order=2,
+            )
+        else:
+            rec = add_pair(
+                pair_uid=base_uid,
+                base_pair_uid=base_uid,
+                pair_role="main",
+                control_type="",
+                control_expected="",
+                sentiment=str(spec["sentiment"]),
+                domain=str(spec["domain"]),
+                gen_id=str(spec["gen_id"]),
+                real_id=str(spec["real_id"]),
+                target_id=_safe_int(spec.get("target_id")),
+                gen_review=str(spec["gen_review"]),
+                real_review=str(spec["real_review"]),
+                is_gen_left=is_left,
+                shuffle_id=f"main_seed_{match_seed}",
+                pair_order=1,
+            )
+        # Keep order-1 main rows as anchors for swap/retest diagnostics.
+        main_rows.append(rec)
+
+    # Swap invariance subset.
+    n_swap = max(0, int(round(float(swap_fraction) * len(main_rows))))
+    if n_swap > 0:
+        pick_swap = rng.sample(main_rows, min(n_swap, len(main_rows)))
+        for base in pick_swap:
+            add_pair(
+                pair_uid=f"{base['pair_uid']}__swap",
+                base_pair_uid=str(base["pair_uid"]),
+                pair_role="swap",
+                control_type="",
+                control_expected="",
+                sentiment=str(base["sentiment"]),
+                domain=str(base["domain"]),
+                gen_id=str(base["gen_id"]),
+                real_id=str(base["real_id"]),
+                target_id=_safe_int(base.get("target_id")),
+                gen_review=str(base["gen_review"]),
+                real_review=str(base["real_review"]),
+                is_gen_left=(not bool(base["is_gen_left"])),
+                shuffle_id=f"swap_seed_{match_seed}",
+                pair_order="",
+            )
+
+    # Test-retest subset.
+    n_retest = max(0, int(round(float(retest_fraction) * len(main_rows))))
+    if n_retest > 0:
+        pick_retest = rng.sample(main_rows, min(n_retest, len(main_rows)))
+        for base in pick_retest:
+            rec = add_pair(
+                pair_uid=f"{base['pair_uid']}__retest",
+                base_pair_uid=str(base["pair_uid"]),
+                pair_role="retest",
+                control_type="",
+                control_expected="",
+                sentiment=str(base["sentiment"]),
+                domain=str(base["domain"]),
+                gen_id=str(base["gen_id"]),
+                real_id=str(base["real_id"]),
+                target_id=_safe_int(base.get("target_id")),
+                gen_review=str(base["gen_review"]),
+                real_review=str(base["real_review"]),
+                is_gen_left=bool(base["is_gen_left"]),
+                shuffle_id=f"retest_seed_{match_seed}",
+                pair_order="",
+            )
+            rec["judge_seed"] = int(base["judge_seed"]) + 17
+
+    # Control injections.
+    # Deliberately degenerate Nepali template for real-vs-template controls.
+    # This should be obviously less human-like than genuine reviews.
+    template_ai = (
+        "यो टेम्प्लेट समीक्षा हो। मैले फिल्म हेरेको छैन तर सामान्य वाक्य मात्र लेख्दैछु। "
+        "फिल्म राम्रो छ। फिल्म राम्रो छ। फिल्म राम्रो छ। "
+        "कथा राम्रो छ। कथा राम्रो छ। कथा राम्रो छ। "
+        "अभिनय राम्रो छ। अभिनय राम्रो छ। अभिनय राम्रो छ। "
+        "मसँग कुनै दृश्य, पात्र, अनुभव, वा ठोस विवरण छैन। "
+        "[TEMPLATE][GENERIC][NO_DETAIL]"
+    )
+
+    def pick_real(sentiment: str = "") -> pd.Series:
+        d = real_pool
+        if sentiment:
+            d2 = d[d["sentiment"].astype(str).str.upper() == sentiment.upper()]
+            if len(d2) > 0:
+                d = d2
+        ridx = rng.choice(d.index.tolist())
+        return d.loc[ridx]
+
+    def pick_gen(sentiment: str = "") -> pd.Series:
+        d = gen
+        if sentiment and "sentiment" in d.columns:
+            d2 = d[d["sentiment"].astype(str).str.upper() == sentiment.upper()]
+            if len(d2) > 0:
+                d = d2
+        ridx = rng.choice(d.index.tolist())
+        return d.loc[ridx]
+
+    c_rt = choose_control_n(control_real_template_n, control_n_each)
+    c_rr = choose_control_n(control_real_real_n, control_n_each)
+    c_gg = choose_control_n(control_gen_gen_n, control_n_each)
+
+    controls_rt: List[Dict[str, Any]] = []
+    for i in range(c_rt):
+        rr = pick_real()
+        controls_rt.append(
+            {
+                "i": i,
+                "sent": str(rr.get("sentiment", "")).strip().upper(),
+                "dom": str(rr.get("domain", domain_default) or domain_default),
+                "real_id": str(rr.get("real_id", "")),
+                "target_id": _safe_int(rr.get("target_id")),
+                "real_review": str(rr.get("review_text", "") or ""),
+            }
+        )
+    for spec, is_left in zip(controls_rt, build_balanced_left_flags(len(controls_rt), rng, pair_exact_balance_lr)):
+        i = int(spec["i"])
+        add_pair(
+            pair_uid=f"{gen_run}__control__real_vs_template__{i}",
+            base_pair_uid=f"{gen_run}__control__real_vs_template__{i}",
+            pair_role="control",
+            control_type="real_vs_template",
+            control_expected="real_win",
+            sentiment=str(spec["sent"]),
+            domain=str(spec["dom"]),
+            gen_id=f"control_template_{i}",
+            real_id=str(spec["real_id"]),
+            target_id=_safe_int(spec.get("target_id")),
+            gen_review=template_ai,
+            real_review=str(spec["real_review"]),
+            is_gen_left=bool(is_left),
+            shuffle_id=f"control_seed_{match_seed}",
+            pair_order="",
+        )
+
+    controls_rr: List[Dict[str, Any]] = []
+    for i in range(c_rr):
+        rr1 = pick_real()
+        sent = str(rr1.get("sentiment", "")).strip().upper()
+        rr2 = pick_real(sent)
+        controls_rr.append(
+            {
+                "i": i,
+                "sent": sent,
+                "dom": str(rr1.get("domain", domain_default) or domain_default),
+                "real_id": str(rr1.get("real_id", "")),
+                "target_id": _safe_int(rr1.get("target_id")),
+                "real_review": str(rr1.get("review_text", "") or ""),
+                "gen_review": str(rr2.get("review_text", "") or ""),
+            }
+        )
+    for spec, is_left in zip(controls_rr, build_balanced_left_flags(len(controls_rr), rng, pair_exact_balance_lr)):
+        i = int(spec["i"])
+        add_pair(
+            pair_uid=f"{gen_run}__control__real_vs_real__{i}",
+            base_pair_uid=f"{gen_run}__control__real_vs_real__{i}",
+            pair_role="control",
+            control_type="real_vs_real",
+            control_expected="balanced",
+            sentiment=str(spec["sent"]),
+            domain=str(spec["dom"]),
+            gen_id=f"control_real_b_{i}",
+            real_id=str(spec["real_id"]),
+            target_id=_safe_int(spec.get("target_id")),
+            gen_review=str(spec["gen_review"]),
+            real_review=str(spec["real_review"]),
+            is_gen_left=bool(is_left),
+            shuffle_id=f"control_seed_{match_seed}",
+            pair_order="",
+        )
+
+    controls_gg: List[Dict[str, Any]] = []
+    for i in range(c_gg):
+        g1 = pick_gen()
+        sent = str(g1.get("sentiment", "")).strip().upper()
+        g2 = pick_gen(sent)
+        controls_gg.append(
+            {
+                "i": i,
+                "sent": sent,
+                "dom": str(g1.get("domain", domain_default) or domain_default),
+                "real_id": str(g1.get("target_id", f"control_gen_a_{i}")),
+                "gen_id": str(g2.get("target_id", f"control_gen_b_{i}")),
+                "target_id": _safe_int(g1.get("target_id")),
+                "real_review": str(g1.get("Review", "") or ""),
+                "gen_review": str(g2.get("Review", "") or ""),
+            }
+        )
+    for spec, is_left in zip(controls_gg, build_balanced_left_flags(len(controls_gg), rng, pair_exact_balance_lr)):
+        i = int(spec["i"])
+        add_pair(
+            pair_uid=f"{gen_run}__control__gen_vs_gen__{i}",
+            base_pair_uid=f"{gen_run}__control__gen_vs_gen__{i}",
+            pair_role="control",
+            control_type="gen_vs_gen",
+            control_expected="balanced",
+            sentiment=str(spec["sent"]),
+            domain=str(spec["dom"]),
+            gen_id=str(spec["gen_id"]),
+            real_id=str(spec["real_id"]),
+            target_id=_safe_int(spec.get("target_id")),
+            gen_review=str(spec["gen_review"]),
+            real_review=str(spec["real_review"]),
+            is_gen_left=bool(is_left),
+            shuffle_id=f"control_seed_{match_seed}",
+            pair_order="",
+        )
+
+    # Finalize pair_id ordering.
+    for i, rec in enumerate(rows):
+        rec["pair_id"] = i
+
+    out = pd.DataFrame(rows)
+    ensure_parent(out_csv)
+    out.to_csv(out_csv, index=False)
+
+    control_counts = out["control_type"].fillna("").astype(str).value_counts().to_dict()
+    return {
+        "rows": int(len(out)),
+        "main_rows": int((out["pair_role"] == "main").sum()),
+        "main_base_rows": int(len(main_specs)),
+        "main_pair_orders": int(2 if pairwise_debias_swap_all else 1),
+        "swap_rows": int((out["pair_role"] == "swap").sum()),
+        "retest_rows": int((out["pair_role"] == "retest").sum()),
+        "control_rows": int((out["pair_role"] == "control").sum()),
+        "control_counts": control_counts,
+        "is_gen_left_rate": float(out["is_gen_left"].mean()) if len(out) else 0.0,
         "pair_input_csv": str(out_csv),
-        "real_text_col": real_col,
+        "real_text_col": real_text_col,
     }
 
 
@@ -274,6 +879,7 @@ def main() -> None:
 
     ap.add_argument("--dataset", default="yt_nepali_movie_reviews")
     ap.add_argument("--cohort", default="common_subset_v1")
+    ap.add_argument("--exp_tag", default="")
 
     ap.add_argument("--dataset_root", default="languages/nepali/datasets/yt_nepali_movie_reviews")
     ap.add_argument("--runs_root", default="languages/nepali/runs/yt_nepali_movie_reviews")
@@ -286,10 +892,37 @@ def main() -> None:
     ap.add_argument("--real_test_csv", default="")
 
     ap.add_argument("--judge_single_config", default="configs/nepali/judge/judge_single_v1.json")
-    ap.add_argument("--judge_pairwise_config", default="configs/nepali/judge/judge_pairwise_v1.json")
+    ap.add_argument("--judge_pairwise_config", default="configs/nepali/judge/judge_pairwise_v2_tie.json")
     ap.add_argument("--judge_backends", default="qwen")
     ap.add_argument("--judge_n_samples", type=int, default=1)
     ap.add_argument("--judge_seed_base", type=int, default=12345)
+
+    # Pair construction and reliability args.
+    ap.add_argument("--pair_k_matches", type=int, default=3)
+    ap.add_argument("--pair_match_seed", type=int, default=12345)
+    ap.add_argument("--pair_swap_fraction", type=float, default=0.20)
+    ap.add_argument("--pair_retest_fraction", type=float, default=0.20)
+    ap.add_argument("--pair_control_n_each", type=int, default=12)
+    ap.add_argument("--pair_control_real_template_n", type=int, default=60)
+    ap.add_argument("--pair_control_real_real_n", type=int, default=60)
+    ap.add_argument("--pair_control_gen_gen_n", type=int, default=60)
+    ap.add_argument("--pairwise_debias_swap_all", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--pair_exact_balance_lr", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--pair_bootstrap_iters", type=int, default=2000)
+    ap.add_argument("--pair_bootstrap_seed", type=int, default=12345)
+    ap.add_argument("--pair_bootstrap_unit", default="cluster", choices=["cluster", "pair", "both"])
+
+    ap.add_argument("--position_bias_max_abs", type=float, default=0.05)
+    ap.add_argument("--swap_consistency_min", type=float, default=0.80)
+    ap.add_argument("--test_retest_agreement_min", type=float, default=0.75)
+    ap.add_argument("--control_real_template_min", type=float, default=0.80)
+    ap.add_argument("--control_real_template_gen_max", type=float, default=0.05)
+    ap.add_argument("--control_balanced_max_gap", type=float, default=0.15)
+    ap.add_argument("--control_balanced_min_tie", type=float, default=0.20)
+
+    ap.add_argument("--single_mu_real_drift_threshold", type=float, default=0.05)
+    ap.add_argument("--judge_dedupe_exact", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--judge_sanity_random_n", type=int, default=0)
 
     ap.add_argument("--state_json", default="")
     ap.add_argument("--manifest_csv", default="")
@@ -299,21 +932,25 @@ def main() -> None:
     stage = args.stage
     run_name = args.run_name
     gen_csv = Path(args.gen_csv)
+    exp_tag = str(args.exp_tag or "").strip().strip("/")
 
     runs_root = Path(args.runs_root)
     dataset_root = Path(args.dataset_root)
 
-    common_ids_csv = Path(args.common_ids_csv) if args.common_ids_csv else runs_root / "gen" / args.cohort / "common_target_ids.csv"
+    cohort_base_dir = Path(args.cohort)
+    cohort_exp_dir = cohort_base_dir / exp_tag if exp_tag else cohort_base_dir
+
+    common_ids_csv = Path(args.common_ids_csv) if args.common_ids_csv else runs_root / "gen" / cohort_base_dir / "common_target_ids.csv"
     real_train_csv = Path(args.real_train_csv) if args.real_train_csv else dataset_root / "splits" / "train.csv"
     real_test_csv = Path(args.real_test_csv) if args.real_test_csv else dataset_root / "splits" / "test.csv"
 
     manifest_csv = Path(args.manifest_csv) if args.manifest_csv else runs_root / "eval" / "pipeline" / "pipeline_manifest.csv"
-    state_json = Path(args.state_json) if args.state_json else runs_root / "eval" / "pipeline" / "states" / f"{run_name}__{args.cohort}.json"
+    state_json = Path(args.state_json) if args.state_json else runs_root / "eval" / "pipeline" / "states" / cohort_exp_dir / f"{run_name}.json"
 
     model_family = args.model_family.strip().lower() or infer_model_family(run_name)
     prompt_variant = args.prompt_variant.strip().lower() or infer_prompt_variant(run_name)
 
-    subset_csv = runs_root / "gen" / args.cohort / f"{run_name}__common.csv"
+    subset_csv = runs_root / "gen" / cohort_exp_dir / f"{run_name}__common.csv"
 
     state = read_json(state_json, default={})
     if not state:
@@ -321,6 +958,7 @@ def main() -> None:
             "run_name": run_name,
             "dataset": args.dataset,
             "cohort": args.cohort,
+            "exp_tag": exp_tag,
             "created_at": utc_now_iso(),
             "stage_status": {},
             "stage_outputs": {},
@@ -337,6 +975,7 @@ def main() -> None:
             "prompt_variant": prompt_variant,
             "dataset": args.dataset,
             "cohort": args.cohort,
+            "exp_tag": exp_tag,
             "gen_csv": str(gen_csv),
             "subset_csv": str(subset_csv),
             "common_ids_csv": str(common_ids_csv),
@@ -357,6 +996,7 @@ def main() -> None:
                 "prompt_variant": prompt_variant,
                 "dataset": args.dataset,
                 "cohort": args.cohort,
+                "exp_tag": exp_tag,
                 "gen_csv": str(gen_csv),
                 "subset_csv": str(subset_csv),
                 "created_at": state.get("created_at", now),
@@ -383,6 +1023,7 @@ def main() -> None:
                 "prompt_variant": prompt_variant,
                 "dataset": args.dataset,
                 "cohort": args.cohort,
+                "exp_tag": exp_tag,
                 "gen_csv": str(gen_csv),
                 "subset_csv": str(subset_csv),
                 "created_at": state.get("created_at", utc_now_iso()),
@@ -407,6 +1048,7 @@ def main() -> None:
                 "prompt_variant": prompt_variant,
                 "dataset": args.dataset,
                 "cohort": args.cohort,
+                "exp_tag": exp_tag,
                 "gen_csv": str(gen_csv),
                 "subset_csv": str(subset_csv),
                 "created_at": state.get("created_at", utc_now_iso()),
@@ -417,27 +1059,39 @@ def main() -> None:
         )
 
     elif stage == "dist":
-        dist_dir = runs_root / "eval" / "dist" / args.cohort / run_name
         dist_reports_root = runs_root / "eval" / "dist" / args.cohort
+        dist_dir = dist_reports_root / exp_tag / run_name if exp_tag else dist_reports_root / run_name
         dist_score_csv = dist_reports_root / f"scoreboard_dist_{args.cohort}.csv"
 
-        run_cmd([
-            sys.executable,
-            "scripts/eval/dist/generated_reviews_report.py",
-            "--gen_csv", str(subset_csv),
-            "--real_train_csv", str(real_train_csv),
-            "--real_test_csv", str(real_test_csv),
-            "--out_dir", str(dist_dir),
-        ])
+        run_cmd(
+            [
+                sys.executable,
+                "scripts/eval/dist/generated_reviews_report.py",
+                "--gen_csv",
+                str(subset_csv),
+                "--real_train_csv",
+                str(real_train_csv),
+                "--real_test_csv",
+                str(real_test_csv),
+                "--out_dir",
+                str(dist_dir),
+            ]
+        )
 
-        run_cmd([
-            sys.executable,
-            "scripts/eval/dist/collect_dist_scoreboard.py",
-            "--reports_root", str(dist_reports_root),
-            "--glob", "*/report.json",
-            "--out_csv", str(dist_score_csv),
-            "--sort_by", "run",
-        ])
+        run_cmd(
+            [
+                sys.executable,
+                "scripts/eval/dist/collect_dist_scoreboard.py",
+                "--reports_root",
+                str(dist_reports_root),
+                "--glob",
+                "**/report.json",
+                "--out_csv",
+                str(dist_score_csv),
+                "--sort_by",
+                "run",
+            ]
+        )
 
         out = {
             "dist_report": str(dist_dir / "report.json"),
@@ -447,58 +1101,170 @@ def main() -> None:
         write_json(state_json, state)
 
     elif stage == "judge":
-        judge_inputs_root = runs_root / "eval" / "judge_inputs" / args.cohort
+        judge_inputs_root = runs_root / "eval" / "judge_inputs" / args.cohort / exp_tag if exp_tag else runs_root / "eval" / "judge_inputs" / args.cohort
         judge_outputs_root = runs_root / "eval" / "judge_outputs" / args.cohort
+        judge_inputs_root.mkdir(parents=True, exist_ok=True)
+
+        deduped_gen_csv = judge_inputs_root / f"judge_gen_deduped__{run_name}.csv"
+        dedupe_meta = dedupe_generated_for_judging(
+            in_csv=subset_csv,
+            out_csv=deduped_gen_csv,
+            enabled=bool(args.judge_dedupe_exact),
+        )
 
         pair_in_csv = judge_inputs_root / f"judge_pairs__{run_name}.csv"
-        pair_meta = build_pairwise_input(real_test_csv, subset_csv, pair_in_csv, run_name)
+        pair_meta = build_pairwise_input(
+            real_test_csv=real_test_csv,
+            subset_gen_csv=deduped_gen_csv,
+            out_csv=pair_in_csv,
+            gen_run=run_name,
+            common_ids_csv=common_ids_csv,
+            k_matches=args.pair_k_matches,
+            match_seed=args.pair_match_seed,
+            swap_fraction=args.pair_swap_fraction,
+            retest_fraction=args.pair_retest_fraction,
+            control_n_each=args.pair_control_n_each,
+            control_real_template_n=args.pair_control_real_template_n,
+            control_real_real_n=args.pair_control_real_real_n,
+            control_gen_gen_n=args.pair_control_gen_gen_n,
+            pairwise_debias_swap_all=bool(args.pairwise_debias_swap_all),
+            pair_exact_balance_lr=bool(args.pair_exact_balance_lr),
+            judge_seed_base=args.judge_seed_base,
+            domain_default="movie",
+            dedupe_meta=dedupe_meta,
+        )
+
+        single_in_csv = judge_inputs_root / f"judge_single_input__{run_name}.csv"
+        single_meta = build_single_input(
+            real_test_csv=real_test_csv,
+            subset_gen_csv=deduped_gen_csv,
+            out_csv=single_in_csv,
+            gen_run=run_name,
+            common_ids_csv=common_ids_csv,
+            seed_base=args.judge_seed_base,
+            domain_default="movie",
+            dedupe_meta=dedupe_meta,
+        )
+
         backend_outputs: Dict[str, Any] = {}
         for backend in parse_judge_backends(args.judge_backends):
             backend_root = judge_outputs_root / backend
-            single_out_csv = backend_root / f"judged_single__{run_name}__{backend}_single_v1.csv"
-            pair_out_csv = backend_root / f"judged_pairs__{run_name}__{backend}_pairwise_v1.csv"
+            backend_run_root = backend_root / exp_tag if exp_tag else backend_root
+            backend_run_root.mkdir(parents=True, exist_ok=True)
+
+            single_out_csv = backend_run_root / f"judged_single__{run_name}__{backend}_single_v1.csv"
+            pair_out_csv = backend_run_root / f"judged_pairs__{run_name}__{backend}_pairwise_v1.csv"
             single_score_csv = backend_root / f"scoreboard_single__{backend}_single_v1.csv"
             pair_score_csv = backend_root / f"scoreboard_pairwise__{backend}_pairwise_v1.csv"
 
-            run_cmd([
-                sys.executable,
-                "scripts/eval/judge/llm_judge_single.py",
-                "--in_csv", str(subset_csv),
-                "--out_csv", str(single_out_csv),
-                "--prompt_config", args.judge_single_config,
-                "--judge_backend", backend,
-                "--n_samples", str(args.judge_n_samples),
-                "--seed_base", str(args.judge_seed_base),
-                "--resume",
-            ])
+            run_cmd(
+                [
+                    sys.executable,
+                    "scripts/eval/judge/llm_judge_single.py",
+                    "--in_csv",
+                    str(single_in_csv),
+                    "--out_csv",
+                    str(single_out_csv),
+                    "--prompt_config",
+                    args.judge_single_config,
+                    "--judge_backend",
+                    backend,
+                    "--n_samples",
+                    str(args.judge_n_samples),
+                    "--seed_base",
+                    str(args.judge_seed_base),
+                    "--review_col",
+                    "review_text",
+                    "--seed_col",
+                    "judge_seed",
+                    "--id_cols",
+                    "single_item_id",
+                    "--resume",
+                ]
+            )
 
-            run_cmd([
-                sys.executable,
-                "scripts/eval/judge/llm_judge_pairwise.py",
-                "--in_csv", str(pair_in_csv),
-                "--out_csv", str(pair_out_csv),
-                "--prompt_config", args.judge_pairwise_config,
-                "--judge_backend", backend,
-                "--n_samples", str(args.judge_n_samples),
-                "--seed_base", str(args.judge_seed_base),
-                "--resume",
-            ])
+            run_cmd(
+                [
+                    sys.executable,
+                    "scripts/eval/judge/llm_judge_pairwise.py",
+                    "--in_csv",
+                    str(pair_in_csv),
+                    "--out_csv",
+                    str(pair_out_csv),
+                    "--prompt_config",
+                    args.judge_pairwise_config,
+                    "--judge_backend",
+                    backend,
+                    "--n_samples",
+                    str(args.judge_n_samples),
+                    "--seed_base",
+                    str(args.judge_seed_base),
+                    "--col_a",
+                    "review_a",
+                    "--col_b",
+                    "review_b",
+                    "--seed_col",
+                    "judge_seed",
+                    "--id_cols",
+                    "pair_uid",
+                    "--resume",
+                ]
+            )
 
-            run_cmd([
-                sys.executable,
-                "scripts/eval/judge/collect_single_scoreboard.py",
-                "--judged_root", str(backend_root),
-                "--pattern", f"judged_single__*__{backend}_single_v1.csv",
-                "--out_csv", str(single_score_csv),
-            ])
+            run_cmd(
+                [
+                    sys.executable,
+                    "scripts/eval/judge/collect_single_scoreboard.py",
+                    "--judged_root",
+                    str(backend_root),
+                    "--pattern",
+                    f"**/judged_single__*__{backend}_single_v1.csv",
+                    "--out_csv",
+                    str(single_score_csv),
+                    "--mu_real_drift_threshold",
+                    str(args.single_mu_real_drift_threshold),
+                ]
+            )
 
-            run_cmd([
+            cmd = [
                 sys.executable,
                 "scripts/eval/judge/collect_pairwise_scoreboard.py",
-                "--judged_root", str(backend_root),
-                "--pattern", f"judged_pairs__*__{backend}_pairwise_v1.csv",
-                "--out_csv", str(pair_score_csv),
-            ])
+                "--judged_root",
+                str(backend_root),
+                "--pattern",
+                f"**/judged_pairs__*__{backend}_pairwise_v1.csv",
+                "--out_csv",
+                str(pair_score_csv),
+                "--raw_out_dir",
+                str(backend_root / "pairwise_normalized_raw"),
+                "--bootstrap_iters",
+                str(args.pair_bootstrap_iters),
+                "--bootstrap_seed",
+                str(args.pair_bootstrap_seed),
+                "--bootstrap_unit",
+                str(args.pair_bootstrap_unit),
+                "--position_bias_max_abs",
+                str(args.position_bias_max_abs),
+                "--swap_consistency_min",
+                str(args.swap_consistency_min),
+                "--test_retest_agreement_min",
+                str(args.test_retest_agreement_min),
+                "--control_real_template_min",
+                str(args.control_real_template_min),
+                "--control_real_template_gen_max",
+                str(args.control_real_template_gen_max),
+                "--control_balanced_max_gap",
+                str(args.control_balanced_max_gap),
+                "--control_balanced_min_tie",
+                str(args.control_balanced_min_tie),
+                "--sanity_random_n",
+                str(args.judge_sanity_random_n),
+            ]
+            if args.pairwise_debias_swap_all:
+                cmd.extend(["--aggregate_main_by_base"])
+            else:
+                cmd.extend(["--no-aggregate_main_by_base"])
+            run_cmd(cmd)
 
             backend_outputs[backend] = {
                 "single_output_csv": str(single_out_csv),
@@ -508,34 +1274,48 @@ def main() -> None:
             }
 
         out = {
+            "dedupe": dedupe_meta,
             "pair_input": pair_meta,
+            "single_input": single_meta,
             "backends": backend_outputs,
         }
         mark_stage(state, stage, "done", out)
         write_json(state_json, state)
 
     elif stage == "detector":
-        det_run_dir = runs_root / "eval" / "det" / args.cohort / run_name
         det_root = runs_root / "eval" / "det" / args.cohort
+        det_run_dir = det_root / exp_tag / run_name if exp_tag else det_root / run_name
         det_score_csv = det_root / "scoreboard_detector__tfidf_lr_v1.csv"
 
-        run_cmd([
-            sys.executable,
-            "scripts/eval/detector/tfidf_lr.py",
-            "--real_train_csv", str(real_train_csv),
-            "--real_test_csv", str(real_test_csv),
-            "--gen_csv", str(subset_csv),
-            "--out_dir", str(det_run_dir),
-            "--run_name", run_name,
-            "--common_target_ids_csv", str(common_ids_csv),
-        ])
+        run_cmd(
+            [
+                sys.executable,
+                "scripts/eval/detector/tfidf_lr.py",
+                "--real_train_csv",
+                str(real_train_csv),
+                "--real_test_csv",
+                str(real_test_csv),
+                "--gen_csv",
+                str(subset_csv),
+                "--out_dir",
+                str(det_run_dir),
+                "--run_name",
+                run_name,
+                "--common_target_ids_csv",
+                str(common_ids_csv),
+            ]
+        )
 
-        run_cmd([
-            sys.executable,
-            "scripts/eval/detector/collect_detector_scoreboard.py",
-            "--reports_root", str(det_root),
-            "--out_csv", str(det_score_csv),
-        ])
+        run_cmd(
+            [
+                sys.executable,
+                "scripts/eval/detector/collect_detector_scoreboard.py",
+                "--reports_root",
+                str(det_root),
+                "--out_csv",
+                str(det_score_csv),
+            ]
+        )
 
         out = {
             "detector_report": str(det_run_dir / "report.json"),
@@ -551,7 +1331,6 @@ def main() -> None:
 
         qwen_single_csv = runs_root / "eval" / "judge_outputs" / args.cohort / "qwen" / "scoreboard_single__qwen_single_v1.csv"
         qwen_pair_csv = runs_root / "eval" / "judge_outputs" / args.cohort / "qwen" / "scoreboard_pairwise__qwen_pairwise_v1.csv"
-        # Backward compatibility: old flat paths.
         if not qwen_single_csv.exists():
             qwen_single_csv = runs_root / "eval" / "judge_outputs" / args.cohort / "scoreboard_single__qwen_single_v1.csv"
         if not qwen_pair_csv.exists():
@@ -563,9 +1342,12 @@ def main() -> None:
         cmd = [
             sys.executable,
             "scripts/eval/collect_master_scoreboard.py",
-            "--dist_csv", str(dist_csv),
-            "--detector_csv", str(det_csv),
-            "--out_csv", str(out_csv),
+            "--dist_csv",
+            str(dist_csv),
+            "--detector_csv",
+            str(det_csv),
+            "--out_csv",
+            str(out_csv),
         ]
         if qwen_single_csv.exists():
             cmd.extend(["--single_csv_qwen", str(qwen_single_csv)])
@@ -593,16 +1375,30 @@ def main() -> None:
         if not master_csv.exists():
             raise RuntimeError(f"master scoreboard not found: {master_csv}")
 
-        comparison_csv = Path(args.comparison_csv) if args.comparison_csv else runs_root / "eval" / "master" / args.cohort / f"comparison__{run_name}__vs_baselines.csv"
+        comparison_csv = (
+            Path(args.comparison_csv)
+            if args.comparison_csv
+            else (
+                runs_root / "eval" / "master" / args.cohort / exp_tag / f"comparison__{run_name}__vs_baselines.csv"
+                if exp_tag
+                else runs_root / "eval" / "master" / args.cohort / f"comparison__{run_name}__vs_baselines.csv"
+            )
+        )
 
-        run_cmd([
-            sys.executable,
-            "scripts/eval/pipeline/write_baseline_comparison.py",
-            "--master_csv", str(master_csv),
-            "--run_name", run_name,
-            "--model_family", model_family,
-            "--out_csv", str(comparison_csv),
-        ])
+        run_cmd(
+            [
+                sys.executable,
+                "scripts/eval/pipeline/write_baseline_comparison.py",
+                "--master_csv",
+                str(master_csv),
+                "--run_name",
+                run_name,
+                "--model_family",
+                model_family,
+                "--out_csv",
+                str(comparison_csv),
+            ]
+        )
 
         fs5, zs = baseline_run_names(model_family)
         out = {
@@ -620,6 +1416,7 @@ def main() -> None:
                 "prompt_variant": prompt_variant,
                 "dataset": args.dataset,
                 "cohort": args.cohort,
+                "exp_tag": exp_tag,
                 "gen_csv": str(gen_csv),
                 "subset_csv": str(subset_csv),
                 "created_at": state.get("created_at", utc_now_iso()),

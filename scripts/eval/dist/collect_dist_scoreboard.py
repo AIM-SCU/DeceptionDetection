@@ -23,11 +23,13 @@ def _read_json(path: str) -> Dict[str, Any]:
 
 
 def _infer_run_name(report_path: str, reports_root: Optional[str]) -> str:
-    # If reports_root is provided, use subdir name relative to it.
+    # Keep merge key stable as the concrete run directory name.
+    # This avoids embedding experiment folder prefixes (e.g., exp_v3_en/run)
+    # which would break downstream joins keyed on run_name/gen_run.
     if reports_root:
         try:
             rel = os.path.relpath(os.path.dirname(report_path), reports_root)
-            return rel.replace("\\", "/")
+            return os.path.basename(rel.replace("\\", "/"))
         except Exception:
             pass
     return os.path.basename(os.path.dirname(report_path))
@@ -113,7 +115,7 @@ def main():
     args = ap.parse_args()
 
     pattern = os.path.join(args.reports_root, args.glob)
-    report_paths = sorted(glob.glob(pattern))
+    report_paths = sorted(glob.glob(pattern, recursive=("**" in args.glob)))
     if not report_paths:
         raise SystemExit(f"No reports found with: {pattern}")
 
