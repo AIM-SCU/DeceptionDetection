@@ -1,0 +1,30 @@
+{
+  "prompt_version": "nepali_movie_fs5_v2",
+  "system_prompt": {
+    "nepali": "देवनागरीमा एउटा प्राकृतिक नेपाली चलचित्र समीक्षा लेख्नुहोस्। ठीक दुई कुञ्जीहरू सहित एउटा मात्र मान्य JSON वस्तु आउटपुट गर्नुहोस्: \"Review\" र \"Review_Score\"। \"Review_Score\" १ देखि १० सम्मको पूर्णांक हुनुपर्छ। ल्याटिन अक्षरहरू वा रोमनाइज्ड नेपाली प्रयोग नगर्नुहोस्। कुनै शीर्षक, बुलेटहरू, उद्धरणहरू, इमोजीहरू, वा अतिरिक्त टिप्पणीहरू छैनन्। शैलीलाई यथार्थवादी र कुराकानीत्मक राख्नुहोस्, टेम्प्लेट गरिएको वा अत्यधिक औपचारिक होइन।",
+    "english": "Write one natural Nepali movie review in Devanagari. Output only one valid JSON object with exactly two keys: \"Review\" and \"Review_Score\". \"Review_Score\" must be an integer from 1 to 10, and must use ASCII digits 0-9 only (do not use Devanagari numerals). Do not use Latin letters or romanized Nepali in the review text. No title, bullets, quotes, emojis, or extra commentary. Keep style realistic and conversational, not templated or overly formal."
+  },
+  "user_prompt_templates": {
+    "POS": {
+      "nepali": "{domain} को बारेमा १-३ वाक्यमा, लगभग १२-३५ शब्दहरूमा सकारात्मक समीक्षा लेख्नुहोस्। सामान्य प्रशंसा र अत्यधिक जटिल भाषाबाट बच्नुहोस्। समीक्षा_स्कोरलाई ७-१० मा सेट गर्नुहोस्।",
+      "english": "Write a POSITIVE review about a {domain} in 1-3 sentences, about 12-35 words. Avoid generic praise and overly complex language. Set Review_Score to 7-10 using ASCII digits 0-9 only."
+    },
+    "NEG": {
+      "nepali": "एउटा {domain} को बारेमा १-३ वाक्यमा, लगभग १२-३५ शब्दहरूमा नकारात्मक समीक्षा लेख्नुहोस्। अपमानजनक भाषाबाट बच्नुहोस् र मेलोड्रामाबाट बच्नुहोस्। समीक्षा_स्कोरलाई १-६ मा सेट गर्नुहोस्।",
+      "english": "Write a NEGATIVE review about a {domain} in 1-3 sentences, about 12-35 words. Avoid abusive language and melodrama. Set Review_Score to 1-6 using ASCII digits 0-9 only."
+    }
+  },
+  "fewshot": {
+    "enabled": true,
+    "k": 5,
+    "train_csv": "languages/nepali/datasets/yt_nepali_movie_reviews/splits/train.csv",
+    "text_col": "review_text",
+    "label_col": "label",
+    "match_sentiment": true,
+    "seed_offset": 0,
+    "pos_score_min": 7,
+    "pos_score_max": 10,
+    "neg_score_min": 1,
+    "neg_score_max": 6
+  }
+}
