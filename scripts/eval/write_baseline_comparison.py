@@ -6,12 +6,22 @@ from typing import Tuple
 import pandas as pd
 
 
-def baseline_names(model_family: str) -> Tuple[str, str]:
-    mf = (model_family or "").lower()
-    if mf == "qwen":
-        return "qwen3_fs5_nepali_v1", "qwen3_zs_nepali_v1"
-    if mf == "llama":
-        return "llama31_fs5_nepali_v1", "llama31_zs_nepali_v1"
+def replace_prompt_variant(run_name: str, variant: str) -> str:
+    parts = str(run_name or "").split("_")
+    for i, part in enumerate(parts):
+        lower = part.lower()
+        if lower == "zs" or lower.startswith("fs"):
+            out = list(parts)
+            out[i] = variant
+            return "_".join(out)
+    return ""
+
+
+def baseline_names(model_family: str, run_name: str = "") -> Tuple[str, str]:
+    fs5_guess = replace_prompt_variant(run_name, "fs5")
+    zs_guess = replace_prompt_variant(run_name, "zs")
+    if fs5_guess or zs_guess:
+        return fs5_guess or "", zs_guess or ""
     return "", ""
 
 
@@ -37,7 +47,12 @@ def main() -> None:
         raise RuntimeError(f"master_csv missing gen_run. Columns={list(df.columns)}")
 
     model_family = args.model_family.strip().lower() or infer_model_family(args.run_name)
-    fs5_base, zs_base = baseline_names(model_family)
+    fs5_base, zs_base = baseline_names(model_family, args.run_name)
+    if not fs5_base and not zs_base:
+        print(
+            "WARNING: could not infer baseline run names from run_name; "
+            "expected a variant token like 'fs5' or 'zs'."
+        )
 
     keep = [args.run_name]
     if fs5_base:

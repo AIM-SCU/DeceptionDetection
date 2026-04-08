@@ -38,6 +38,32 @@ def prefix_metric_cols(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
     return df.rename(columns=rename)
 
 
+def infer_model_family(run_name: str) -> str:
+    rn = str(run_name or "").lower()
+    if "llama" in rn:
+        return "llama"
+    if "qwen" in rn:
+        return "qwen"
+    return "other"
+
+
+def infer_prompt_variant(run_name: str) -> str:
+    rn = str(run_name or "").lower()
+    if "fs5" in rn:
+        return "fs5"
+    if "zs" in rn:
+        return "zs"
+    return "other"
+
+
+def sort_key_for_gen_run(run_name: str):
+    model_rank = {"llama": 0, "qwen": 1, "other": 2}
+    variant_rank = {"fs5": 0, "zs": 1, "other": 2}
+    mf = infer_model_family(run_name)
+    pv = infer_prompt_variant(run_name)
+    return (model_rank.get(mf, 99), variant_rank.get(pv, 99), str(run_name))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dist_csv", required=True)
@@ -211,8 +237,7 @@ def main():
             out = out.merge(df, on="gen_run", how="outer")
     out = out.merge(det, on="gen_run", how="outer")
 
-    order = ["llama31_fs5_nepali_v1", "llama31_zs_nepali_v1", "qwen3_fs5_nepali_v1", "qwen3_zs_nepali_v1"]
-    out["__ord"] = out["gen_run"].apply(lambda x: order.index(x) if x in order else 999)
+    out["__ord"] = out["gen_run"].map(sort_key_for_gen_run)
     out = out.sort_values(["__ord", "gen_run"]).drop(columns=["__ord"])
 
     Path(args.out_csv).parent.mkdir(parents=True, exist_ok=True)
