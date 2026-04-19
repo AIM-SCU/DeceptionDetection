@@ -18,3 +18,6 @@ runs/
 
 # HF/torch caches if they appear inside repo
 .huggingface/
+
+# Extras / reference docs (PDFs, local notes)
+xtras/
