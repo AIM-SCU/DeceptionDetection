@@ -48,6 +48,14 @@ class ArtifactPaths:
         return self.artifact_path("aggregate")
 
     @property
+    def analysis_dir(self) -> Path:
+        return self.artifact_path("analysis")
+
+    @property
+    def sanity_dir(self) -> Path:
+        return self.analysis_dir / "sanity_v2"
+
+    @property
     def stages_dir(self) -> Path:
         return self.artifact_path("stages")
 
@@ -114,6 +122,18 @@ class ArtifactPaths:
     @property
     def detector_leakage_report(self) -> Path:
         return self.integrity_dir / "detector_leakage_report.json"
+
+    @property
+    def sanity_summary_json(self) -> Path:
+        return self.sanity_dir / "sanity_summary.json"
+
+    @property
+    def sanity_summary_md(self) -> Path:
+        return self.sanity_dir / "sanity_summary.md"
+
+    @property
+    def sanity_word_count_summary(self) -> Path:
+        return self.sanity_dir / "word_count_summary.csv"
 
     @property
     def detector_train(self) -> Path:
@@ -213,6 +233,9 @@ class ArtifactPaths:
             self.generated_test_flags,
             self.integrity_summary,
             self.detector_leakage_report,
+            self.sanity_summary_json,
+            self.sanity_summary_md,
+            self.sanity_word_count_summary,
             self.detector_train,
             self.detector_test,
             self.single_judge_test,
