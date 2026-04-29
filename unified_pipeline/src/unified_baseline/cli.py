@@ -16,6 +16,10 @@ from .config import (
     DEFAULT_DETECTOR_WARMUP_RATIO,
     DEFAULT_DETECTOR_WEIGHT_DECAY,
     DEFAULT_LENGTH_MATCH_GROUP_BY,
+    DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
+    DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
+    DEFAULT_LENGTH_MATCH_ENFORCEMENT,
+    DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS,
     DEFAULT_LENGTH_MATCH_MODE,
     DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT,
     DEFAULT_LENGTH_MATCH_TOLERANCE_MODE,
@@ -30,6 +34,8 @@ from .config import (
     DEFAULT_TFIDF_NGRAM_MAX,
     DEFAULT_TFIDF_NGRAM_MIN,
     DETECTOR_BACKENDS,
+    LENGTH_MATCH_BEST_ATTEMPT_METRICS,
+    LENGTH_MATCH_ENFORCEMENTS,
     LENGTH_MATCH_MODES,
     LENGTH_MATCH_REFERENCE_SPLITS,
     TFIDF_ANALYZERS,
@@ -268,6 +274,38 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional future length-matching seed; defaults to the main seed when omitted.",
     )
     optional.add_argument(
+        "--length_match_enforcement",
+        choices=LENGTH_MATCH_ENFORCEMENTS,
+        default=DEFAULT_LENGTH_MATCH_ENFORCEMENT,
+        help="Optional length-matching enforcement policy.",
+    )
+    optional.add_argument(
+        "--length_match_max_attempts",
+        type=int,
+        default=DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS,
+        help="Maximum generation attempts for length-match resampling.",
+    )
+    length_match_accept_best = optional.add_mutually_exclusive_group()
+    length_match_accept_best.add_argument(
+        "--length_match_accept_best_on_failure",
+        dest="length_match_accept_best_on_failure",
+        action="store_true",
+        help="Accept the closest parsed attempt when all resampling attempts are out of range.",
+    )
+    length_match_accept_best.add_argument(
+        "--no_length_match_accept_best_on_failure",
+        dest="length_match_accept_best_on_failure",
+        action="store_false",
+        help="Do not accept the closest parsed out-of-range attempt after resampling failure.",
+    )
+    optional.set_defaults(length_match_accept_best_on_failure=DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE)
+    optional.add_argument(
+        "--length_match_best_attempt_metric",
+        choices=LENGTH_MATCH_BEST_ATTEMPT_METRICS,
+        default=DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
+        help="Metric used to choose the best parsed resampling attempt.",
+    )
+    optional.add_argument(
         "--detector_backend",
         choices=DETECTOR_BACKENDS,
         default=DEFAULT_DETECTOR_BACKEND,
@@ -487,6 +525,28 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
         add_value("--length_match_max_words", namespace.length_match_max_words)
     if getattr(namespace, "length_match_seed", None) is not None:
         add_value("--length_match_seed", namespace.length_match_seed)
+    add_value(
+        "--length_match_enforcement",
+        getattr(namespace, "length_match_enforcement", DEFAULT_LENGTH_MATCH_ENFORCEMENT),
+    )
+    add_value(
+        "--length_match_max_attempts",
+        getattr(namespace, "length_match_max_attempts", DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS),
+    )
+    if bool(
+        getattr(
+            namespace,
+            "length_match_accept_best_on_failure",
+            DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
+        )
+    ):
+        argv.append("--length_match_accept_best_on_failure")
+    else:
+        argv.append("--no_length_match_accept_best_on_failure")
+    add_value(
+        "--length_match_best_attempt_metric",
+        getattr(namespace, "length_match_best_attempt_metric", DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC),
+    )
     add_value("--detector_backend", getattr(namespace, "detector_backend", DEFAULT_DETECTOR_BACKEND))
     add_value(
         "--detector_model_name_or_path",

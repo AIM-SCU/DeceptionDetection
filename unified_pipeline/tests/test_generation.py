@@ -33,6 +33,20 @@ from unified_baseline.runtime.chat_formatting import render_chat_prompt
 from unified_baseline.stage_runner import generate, load_and_split
 
 
+class SequenceGenerationBackend:
+    name = "sequence_backend"
+    mode = "mock"
+
+    def __init__(self, outputs: list[str]) -> None:
+        self.outputs = list(outputs)
+        self.requests: list[GenerationRequest] = []
+
+    def generate(self, request: GenerationRequest) -> str:
+        self.requests.append(request)
+        index = min(len(self.requests) - 1, len(self.outputs) - 1)
+        return self.outputs[index]
+
+
 class GenerationMilestoneTests(unittest.TestCase):
     def test_prompt_loader_preserves_existing_generation_prompt_format(self) -> None:
         prompt = load_generation_prompt(PROMPT_CONFIG_PATH, language="nepali")
@@ -288,6 +302,7 @@ class GenerationMilestoneTests(unittest.TestCase):
                 self.assertNotIn("target_word_count", metadata)
                 self.assertNotIn("length_match_mode", metadata)
                 self.assertNotIn("row_generation_seed", metadata)
+            self.assertFalse(context.artifacts.generation_attempts_lenmatched.exists())
 
             with context.artifacts.generation_summary.open("r", encoding="utf-8") as handle:
                 summary = yaml.safe_load(handle)
@@ -386,6 +401,7 @@ class GenerationMilestoneTests(unittest.TestCase):
             with context.artifacts.generated_train_clean.open("r", encoding="utf-8", newline="") as handle:
                 reader = csv.DictReader(handle)
                 self.assertEqual(tuple(reader.fieldnames or ()), GENERATED_COLUMNS)
+            self.assertFalse(context.artifacts.generation_attempts_lenmatched.exists())
 
     def test_length_prompt_values_are_available_when_enabled(self) -> None:
         target = LengthTarget(
@@ -408,8 +424,112 @@ class GenerationMilestoneTests(unittest.TestCase):
         self.assertEqual(values["target_word_count_max"], 23)
         self.assertEqual(values["target_char_count"], 90)
         self.assertEqual(values["target_length_bucket"], "short")
-        self.assertIn("between 13 and 23 words", values["length_instruction"])
+        self.assertIn("13-23 words", values["length_instruction"])
         self.assertEqual(values["row_generation_seed"], 987654321)
+
+    def test_length_resampling_retries_until_in_range(self) -> None:
+        outputs = [
+            '{"Review": "tiny", "Review_Score": 8}',
+            '{"Review": "one two three four five six seven eight nine ten", "Review_Score": 8}',
+        ]
+
+        context, backend = self._run_length_enforcement_generation(outputs, max_attempts=3)
+
+        self.assertEqual(len(backend.requests), 2)
+        self.assertEqual([request.generation_attempt for request in backend.requests], [1, 2])
+        self.assertNotEqual(backend.requests[0].seed, backend.requests[1].seed)
+
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_lenmatched)
+        self.assertEqual(len(attempts), 2)
+        self.assertFalse(attempts[0]["length_within_target_range"])
+        self.assertTrue(attempts[1]["length_within_target_range"])
+        self.assertFalse(attempts[0]["accepted_final"])
+        self.assertTrue(attempts[1]["accepted_final"])
+        self.assertEqual(attempts[0]["rejection_reason"], "out_of_range")
+        self.assertIsNone(attempts[1]["rejection_reason"])
+
+        clean_row = load_generated_rows(context.artifacts.generated_train_clean)[0]
+        metadata = json.loads(clean_row.metadata_json or "{}")
+        self.assertEqual(clean_row.generation_attempt, 2)
+        self.assertTrue(metadata["accepted_by_length_match"])
+        self.assertEqual(metadata["length_match_final_status"], "accepted_in_range")
+        self.assertEqual(metadata["length_match_attempt_count"], 2)
+        self.assertEqual(metadata["final_attempt_number"], 2)
+        self.assertEqual(metadata["final_attempt_generation_seed"], backend.requests[1].seed)
+        self.assertEqual(metadata["attempt_generation_seeds"], [request.seed for request in backend.requests])
+        self.assertEqual(metadata["length_match_distance_to_range"], 0)
+
+    def test_length_resampling_stops_after_first_in_range_attempt(self) -> None:
+        outputs = [
+            '{"Review": "one two three four five six seven eight nine ten", "Review_Score": 8}',
+            '{"Review": "unused", "Review_Score": 8}',
+        ]
+
+        context, backend = self._run_length_enforcement_generation(outputs, max_attempts=3)
+
+        self.assertEqual(len(backend.requests), 1)
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_lenmatched)
+        self.assertEqual(len(attempts), 1)
+        self.assertTrue(attempts[0]["accepted_final"])
+
+        metadata = json.loads(load_generated_rows(context.artifacts.generated_train_clean)[0].metadata_json or "{}")
+        self.assertTrue(metadata["accepted_by_length_match"])
+        self.assertEqual(metadata["length_match_final_status"], "accepted_in_range")
+        self.assertEqual(metadata["length_match_attempt_count"], 1)
+
+    def test_length_resampling_accepts_best_out_of_range_after_max_attempts(self) -> None:
+        outputs = [
+            '{"Review": "one", "Review_Score": 8}',
+            '{"Review": "one two", "Review_Score": 8}',
+            '{"Review": "one two three", "Review_Score": 8}',
+        ]
+
+        context, backend = self._run_length_enforcement_generation(outputs, max_attempts=3)
+
+        self.assertEqual(len(backend.requests), 3)
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_lenmatched)
+        self.assertEqual([row["distance_to_range"] for row in attempts], [4, 3, 2])
+        self.assertEqual([row["attempt_generation_seed"] for row in attempts], [request.seed for request in backend.requests])
+        self.assertTrue(attempts[2]["accepted_final"])
+        self.assertEqual(attempts[2]["rejection_reason"], "accepted_best_out_of_range")
+
+        clean_row = load_generated_rows(context.artifacts.generated_train_clean)[0]
+        metadata = json.loads(clean_row.metadata_json or "{}")
+        self.assertEqual(clean_row.text, "one two three")
+        self.assertFalse(metadata["accepted_by_length_match"])
+        self.assertEqual(metadata["length_match_final_status"], "accepted_best_out_of_range")
+        self.assertEqual(metadata["length_match_distance_to_range"], 2)
+        self.assertEqual(metadata["final_attempt_number"], 3)
+
+    def test_length_resampling_records_no_parsed_attempt_status(self) -> None:
+        outputs = ["not json", "still not json"]
+
+        context, backend = self._run_length_enforcement_generation(outputs, max_attempts=2)
+
+        self.assertEqual(len(backend.requests), 2)
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_lenmatched)
+        self.assertEqual(len(attempts), 2)
+        self.assertFalse(any(row["parsed_ok"] for row in attempts))
+        self.assertTrue(attempts[-1]["accepted_final"])
+        self.assertEqual(attempts[-1]["rejection_reason"], "no_parsed_attempt")
+
+        with context.artifacts.generated_train_clean.open("r", encoding="utf-8", newline="") as handle:
+            clean_row = next(csv.DictReader(handle))
+        metadata = json.loads(clean_row["metadata_json"] or "{}")
+        self.assertEqual(clean_row["parsed_ok"], "false")
+        self.assertEqual(clean_row["text"], "")
+        self.assertFalse(metadata["accepted_by_length_match"])
+        self.assertEqual(metadata["length_match_final_status"], "no_parsed_attempt")
+
+    def test_length_resampling_preserves_generated_csv_schema(self) -> None:
+        context, _backend = self._run_length_enforcement_generation(
+            ['{"Review": "one two three four five six seven eight nine ten", "Review_Score": 8}'],
+            max_attempts=3,
+        )
+
+        with context.artifacts.generated_train_clean.open("r", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            self.assertEqual(tuple(reader.fieldnames or ()), GENERATED_COLUMNS)
 
     def test_generation_backend_passes_thinking_enabled_to_runtime(self) -> None:
         capture: dict[str, object] = {}
@@ -581,6 +701,106 @@ class GenerationMilestoneTests(unittest.TestCase):
             + "\n",
             encoding="utf-8",
         )
+
+    def _run_length_enforcement_generation(
+        self,
+        outputs: list[str],
+        *,
+        max_attempts: int,
+    ) -> tuple[RunContext, SequenceGenerationBackend]:
+        tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpdir.cleanup)
+        tmp = Path(tmpdir.name)
+        human_csv = tmp / "human.csv"
+        split_json = tmp / "splits.json"
+        gen_json = tmp / "length_prompt.json"
+        single_json = tmp / "single.json"
+        pairwise_json = tmp / "pairwise.json"
+        single_json.write_text("{}", encoding="utf-8")
+        pairwise_json.write_text("{}", encoding="utf-8")
+        self._write_length_enforcement_human_csv(human_csv)
+        self._write_length_enforcement_manifest(split_json)
+        self._write_length_prompt_config(gen_json)
+
+        config = ResolvedConfig(
+            run_id="generation_length_resample_smoke",
+            language="english",
+            domain="movie_reviews",
+            human_dataset=human_csv,
+            split_manifest=split_json,
+            gen_prompt_config=gen_json,
+            single_judge_prompt_config=single_json,
+            pairwise_judge_prompt_config=pairwise_json,
+            generator_backend="sequence_backend",
+            judge_backend="mock_judge",
+            single_judge_backend="mock_judge",
+            pairwise_judge_backend="mock_judge",
+            generator_temperature=0.7,
+            generator_top_p=0.95,
+            generator_max_new_tokens=128,
+            judge_temperature=0.0,
+            judge_top_p=1.0,
+            judge_max_new_tokens=128,
+            k_match=3,
+            resume=False,
+            overwrite=False,
+            start_from=None,
+            stop_after=None,
+            skip_detector=False,
+            skip_single_judge=False,
+            skip_pairwise=False,
+            seed=12345,
+            num_workers=1,
+            test_retest_fraction=0.2,
+            out_root=tmp / "runs",
+            run_root=tmp / "runs" / "generation_length_resample_smoke",
+            length_match_mode="word_count",
+            length_match_reference_split="train",
+            length_match_group_by="language,sentiment",
+            length_match_seed=777,
+            length_match_enforcement="resample",
+            length_match_max_attempts=max_attempts,
+        )
+        logger = configure_logging()
+        context = RunContext(config=config, logger=logger)
+        context.write_bootstrap_files("python smoke")
+        load_and_split(context)
+
+        backend = SequenceGenerationBackend(outputs)
+        with patch("unified_baseline.generation.runner.get_generation_backend", return_value=backend):
+            generate(context)
+        return context, backend
+
+    def _write_length_enforcement_human_csv(self, path: Path) -> None:
+        text = "one two three four five six seven eight nine ten"
+        path.write_text(
+            "\n".join(
+                [
+                    "review_id,text,language,domain,sentiment,source",
+                    f"t1,{text},english,movie_reviews,POS,human",
+                ]
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    def _write_length_enforcement_manifest(self, path: Path) -> None:
+        path.write_text(
+            json.dumps(
+                {
+                    "exemplar": [],
+                    "train": ["t1"],
+                    "test": [],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    def _load_jsonl(self, path: Path) -> list[dict[str, object]]:
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
     def _target_row(self) -> CanonicalReviewRow:
         return CanonicalReviewRow(

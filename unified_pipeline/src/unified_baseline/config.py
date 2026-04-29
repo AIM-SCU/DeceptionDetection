@@ -34,6 +34,10 @@ DEFAULT_LENGTH_MATCH_MODE = "none"
 DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT = "train"
 DEFAULT_LENGTH_MATCH_GROUP_BY = "language,sentiment"
 DEFAULT_LENGTH_MATCH_TOLERANCE_MODE = "relative_bucket"
+DEFAULT_LENGTH_MATCH_ENFORCEMENT = "none"
+DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS = 1
+DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE = True
+DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC = "absolute_distance_to_range"
 DEFAULT_DETECTOR_BACKEND = "xlmr"
 DEFAULT_TFIDF_ANALYZER = "word"
 DEFAULT_TFIDF_NGRAM_MIN = 1
@@ -48,6 +52,8 @@ DEFAULT_TFIDF_LR_CLASS_WEIGHT = "none"
 
 LENGTH_MATCH_MODES = ("none", "word_count")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
+LENGTH_MATCH_ENFORCEMENTS = ("none", "resample")
+LENGTH_MATCH_BEST_ATTEMPT_METRICS = ("absolute_distance_to_range",)
 DETECTOR_BACKENDS = ("xlmr", "tfidf_lr", "both")
 TFIDF_ANALYZERS = ("word", "char")
 TFIDF_LR_CLASS_WEIGHTS = ("none", "balanced")
@@ -123,6 +129,10 @@ class ResolvedConfig:
     length_match_min_words: int | None = None
     length_match_max_words: int | None = None
     length_match_seed: int | None = None
+    length_match_enforcement: str = DEFAULT_LENGTH_MATCH_ENFORCEMENT
+    length_match_max_attempts: int = DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS
+    length_match_accept_best_on_failure: bool = DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE
+    length_match_best_attempt_metric: str = DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC
     detector_backend: str = DEFAULT_DETECTOR_BACKEND
     tfidf_analyzer: str = DEFAULT_TFIDF_ANALYZER
     tfidf_ngram_min: int = DEFAULT_TFIDF_NGRAM_MIN
@@ -175,6 +185,12 @@ class ResolvedConfig:
         length_match_reference_split = str(
             getattr(namespace, "length_match_reference_split", DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT)
         )
+        length_match_enforcement = str(
+            getattr(namespace, "length_match_enforcement", DEFAULT_LENGTH_MATCH_ENFORCEMENT)
+        )
+        length_match_best_attempt_metric = str(
+            getattr(namespace, "length_match_best_attempt_metric", DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC)
+        )
         detector_backend = str(getattr(namespace, "detector_backend", DEFAULT_DETECTOR_BACKEND))
         tfidf_analyzer = str(getattr(namespace, "tfidf_analyzer", DEFAULT_TFIDF_ANALYZER))
         tfidf_lr_class_weight = str(
@@ -185,6 +201,12 @@ class ResolvedConfig:
             "length_match_reference_split",
             length_match_reference_split,
             LENGTH_MATCH_REFERENCE_SPLITS,
+        )
+        _validate_choice("length_match_enforcement", length_match_enforcement, LENGTH_MATCH_ENFORCEMENTS)
+        _validate_choice(
+            "length_match_best_attempt_metric",
+            length_match_best_attempt_metric,
+            LENGTH_MATCH_BEST_ATTEMPT_METRICS,
         )
         _validate_choice("detector_backend", detector_backend, DETECTOR_BACKENDS)
         _validate_choice("tfidf_analyzer", tfidf_analyzer, TFIDF_ANALYZERS)
@@ -199,6 +221,11 @@ class ResolvedConfig:
             and length_match_min_words > length_match_max_words
         ):
             raise ValueError("--length_match_min_words must be less than or equal to --length_match_max_words")
+        length_match_max_attempts = int(
+            getattr(namespace, "length_match_max_attempts", DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS)
+        )
+        if length_match_max_attempts <= 0:
+            raise ValueError("--length_match_max_attempts must be positive")
         tfidf_ngram_min = int(getattr(namespace, "tfidf_ngram_min", DEFAULT_TFIDF_NGRAM_MIN))
         tfidf_ngram_max = int(getattr(namespace, "tfidf_ngram_max", DEFAULT_TFIDF_NGRAM_MAX))
         if tfidf_ngram_min <= 0:
@@ -322,6 +349,16 @@ class ResolvedConfig:
             length_match_min_words=length_match_min_words,
             length_match_max_words=length_match_max_words,
             length_match_seed=length_match_seed,
+            length_match_enforcement=length_match_enforcement,
+            length_match_max_attempts=length_match_max_attempts,
+            length_match_accept_best_on_failure=bool(
+                getattr(
+                    namespace,
+                    "length_match_accept_best_on_failure",
+                    DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
+                )
+            ),
+            length_match_best_attempt_metric=length_match_best_attempt_metric,
             detector_backend=detector_backend,
             tfidf_analyzer=tfidf_analyzer,
             tfidf_ngram_min=tfidf_ngram_min,

@@ -13,7 +13,11 @@ if str(SRC_DIR) not in sys.path:
 from unified_baseline.cli import build_parser, namespace_to_argv
 from unified_baseline.config import (
     DEFAULT_DETECTOR_BACKEND,
+    DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
+    DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
+    DEFAULT_LENGTH_MATCH_ENFORCEMENT,
     DEFAULT_LENGTH_MATCH_GROUP_BY,
+    DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS,
     DEFAULT_LENGTH_MATCH_MODE,
     DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT,
     DEFAULT_LENGTH_MATCH_TOLERANCE_MODE,
@@ -48,6 +52,17 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertIsNone(config.length_match_min_words)
         self.assertIsNone(config.length_match_max_words)
         self.assertEqual(config.length_match_seed, config.seed)
+        self.assertEqual(config.length_match_enforcement, DEFAULT_LENGTH_MATCH_ENFORCEMENT)
+        self.assertEqual(config.length_match_enforcement, "none")
+        self.assertEqual(config.length_match_max_attempts, DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS)
+        self.assertEqual(config.length_match_max_attempts, 1)
+        self.assertEqual(
+            config.length_match_accept_best_on_failure,
+            DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
+        )
+        self.assertTrue(config.length_match_accept_best_on_failure)
+        self.assertEqual(config.length_match_best_attempt_metric, DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC)
+        self.assertEqual(config.length_match_best_attempt_metric, "absolute_distance_to_range")
         self.assertEqual(config.detector_backend, DEFAULT_DETECTOR_BACKEND)
         self.assertEqual(config.detector_backend, "xlmr")
         self.assertEqual(config.tfidf_analyzer, DEFAULT_TFIDF_ANALYZER)
@@ -81,6 +96,13 @@ class CliConfigPhase2ATests(unittest.TestCase):
                     "80",
                     "--length_match_seed",
                     "999",
+                    "--length_match_enforcement",
+                    "resample",
+                    "--length_match_max_attempts",
+                    "3",
+                    "--no_length_match_accept_best_on_failure",
+                    "--length_match_best_attempt_metric",
+                    "absolute_distance_to_range",
                 ]
             )
             config = ResolvedConfig.from_namespace(args)
@@ -92,6 +114,10 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.length_match_min_words, 5)
         self.assertEqual(config.length_match_max_words, 80)
         self.assertEqual(config.length_match_seed, 999)
+        self.assertEqual(config.length_match_enforcement, "resample")
+        self.assertEqual(config.length_match_max_attempts, 3)
+        self.assertFalse(config.length_match_accept_best_on_failure)
+        self.assertEqual(config.length_match_best_attempt_metric, "absolute_distance_to_range")
 
     def test_detector_backend_choices_parse(self) -> None:
         for backend in ("xlmr", "tfidf_lr", "both"):
@@ -142,6 +168,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         invalid_cases = (
             ("--length_match_mode", "characters"),
             ("--length_match_reference_split", "validation"),
+            ("--length_match_enforcement", "reject"),
+            ("--length_match_best_attempt_metric", "ratio"),
             ("--detector_backend", "svm"),
             ("--tfidf_analyzer", "byte"),
             ("--tfidf_lr_class_weight", "auto"),
@@ -161,6 +189,11 @@ class CliConfigPhase2ATests(unittest.TestCase):
                 + [
                     "--length_match_mode",
                     "word_count",
+                    "--length_match_enforcement",
+                    "resample",
+                    "--length_match_max_attempts",
+                    "4",
+                    "--no_length_match_accept_best_on_failure",
                     "--detector_backend",
                     "tfidf_lr",
                     "--tfidf_analyzer",
@@ -172,6 +205,9 @@ class CliConfigPhase2ATests(unittest.TestCase):
             config = ResolvedConfig.from_namespace(reparsed)
 
         self.assertEqual(config.length_match_mode, "word_count")
+        self.assertEqual(config.length_match_enforcement, "resample")
+        self.assertEqual(config.length_match_max_attempts, 4)
+        self.assertFalse(config.length_match_accept_best_on_failure)
         self.assertEqual(config.detector_backend, "tfidf_lr")
         self.assertEqual(config.tfidf_analyzer, "char")
         self.assertFalse(config.tfidf_lowercase)
@@ -186,9 +222,22 @@ class CliConfigPhase2ATests(unittest.TestCase):
             payload = ResolvedConfig.from_namespace(args).to_dict()
 
         self.assertEqual(payload["length_match_mode"], "word_count")
+        self.assertEqual(payload["length_match_enforcement"], "none")
+        self.assertEqual(payload["length_match_max_attempts"], 1)
+        self.assertTrue(payload["length_match_accept_best_on_failure"])
+        self.assertEqual(payload["length_match_best_attempt_metric"], "absolute_distance_to_range")
         self.assertEqual(payload["detector_backend"], "both")
         self.assertEqual(payload["length_match_seed"], payload["seed"])
         self.assertIn("tfidf_analyzer", payload)
+
+    def test_invalid_length_match_max_attempts_fails_clearly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            parser = build_parser()
+            args = parser.parse_args(
+                self._base_args(Path(tmpdir)) + ["--length_match_max_attempts", "0"]
+            )
+            with self.assertRaisesRegex(ValueError, "length_match_max_attempts"):
+                ResolvedConfig.from_namespace(args)
 
     def _base_args(self, tmp: Path) -> list[str]:
         return [
