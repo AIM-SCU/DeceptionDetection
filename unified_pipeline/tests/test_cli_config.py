@@ -22,6 +22,11 @@ from unified_baseline.config import (
     DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT,
     DEFAULT_LENGTH_MATCH_TOLERANCE_MODE,
     DEFAULT_TFIDF_ANALYZER,
+    DEFAULT_TFIDF_CHAR_MAX_DF,
+    DEFAULT_TFIDF_CHAR_MAX_FEATURES,
+    DEFAULT_TFIDF_CHAR_MIN_DF,
+    DEFAULT_TFIDF_CHAR_NGRAM_MAX,
+    DEFAULT_TFIDF_CHAR_NGRAM_MIN,
     DEFAULT_TFIDF_LOWERCASE,
     DEFAULT_TFIDF_LR_C,
     DEFAULT_TFIDF_LR_CLASS_WEIGHT,
@@ -31,6 +36,7 @@ from unified_baseline.config import (
     DEFAULT_TFIDF_MIN_DF,
     DEFAULT_TFIDF_NGRAM_MAX,
     DEFAULT_TFIDF_NGRAM_MIN,
+    DEFAULT_TFIDF_SUBLINEAR_TF,
     ResolvedConfig,
 )
 
@@ -72,6 +78,12 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.tfidf_max_df, DEFAULT_TFIDF_MAX_DF)
         self.assertEqual(config.tfidf_max_features, DEFAULT_TFIDF_MAX_FEATURES)
         self.assertEqual(config.tfidf_lowercase, DEFAULT_TFIDF_LOWERCASE)
+        self.assertEqual(config.tfidf_sublinear_tf, DEFAULT_TFIDF_SUBLINEAR_TF)
+        self.assertEqual(config.tfidf_char_ngram_min, DEFAULT_TFIDF_CHAR_NGRAM_MIN)
+        self.assertEqual(config.tfidf_char_ngram_max, DEFAULT_TFIDF_CHAR_NGRAM_MAX)
+        self.assertEqual(config.tfidf_char_min_df, DEFAULT_TFIDF_CHAR_MIN_DF)
+        self.assertEqual(config.tfidf_char_max_df, DEFAULT_TFIDF_CHAR_MAX_DF)
+        self.assertEqual(config.tfidf_char_max_features, DEFAULT_TFIDF_CHAR_MAX_FEATURES)
         self.assertEqual(config.tfidf_lr_c, DEFAULT_TFIDF_LR_C)
         self.assertEqual(config.tfidf_lr_max_iter, DEFAULT_TFIDF_LR_MAX_ITER)
         self.assertEqual(config.tfidf_lr_class_weight, DEFAULT_TFIDF_LR_CLASS_WEIGHT)
@@ -120,7 +132,7 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.length_match_best_attempt_metric, "absolute_distance_to_range")
 
     def test_detector_backend_choices_parse(self) -> None:
-        for backend in ("xlmr", "tfidf_lr", "both"):
+        for backend in ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all"):
             with self.subTest(backend=backend):
                 with tempfile.TemporaryDirectory() as tmpdir:
                     parser = build_parser()
@@ -142,6 +154,17 @@ class CliConfigPhase2ATests(unittest.TestCase):
                             "--tfidf_max_features",
                             "5000",
                             "--no_tfidf_lowercase",
+                            "--no_tfidf_sublinear_tf",
+                            "--tfidf_char_ngram_min",
+                            "2",
+                            "--tfidf_char_ngram_max",
+                            "6",
+                            "--tfidf_char_min_df",
+                            "1",
+                            "--tfidf_char_max_df",
+                            "0.9",
+                            "--tfidf_char_max_features",
+                            "3000",
                             "--tfidf_lr_c",
                             "0.5",
                             "--tfidf_lr_max_iter",
@@ -160,6 +183,12 @@ class CliConfigPhase2ATests(unittest.TestCase):
                 self.assertEqual(config.tfidf_max_df, 0.95)
                 self.assertEqual(config.tfidf_max_features, 5000)
                 self.assertFalse(config.tfidf_lowercase)
+                self.assertFalse(config.tfidf_sublinear_tf)
+                self.assertEqual(config.tfidf_char_ngram_min, 2)
+                self.assertEqual(config.tfidf_char_ngram_max, 6)
+                self.assertEqual(config.tfidf_char_min_df, 1)
+                self.assertEqual(config.tfidf_char_max_df, 0.9)
+                self.assertEqual(config.tfidf_char_max_features, 3000)
                 self.assertEqual(config.tfidf_lr_c, 0.5)
                 self.assertEqual(config.tfidf_lr_max_iter, 200)
                 self.assertEqual(config.tfidf_lr_class_weight, "balanced")
@@ -199,6 +228,9 @@ class CliConfigPhase2ATests(unittest.TestCase):
                     "--tfidf_analyzer",
                     "char",
                     "--no_tfidf_lowercase",
+                    "--no_tfidf_sublinear_tf",
+                    "--tfidf_char_ngram_min",
+                    "4",
                 ]
             )
             reparsed = parser.parse_args(namespace_to_argv(args))
@@ -211,6 +243,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.detector_backend, "tfidf_lr")
         self.assertEqual(config.tfidf_analyzer, "char")
         self.assertFalse(config.tfidf_lowercase)
+        self.assertFalse(config.tfidf_sublinear_tf)
+        self.assertEqual(config.tfidf_char_ngram_min, 4)
 
     def test_serialization_includes_new_fields(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -229,6 +263,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(payload["detector_backend"], "both")
         self.assertEqual(payload["length_match_seed"], payload["seed"])
         self.assertIn("tfidf_analyzer", payload)
+        self.assertIn("tfidf_sublinear_tf", payload)
+        self.assertIn("tfidf_char_ngram_min", payload)
 
     def test_invalid_length_match_max_attempts_fails_clearly(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

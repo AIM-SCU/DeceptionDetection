@@ -220,6 +220,10 @@ class ArtifactPaths:
         return self.detector_dir / "metrics.yaml"
 
     @property
+    def detector_summary(self) -> Path:
+        return self.detector_dir / "detector_summary.yaml"
+
+    @property
     def single_judge_predictions(self) -> Path:
         return self.single_judge_dir / "predictions.csv"
 
@@ -308,6 +312,7 @@ class ArtifactPaths:
             self.pairwise_control_generated_vs_generated,
             self.detector_predictions,
             self.detector_metrics,
+            self.detector_summary,
             self.single_judge_predictions,
             self.single_judge_metrics,
             self.pairwise_raw_decisions,

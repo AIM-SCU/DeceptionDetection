@@ -24,6 +24,11 @@ from .config import (
     DEFAULT_LENGTH_MATCH_REFERENCE_SPLIT,
     DEFAULT_LENGTH_MATCH_TOLERANCE_MODE,
     DEFAULT_TFIDF_ANALYZER,
+    DEFAULT_TFIDF_CHAR_MAX_DF,
+    DEFAULT_TFIDF_CHAR_MAX_FEATURES,
+    DEFAULT_TFIDF_CHAR_MIN_DF,
+    DEFAULT_TFIDF_CHAR_NGRAM_MAX,
+    DEFAULT_TFIDF_CHAR_NGRAM_MIN,
     DEFAULT_TFIDF_LOWERCASE,
     DEFAULT_TFIDF_LR_C,
     DEFAULT_TFIDF_LR_CLASS_WEIGHT,
@@ -33,6 +38,7 @@ from .config import (
     DEFAULT_TFIDF_MIN_DF,
     DEFAULT_TFIDF_NGRAM_MAX,
     DEFAULT_TFIDF_NGRAM_MIN,
+    DEFAULT_TFIDF_SUBLINEAR_TF,
     DETECTOR_BACKENDS,
     LENGTH_MATCH_BEST_ATTEMPT_METRICS,
     LENGTH_MATCH_ENFORCEMENTS,
@@ -309,7 +315,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--detector_backend",
         choices=DETECTOR_BACKENDS,
         default=DEFAULT_DETECTOR_BACKEND,
-        help="Detector backend selector. Phase 2A preserves XLM-R execution unless later stages wire others.",
+        help="Detector backend selector.",
     )
     optional.add_argument(
         "--detector_model_name_or_path",
@@ -374,69 +380,113 @@ def build_parser() -> argparse.ArgumentParser:
         "--tfidf_analyzer",
         choices=TFIDF_ANALYZERS,
         default=DEFAULT_TFIDF_ANALYZER,
-        help="Future TF-IDF analyzer type.",
+        help="TF-IDF analyzer type for direct train_tfidf_lr_detector calls.",
     )
     optional.add_argument(
         "--tfidf_ngram_min",
         type=int,
         default=DEFAULT_TFIDF_NGRAM_MIN,
-        help="Future TF-IDF minimum n-gram size.",
+        help="Word TF-IDF minimum n-gram size.",
     )
     optional.add_argument(
         "--tfidf_ngram_max",
         type=int,
         default=DEFAULT_TFIDF_NGRAM_MAX,
-        help="Future TF-IDF maximum n-gram size.",
+        help="Word TF-IDF maximum n-gram size.",
     )
     optional.add_argument(
         "--tfidf_min_df",
         type=int,
         default=DEFAULT_TFIDF_MIN_DF,
-        help="Future TF-IDF min_df value.",
+        help="Word TF-IDF min_df value.",
     )
     optional.add_argument(
         "--tfidf_max_df",
         type=float,
         default=DEFAULT_TFIDF_MAX_DF,
-        help="Future TF-IDF max_df value.",
+        help="Word TF-IDF max_df value.",
     )
     optional.add_argument(
         "--tfidf_max_features",
         type=int,
         default=DEFAULT_TFIDF_MAX_FEATURES,
-        help="Future TF-IDF maximum feature count.",
+        help="Word TF-IDF maximum feature count.",
     )
     tfidf_lowercase = optional.add_mutually_exclusive_group()
     tfidf_lowercase.add_argument(
         "--tfidf_lowercase",
         dest="tfidf_lowercase",
         action="store_true",
-        help="Lowercase text before future TF-IDF fitting.",
+        help="Lowercase text before TF-IDF fitting.",
     )
     tfidf_lowercase.add_argument(
         "--no_tfidf_lowercase",
         dest="tfidf_lowercase",
         action="store_false",
-        help="Preserve case before future TF-IDF fitting.",
+        help="Preserve case before TF-IDF fitting.",
     )
     optional.set_defaults(tfidf_lowercase=DEFAULT_TFIDF_LOWERCASE)
+    tfidf_sublinear_tf = optional.add_mutually_exclusive_group()
+    tfidf_sublinear_tf.add_argument(
+        "--tfidf_sublinear_tf",
+        dest="tfidf_sublinear_tf",
+        action="store_true",
+        help="Use sublinear term-frequency scaling for TF-IDF detectors.",
+    )
+    tfidf_sublinear_tf.add_argument(
+        "--no_tfidf_sublinear_tf",
+        dest="tfidf_sublinear_tf",
+        action="store_false",
+        help="Disable sublinear term-frequency scaling for TF-IDF detectors.",
+    )
+    optional.set_defaults(tfidf_sublinear_tf=DEFAULT_TFIDF_SUBLINEAR_TF)
+    optional.add_argument(
+        "--tfidf_char_ngram_min",
+        type=int,
+        default=DEFAULT_TFIDF_CHAR_NGRAM_MIN,
+        help="Character TF-IDF minimum n-gram size.",
+    )
+    optional.add_argument(
+        "--tfidf_char_ngram_max",
+        type=int,
+        default=DEFAULT_TFIDF_CHAR_NGRAM_MAX,
+        help="Character TF-IDF maximum n-gram size.",
+    )
+    optional.add_argument(
+        "--tfidf_char_min_df",
+        type=int,
+        default=DEFAULT_TFIDF_CHAR_MIN_DF,
+        help="Character TF-IDF min_df override; defaults to tfidf_min_df when omitted.",
+    )
+    optional.add_argument(
+        "--tfidf_char_max_df",
+        type=float,
+        default=DEFAULT_TFIDF_CHAR_MAX_DF,
+        help="Character TF-IDF max_df override; defaults to tfidf_max_df when omitted.",
+    )
+    optional.add_argument(
+        "--tfidf_char_max_features",
+        type=int,
+        default=DEFAULT_TFIDF_CHAR_MAX_FEATURES,
+        help="Character TF-IDF max_features override; defaults to tfidf_max_features when omitted.",
+    )
     optional.add_argument(
         "--tfidf_lr_c",
         type=float,
         default=DEFAULT_TFIDF_LR_C,
-        help="Future Logistic Regression inverse regularization strength.",
+        help="Logistic Regression inverse regularization strength.",
     )
     optional.add_argument(
         "--tfidf_lr_max_iter",
         type=int,
         default=DEFAULT_TFIDF_LR_MAX_ITER,
-        help="Future Logistic Regression max_iter.",
+        help="Logistic Regression max_iter.",
     )
     optional.add_argument(
         "--tfidf_lr_class_weight",
         choices=TFIDF_LR_CLASS_WEIGHTS,
         default=DEFAULT_TFIDF_LR_CLASS_WEIGHT,
-        help="Future Logistic Regression class_weight policy.",
+        help="Logistic Regression class_weight policy.",
     )
 
     return parser
@@ -591,6 +641,27 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
         argv.append("--tfidf_lowercase")
     else:
         argv.append("--no_tfidf_lowercase")
+    if bool(getattr(namespace, "tfidf_sublinear_tf", DEFAULT_TFIDF_SUBLINEAR_TF)):
+        argv.append("--tfidf_sublinear_tf")
+    else:
+        argv.append("--no_tfidf_sublinear_tf")
+    add_value(
+        "--tfidf_char_ngram_min",
+        getattr(namespace, "tfidf_char_ngram_min", DEFAULT_TFIDF_CHAR_NGRAM_MIN),
+    )
+    add_value(
+        "--tfidf_char_ngram_max",
+        getattr(namespace, "tfidf_char_ngram_max", DEFAULT_TFIDF_CHAR_NGRAM_MAX),
+    )
+    if getattr(namespace, "tfidf_char_min_df", DEFAULT_TFIDF_CHAR_MIN_DF) is not None:
+        add_value("--tfidf_char_min_df", getattr(namespace, "tfidf_char_min_df", DEFAULT_TFIDF_CHAR_MIN_DF))
+    if getattr(namespace, "tfidf_char_max_df", DEFAULT_TFIDF_CHAR_MAX_DF) is not None:
+        add_value("--tfidf_char_max_df", getattr(namespace, "tfidf_char_max_df", DEFAULT_TFIDF_CHAR_MAX_DF))
+    if getattr(namespace, "tfidf_char_max_features", DEFAULT_TFIDF_CHAR_MAX_FEATURES) is not None:
+        add_value(
+            "--tfidf_char_max_features",
+            getattr(namespace, "tfidf_char_max_features", DEFAULT_TFIDF_CHAR_MAX_FEATURES),
+        )
     add_value("--tfidf_lr_c", getattr(namespace, "tfidf_lr_c", DEFAULT_TFIDF_LR_C))
     add_value("--tfidf_lr_max_iter", getattr(namespace, "tfidf_lr_max_iter", DEFAULT_TFIDF_LR_MAX_ITER))
     add_value(

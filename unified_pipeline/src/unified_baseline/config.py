@@ -43,9 +43,15 @@ DEFAULT_TFIDF_ANALYZER = "word"
 DEFAULT_TFIDF_NGRAM_MIN = 1
 DEFAULT_TFIDF_NGRAM_MAX = 2
 DEFAULT_TFIDF_MIN_DF = 2
-DEFAULT_TFIDF_MAX_DF = 1.0
-DEFAULT_TFIDF_MAX_FEATURES = 200_000
+DEFAULT_TFIDF_MAX_DF = 0.95
+DEFAULT_TFIDF_MAX_FEATURES = 50_000
 DEFAULT_TFIDF_LOWERCASE = True
+DEFAULT_TFIDF_SUBLINEAR_TF = True
+DEFAULT_TFIDF_CHAR_NGRAM_MIN = 3
+DEFAULT_TFIDF_CHAR_NGRAM_MAX = 5
+DEFAULT_TFIDF_CHAR_MIN_DF = None
+DEFAULT_TFIDF_CHAR_MAX_DF = None
+DEFAULT_TFIDF_CHAR_MAX_FEATURES = None
 DEFAULT_TFIDF_LR_C = 1.0
 DEFAULT_TFIDF_LR_MAX_ITER = 1000
 DEFAULT_TFIDF_LR_CLASS_WEIGHT = "none"
@@ -54,7 +60,7 @@ LENGTH_MATCH_MODES = ("none", "word_count")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
 LENGTH_MATCH_ENFORCEMENTS = ("none", "resample")
 LENGTH_MATCH_BEST_ATTEMPT_METRICS = ("absolute_distance_to_range",)
-DETECTOR_BACKENDS = ("xlmr", "tfidf_lr", "both")
+DETECTOR_BACKENDS = ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all")
 TFIDF_ANALYZERS = ("word", "char")
 TFIDF_LR_CLASS_WEIGHTS = ("none", "balanced")
 
@@ -141,6 +147,12 @@ class ResolvedConfig:
     tfidf_max_df: float = DEFAULT_TFIDF_MAX_DF
     tfidf_max_features: int | None = DEFAULT_TFIDF_MAX_FEATURES
     tfidf_lowercase: bool = DEFAULT_TFIDF_LOWERCASE
+    tfidf_sublinear_tf: bool = DEFAULT_TFIDF_SUBLINEAR_TF
+    tfidf_char_ngram_min: int = DEFAULT_TFIDF_CHAR_NGRAM_MIN
+    tfidf_char_ngram_max: int = DEFAULT_TFIDF_CHAR_NGRAM_MAX
+    tfidf_char_min_df: int | None = DEFAULT_TFIDF_CHAR_MIN_DF
+    tfidf_char_max_df: float | None = DEFAULT_TFIDF_CHAR_MAX_DF
+    tfidf_char_max_features: int | None = DEFAULT_TFIDF_CHAR_MAX_FEATURES
     tfidf_lr_c: float = DEFAULT_TFIDF_LR_C
     tfidf_lr_max_iter: int = DEFAULT_TFIDF_LR_MAX_ITER
     tfidf_lr_class_weight: str = DEFAULT_TFIDF_LR_CLASS_WEIGHT
@@ -180,6 +192,10 @@ class ResolvedConfig:
         length_match_max_words = _optional_int(getattr(namespace, "length_match_max_words", None))
         tfidf_max_features = _optional_int(
             getattr(namespace, "tfidf_max_features", DEFAULT_TFIDF_MAX_FEATURES)
+        )
+        tfidf_char_min_df = _optional_int(getattr(namespace, "tfidf_char_min_df", DEFAULT_TFIDF_CHAR_MIN_DF))
+        tfidf_char_max_features = _optional_int(
+            getattr(namespace, "tfidf_char_max_features", DEFAULT_TFIDF_CHAR_MAX_FEATURES)
         )
         length_match_mode = str(getattr(namespace, "length_match_mode", DEFAULT_LENGTH_MATCH_MODE))
         length_match_reference_split = str(
@@ -240,6 +256,20 @@ class ResolvedConfig:
             raise ValueError("--tfidf_max_df must be positive")
         if tfidf_max_features is not None and tfidf_max_features <= 0:
             raise ValueError("--tfidf_max_features must be positive when provided")
+        tfidf_char_ngram_min = int(getattr(namespace, "tfidf_char_ngram_min", DEFAULT_TFIDF_CHAR_NGRAM_MIN))
+        tfidf_char_ngram_max = int(getattr(namespace, "tfidf_char_ngram_max", DEFAULT_TFIDF_CHAR_NGRAM_MAX))
+        if tfidf_char_ngram_min <= 0:
+            raise ValueError("--tfidf_char_ngram_min must be positive")
+        if tfidf_char_ngram_max < tfidf_char_ngram_min:
+            raise ValueError("--tfidf_char_ngram_max must be greater than or equal to --tfidf_char_ngram_min")
+        if tfidf_char_min_df is not None and tfidf_char_min_df <= 0:
+            raise ValueError("--tfidf_char_min_df must be positive when provided")
+        tfidf_char_max_df_raw = getattr(namespace, "tfidf_char_max_df", DEFAULT_TFIDF_CHAR_MAX_DF)
+        tfidf_char_max_df = None if tfidf_char_max_df_raw is None else float(tfidf_char_max_df_raw)
+        if tfidf_char_max_df is not None and tfidf_char_max_df <= 0:
+            raise ValueError("--tfidf_char_max_df must be positive when provided")
+        if tfidf_char_max_features is not None and tfidf_char_max_features <= 0:
+            raise ValueError("--tfidf_char_max_features must be positive when provided")
         tfidf_lr_c = float(getattr(namespace, "tfidf_lr_c", DEFAULT_TFIDF_LR_C))
         if tfidf_lr_c <= 0:
             raise ValueError("--tfidf_lr_c must be positive")
@@ -367,6 +397,12 @@ class ResolvedConfig:
             tfidf_max_df=tfidf_max_df,
             tfidf_max_features=tfidf_max_features,
             tfidf_lowercase=bool(getattr(namespace, "tfidf_lowercase", DEFAULT_TFIDF_LOWERCASE)),
+            tfidf_sublinear_tf=bool(getattr(namespace, "tfidf_sublinear_tf", DEFAULT_TFIDF_SUBLINEAR_TF)),
+            tfidf_char_ngram_min=tfidf_char_ngram_min,
+            tfidf_char_ngram_max=tfidf_char_ngram_max,
+            tfidf_char_min_df=tfidf_char_min_df,
+            tfidf_char_max_df=tfidf_char_max_df,
+            tfidf_char_max_features=tfidf_char_max_features,
             tfidf_lr_c=tfidf_lr_c,
             tfidf_lr_max_iter=tfidf_lr_max_iter,
             tfidf_lr_class_weight=tfidf_lr_class_weight,
