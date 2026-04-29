@@ -51,11 +51,24 @@ class SanityStageTests(unittest.TestCase):
             self.assertTrue(context.artifacts.sanity_summary_json.exists())
             self.assertTrue(context.artifacts.sanity_summary_md.exists())
             self.assertTrue(context.artifacts.sanity_word_count_summary.exists())
+            self.assertTrue(context.artifacts.sanity_word_count_distribution_tests.exists())
+            self.assertTrue(context.artifacts.sanity_repetition_metrics.exists())
+            self.assertTrue(context.artifacts.sanity_duplicate_template_report.exists())
+            self.assertTrue(context.artifacts.sanity_tfidf_term_distribution.exists())
+            self.assertTrue(context.artifacts.sanity_tfidf_salient_terms.exists())
 
             summary = json.loads(context.artifacts.sanity_summary_json.read_text(encoding="utf-8"))
             self.assertEqual(summary["status"], "complete_non_blocking")
             self.assertTrue(summary["non_blocking"])
             self.assertEqual(summary["generated_sources_used"]["train"], "integrity_flags")
+            for key in (
+                "length_gate",
+                "repetition_gate",
+                "duplicate_gate",
+                "tfidf_gate",
+                "overall_sanity_gate",
+            ):
+                self.assertIn(summary[key], {"pass", "caution", "fail"})
 
             rows = self._load_csv(context.artifacts.sanity_word_count_summary)
             train_ai = self._find_summary_row(rows, source_type="ai_generated", split="train")
@@ -71,6 +84,35 @@ class SanityStageTests(unittest.TestCase):
             self.assertEqual(test_ai["n"], "1")
             self.assertEqual(test_ai["no_parsed_attempt_count"], "1")
             self.assertEqual(test_ai["no_parsed_attempt_rate"], "1")
+
+            distribution_rows = self._load_csv(context.artifacts.sanity_word_count_distribution_tests)
+            self.assertTrue(distribution_rows)
+            self.assertIn("median_word_ratio_ai_vs_real", distribution_rows[0])
+
+            repetition_rows = self._load_csv(context.artifacts.sanity_repetition_metrics)
+            repetition_train_ai = self._find_summary_row(repetition_rows, source_type="ai_generated", split="train")
+            self.assertIn("distinct_1", repetition_train_ai)
+            self.assertIn("repeated_bigram_rate", repetition_train_ai)
+
+            duplicate_rows = self._load_csv(context.artifacts.sanity_duplicate_template_report)
+            duplicate_all = next(row for row in duplicate_rows if row["split"] == "all")
+            self.assertEqual(duplicate_all["exact_duplicate_count"], "1")
+            self.assertIn(duplicate_all["duplicate_template_warning_flag"], {"caution", "fail"})
+
+            tfidf_rows = self._load_csv(context.artifacts.sanity_tfidf_term_distribution)
+            salient_rows = self._load_csv(context.artifacts.sanity_tfidf_salient_terms)
+            self.assertTrue(tfidf_rows)
+            self.assertTrue(salient_rows)
+            self.assertIn("diff_ai_minus_real", tfidf_rows[0])
+            self.assertIn("direction", salient_rows[0])
+
+            created_or_skipped = []
+            for figure in summary["figures"].values():
+                if figure["created"]:
+                    created_or_skipped.append(Path(figure["path"]).exists())
+                else:
+                    created_or_skipped.append(bool(figure.get("reason")))
+            self.assertTrue(all(created_or_skipped))
 
     def test_stop_after_sanity_runs_stage_and_skips_eval_inputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -178,7 +220,7 @@ class SanityStageTests(unittest.TestCase):
                 ),
                 self._generated_flag_row(
                     "g2",
-                    "one",
+                    "one two three",
                     "train",
                     metadata={
                         "length_within_target_range": False,

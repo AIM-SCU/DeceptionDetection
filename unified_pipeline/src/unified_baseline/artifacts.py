@@ -136,6 +136,58 @@ class ArtifactPaths:
         return self.sanity_dir / "word_count_summary.csv"
 
     @property
+    def sanity_word_count_distribution_tests(self) -> Path:
+        return self.sanity_dir / "word_count_distribution_tests.csv"
+
+    @property
+    def sanity_repetition_metrics(self) -> Path:
+        return self.sanity_dir / "repetition_metrics.csv"
+
+    @property
+    def sanity_duplicate_template_report(self) -> Path:
+        return self.sanity_dir / "duplicate_template_report.csv"
+
+    @property
+    def sanity_tfidf_term_distribution(self) -> Path:
+        return self.sanity_dir / "tfidf_term_distribution.csv"
+
+    @property
+    def sanity_tfidf_salient_terms(self) -> Path:
+        return self.sanity_dir / "tfidf_salient_terms.csv"
+
+    @property
+    def sanity_figures_dir(self) -> Path:
+        return self.sanity_dir / "figures"
+
+    @property
+    def sanity_word_count_hist_eval(self) -> Path:
+        return self.sanity_figures_dir / "word_count_hist_eval.png"
+
+    @property
+    def sanity_word_count_ecdf_eval(self) -> Path:
+        return self.sanity_figures_dir / "word_count_ecdf_eval.png"
+
+    @property
+    def sanity_char_count_ecdf_eval(self) -> Path:
+        return self.sanity_figures_dir / "char_count_ecdf_eval.png"
+
+    @property
+    def sanity_tfidf_top_ai_terms(self) -> Path:
+        return self.sanity_figures_dir / "tfidf_top_ai_terms.png"
+
+    @property
+    def sanity_tfidf_top_real_terms(self) -> Path:
+        return self.sanity_figures_dir / "tfidf_top_real_terms.png"
+
+    @property
+    def sanity_tfidf_real_vs_ai_scatter(self) -> Path:
+        return self.sanity_figures_dir / "tfidf_real_vs_ai_scatter.png"
+
+    @property
+    def sanity_repetition_distinct_n(self) -> Path:
+        return self.sanity_figures_dir / "repetition_distinct_n.png"
+
+    @property
     def detector_train(self) -> Path:
         return self.eval_inputs_dir / "detector_train.csv"
 
@@ -236,6 +288,18 @@ class ArtifactPaths:
             self.sanity_summary_json,
             self.sanity_summary_md,
             self.sanity_word_count_summary,
+            self.sanity_word_count_distribution_tests,
+            self.sanity_repetition_metrics,
+            self.sanity_duplicate_template_report,
+            self.sanity_tfidf_term_distribution,
+            self.sanity_tfidf_salient_terms,
+            self.sanity_word_count_hist_eval,
+            self.sanity_word_count_ecdf_eval,
+            self.sanity_char_count_ecdf_eval,
+            self.sanity_tfidf_top_ai_terms,
+            self.sanity_tfidf_top_real_terms,
+            self.sanity_tfidf_real_vs_ai_scatter,
+            self.sanity_repetition_distinct_n,
             self.detector_train,
             self.detector_test,
             self.single_judge_test,
