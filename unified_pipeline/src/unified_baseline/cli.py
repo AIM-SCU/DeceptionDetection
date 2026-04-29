@@ -12,9 +12,11 @@ from .config import (
     DEFAULT_DETECTOR_MODEL_NAME_OR_PATH,
     DEFAULT_DETECTOR_NUM_TRAIN_EPOCHS,
     DEFAULT_DETECTOR_TRAIN_BATCH_SIZE,
+    DEFAULT_DETECTOR_TRAIN_FRACTIONS,
     DEFAULT_DETECTOR_VALIDATION_FRACTION,
     DEFAULT_DETECTOR_WARMUP_RATIO,
     DEFAULT_DETECTOR_WEIGHT_DECAY,
+    DEFAULT_DETECTOR_FRACTION_SEEDS,
     DEFAULT_LENGTH_MATCH_GROUP_BY,
     DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
     DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
@@ -377,6 +379,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Gradient accumulation steps for detector training.",
     )
     optional.add_argument(
+        "--detector_train_fractions",
+        default=DEFAULT_DETECTOR_TRAIN_FRACTIONS,
+        help="Comma-separated sklearn detector train fractions for cheap ablations, e.g. '0.1,0.5,1.0'.",
+    )
+    optional.add_argument(
+        "--detector_fraction_seeds",
+        default=DEFAULT_DETECTOR_FRACTION_SEEDS,
+        help="Comma-separated integer seeds for sklearn detector train-fraction ablations; defaults to --seed.",
+    )
+    optional.add_argument(
         "--tfidf_analyzer",
         choices=TFIDF_ANALYZERS,
         default=DEFAULT_TFIDF_ANALYZER,
@@ -630,6 +642,16 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
             DEFAULT_DETECTOR_GRADIENT_ACCUMULATION_STEPS,
         ),
     )
+    if getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS):
+        add_value(
+            "--detector_train_fractions",
+            getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS),
+        )
+    if getattr(namespace, "detector_fraction_seeds", DEFAULT_DETECTOR_FRACTION_SEEDS):
+        add_value(
+            "--detector_fraction_seeds",
+            getattr(namespace, "detector_fraction_seeds", DEFAULT_DETECTOR_FRACTION_SEEDS),
+        )
     add_value("--tfidf_analyzer", getattr(namespace, "tfidf_analyzer", DEFAULT_TFIDF_ANALYZER))
     add_value("--tfidf_ngram_min", getattr(namespace, "tfidf_ngram_min", DEFAULT_TFIDF_NGRAM_MIN))
     add_value("--tfidf_ngram_max", getattr(namespace, "tfidf_ngram_max", DEFAULT_TFIDF_NGRAM_MAX))

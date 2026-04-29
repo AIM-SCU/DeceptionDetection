@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import csv
 import json
+import random
 from pathlib import Path
 from typing import Any
 
+from ..data.schema import EVAL_INPUT_REVIEW_COLUMNS
 from ..run_context import RunContext
 from .trainer import DetectorRunResult, train_detector
 from .trainer import load_detector_examples
@@ -12,6 +14,56 @@ from .tfidf_lr import (
     train_length_only_lr_detector,
     train_tfidf_lr_char_detector,
     train_tfidf_lr_word_detector,
+)
+
+
+DETECTOR_SCOREBOARD_COLUMNS: tuple[str, ...] = (
+    "run_id",
+    "detector_backend",
+    "detector_backend_family",
+    "analyzer",
+    "ngram_range",
+    "train_fraction",
+    "seed",
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "pr_auc",
+    "tn",
+    "fp",
+    "fn",
+    "tp",
+    "n_train",
+    "n_test",
+    "n_train_real",
+    "n_train_ai",
+    "n_test_real",
+    "n_test_ai",
+    "predictions_path",
+    "metrics_path",
+    "coefficients_path",
+)
+
+DETECTOR_ABLATION_COLUMNS: tuple[str, ...] = (
+    "detector_backend",
+    "train_fraction",
+    "seed",
+    "n_train",
+    "n_train_real",
+    "n_train_ai",
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "pr_auc",
+    "tn",
+    "fp",
+    "fn",
+    "tp",
+    "metrics_path",
 )
 
 
@@ -38,13 +90,34 @@ def run_detector_stage(context: RunContext) -> DetectorRunResult:
     _ensure_detector_gate_valid(artifacts.detector_leakage_report)
 
     selected_result, backend_results, summary = _run_selected_detector_backends(context)
+    scoreboard_rows: list[dict[str, Any]] = []
     for backend_name, result in backend_results.items():
         backend_dir = artifacts.detector_dir / backend_name
-        _write_predictions_csv(backend_dir / "predictions.csv", result)
-        context.write_yaml_file(backend_dir / "metrics.yaml", result.metrics)
+        predictions_path = backend_dir / "predictions.csv"
+        metrics_path = backend_dir / "metrics.yaml"
+        _write_predictions_csv(predictions_path, result)
+        context.write_yaml_file(metrics_path, result.metrics)
+        scoreboard_rows.append(
+            _build_scoreboard_row(
+                context=context,
+                backend_name=backend_name,
+                result=result,
+                predictions_path=predictions_path,
+                metrics_path=metrics_path,
+                train_fraction=1.0,
+                seed=context.config.seed,
+            )
+        )
 
     _write_predictions_csv(artifacts.detector_predictions, selected_result)
     context.write_yaml_file(artifacts.detector_metrics, selected_result.metrics)
+    ablation_rows = _run_sklearn_train_fraction_ablations(context, backend_plan=tuple(backend_results))
+    _write_scoreboard_csv(artifacts.detector_scoreboard, scoreboard_rows)
+    _write_ablation_csv(artifacts.detector_train_fraction_ablation, ablation_rows)
+    summary["scoreboard_path"] = str(artifacts.detector_scoreboard)
+    summary["train_fraction_ablation_path"] = str(artifacts.detector_train_fraction_ablation)
+    summary["scoreboard_rows"] = scoreboard_rows
+    summary["train_fraction_ablation_rows"] = ablation_rows
     context.write_yaml_file(artifacts.detector_summary, summary)
     return selected_result
 
@@ -159,6 +232,253 @@ def _label_counts(examples) -> dict[str, int]:
     for example in examples:
         counts[example.label] += 1
     return counts
+
+
+def _run_sklearn_train_fraction_ablations(
+    context: RunContext,
+    *,
+    backend_plan: tuple[str, ...],
+) -> list[dict[str, Any]]:
+    fractions = tuple(context.config.detector_train_fractions)
+    if not fractions:
+        return []
+    seeds = tuple(context.config.detector_fraction_seeds) or (context.config.seed,)
+    sklearn_backends = tuple(
+        backend_name
+        for backend_name in backend_plan
+        if backend_name in {"tfidf_lr_word", "tfidf_lr_char", "length_only_lr"}
+    )
+    ablation_rows: list[dict[str, Any]] = []
+    for backend_name in sklearn_backends:
+        for fraction in fractions:
+            for seed in seeds:
+                output_dir = (
+                    context.artifacts.detector_dir
+                    / "ablations"
+                    / backend_name
+                    / f"fraction_{_format_fraction_for_path(fraction)}"
+                    / f"seed_{seed}"
+                )
+                output_dir.mkdir(parents=True, exist_ok=True)
+                sampled_train_path = output_dir / "sampled_detector_train.csv"
+                sampled_count = stratified_sample_detector_train_csv(
+                    context.artifacts.detector_train,
+                    sampled_train_path,
+                    fraction=fraction,
+                    seed=seed,
+                )
+                if sampled_count == 0:
+                    ablation_rows.append(
+                        {
+                            "detector_backend": backend_name,
+                            "train_fraction": fraction,
+                            "seed": seed,
+                            "metrics_path": "",
+                            "skip_reason": "sampled_train_empty",
+                        }
+                    )
+                    continue
+                result = _run_sklearn_backend(
+                    backend_name,
+                    train_csv=sampled_train_path,
+                    test_csv=context.artifacts.detector_test,
+                    config=context.config,
+                    output_dir=output_dir,
+                )
+                predictions_path = output_dir / "predictions.csv"
+                metrics_path = output_dir / "metrics.yaml"
+                _write_predictions_csv(predictions_path, result)
+                context.write_yaml_file(metrics_path, result.metrics)
+                ablation_rows.append(
+                    _build_ablation_row(
+                        backend_name=backend_name,
+                        result=result,
+                        metrics_path=metrics_path,
+                        train_fraction=fraction,
+                        seed=seed,
+                    )
+                )
+    return ablation_rows
+
+
+def _run_sklearn_backend(
+    backend_name: str,
+    *,
+    train_csv: Path,
+    test_csv: Path,
+    config,
+    output_dir: Path,
+) -> DetectorRunResult:
+    if backend_name == "tfidf_lr_word":
+        return train_tfidf_lr_word_detector(train_csv, test_csv, config, output_dir)
+    if backend_name == "tfidf_lr_char":
+        return train_tfidf_lr_char_detector(train_csv, test_csv, config, output_dir)
+    if backend_name == "length_only_lr":
+        return train_length_only_lr_detector(train_csv, test_csv, config, output_dir)
+    raise ValueError(f"unsupported sklearn detector backend for ablation: {backend_name!r}")
+
+
+def stratified_sample_detector_train_csv(
+    train_csv: Path,
+    output_csv: Path,
+    *,
+    fraction: float,
+    seed: int,
+) -> int:
+    examples = load_detector_examples(train_csv, expected_split="train")
+    by_label: dict[str, list[Any]] = {"human": [], "generated": []}
+    for example in examples:
+        by_label.setdefault(example.label, []).append(example)
+    sampled = []
+    rng = random.Random(seed)
+    for label in sorted(by_label):
+        label_examples = list(by_label[label])
+        if not label_examples:
+            continue
+        rng.shuffle(label_examples)
+        target_count = int(round(len(label_examples) * fraction))
+        if fraction > 0:
+            target_count = max(1, target_count)
+        target_count = min(len(label_examples), target_count)
+        sampled.extend(label_examples[:target_count])
+    sampled.sort(key=lambda example: example.review_id)
+    _write_detector_examples_as_eval_input_csv(output_csv, sampled)
+    return len(sampled)
+
+
+def _write_detector_examples_as_eval_input_csv(path: Path, examples) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(EVAL_INPUT_REVIEW_COLUMNS))
+        writer.writeheader()
+        for example in examples:
+            writer.writerow(
+                {
+                    "review_id": example.review_id,
+                    "text": example.text,
+                    "label": example.label,
+                    "split": example.split,
+                    "language": example.language,
+                    "domain": example.domain,
+                    "sentiment": example.sentiment,
+                    "source": example.source,
+                    "metadata_json": example.metadata_json,
+                    "source_human_review_id": example.source_human_review_id,
+                    "generator_backend": example.generator_backend,
+                    "prompt_name": example.prompt_name,
+                    "prompt_version": example.prompt_version,
+                }
+            )
+
+
+def _build_scoreboard_row(
+    *,
+    context: RunContext,
+    backend_name: str,
+    result: DetectorRunResult,
+    predictions_path: Path,
+    metrics_path: Path,
+    train_fraction: float,
+    seed: int,
+) -> dict[str, Any]:
+    metrics = result.metrics
+    coefficients_path = metrics_path.parent / "top_coefficients.csv"
+    return {
+        "run_id": context.config.run_id,
+        "detector_backend": metrics.get("detector_backend") or backend_name,
+        "detector_backend_family": metrics.get("detector_backend_family"),
+        "analyzer": metrics.get("analyzer"),
+        "ngram_range": _serialize_cell(metrics.get("ngram_range")),
+        "train_fraction": train_fraction,
+        "seed": seed,
+        "accuracy": metrics.get("accuracy"),
+        "precision": metrics.get("precision"),
+        "recall": metrics.get("recall"),
+        "f1": metrics.get("f1"),
+        "roc_auc": metrics.get("roc_auc", metrics.get("auroc")),
+        "pr_auc": metrics.get("pr_auc"),
+        "tn": _metric_value(metrics, "true_negative"),
+        "fp": _metric_value(metrics, "false_positive"),
+        "fn": _metric_value(metrics, "false_negative"),
+        "tp": _metric_value(metrics, "true_positive"),
+        "n_train": metrics.get("n_train"),
+        "n_test": metrics.get("n_test"),
+        "n_train_real": metrics.get("n_train_real"),
+        "n_train_ai": metrics.get("n_train_ai"),
+        "n_test_real": metrics.get("n_test_real"),
+        "n_test_ai": metrics.get("n_test_ai"),
+        "predictions_path": str(predictions_path),
+        "metrics_path": str(metrics_path),
+        "coefficients_path": str(coefficients_path) if coefficients_path.exists() else "",
+    }
+
+
+def _build_ablation_row(
+    *,
+    backend_name: str,
+    result: DetectorRunResult,
+    metrics_path: Path,
+    train_fraction: float,
+    seed: int,
+) -> dict[str, Any]:
+    metrics = result.metrics
+    return {
+        "detector_backend": metrics.get("detector_backend") or backend_name,
+        "train_fraction": train_fraction,
+        "seed": seed,
+        "n_train": metrics.get("n_train"),
+        "n_train_real": metrics.get("n_train_real"),
+        "n_train_ai": metrics.get("n_train_ai"),
+        "accuracy": metrics.get("accuracy"),
+        "precision": metrics.get("precision"),
+        "recall": metrics.get("recall"),
+        "f1": metrics.get("f1"),
+        "roc_auc": metrics.get("roc_auc", metrics.get("auroc")),
+        "pr_auc": metrics.get("pr_auc"),
+        "tn": _metric_value(metrics, "true_negative"),
+        "fp": _metric_value(metrics, "false_positive"),
+        "fn": _metric_value(metrics, "false_negative"),
+        "tp": _metric_value(metrics, "true_positive"),
+        "metrics_path": str(metrics_path),
+    }
+
+
+def _write_scoreboard_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    _write_dict_rows_csv(path, fieldnames=DETECTOR_SCOREBOARD_COLUMNS, rows=rows)
+
+
+def _write_ablation_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    _write_dict_rows_csv(path, fieldnames=DETECTOR_ABLATION_COLUMNS, rows=rows)
+
+
+def _write_dict_rows_csv(path: Path, *, fieldnames: tuple[str, ...], rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(fieldnames))
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({field: _serialize_cell(row.get(field)) for field in fieldnames})
+
+
+def _metric_value(metrics: dict[str, Any], key: str) -> Any:
+    if key in metrics:
+        return metrics.get(key)
+    confusion_matrix = metrics.get("confusion_matrix")
+    if isinstance(confusion_matrix, dict):
+        return confusion_matrix.get(key)
+    return None
+
+
+def _serialize_cell(value: Any) -> Any:
+    if value is None:
+        return ""
+    if isinstance(value, (tuple, list, dict)):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return value
+
+
+def _format_fraction_for_path(fraction: float) -> str:
+    return f"{fraction:g}".replace(".", "p")
 
 
 def _ensure_detector_inputs_exist(detector_train_path: Path, detector_test_path: Path) -> None:

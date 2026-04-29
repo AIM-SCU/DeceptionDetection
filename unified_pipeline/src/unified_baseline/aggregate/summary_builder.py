@@ -41,6 +41,18 @@ PRIMARY_METRICS_COLUMNS: tuple[str, ...] = (
     "ai_prob_human",
     "judge_f1",
     "judge_ece",
+    "detector_xlmr_f1",
+    "detector_tfidf_word_f1",
+    "detector_tfidf_char_f1",
+    "detector_length_only_f1",
+    "detector_xlmr_accuracy",
+    "detector_tfidf_word_accuracy",
+    "detector_tfidf_char_accuracy",
+    "detector_length_only_accuracy",
+    "detector_xlmr_roc_auc",
+    "detector_tfidf_word_roc_auc",
+    "detector_tfidf_char_roc_auc",
+    "detector_length_only_roc_auc",
 )
 
 SPLIT_SUMMARY_FIELDS: tuple[str, ...] = (
@@ -211,6 +223,13 @@ PAIRWISE_CONTROL_FIELDS: tuple[str, ...] = (
     "position_bias_summary",
 )
 
+DETECTOR_BACKEND_PREFIXES: dict[str, str] = {
+    "xlmr": "detector_xlmr",
+    "tfidf_lr_word": "detector_tfidf_word",
+    "tfidf_lr_char": "detector_tfidf_char",
+    "length_only_lr": "detector_length_only",
+}
+
 
 @dataclass(frozen=True, slots=True)
 class AggregateSummaryResult:
@@ -232,6 +251,7 @@ def build_aggregate_summary(context: RunContext) -> AggregateSummaryResult:
     integrity_payload = load_mapping_artifact(artifacts.integrity_summary)
     split_payload = load_mapping_artifact(artifacts.split_summary)
     detector_payload = load_mapping_artifact(artifacts.detector_metrics)
+    backend_detector_payloads = _load_backend_detector_payloads(artifacts, detector_payload)
     single_judge_metrics_payload = load_mapping_artifact(artifacts.single_judge_metrics)
     single_judge_prediction_rows = load_csv_rows(artifacts.single_judge_predictions)
     pairwise_primary_payload = load_mapping_artifact(artifacts.pairwise_primary_metrics)
@@ -258,6 +278,7 @@ def build_aggregate_summary(context: RunContext) -> AggregateSummaryResult:
     detector_section, selected_detector_source, selected_detector_metrics = _build_detector_section(
         artifacts,
         detector_payload,
+        backend_detector_payloads,
     )
     single_judge_section, _, _ = _build_single_judge_section(
         artifacts,
@@ -526,6 +547,7 @@ def _build_integrity_section(artifacts, payload: dict[str, Any] | None) -> dict[
 def _build_detector_section(
     artifacts,
     payload: dict[str, Any] | None,
+    backend_payloads: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, Any], str | None, dict[str, Any] | None]:
     default_payload = _extract_detector_variant_payload(payload, "default")
     fewshot_payload = _extract_detector_variant_payload(payload, "fewshot")
@@ -547,6 +569,7 @@ def _build_detector_section(
         "selected_auroc": None,
         "selected_auroc_note": None,
         "selected_metrics_note": None,
+        "scoreboard_path": str(artifacts.detector_scoreboard),
     }
 
     if payload is not None:
@@ -554,6 +577,13 @@ def _build_detector_section(
 
     for prefix, variant_payload in (("default", default_payload), ("fewshot", fewshot_payload)):
         section.update(_build_detector_variant_fields(prefix, variant_payload))
+
+    section["backend_metrics"] = {}
+    for backend_name, backend_prefix in DETECTOR_BACKEND_PREFIXES.items():
+        backend_payload = backend_payloads.get(backend_name)
+        section["backend_metrics"][backend_name] = _canonicalize_detector_backend_payload(backend_payload)
+        for metric_name in ("f1", "accuracy", "roc_auc"):
+            section[f"{backend_prefix}_{metric_name}"] = _detector_metric(backend_payload, metric_name)
 
     if selected_metrics is not None:
         section["selected_test_row_count"] = selected_metrics.get("test_row_count")
@@ -568,6 +598,47 @@ def _build_detector_section(
         section["selected_metrics_note"] = selected_metrics.get("metrics_note")
 
     return section, selected_source, selected_metrics
+
+
+def _load_backend_detector_payloads(artifacts, legacy_payload: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    payloads: dict[str, dict[str, Any]] = {}
+    for backend_name in DETECTOR_BACKEND_PREFIXES:
+        path = artifacts.detector_dir / backend_name / "metrics.yaml"
+        payload = load_mapping_artifact(path)
+        if payload is not None:
+            payloads[backend_name] = payload
+    if legacy_payload is not None:
+        backend_name = str(legacy_payload.get("detector_backend") or "")
+        if backend_name in DETECTOR_BACKEND_PREFIXES and backend_name not in payloads:
+            payloads[backend_name] = legacy_payload
+        elif not payloads and backend_name == "":
+            payloads["xlmr"] = legacy_payload
+    return payloads
+
+
+def _canonicalize_detector_backend_payload(payload: dict[str, Any] | None) -> dict[str, Any]:
+    return {
+        "present": payload is not None,
+        "detector_backend": payload.get("detector_backend") if payload else None,
+        "detector_backend_family": payload.get("detector_backend_family") if payload else None,
+        "analyzer": payload.get("analyzer") if payload else None,
+        "accuracy": payload.get("accuracy") if payload else None,
+        "precision": payload.get("precision") if payload else None,
+        "recall": payload.get("recall") if payload else None,
+        "f1": payload.get("f1") if payload else None,
+        "roc_auc": _detector_metric(payload, "roc_auc"),
+        "pr_auc": payload.get("pr_auc") if payload else None,
+        "n_train": payload.get("n_train") if payload else None,
+        "n_test": payload.get("n_test") if payload else None,
+    }
+
+
+def _detector_metric(payload: dict[str, Any] | None, metric_name: str) -> Any:
+    if payload is None:
+        return None
+    if metric_name == "roc_auc":
+        return payload.get("roc_auc", payload.get("auroc"))
+    return payload.get(metric_name)
 
 
 def _build_detector_variant_fields(prefix: str, payload: dict[str, Any] | None) -> dict[str, Any]:
@@ -876,6 +947,18 @@ def _build_primary_metrics_row(summary: dict[str, Any]) -> dict[str, Any]:
         "ai_prob_human": single_judge.get("ai_prob_human"),
         "judge_f1": single_judge.get("judge_f1"),
         "judge_ece": single_judge.get("judge_ece"),
+        "detector_xlmr_f1": detector.get("detector_xlmr_f1"),
+        "detector_tfidf_word_f1": detector.get("detector_tfidf_word_f1"),
+        "detector_tfidf_char_f1": detector.get("detector_tfidf_char_f1"),
+        "detector_length_only_f1": detector.get("detector_length_only_f1"),
+        "detector_xlmr_accuracy": detector.get("detector_xlmr_accuracy"),
+        "detector_tfidf_word_accuracy": detector.get("detector_tfidf_word_accuracy"),
+        "detector_tfidf_char_accuracy": detector.get("detector_tfidf_char_accuracy"),
+        "detector_length_only_accuracy": detector.get("detector_length_only_accuracy"),
+        "detector_xlmr_roc_auc": detector.get("detector_xlmr_roc_auc"),
+        "detector_tfidf_word_roc_auc": detector.get("detector_tfidf_word_roc_auc"),
+        "detector_tfidf_char_roc_auc": detector.get("detector_tfidf_char_roc_auc"),
+        "detector_length_only_roc_auc": detector.get("detector_length_only_roc_auc"),
     }
 
 

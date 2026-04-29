@@ -13,6 +13,8 @@ if str(SRC_DIR) not in sys.path:
 from unified_baseline.cli import build_parser, namespace_to_argv
 from unified_baseline.config import (
     DEFAULT_DETECTOR_BACKEND,
+    DEFAULT_DETECTOR_FRACTION_SEEDS,
+    DEFAULT_DETECTOR_TRAIN_FRACTIONS,
     DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
     DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
     DEFAULT_LENGTH_MATCH_ENFORCEMENT,
@@ -71,6 +73,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.length_match_best_attempt_metric, "absolute_distance_to_range")
         self.assertEqual(config.detector_backend, DEFAULT_DETECTOR_BACKEND)
         self.assertEqual(config.detector_backend, "xlmr")
+        self.assertEqual(config.detector_train_fractions, ())
+        self.assertEqual(config.detector_fraction_seeds, ())
         self.assertEqual(config.tfidf_analyzer, DEFAULT_TFIDF_ANALYZER)
         self.assertEqual(config.tfidf_ngram_min, DEFAULT_TFIDF_NGRAM_MIN)
         self.assertEqual(config.tfidf_ngram_max, DEFAULT_TFIDF_NGRAM_MAX)
@@ -171,6 +175,10 @@ class CliConfigPhase2ATests(unittest.TestCase):
                             "200",
                             "--tfidf_lr_class_weight",
                             "balanced",
+                            "--detector_train_fractions",
+                            "0.1,0.5,1.0",
+                            "--detector_fraction_seeds",
+                            "101,202",
                         ]
                     )
                     config = ResolvedConfig.from_namespace(args)
@@ -192,6 +200,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
                 self.assertEqual(config.tfidf_lr_c, 0.5)
                 self.assertEqual(config.tfidf_lr_max_iter, 200)
                 self.assertEqual(config.tfidf_lr_class_weight, "balanced")
+                self.assertEqual(config.detector_train_fractions, (0.1, 0.5, 1.0))
+                self.assertEqual(config.detector_fraction_seeds, (101, 202))
 
     def test_invalid_choices_fail_clearly(self) -> None:
         invalid_cases = (
@@ -231,6 +241,10 @@ class CliConfigPhase2ATests(unittest.TestCase):
                     "--no_tfidf_sublinear_tf",
                     "--tfidf_char_ngram_min",
                     "4",
+                    "--detector_train_fractions",
+                    "0.25,1.0",
+                    "--detector_fraction_seeds",
+                    "42",
                 ]
             )
             reparsed = parser.parse_args(namespace_to_argv(args))
@@ -245,6 +259,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertFalse(config.tfidf_lowercase)
         self.assertFalse(config.tfidf_sublinear_tf)
         self.assertEqual(config.tfidf_char_ngram_min, 4)
+        self.assertEqual(config.detector_train_fractions, (0.25, 1.0))
+        self.assertEqual(config.detector_fraction_seeds, (42,))
 
     def test_serialization_includes_new_fields(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -265,6 +281,28 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertIn("tfidf_analyzer", payload)
         self.assertIn("tfidf_sublinear_tf", payload)
         self.assertIn("tfidf_char_ngram_min", payload)
+        self.assertIn("detector_train_fractions", payload)
+
+    def test_detector_train_fraction_defaults_seed_when_omitted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            parser = build_parser()
+            args = parser.parse_args(
+                self._base_args(Path(tmpdir))
+                + ["--detector_train_fractions", "0.1,1.0"]
+            )
+            config = ResolvedConfig.from_namespace(args)
+
+        self.assertEqual(config.detector_train_fractions, (0.1, 1.0))
+        self.assertEqual(config.detector_fraction_seeds, (config.seed,))
+
+    def test_invalid_detector_train_fraction_fails_clearly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            parser = build_parser()
+            args = parser.parse_args(
+                self._base_args(Path(tmpdir)) + ["--detector_train_fractions", "0,1.0"]
+            )
+            with self.assertRaisesRegex(ValueError, "detector_train_fractions"):
+                ResolvedConfig.from_namespace(args)
 
     def test_invalid_length_match_max_attempts_fails_clearly(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

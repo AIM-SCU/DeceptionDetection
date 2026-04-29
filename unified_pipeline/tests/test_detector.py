@@ -152,6 +152,8 @@ class DetectorMilestoneTests(unittest.TestCase):
             self.assertTrue(context.artifacts.detector_predictions.exists())
             self.assertTrue(context.artifacts.detector_metrics.exists())
             self.assertTrue(context.artifacts.detector_summary.exists())
+            self.assertTrue(context.artifacts.detector_scoreboard.exists())
+            self.assertTrue(context.artifacts.detector_train_fraction_ablation.exists())
             self.assertTrue((context.artifacts.detector_dir / "xlmr" / "predictions.csv").exists())
             self.assertTrue((context.artifacts.detector_dir / "xlmr" / "metrics.yaml").exists())
             self.assertEqual(context.stage_status("detector"), "complete")

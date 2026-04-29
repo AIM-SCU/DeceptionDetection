@@ -55,6 +55,8 @@ DEFAULT_TFIDF_CHAR_MAX_FEATURES = None
 DEFAULT_TFIDF_LR_C = 1.0
 DEFAULT_TFIDF_LR_MAX_ITER = 1000
 DEFAULT_TFIDF_LR_CLASS_WEIGHT = "none"
+DEFAULT_DETECTOR_TRAIN_FRACTIONS = ""
+DEFAULT_DETECTOR_FRACTION_SEEDS = ""
 
 LENGTH_MATCH_MODES = ("none", "word_count")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
@@ -156,6 +158,8 @@ class ResolvedConfig:
     tfidf_lr_c: float = DEFAULT_TFIDF_LR_C
     tfidf_lr_max_iter: int = DEFAULT_TFIDF_LR_MAX_ITER
     tfidf_lr_class_weight: str = DEFAULT_TFIDF_LR_CLASS_WEIGHT
+    detector_train_fractions: tuple[float, ...] = ()
+    detector_fraction_seeds: tuple[int, ...] = ()
     generator_model_path_override: Path | None = None
     single_judge_model_path_override: Path | None = None
     pairwise_judge_model_path_override: Path | None = None
@@ -211,6 +215,14 @@ class ResolvedConfig:
         tfidf_analyzer = str(getattr(namespace, "tfidf_analyzer", DEFAULT_TFIDF_ANALYZER))
         tfidf_lr_class_weight = str(
             getattr(namespace, "tfidf_lr_class_weight", DEFAULT_TFIDF_LR_CLASS_WEIGHT)
+        )
+        detector_train_fractions = _parse_float_list(
+            getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS),
+            field_name="detector_train_fractions",
+        )
+        detector_fraction_seeds = _parse_int_list(
+            getattr(namespace, "detector_fraction_seeds", DEFAULT_DETECTOR_FRACTION_SEEDS),
+            field_name="detector_fraction_seeds",
         )
         _validate_choice("length_match_mode", length_match_mode, LENGTH_MATCH_MODES)
         _validate_choice(
@@ -276,6 +288,11 @@ class ResolvedConfig:
         tfidf_lr_max_iter = int(getattr(namespace, "tfidf_lr_max_iter", DEFAULT_TFIDF_LR_MAX_ITER))
         if tfidf_lr_max_iter <= 0:
             raise ValueError("--tfidf_lr_max_iter must be positive")
+        for fraction in detector_train_fractions:
+            if not 0.0 < fraction <= 1.0:
+                raise ValueError("--detector_train_fractions values must be in (0, 1]")
+        if detector_train_fractions and not detector_fraction_seeds:
+            detector_fraction_seeds = (seed,)
         generator_identity = resolve_local_runtime_identity(
             str(getattr(namespace, "generator_backend")),
             model_path_override=generator_model_path_override,
@@ -406,6 +423,8 @@ class ResolvedConfig:
             tfidf_lr_c=tfidf_lr_c,
             tfidf_lr_max_iter=tfidf_lr_max_iter,
             tfidf_lr_class_weight=tfidf_lr_class_weight,
+            detector_train_fractions=detector_train_fractions,
+            detector_fraction_seeds=detector_fraction_seeds,
             generator_model_path_override=generator_model_path_override,
             single_judge_model_path_override=single_judge_model_path_override,
             pairwise_judge_model_path_override=pairwise_judge_model_path_override,
@@ -456,3 +475,35 @@ def _validate_choice(name: str, value: str, choices: tuple[str, ...]) -> None:
     if value not in choices:
         choices_text = ", ".join(choices)
         raise ValueError(f"{name} must be one of: {choices_text}; got {value!r}")
+
+
+def _parse_float_list(value: Any, *, field_name: str) -> tuple[float, ...]:
+    if value is None:
+        return ()
+    if isinstance(value, (tuple, list)):
+        raw_items = value
+    else:
+        text = str(value).strip()
+        if not text:
+            return ()
+        raw_items = text.split(",")
+    try:
+        return tuple(float(str(item).strip()) for item in raw_items if str(item).strip())
+    except ValueError as exc:
+        raise ValueError(f"--{field_name} must be a comma-separated list of floats") from exc
+
+
+def _parse_int_list(value: Any, *, field_name: str) -> tuple[int, ...]:
+    if value is None:
+        return ()
+    if isinstance(value, (tuple, list)):
+        raw_items = value
+    else:
+        text = str(value).strip()
+        if not text:
+            return ()
+        raw_items = text.split(",")
+    try:
+        return tuple(int(str(item).strip()) for item in raw_items if str(item).strip())
+    except ValueError as exc:
+        raise ValueError(f"--{field_name} must be a comma-separated list of integers") from exc

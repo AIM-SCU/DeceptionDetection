@@ -14,7 +14,7 @@ if str(SRC_DIR) not in sys.path:
 
 from unified_baseline.config import ResolvedConfig
 from unified_baseline.data.schema import EvalInputReviewRow, write_eval_input_review_csv
-from unified_baseline.detector.runner import run_detector_stage
+from unified_baseline.detector.runner import run_detector_stage, stratified_sample_detector_train_csv
 from unified_baseline.detector.tfidf_lr import (
     build_tfidf_vectorizer,
     train_length_only_lr_detector,
@@ -165,12 +165,73 @@ class TfidfDetectorTests(unittest.TestCase):
                     self.assertTrue(context.artifacts.detector_predictions.exists())
                     self.assertTrue(context.artifacts.detector_metrics.exists())
                     self.assertTrue(context.artifacts.detector_summary.exists())
+                    self.assertTrue(context.artifacts.detector_scoreboard.exists())
+                    self.assertTrue(context.artifacts.detector_train_fraction_ablation.exists())
 
                     summary = self._read_serialized_mapping(context.artifacts.detector_summary)
                     self.assertEqual(tuple(summary["executed_backends"]), expected_backends)
                     self.assertEqual(summary["alias_map"]["tfidf_lr"], "tfidf_lr_word")
+                    scoreboard_rows = self._read_csv(context.artifacts.detector_scoreboard)
+                    self.assertEqual(len(scoreboard_rows), len(expected_backends))
+                    self.assertIn("predictions_path", scoreboard_rows[0])
                     if backend == "tfidf_lr":
                         self.assertEqual(result.metrics["detector_backend_alias_resolved_to"], "tfidf_lr_word")
+
+    def test_train_fraction_ablation_writes_expected_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            context = self._make_context(
+                tmp,
+                detector_backend="tfidf_lr_word",
+                detector_train_fractions=(0.5, 1.0),
+                detector_fraction_seeds=(7,),
+            )
+            self._write_detector_fixture(context.artifacts.eval_inputs_dir)
+            self._write_valid_leakage_report(context)
+
+            run_detector_stage(context)
+
+            rows = self._read_csv(context.artifacts.detector_train_fraction_ablation)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({row["detector_backend"] for row in rows}, {"tfidf_lr_word"})
+            self.assertEqual({row["train_fraction"] for row in rows}, {"0.5", "1.0"})
+            self.assertTrue(all(Path(row["metrics_path"]).exists() for row in rows))
+            self.assertTrue(
+                (
+                    context.artifacts.detector_dir
+                    / "ablations"
+                    / "tfidf_lr_word"
+                    / "fraction_0p5"
+                    / "seed_7"
+                    / "top_coefficients.csv"
+                ).exists()
+            )
+
+    def test_stratified_sampling_preserves_both_labels_when_possible(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            train_csv = tmp / "detector_train.csv"
+            sampled_csv = tmp / "sampled.csv"
+            write_eval_input_review_csv(
+                train_csv,
+                (
+                    self._row("h1", "human one", "human", "train"),
+                    self._row("h2", "human two", "human", "train"),
+                    self._row("g1", "generated one", "generated", "train"),
+                    self._row("g2", "generated two", "generated", "train"),
+                ),
+            )
+
+            sampled_count = stratified_sample_detector_train_csv(
+                train_csv,
+                sampled_csv,
+                fraction=0.1,
+                seed=123,
+            )
+
+            rows = self._read_csv(sampled_csv)
+            self.assertEqual(sampled_count, 2)
+            self.assertEqual({row["label"] for row in rows}, {"human", "generated"})
 
     def _write_detector_fixture(self, tmp: Path) -> tuple[Path, Path]:
         tmp.mkdir(parents=True, exist_ok=True)
@@ -194,8 +255,21 @@ class TfidfDetectorTests(unittest.TestCase):
         )
         return train_csv, test_csv
 
-    def _make_context(self, tmp: Path, *, detector_backend: str) -> RunContext:
-        config = self._make_config(tmp, detector_backend=detector_backend, run_id=f"dispatch_{detector_backend}")
+    def _make_context(
+        self,
+        tmp: Path,
+        *,
+        detector_backend: str,
+        detector_train_fractions: tuple[float, ...] = (),
+        detector_fraction_seeds: tuple[int, ...] = (),
+    ) -> RunContext:
+        config = self._make_config(
+            tmp,
+            detector_backend=detector_backend,
+            run_id=f"dispatch_{detector_backend}",
+            detector_train_fractions=detector_train_fractions,
+            detector_fraction_seeds=detector_fraction_seeds,
+        )
         context = RunContext(config=config, logger=configure_logging())
         context.write_bootstrap_files("python smoke")
         return context
@@ -206,6 +280,8 @@ class TfidfDetectorTests(unittest.TestCase):
         *,
         detector_backend: str,
         run_id: str = "tfidf_detector_test",
+        detector_train_fractions: tuple[float, ...] = (),
+        detector_fraction_seeds: tuple[int, ...] = (),
     ) -> ResolvedConfig:
         for filename in ("human.csv", "split.json", "gen.json", "single.json", "pairwise.json"):
             path = tmp / filename
@@ -248,6 +324,8 @@ class TfidfDetectorTests(unittest.TestCase):
             tfidf_max_df=0.95,
             tfidf_max_features=50000,
             tfidf_lr_max_iter=1000,
+            detector_train_fractions=detector_train_fractions,
+            detector_fraction_seeds=detector_fraction_seeds,
         )
 
     def _row(
