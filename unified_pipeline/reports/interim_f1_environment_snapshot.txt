@@ -1,0 +1,62 @@
+Interim F1 Matched-Evaluation Environment Snapshot
+Created: 2026-07-14T23:32:14-07:00
+
+Repository:
+- Worktree: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1
+- Branch: interim-f1-matched-eval
+- Base commit: 646be1c6ceeb94d0b4445226c49459beeeec889c
+
+Operating system:
+- Kernel: Linux login02 5.14.0-687.15.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Jun 11 16:33:25 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+- Distribution: Rocky Linux 9.8 (Blue Onyx)
+
+Python and conda:
+- Selected validation Python executable: /WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/bin/python
+- Selected validation Python version: 3.10.19
+- Selected conda environment: deceptiondetect_qwen35
+- Selected conda prefix: /WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35
+- Login default Python executable inspected: /WAVE/users2/unix/jchang5/miniconda3/bin/python
+- Login default Python version: Python 3.12.9
+- Login default conda environment: base
+- Login default conda prefix: /WAVE/users2/unix/jchang5/miniconda3
+
+Relevant package metadata:
+- PyYAML: 6.0.3
+- numpy: 2.2.6
+- pandas: 2.3.3
+- scikit-learn: 1.7.2
+- torch: 2.10.0+cu128
+- transformers: 5.6.0.dev0
+- accelerate: 1.13.0
+- scipy: 1.15.3
+- matplotlib: 3.10.9
+- pytest: unavailable in selected project runtime (`ModuleNotFoundError`)
+
+CUDA and GPU:
+- PyTorch CUDA availability from selected runtime: False
+- PyTorch CUDA build version: 12.8
+- `nvidia-smi`: command not found on the login node
+- Visible GPU model names: not safely queryable from this login environment
+
+Validation environment selection:
+- `base` was rejected for validation because `import torch` failed.
+- `deceptiondetect_qwen35` was selected because it has the active runtime stack used by existing project Slurm wrappers.
+- `inspiration_benchmark_pilot_py312` has pytest 9.1.0 but was rejected because active dependencies such as `sklearn` were unavailable.
+
+Validation results:
+- Active package import closure: passed.
+- CLI `--help`: passed.
+- Relevant unittest-compatible suite: 133 tests passed.
+- Relevant pytest-only `unified_pipeline/tests/test_splits.py`: not executed with pytest because no existing project runtime had both pytest and the active dependencies; static bytecode compilation passed.
+- `git diff --check`: passed before staging.
+- Secret-pattern scan over proposed/staged files: no credential-bearing values found.
+- Large-file scan over proposed/staged files: no large binary or model artifacts found.
+- No model inference was performed.
+
+Slurm:
+- `sinfo --version`: slurm 25.11.4
+- `scontrol --version`: slurm 25.11.4
+
+Sanitization:
+- No token or credential values are included in this snapshot.
+- Existing machine-specific full conda environment export files were not copied into this freeze.
