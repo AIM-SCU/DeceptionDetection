@@ -71,6 +71,12 @@ class GenerationRunResult:
     summary: dict[str, object]
 
 
+class LengthMatchSelectionError(RuntimeError):
+    def __init__(self, message: str, attempt_rows: tuple[dict[str, Any], ...]) -> None:
+        super().__init__(message)
+        self.attempt_rows = attempt_rows
+
+
 @dataclass(frozen=True, slots=True)
 class GenerationAttemptResult:
     attempt_number: int
@@ -354,22 +360,34 @@ def _generate_split_rows(
         final_distribution_metadata: dict[str, Any] | None = None
         final_generation_attempt = 1
         if distribution_target is not None:
-            attempt_result, row_attempts, final_distribution_metadata = _generate_with_distribution_resampling(
-                prompt=prompt,
-                backend=backend,
-                target_row=target_row,
-                selected_exemplar_ids=selection.exemplar_review_ids,
-                messages=messages,
-                split_name=split_name,
-                run_id=run_id,
-                generator_backend=generator_backend,
-                generation_settings=generation_settings,
-                thinking_enabled=thinking_enabled,
-                distribution_target=distribution_target,
-                max_attempts=length_match_max_attempts if length_match_enforcement == "resample" else 1,
-                accept_best_on_failure=length_match_accept_best_on_failure,
-                best_attempt_metric=length_match_best_attempt_metric,
-            )
+            try:
+                attempt_result, row_attempts, final_distribution_metadata = _generate_with_distribution_resampling(
+                    prompt=prompt,
+                    backend=backend,
+                    target_row=target_row,
+                    selected_exemplar_ids=selection.exemplar_review_ids,
+                    messages=messages,
+                    split_name=split_name,
+                    run_id=run_id,
+                    generator_backend=generator_backend,
+                    generation_settings=generation_settings,
+                    thinking_enabled=thinking_enabled,
+                    distribution_target=distribution_target,
+                    max_attempts=length_match_max_attempts if length_match_enforcement == "resample" else 1,
+                    accept_best_on_failure=length_match_accept_best_on_failure,
+                    best_attempt_metric=length_match_best_attempt_metric,
+                )
+            except LengthMatchSelectionError as exc:
+                row_attempts = _augment_attempt_rows_with_exemplar_metadata(
+                    exc.attempt_rows,
+                    prompt=prompt,
+                    selected_exemplar_ids=selection.exemplar_review_ids,
+                    selected_exemplar_rows=selection.exemplar_rows,
+                    exemplar_fallback_notes=selection.fallback_notes,
+                )
+                attempt_rows.extend(row_attempts)
+                _write_attempt_diagnostic(artifacts, length_match_mode, attempt_rows)
+                raise
             row_attempts = _augment_attempt_rows_with_exemplar_metadata(
                 row_attempts,
                 prompt=prompt,
@@ -383,22 +401,34 @@ def _generate_split_rows(
             parsed_metadata = attempt_result.parsed_metadata
             final_generation_attempt = attempt_result.attempt_number
         elif length_target is not None and length_match_enforcement == "resample":
-            attempt_result, row_attempts, final_length_metadata = _generate_with_length_resampling(
-                prompt=prompt,
-                backend=backend,
-                target_row=target_row,
-                selected_exemplar_ids=selection.exemplar_review_ids,
-                messages=messages,
-                split_name=split_name,
-                run_id=run_id,
-                generator_backend=generator_backend,
-                generation_settings=generation_settings,
-                thinking_enabled=thinking_enabled,
-                length_target=length_target,
-                max_attempts=length_match_max_attempts,
-                accept_best_on_failure=length_match_accept_best_on_failure,
-                best_attempt_metric=length_match_best_attempt_metric,
-            )
+            try:
+                attempt_result, row_attempts, final_length_metadata = _generate_with_length_resampling(
+                    prompt=prompt,
+                    backend=backend,
+                    target_row=target_row,
+                    selected_exemplar_ids=selection.exemplar_review_ids,
+                    messages=messages,
+                    split_name=split_name,
+                    run_id=run_id,
+                    generator_backend=generator_backend,
+                    generation_settings=generation_settings,
+                    thinking_enabled=thinking_enabled,
+                    length_target=length_target,
+                    max_attempts=length_match_max_attempts,
+                    accept_best_on_failure=length_match_accept_best_on_failure,
+                    best_attempt_metric=length_match_best_attempt_metric,
+                )
+            except LengthMatchSelectionError as exc:
+                row_attempts = _augment_attempt_rows_with_exemplar_metadata(
+                    exc.attempt_rows,
+                    prompt=prompt,
+                    selected_exemplar_ids=selection.exemplar_review_ids,
+                    selected_exemplar_rows=selection.exemplar_rows,
+                    exemplar_fallback_notes=selection.fallback_notes,
+                )
+                attempt_rows.extend(row_attempts)
+                _write_attempt_diagnostic(artifacts, length_match_mode, attempt_rows)
+                raise
             row_attempts = _augment_attempt_rows_with_exemplar_metadata(
                 row_attempts,
                 prompt=prompt,
@@ -486,6 +516,20 @@ def _example_score(prompt: LoadedGenerationPrompt, row) -> int:
     digest = hashlib.sha256(f"{prompt.prompt_version}:{row.review_id}:{row.text}".encode("utf-8")).hexdigest()
     span = hi - lo + 1
     return lo + int(digest[:8], 16) % span
+
+
+def _write_attempt_diagnostic(
+    artifacts: ArtifactPaths,
+    length_match_mode: str,
+    attempt_rows: list[dict[str, Any]],
+) -> None:
+    path = (
+        artifacts.generation_attempts_distmatched
+        if length_match_mode == EMPIRICAL_DISTRIBUTION_MODE
+        else artifacts.generation_attempts_lenmatched
+    )
+    if attempt_rows:
+        _write_jsonl(path, tuple(attempt_rows))
 
 
 def _build_row_prompt_values(
@@ -671,10 +715,18 @@ def _generate_with_length_resampling(
     if parsed_attempts:
         selected = min(parsed_attempts, key=lambda attempt: (attempt.distance_to_range, attempt.attempt_number))
         if not accept_best_on_failure:
-            raise RuntimeError(
+            _, attempt_rows, _ = _finalize_attempt_selection(
+                attempts,
+                selected_attempt=selected,
+                final_status="accepted_best_out_of_range",
+                accepted_by_length_match=False,
+                accept_best_on_failure=accept_best_on_failure,
+            )
+            raise LengthMatchSelectionError(
                 "length matching failed for "
                 f"review_id={target_row.review_id} split={split_name}: no in-range output "
-                f"after {max_attempts} attempts and accept_best_on_failure is false"
+                f"after {max_attempts} attempts and accept_best_on_failure is false",
+                attempt_rows,
             )
         return _finalize_attempt_selection(
             attempts,
@@ -686,10 +738,18 @@ def _generate_with_length_resampling(
 
     selected = attempts[-1]
     if not accept_best_on_failure:
-        raise RuntimeError(
+        _, attempt_rows, _ = _finalize_attempt_selection(
+            attempts,
+            selected_attempt=selected,
+            final_status="no_parsed_attempt",
+            accepted_by_length_match=False,
+            accept_best_on_failure=accept_best_on_failure,
+        )
+        raise LengthMatchSelectionError(
             "length matching failed for "
             f"review_id={target_row.review_id} split={split_name}: no parsed output "
-            f"after {max_attempts} attempts and accept_best_on_failure is false"
+            f"after {max_attempts} attempts and accept_best_on_failure is false",
+            attempt_rows,
         )
     return _finalize_attempt_selection(
         attempts,
@@ -753,10 +813,18 @@ def _generate_with_distribution_resampling(
     if parsed_attempts:
         selected = min(parsed_attempts, key=lambda attempt: (attempt.distance_to_range, attempt.attempt_number))
         if not accept_best_on_failure:
-            raise RuntimeError(
+            _, attempt_rows, _ = _finalize_distribution_attempt_selection(
+                attempts,
+                selected_attempt=selected,
+                final_status="accepted_best_distribution_mismatch",
+                accepted_by_distribution_match=False,
+                accept_best_on_failure=accept_best_on_failure,
+            )
+            raise LengthMatchSelectionError(
                 "distribution matching failed for "
                 f"review_id={target_row.review_id} split={split_name}: no distribution-matched output "
-                f"after {max_attempts} attempts and accept_best_on_failure is false"
+                f"after {max_attempts} attempts and accept_best_on_failure is false",
+                attempt_rows,
             )
         return _finalize_distribution_attempt_selection(
             attempts,
@@ -768,10 +836,18 @@ def _generate_with_distribution_resampling(
 
     selected = attempts[-1]
     if not accept_best_on_failure:
-        raise RuntimeError(
+        _, attempt_rows, _ = _finalize_distribution_attempt_selection(
+            attempts,
+            selected_attempt=selected,
+            final_status="no_parsed_attempt",
+            accepted_by_distribution_match=False,
+            accept_best_on_failure=accept_best_on_failure,
+        )
+        raise LengthMatchSelectionError(
             "distribution matching failed for "
             f"review_id={target_row.review_id} split={split_name}: no parsed output "
-            f"after {max_attempts} attempts and accept_best_on_failure is false"
+            f"after {max_attempts} attempts and accept_best_on_failure is false",
+            attempt_rows,
         )
     return _finalize_distribution_attempt_selection(
         attempts,
