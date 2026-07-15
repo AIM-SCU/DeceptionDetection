@@ -177,15 +177,134 @@ class RepairGenerationTests(unittest.TestCase):
             self.assertEqual(result.untouched_counts["train"], 1)
             self.assertFalse(fx.repair_output_root.exists())
 
-    def _fixture(self, tmp: Path, *, rule: str, human_text: str = "") -> "_Fixture":
+    def test_production_adapter_resolves_qwen_reuses_backend_and_passes_repair_seeds(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3")
+            calls = []
+            ten_words = self._ten_words
+
+            class Backend:
+                name = "qwen3"
+                mode = "local_transformers"
+
+                def generate(self, request):
+                    calls.append(request)
+                    return ten_words("repair")
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()) as loader:
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    result = rg.run_repair_generation(**fx.run_kwargs(), generator=generator)
+                finally:
+                    generator.close()
+
+            self.assertEqual(result.outcome, "success")
+            loader.assert_called_once()
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0].generator_backend, "qwen3")
+            self.assertEqual(calls[0].prompt_name, "prompt")
+            self.assertEqual(calls[0].prompt_version, "v1")
+            self.assertEqual(calls[0].temperature, 0.7)
+            self.assertEqual(calls[0].top_p, 0.95)
+            self.assertEqual(calls[0].max_new_tokens, 512)
+            self.assertEqual(calls[0].seed, self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)[0]["seed"])
+
+    def test_production_adapter_resolves_llama_without_real_loading(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="llama31", cell_id="nepali_fs2_llama31")
+
+            class Backend:
+                name = "llama31"
+                mode = "local_transformers"
+
+                def generate(self, request):
+                    return self.name
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()) as loader:
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs(cell_id="nepali_fs2_llama31"))
+                generator.close()
+
+            loader.assert_called_once()
+            self.assertEqual(generator.backend.name, "llama31")
+
+    def test_production_adapter_retries_restart_and_validation_before_loading(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            base = Path(tmpdir)
+            fx = self._fixture(base / "restart", rule="ratio", backend="qwen35")
+            calls = []
+            ten_words = self._ten_words
+
+            class Backend:
+                name = "qwen35"
+                mode = "local_transformers"
+
+                def generate(self, request):
+                    calls.append(request)
+                    if len(calls) == 1:
+                        return "too short"
+                    return ten_words("repair")
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()) as loader:
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    result = rg.run_repair_generation(
+                        **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=2)),
+                        generator=generator,
+                    )
+                finally:
+                    generator.close()
+
+            self.assertEqual(result.outcome, "success")
+            loader.assert_called_once()
+            self.assertEqual(len(calls), 2)
+            self.assertNotEqual(calls[0].seed, calls[1].seed)
+            attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual([row["attempt_number"] for row in attempts], [1, 2])
+            self.assertEqual([request.seed for request in calls], [row["seed"] for row in attempts])
+
+            manifest = json.loads(fx.manifest_path.read_text())
+            manifest["generator"]["backend"] = "llama31"
+            manifest.pop("manifest_sha256", None)
+            manifest["manifest_sha256"] = rg._digest_json(manifest)
+            fx.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(rg, "get_generation_backend") as bad_loader:
+                with self.assertRaises(rg.RepairGenerationError):
+                    rg.build_production_repair_generator(**fx.dry_kwargs())
+                bad_loader.assert_not_called()
+
+    def test_cli_dry_run_default_and_execute_flag_are_loader_safe(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="llama31", cell_id="nepali_fs2_llama31")
+            argv = [
+                "--parent-matrix", str(fx.matrix_path),
+                "--manifest", str(fx.manifest_path),
+                "--cell-id", "nepali_fs2_llama31",
+                "--parent-output-root", str(fx.parent_output_root),
+                "--repair-output-root", str(fx.repair_output_root),
+            ]
+            with patch.object(rg, "get_generation_backend") as loader:
+                self.assertEqual(rg.main(argv), 0)
+                loader.assert_not_called()
+            with self.assertRaises(SystemExit):
+                rg.main([*argv, "--dry-run", "--execute"])
+
+    def _fixture(
+        self,
+        tmp: Path,
+        *,
+        rule: str,
+        human_text: str = "",
+        backend: str = "fake",
+        cell_id: str = "cell",
+    ) -> "_Fixture":
         tmp.mkdir(parents=True, exist_ok=True)
         parent_root = tmp / "runs" / "parents"
-        run_id = "run_cell"
+        run_id = f"run_{cell_id}"
         parent_run = parent_root / run_id
         artifacts = ArtifactPaths(parent_run)
         train_rows = [
-            self._generated_row("gen_train_h1", "h1", "untouched text", 10, 10),
-            self._generated_row("gen_train_h2", "h2", "invalid duplicate text", 4 if rule in {"ratio", "overlap"} else 10, 10),
+            self._generated_row("gen_train_h1", "h1", "untouched text", 10, 10, backend=backend),
+            self._generated_row("gen_train_h2", "h2", "invalid duplicate text", 4 if rule in {"ratio", "overlap"} else 10, 10, backend=backend),
         ]
         expected_count = 1
         integrity_only = {"cell"}
@@ -203,7 +322,7 @@ class RepairGenerationTests(unittest.TestCase):
             train_rows[1]["detector_exclusion_reason"] = "detector_excluded"
         elif rule == "two_targets":
             expected_count = 2
-            train_rows.append(self._generated_row("gen_train_h3", "h3", "another invalid", 10, 10, detector_reason="detector_excluded"))
+            train_rows.append(self._generated_row("gen_train_h3", "h3", "another invalid", 10, 10, detector_reason="detector_excluded", backend=backend))
 
         if rule in {"integrity", "two_targets"}:
             train_rows[1]["detector_exclusion_reason"] = "detector_excluded"
@@ -212,28 +331,72 @@ class RepairGenerationTests(unittest.TestCase):
         self._write_csv(artifacts.generated_test_clean, GENERATED_COLUMNS, [])
         self._write_csv(artifacts.generated_train_flags, list(GENERATED_COLUMNS) + self._flag_fields(), [self._flag(row) for row in train_rows])
         self._write_csv(artifacts.generated_test_flags, list(GENERATED_COLUMNS) + self._flag_fields(), [])
-        self._write_csv(artifacts.train_split, ["review_id", "text", "language", "domain"], [{"review_id": "h100", "text": human_text, "language": "english", "domain": "movie"}] if human_text else [])
-        self._write_csv(artifacts.test_split, ["review_id", "text", "language", "domain"], [])
-        self._write_csv(artifacts.exemplar_split, ["review_id", "text", "language", "domain"], [])
+        human_rows = [
+            {"review_id": "h1", "text": "human one positive text", "label": "human", "split": "train", "language": "english", "domain": "movie", "sentiment": "positive", "source": "fixture", "metadata_json": "{}"},
+            {"review_id": "h2", "text": "human two positive text", "label": "human", "split": "train", "language": "english", "domain": "movie", "sentiment": "positive", "source": "fixture", "metadata_json": "{}"},
+        ]
+        if human_text:
+            human_rows.append({"review_id": "h100", "text": human_text, "label": "human", "split": "train", "language": "english", "domain": "movie", "sentiment": "positive", "source": "fixture", "metadata_json": "{}"})
+        self._write_csv(artifacts.train_split, ["review_id", "text", "label", "split", "language", "domain", "sentiment", "source", "metadata_json"], human_rows)
+        self._write_csv(artifacts.test_split, ["review_id", "text", "label", "split", "language", "domain", "sentiment", "source", "metadata_json"], [])
+        self._write_csv(
+            artifacts.exemplar_split,
+            ["review_id", "text", "label", "split", "language", "domain", "sentiment", "source", "metadata_json"],
+            [
+                {"review_id": "e1", "text": "example positive text", "label": "human", "split": "exemplar", "language": "english", "domain": "movie", "sentiment": "positive", "source": "fixture", "metadata_json": "{}"},
+                {"review_id": "e2", "text": "second positive example", "label": "human", "split": "exemplar", "language": "english", "domain": "movie", "sentiment": "positive", "source": "fixture", "metadata_json": "{}"},
+            ],
+        )
         artifacts.generation_attempts_lenmatched.parent.mkdir(parents=True, exist_ok=True)
         artifacts.generation_attempts_lenmatched.write_text("{}\n", encoding="utf-8")
         artifacts.provenance.parent.mkdir(parents=True, exist_ok=True)
-        artifacts.provenance.write_text(json.dumps({"git": {"commit_sha": "abc"}, "model": {"backend_key": "fake"}, "decoding": {"temperature": 0.0}}), encoding="utf-8")
+        artifacts.provenance.write_text(json.dumps({"git": {"commit_sha": "abc"}, "model": {"backend_key": backend}, "decoding": {"temperature": 0.0}}), encoding="utf-8")
         artifacts.generation_summary.write_text("prompt_name: prompt\nprompt_version: v1\n", encoding="utf-8")
         artifacts.generated_text_wrapper_report.parent.mkdir(parents=True, exist_ok=True)
         artifacts.generated_text_wrapper_report.write_text(json.dumps({"examples": []}), encoding="utf-8")
+        prompt_path = tmp / "configs" / "prompt.json"
+        prompt_path.parent.mkdir(parents=True, exist_ok=True)
+        prompt_path.write_text(
+            json.dumps(
+                {
+                    "prompt_version": "v1",
+                    "system_prompt": "Write reviews.",
+                    "user_prompt_templates": {
+                        "positive": "Write a positive review. {length_instruction}",
+                        "negative": "Write a negative review. {length_instruction}",
+                    },
+                    "output_format": "plain_text",
+                    "assistant_payload_format": "plain_text",
+                    "fewshot": {"enabled": False, "k": 0},
+                    "generation_params": {"temperature": 0.7, "top_p": 0.95, "max_new_tokens": 512},
+                },
+                sort_keys=True,
+            ),
+            encoding="utf-8",
+        )
         matrix_path = tmp / "matrix.json"
         matrix_path.write_text(
             json.dumps(
                 {
                     "matrix_id": "matrix",
                     "output_root": str(parent_root.relative_to(tmp)),
-                    "common_cli": {"seed": 123},
+                    "common_cli": {
+                        "seed": 123,
+                        "generator_temperature": 0.7,
+                        "generator_top_p": 0.95,
+                        "generator_max_new_tokens": 512,
+                        "backend_device": "cuda",
+                    },
+                    "models": {
+                        "llama31": {"local_path": "/tmp/llama31"},
+                        "qwen3": {"local_path": "/tmp/qwen3"},
+                        "qwen35": {"local_path": "/tmp/qwen35"},
+                    },
                     "cells": [
                         {
-                            "cell_id": "cell",
+                            "cell_id": cell_id,
                             "run_id": run_id,
-                            "generator_backend": "fake",
+                            "generator_backend": backend,
                             "gen_prompt_config": "configs/prompt.json",
                             "language": "english",
                         }
@@ -244,24 +407,24 @@ class RepairGenerationTests(unittest.TestCase):
         )
         manifest_dir = tmp / "manifests"
         with (
-            patch.object(rm, "INVALID_CELL_IDS", ("cell",)),
-            patch.object(rm, "EXPECTED_TARGET_COUNTS", {"cell": expected_count}),
-            patch.object(rm, "INTEGRITY_ONLY_CELLS", frozenset(integrity_only)),
-            patch.object(rm, "CLOSEST_VALID_CELLS", frozenset(closest)),
-            patch.object(rm, "RATIO_BAND_CELLS", frozenset(ratio)),
+            patch.object(rm, "INVALID_CELL_IDS", (cell_id,)),
+            patch.object(rm, "EXPECTED_TARGET_COUNTS", {cell_id: expected_count}),
+            patch.object(rm, "INTEGRITY_ONLY_CELLS", frozenset({cell_id} if integrity_only else set())),
+            patch.object(rm, "CLOSEST_VALID_CELLS", frozenset({cell_id} if closest else set())),
+            patch.object(rm, "RATIO_BAND_CELLS", frozenset({cell_id} if ratio else set())),
         ):
             result = rm.build_repair_manifests(repo_root=tmp, matrix_path=matrix_path, output_dir=manifest_dir)
             rm.write_build_result(result, manifest_dir)
         return _Fixture(
             tmp=tmp,
             matrix_path=matrix_path,
-            manifest_path=manifest_dir / "cell.repair_manifest.json",
+            manifest_path=manifest_dir / f"{cell_id}.repair_manifest.json",
             parent_output_root=parent_root,
             parent_run=parent_run,
             repair_output_root=tmp / "runs" / "repair",
         )
 
-    def _generated_row(self, review_id: str, human_id: str, text: str, actual: int, target: int, *, detector_reason: str = "") -> dict[str, str]:
+    def _generated_row(self, review_id: str, human_id: str, text: str, actual: int, target: int, *, detector_reason: str = "", backend: str = "fake") -> dict[str, str]:
         return {
             "review_id": review_id,
             "source_human_review_id": human_id,
@@ -272,7 +435,7 @@ class RepairGenerationTests(unittest.TestCase):
             "domain": "movie",
             "sentiment": "positive",
             "source": "fake",
-            "generator_backend": "fake",
+            "generator_backend": backend,
             "prompt_name": "prompt",
             "prompt_version": "v1",
             "generation_attempt": "1",

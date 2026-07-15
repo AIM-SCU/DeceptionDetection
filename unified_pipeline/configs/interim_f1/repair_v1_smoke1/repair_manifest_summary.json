@@ -1,0 +1,122 @@
+{
+  "canonical_repair_root_must_not_be_used": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "cells": [
+    {
+      "cell_id": "english_qwen3",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/english_qwen3.repair_manifest.json",
+      "parent_full_manifest_sha256": "57f37c51ac6a04523fe97dea042c3c4e16661b3afa470af7fbbc5ed50783ce0f",
+      "selected_ids": [
+        "train:gen_train_maideup_en_review_0082",
+        "train:gen_train_maideup_en_review_0729",
+        "train:gen_train_maideup_en_review_0969"
+      ],
+      "selected_target_word_counts": [
+        2,
+        21,
+        548
+      ],
+      "smoke_manifest_sha256": "c56bb31309cf6523b7a9ed28f938c9f1c007732cab1c9e6b9ee9f568f8b7b282",
+      "subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by full manifest canonical ordering",
+      "target_count": 3
+    },
+    {
+      "cell_id": "english_qwen35",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/english_qwen35.repair_manifest.json",
+      "parent_full_manifest_sha256": "0e2b164980481d237acc4a5ba52d3e40cd255cfad76bc722e1f4f1fa66daf1be",
+      "selected_ids": [
+        "train:gen_train_maideup_en_review_0166",
+        "train:gen_train_maideup_en_review_0254",
+        "train:gen_train_maideup_en_review_0425",
+        "train:gen_train_maideup_en_review_0553",
+        "train:gen_train_maideup_en_review_0923"
+      ],
+      "selected_target_word_counts": [
+        5,
+        6,
+        8,
+        9,
+        5
+      ],
+      "smoke_manifest_sha256": "4535cf0d2e117630492ec1f512db035ccc1c6fc1291c6746fafb4f7742d22898",
+      "subset_rule": "integrity_only_all_repair_targets",
+      "target_count": 5
+    },
+    {
+      "cell_id": "nepali_fs2_llama31",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/nepali_fs2_llama31.repair_manifest.json",
+      "parent_full_manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+      "selected_ids": [
+        "train:gen_train_333",
+        "train:gen_train_536",
+        "test:gen_test_544"
+      ],
+      "selected_target_word_counts": [
+        3,
+        12,
+        28
+      ],
+      "smoke_manifest_sha256": "b5b09986e3e3944b08d9156fb5fde071b15514b809b2bdb04e87933e43a4088a",
+      "subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by full manifest canonical ordering",
+      "target_count": 3
+    },
+    {
+      "cell_id": "nepali_fs2_qwen3",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/nepali_fs2_qwen3.repair_manifest.json",
+      "parent_full_manifest_sha256": "c4aba2b20d98f16184b4541ed94c63f0ac46049205d0a71b2a71a5f786a4f5c5",
+      "selected_ids": [
+        "train:gen_train_333",
+        "train:gen_train_352",
+        "test:gen_test_544"
+      ],
+      "selected_target_word_counts": [
+        3,
+        12,
+        28
+      ],
+      "smoke_manifest_sha256": "f21f20794c3f6af0b99c86b06808216e4beb410a0539fe0856a92610eefea2ee",
+      "subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by full manifest canonical ordering",
+      "target_count": 3
+    },
+    {
+      "cell_id": "nepali_zs_llama31",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/nepali_zs_llama31.repair_manifest.json",
+      "parent_full_manifest_sha256": "c29ff73a28e52644f8d5f12da83ad6bf78eb6293cc0ce875da8c43e48e5d3e18",
+      "selected_ids": [
+        "train:gen_train_255",
+        "train:gen_train_431",
+        "test:gen_test_544"
+      ],
+      "selected_target_word_counts": [
+        12,
+        3,
+        28
+      ],
+      "smoke_manifest_sha256": "c2277270cdb908e8c316ba215e7c59d5a112401defc2362099dab26935ba79de",
+      "subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by full manifest canonical ordering",
+      "target_count": 3
+    },
+    {
+      "cell_id": "nepali_zs_qwen35",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke1/nepali_zs_qwen35.repair_manifest.json",
+      "parent_full_manifest_sha256": "9a3375e3a8bdc24f053decac7a1bb06f21a5172b40338dbc233f6d7f9b88f445",
+      "selected_ids": [
+        "train:gen_train_410"
+      ],
+      "selected_target_word_counts": [
+        7
+      ],
+      "smoke_manifest_sha256": "04df6ac88ff60d651f0184ab9b737f9df723558f2156a3660aee8dc26cfef8dc",
+      "subset_rule": "integrity_only_all_repair_targets",
+      "target_count": 1
+    }
+  ],
+  "designation": "noncanonical_smoke_only",
+  "manifest_sha256": "0a18ea5a5fb5ae3a12d7de3ccb8fc0171a04fb03d9dd673a063ee88225c51270",
+  "output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_smoke1",
+  "parent_manifest_dir": "unified_pipeline/configs/interim_f1/repair_v1",
+  "parent_repair_version": "repair_v1",
+  "repair_version": "repair_v1_smoke1",
+  "schema_version": 1,
+  "smoke_id": "repair_v1_smoke1",
+  "target_total": 18
+}

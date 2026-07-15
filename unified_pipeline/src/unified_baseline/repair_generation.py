@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import os
+import random
 import shutil
 import sys
 import tempfile
@@ -17,11 +18,26 @@ from typing import Any
 
 from .artifacts import ArtifactPaths
 from .data.preprocess import normalize_text
-from .data.schema import GeneratedReviewRow, load_generated_rows, write_generated_csv
+from .data.schema import GeneratedReviewRow, load_canonical_rows, load_generated_rows, write_generated_csv
+from .generation.backend_registry import GenerationRequest, get_generation_backend
+from .generation.exemplar_selector import select_exemplars
 from .generation.length_matching import count_chars, count_words
+from .generation.length_matching import LengthTarget
 from .generation.parser import parse_generation_output
+from .generation.prompt_loader import LoadedGenerationPrompt, load_generation_prompt
+from .generation.runner import (
+    _build_exemplar_prompt_values,
+    _build_row_prompt_values,
+    _parse_generation_response,
+)
 from .integrity.generated_text_wrappers import detect_generated_text_wrapper
 from .integrity.language_checks import check_language_rows
+from .runtime.local_generation import (
+    EffectiveGenerationSettings,
+    resolve_effective_generation_settings,
+    unload_all_local_chat_runtimes,
+)
+from .runtime.model_registry import normalize_backend_name
 from .repair_manifest import (
     FROZEN_CELL_IDS,
     REPAIR_VERSION,
@@ -105,6 +121,106 @@ class RepairResult:
 FakeOrRealGenerator = Callable[[dict[str, Any], int, int], str]
 
 
+@dataclass(slots=True)
+class ProductionRepairGenerator:
+    context: dict[str, Any]
+    prompt: LoadedGenerationPrompt
+    generation_settings: EffectiveGenerationSettings
+    backend: Any
+    human_by_id: dict[str, Any]
+    exemplar_by_id: dict[str, Any]
+
+    def __call__(self, entry: dict[str, Any], seed: int, attempt_number: int) -> str:
+        key = (entry["split"], entry["review_id"])
+        parent_row = self.context["parent_by_key"][key]
+        target_row = self.human_by_id.get(str(entry["source_human_review_id"]))
+        if target_row is None:
+            raise RepairGenerationError(
+                f"source human row not found for repair target: {entry['split']}:{entry['review_id']} "
+                f"source={entry['source_human_review_id']}"
+            )
+        selected_exemplars = self._selected_exemplars(parent_row, target_row)
+        selected_exemplar_summary = [
+            _build_exemplar_prompt_values(self.prompt, row)
+            for row in selected_exemplars
+        ]
+        messages = self.prompt.render_messages(
+            target_values=_build_row_prompt_values(
+                target_row,
+                length_target=self._length_target(parent_row, entry, seed),
+            ),
+            selected_exemplars=selected_exemplar_summary,
+            target_split=str(entry["split"]),
+            target_review_id=str(target_row.review_id),
+            source_human_review_id=str(target_row.review_id),
+        )
+        request = GenerationRequest(
+            prompt_name=self.prompt.prompt_name,
+            prompt_version=self.prompt.prompt_version,
+            review_field=self.prompt.review_field,
+            score_field=self.prompt.score_field,
+            messages=messages,
+            target_row=target_row,
+            selected_exemplar_ids=tuple(row.review_id for row in selected_exemplars),
+            generation_attempt=attempt_number,
+            generator_backend=str(self.context["cell"]["generator_backend"]),
+            seed=seed,
+            temperature=self.generation_settings.temperature,
+            top_p=self.generation_settings.top_p,
+            max_new_tokens=self.generation_settings.max_new_tokens,
+            thinking_enabled=bool((self.context["manifest"].get("generator") or {}).get("decoding", {}).get("thinking_enabled", False)),
+            structured_output=self.prompt.output_format == "json",
+            extra_generation_params=dict(self.generation_settings.extra_generation_params),
+        )
+        _seed_host_rngs(seed)
+        raw_output = self.backend.generate(request)
+        parsed = _parse_generation_response(
+            raw_output=raw_output,
+            prompt=self.prompt,
+            thinking_enabled=request.thinking_enabled,
+        )
+        if self.context["config"].output_format == self.prompt.output_format:
+            return raw_output
+        if not parsed.parsed_ok:
+            return raw_output
+        return parsed.text
+
+    def close(self) -> None:
+        unload_all_local_chat_runtimes()
+
+    def _selected_exemplars(self, parent_row: GeneratedReviewRow, target_row: Any) -> tuple[Any, ...]:
+        metadata = parent_row.metadata_dict()
+        selected_ids = tuple(str(item) for item in metadata.get("selected_exemplar_review_ids") or metadata.get("exemplar_ids") or ())
+        if selected_ids:
+            missing = [review_id for review_id in selected_ids if review_id not in self.exemplar_by_id]
+            if missing:
+                raise RepairGenerationError(f"parent exemplar IDs are missing from exemplar split: {missing}")
+            return tuple(self.exemplar_by_id[review_id] for review_id in selected_ids)
+        selected = select_exemplars(
+            tuple(self.exemplar_by_id.values()),
+            target_row,
+            self.prompt,
+            global_seed=int(self.context["cell"].get("seed") or self.context["base_seed"]),
+        )
+        return selected.exemplar_rows
+
+    def _length_target(self, parent_row: GeneratedReviewRow, entry: dict[str, Any], seed: int) -> LengthTarget:
+        metadata = parent_row.metadata_dict()
+        target = int(entry["target_word_count"])
+        return LengthTarget(
+            target_word_count=target,
+            target_word_count_min=int(metadata.get("target_word_count_min", max(1, int(target * RATIO_LOW)))),
+            target_word_count_max=int(metadata.get("target_word_count_max", max(1, int(target * RATIO_HIGH)))),
+            target_char_count=int(metadata.get("target_char_count", count_chars(parent_row.text))),
+            target_length_bucket=str(metadata.get("target_length_bucket", "")),
+            length_match_mode=str(metadata.get("length_match_mode", "word_count")),
+            length_match_reference_split=str(metadata.get("length_match_reference_split", "train")),
+            length_match_profile_key=str(metadata.get("length_match_profile_key", "")),
+            source_distribution_group=str(metadata.get("source_distribution_group", "")),
+            row_generation_seed=seed,
+        )
+
+
 def load_repair_config(path: Path | None = None) -> RepairGenerationConfig:
     if path is None:
         return RepairGenerationConfig()
@@ -158,6 +274,59 @@ def dry_run_repair_generation(
         acceptance_rules=_acceptance_rule_counts(manifest["repair_entries"]),
         manifest_sha256=manifest["manifest_sha256"],
         config_sha256=context["config"].sha256,
+    )
+
+
+def build_production_repair_generator(
+    *,
+    repo_root: Path,
+    parent_matrix: Path,
+    manifest_path: Path,
+    cell_id: str,
+    parent_output_root: Path,
+    repair_output_root: Path,
+    config: RepairGenerationConfig | None = None,
+) -> ProductionRepairGenerator:
+    config = config or RepairGenerationConfig()
+    context = _prepare_context(
+        repo_root=repo_root,
+        parent_matrix=parent_matrix,
+        manifest_path=manifest_path,
+        cell_id=cell_id,
+        parent_output_root=parent_output_root,
+        repair_output_root=repair_output_root,
+        config=config,
+        dry_run=False,
+    )
+    _validate_production_repair_contract(context)
+    parent_artifacts = ArtifactPaths(context["parent_run_root"])
+    prompt = load_generation_prompt(
+        _resolve(context["repo_root"], Path(context["cell"]["gen_prompt_config"])),
+        language=str(context["cell"]["language"]),
+    )
+    generation_settings = resolve_effective_generation_settings(
+        prompt_generation_params=prompt.generation_params,
+        fallback_temperature=float(context["cell"]["generator_temperature"]),
+        fallback_top_p=float(context["cell"]["generator_top_p"]),
+        fallback_max_new_tokens=int(context["cell"]["generator_max_new_tokens"]),
+    )
+    _validate_prompt_and_decoding(context, prompt, generation_settings)
+    backend = get_generation_backend(
+        str(context["cell"]["generator_backend"]),
+        model_path_override=context["cell"].get("generator_model_path_override"),
+        device_preference=context["cell"].get("backend_device"),
+        adapter_path=context["cell"].get("generator_adapter_path"),
+    )
+    exemplar_rows = load_canonical_rows(parent_artifacts.exemplar_split, expected_split="exemplar")
+    train_rows = load_canonical_rows(parent_artifacts.train_split, expected_split="train", expected_label="human")
+    test_rows = load_canonical_rows(parent_artifacts.test_split, expected_split="test", expected_label="human")
+    return ProductionRepairGenerator(
+        context=context,
+        prompt=prompt,
+        generation_settings=generation_settings,
+        backend=backend,
+        human_by_id={row.review_id: row for row in (*train_rows, *test_rows)},
+        exemplar_by_id={row.review_id: row for row in exemplar_rows},
     )
 
 
@@ -325,6 +494,77 @@ def run_repair_generation(
         replacement_hashes=replacement_hashes,
         outcome="success",
     )
+
+
+def _validate_production_repair_contract(context: dict[str, Any]) -> None:
+    cell = context["cell"]
+    manifest = context["manifest"]
+    backend = normalize_backend_name(str(cell.get("generator_backend") or ""))
+    if backend not in {"llama31", "qwen3", "qwen35"}:
+        raise RepairGenerationError(f"unsupported production repair backend: {cell.get('generator_backend')!r}")
+    if backend == "llama31" and context["cell_id"] in FROZEN_CELL_IDS:
+        raise RepairGenerationError(f"frozen control cannot be repaired: {context['cell_id']}")
+    generator = manifest.get("generator") or {}
+    if normalize_backend_name(str(generator.get("backend") or "")) != backend:
+        raise RepairGenerationError("manifest generator backend does not match resolved matrix backend")
+    model_identity = generator.get("model_identity") or {}
+    if model_identity.get("backend_key") and normalize_backend_name(str(model_identity["backend_key"])) != backend:
+        raise RepairGenerationError("manifest model identity does not match resolved matrix backend")
+
+    matrix_models = context["matrix"].get("models") or {}
+    model_path = ((matrix_models.get(backend) or {}).get("local_path"))
+    override = cell.get("generator_model_path_override")
+    if override is not None and model_path is not None and str(override) != str(model_path):
+        raise RepairGenerationError("matrix model path override does not match model registry entry")
+    if model_path is not None:
+        cell["generator_model_path_override"] = model_path
+    cell.setdefault("generator_adapter_path", None)
+    common = context["matrix"].get("common_cli") or {}
+    for key in ("generator_temperature", "generator_top_p", "generator_max_new_tokens", "seed", "backend_device"):
+        if cell.get(key) is None and key in common:
+            cell[key] = common[key]
+    cell["thinking_enabled"] = bool(cell.get("thinking_enabled", False))
+    decoding = generator.get("decoding") or {}
+    expected_decoding = {
+        "generator_temperature": float(cell["generator_temperature"]),
+        "generator_top_p": float(cell["generator_top_p"]),
+        "generator_max_new_tokens": int(cell["generator_max_new_tokens"]),
+        "thinking_enabled": bool(cell["thinking_enabled"]),
+    }
+    for key, expected in expected_decoding.items():
+        if key in decoding and decoding[key] != expected:
+            raise RepairGenerationError(f"manifest decoding mismatch for {key}")
+
+
+def _validate_prompt_and_decoding(
+    context: dict[str, Any],
+    prompt: LoadedGenerationPrompt,
+    generation_settings: EffectiveGenerationSettings,
+) -> None:
+    generator = context["manifest"].get("generator") or {}
+    if generator.get("prompt_name") and str(generator["prompt_name"]) != prompt.prompt_name:
+        raise RepairGenerationError("manifest prompt_name does not match loaded prompt")
+    if generator.get("prompt_version") and str(generator["prompt_version"]) != prompt.prompt_version:
+        raise RepairGenerationError("manifest prompt_version does not match loaded prompt")
+    decoding = generator.get("decoding") or {}
+    expected = {
+        "generator_temperature": generation_settings.temperature,
+        "generator_top_p": generation_settings.top_p,
+        "generator_max_new_tokens": generation_settings.max_new_tokens,
+        "thinking_enabled": bool(context["cell"].get("thinking_enabled", False)),
+    }
+    for key, value in expected.items():
+        if key in decoding and decoding[key] != value:
+            raise RepairGenerationError(f"effective decoding mismatch for {key}")
+
+
+def _seed_host_rngs(seed: int) -> None:
+    random.seed(seed)
+    try:
+        import numpy as np  # type: ignore
+    except Exception:
+        return
+    np.random.seed(seed % (2**32))
 
 
 def _prepare_context(
@@ -1015,22 +1255,62 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--parent-output-root", required=True)
     parser.add_argument("--repair-output-root", required=True)
     parser.add_argument("--repair-config")
-    parser.add_argument("--dry-run", action="store_true", help="Validate inputs without creating output or loading a model.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="Validate inputs without creating output or loading a model.")
+    mode.add_argument("--execute", action="store_true", help="Run real repair generation with the production local backend.")
     args = parser.parse_args(argv)
     repo_root = Path.cwd()
     config = load_repair_config(Path(args.repair_config)) if args.repair_config else RepairGenerationConfig()
-    if not args.dry_run:
-        raise RepairGenerationError("CLI currently supports dry-run only; real generators must be injected by tests or a future runner")
-    result = dry_run_repair_generation(
-        repo_root=repo_root,
-        parent_matrix=Path(args.parent_matrix),
-        manifest_path=Path(args.manifest),
-        cell_id=args.cell_id,
-        parent_output_root=Path(args.parent_output_root),
-        repair_output_root=Path(args.repair_output_root),
-        config=config,
-    )
-    print(json.dumps(asdict(result), indent=2, sort_keys=True))
+    if not args.execute:
+        args.dry_run = True
+    if args.execute and config.attempt_budget != DEFAULT_ATTEMPT_BUDGET:
+        raise RepairGenerationError("production repair execution must use the frozen five-attempt budget")
+    if args.dry_run:
+        result = dry_run_repair_generation(
+            repo_root=repo_root,
+            parent_matrix=Path(args.parent_matrix),
+            manifest_path=Path(args.manifest),
+            cell_id=args.cell_id,
+            parent_output_root=Path(args.parent_output_root),
+            repair_output_root=Path(args.repair_output_root),
+            config=config,
+        )
+        print(json.dumps(asdict(result), indent=2, sort_keys=True))
+        return 0
+
+    generator: ProductionRepairGenerator | None = None
+    try:
+        generator = build_production_repair_generator(
+            repo_root=repo_root,
+            parent_matrix=Path(args.parent_matrix),
+            manifest_path=Path(args.manifest),
+            cell_id=args.cell_id,
+            parent_output_root=Path(args.parent_output_root),
+            repair_output_root=Path(args.repair_output_root),
+            config=config,
+        )
+        run_result = run_repair_generation(
+            repo_root=repo_root,
+            parent_matrix=Path(args.parent_matrix),
+            manifest_path=Path(args.manifest),
+            cell_id=args.cell_id,
+            parent_output_root=Path(args.parent_output_root),
+            repair_output_root=Path(args.repair_output_root),
+            generator=generator,
+            config=config,
+        )
+    finally:
+        if generator is not None:
+            generator.close()
+    print(json.dumps({
+        "cell_id": run_result.cell_id,
+        "outcome": run_result.outcome,
+        "completed_count": run_result.completed_count,
+        "unresolved": list(run_result.unresolved),
+        "output_path": str(run_result.output_path),
+    }, indent=2, sort_keys=True))
+    if run_result.unresolved or run_result.outcome != "success":
+        return 1
     return 0
 
 
