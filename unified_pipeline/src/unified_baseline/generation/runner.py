@@ -670,6 +670,12 @@ def _generate_with_length_resampling(
     parsed_attempts = [attempt for attempt in attempts if attempt.parsed.parsed_ok]
     if parsed_attempts:
         selected = min(parsed_attempts, key=lambda attempt: (attempt.distance_to_range, attempt.attempt_number))
+        if not accept_best_on_failure:
+            raise RuntimeError(
+                "length matching failed for "
+                f"review_id={target_row.review_id} split={split_name}: no in-range output "
+                f"after {max_attempts} attempts and accept_best_on_failure is false"
+            )
         return _finalize_attempt_selection(
             attempts,
             selected_attempt=selected,
@@ -679,6 +685,12 @@ def _generate_with_length_resampling(
         )
 
     selected = attempts[-1]
+    if not accept_best_on_failure:
+        raise RuntimeError(
+            "length matching failed for "
+            f"review_id={target_row.review_id} split={split_name}: no parsed output "
+            f"after {max_attempts} attempts and accept_best_on_failure is false"
+        )
     return _finalize_attempt_selection(
         attempts,
         selected_attempt=selected,
@@ -740,6 +752,12 @@ def _generate_with_distribution_resampling(
     parsed_attempts = [attempt for attempt in attempts if attempt.parsed.parsed_ok]
     if parsed_attempts:
         selected = min(parsed_attempts, key=lambda attempt: (attempt.distance_to_range, attempt.attempt_number))
+        if not accept_best_on_failure:
+            raise RuntimeError(
+                "distribution matching failed for "
+                f"review_id={target_row.review_id} split={split_name}: no distribution-matched output "
+                f"after {max_attempts} attempts and accept_best_on_failure is false"
+            )
         return _finalize_distribution_attempt_selection(
             attempts,
             selected_attempt=selected,
@@ -749,6 +767,12 @@ def _generate_with_distribution_resampling(
         )
 
     selected = attempts[-1]
+    if not accept_best_on_failure:
+        raise RuntimeError(
+            "distribution matching failed for "
+            f"review_id={target_row.review_id} split={split_name}: no parsed output "
+            f"after {max_attempts} attempts and accept_best_on_failure is false"
+        )
     return _finalize_distribution_attempt_selection(
         attempts,
         selected_attempt=selected,

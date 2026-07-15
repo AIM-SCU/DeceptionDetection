@@ -64,6 +64,7 @@ DEFAULT_TFIDF_LR_CLASS_WEIGHT = "none"
 DEFAULT_DETECTOR_TRAIN_FRACTIONS = ""
 DEFAULT_DETECTOR_FRACTION_SEEDS = ""
 DEFAULT_GENERATED_TEXT_WRAPPER_POLICY = "warn"
+DEFAULT_RUN_MODE = "full"
 
 LENGTH_MATCH_MODES = ("none", "word_count", "empirical_distribution")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
@@ -82,6 +83,7 @@ DETECTOR_BACKENDS = (
 TFIDF_ANALYZERS = ("word", "char")
 TFIDF_LR_CLASS_WEIGHTS = ("none", "balanced")
 GENERATED_TEXT_WRAPPER_POLICIES = ("warn", "fail")
+RUN_MODES = ("smoke", "full")
 
 
 def _serialise(value: Any) -> Any:
@@ -193,6 +195,7 @@ class ResolvedConfig:
     resolved_mixed_backend_mode: str = MIXED_BACKEND_MODE_IN_PROCESS
     backend_topology: str = "same"
     pairwise_control_max_logical: int | None = None
+    run_mode: str = DEFAULT_RUN_MODE
 
     @classmethod
     def from_namespace(cls, namespace: Namespace) -> "ResolvedConfig":
@@ -245,6 +248,7 @@ class ResolvedConfig:
         generated_text_wrapper_policy = str(
             getattr(namespace, "generated_text_wrapper_policy", DEFAULT_GENERATED_TEXT_WRAPPER_POLICY)
         )
+        run_mode = str(getattr(namespace, "run_mode", DEFAULT_RUN_MODE))
         detector_train_fractions = _parse_float_list(
             getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS),
             field_name="detector_train_fractions",
@@ -273,6 +277,7 @@ class ResolvedConfig:
             generated_text_wrapper_policy,
             GENERATED_TEXT_WRAPPER_POLICIES,
         )
+        _validate_choice("run_mode", run_mode, RUN_MODES)
         if length_match_min_words is not None and length_match_min_words <= 0:
             raise ValueError("--length_match_min_words must be positive when provided")
         if length_match_max_words is not None and length_match_max_words <= 0:
@@ -527,6 +532,7 @@ class ResolvedConfig:
             resolved_mixed_backend_mode=resolved_mixed_backend_mode,
             backend_topology=backend_topology,
             pairwise_control_max_logical=pairwise_control_max_logical,
+            run_mode=run_mode,
         )
 
     def to_dict(self) -> dict[str, Any]:

@@ -721,6 +721,16 @@ class GenerationMilestoneTests(unittest.TestCase):
         self.assertEqual(metadata["length_match_distance_to_range"], 2)
         self.assertEqual(metadata["final_attempt_number"], 3)
 
+    def test_length_resampling_rejects_best_out_of_range_when_disabled(self) -> None:
+        outputs = [
+            '{"Review": "one", "Review_Score": 8}',
+            '{"Review": "one two", "Review_Score": 8}',
+            '{"Review": "one two three", "Review_Score": 8}',
+        ]
+
+        with self.assertRaisesRegex(RuntimeError, "accept_best_on_failure is false"):
+            self._run_length_enforcement_generation(outputs, max_attempts=3, accept_best_on_failure=False)
+
     def test_length_resampling_records_no_parsed_attempt_status(self) -> None:
         outputs = ["not json", "still not json"]
 
@@ -1040,6 +1050,7 @@ class GenerationMilestoneTests(unittest.TestCase):
         outputs: list[str],
         *,
         max_attempts: int,
+        accept_best_on_failure: bool = True,
     ) -> tuple[RunContext, SequenceGenerationBackend]:
         tmpdir = tempfile.TemporaryDirectory()
         self.addCleanup(tmpdir.cleanup)
@@ -1093,6 +1104,7 @@ class GenerationMilestoneTests(unittest.TestCase):
             length_match_seed=777,
             length_match_enforcement="resample",
             length_match_max_attempts=max_attempts,
+            length_match_accept_best_on_failure=accept_best_on_failure,
         )
         logger = configure_logging()
         context = RunContext(config=config, logger=logger)

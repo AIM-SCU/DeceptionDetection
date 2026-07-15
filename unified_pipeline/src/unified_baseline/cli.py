@@ -24,6 +24,7 @@ from .config import (
     DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE,
     DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE,
     DEFAULT_GENERATED_TEXT_WRAPPER_POLICY,
+    DEFAULT_RUN_MODE,
     DEFAULT_LENGTH_MATCH_GROUP_BY,
     DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
     DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
@@ -54,6 +55,7 @@ from .config import (
     LENGTH_MATCH_ENFORCEMENTS,
     LENGTH_MATCH_MODES,
     LENGTH_MATCH_REFERENCE_SPLITS,
+    RUN_MODES,
     TFIDF_ANALYZERS,
     TFIDF_LR_CLASS_WEIGHTS,
 )
@@ -451,6 +453,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Policy for generated clean text JSON-wrapper leakage detected during integrity.",
     )
     optional.add_argument(
+        "--run_mode",
+        choices=RUN_MODES,
+        default=DEFAULT_RUN_MODE,
+        help="Verification contract mode: smoke for tiny backend checks, full for canonical runs.",
+    )
+    optional.add_argument(
         "--detector_train_fractions",
         default=DEFAULT_DETECTOR_TRAIN_FRACTIONS,
         help="Comma-separated sklearn detector train fractions for cheap ablations, e.g. '0.1,0.5,1.0'.",
@@ -770,6 +778,7 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
         "--generated_text_wrapper_policy",
         getattr(namespace, "generated_text_wrapper_policy", DEFAULT_GENERATED_TEXT_WRAPPER_POLICY),
     )
+    add_value("--run_mode", getattr(namespace, "run_mode", DEFAULT_RUN_MODE))
     if getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS):
         add_value(
             "--detector_train_fractions",
