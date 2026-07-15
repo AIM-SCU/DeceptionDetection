@@ -129,7 +129,6 @@ def _build_pipeline_command(matrix: dict[str, Any], cell: dict[str, Any], *, res
         str(retry["length_match_enforcement"]),
         "--length_match_max_attempts",
         str(retry["length_match_max_attempts"]),
-        "--no_length_match_accept_best_on_failure",
         "--generated_text_wrapper_policy",
         str(retry["generated_text_wrapper_policy"]),
         "--run_mode",
@@ -141,6 +140,10 @@ def _build_pipeline_command(matrix: dict[str, Any], cell: dict[str, Any], *, res
         "--skip_single_judge",
         "--skip_pairwise",
     ]
+    if bool(retry.get("length_match_accept_best_on_failure")):
+        command.append("--length_match_accept_best_on_failure")
+    else:
+        command.append("--no_length_match_accept_best_on_failure")
     if resume:
         command.append("--resume")
     return command
@@ -190,6 +193,28 @@ def _update_provenance_outcome(
     payload["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
     payload["final_run_outcome"] = final_run_outcome
     payload["final_verifier_outcome"] = final_verifier_outcome
+    payload["matrix"] = {
+        "matrix_id": matrix.get("matrix_id"),
+        "experiment": matrix.get("experiment"),
+        "cell_id": cell.get("cell_id"),
+        "condition": cell.get("condition"),
+        "generator_backend": cell.get("generator_backend"),
+        "run_mode": matrix.get("run_mode", cell.get("run_mode")),
+        "output_root": matrix.get("output_root"),
+        "expected_counts": cell.get("expected_counts"),
+        "retry_policy": matrix.get("retry_policy"),
+        "required_stage_contract": matrix.get("required_stage_contract"),
+        "prompt_config_paths": {
+            "generation": cell.get("gen_prompt_config"),
+            "single_judge": cell.get("single_judge_prompt_config"),
+            "pairwise_judge": cell.get("pairwise_judge_prompt_config"),
+        },
+        "split_contract": {
+            "human_dataset": cell.get("human_dataset"),
+            "split_manifest": cell.get("split_manifest"),
+            "expected_counts": cell.get("expected_counts"),
+        },
+    }
     provenance_path.write_text(
         json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",

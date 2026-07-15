@@ -54,8 +54,57 @@ sbatch unified_pipeline/scripts/slurm/interim_f1_smoke_english_qwen35.sbatch
 sbatch unified_pipeline/scripts/slurm/interim_f1_smoke_nepali_fs2_qwen35.sbatch
 ```
 
-## Full Jobs Prepared But Not Authorized
+## Clean Full Matrix V2 Array
 
-The nine full `.sbatch` files are prepared under `unified_pipeline/scripts/slurm/`. Do not submit them until the smoke outputs above have been reviewed and Step 2D explicitly authorizes full execution.
+The clean nine-cell full rerun uses:
 
-Recommended maximum full-job concurrency after approval: two jobs at a time, unless the scheduler confirms separate L40S GPUs for three concurrent jobs.
+`unified_pipeline/configs/interim_f1/full_matrix_v2.json`
+
+It writes only to this immutable output root:
+
+`unified_pipeline/runs/interim_f1_full_matrix_v2`
+
+The v2 matrix explicitly authorizes closest-valid out-of-range selection when no in-range candidate is available after five attempts. Closest-valid rows are verifier warnings, not automatic full-run failures, only when the full generated pool passes the length distribution gate, all expected counts are complete, and no final generated row is excluded from detector or judge inputs. Smoke verification remains strict.
+
+Submit the full array manually with:
+
+```bash
+sbatch unified_pipeline/scripts/slurm/interim_f1_full_matrix_v2_array.sbatch
+```
+
+The array maps indices `0-8` to:
+
+- `0`: `english_llama31`
+- `1`: `english_qwen3`
+- `2`: `english_qwen35`
+- `3`: `nepali_fs2_llama31`
+- `4`: `nepali_fs2_qwen3`
+- `5`: `nepali_fs2_qwen35`
+- `6`: `nepali_zs_llama31`
+- `7`: `nepali_zs_qwen3`
+- `8`: `nepali_zs_qwen35`
+
+Logs are written under:
+
+`unified_pipeline/slurm_logs/interim_f1_full_matrix_v2/`
+
+For each completed cell, return the Slurm `.out` and `.err` files plus:
+
+- `config/provenance.json`
+- `generation/generation_summary.yaml`
+- `generation/generation_attempts_lenmatched.jsonl`
+- `analysis/sanity_v2/sanity_summary.json`
+- `analysis/sanity_v2/word_count_summary.csv`
+- `analysis/sanity_v2/word_count_distribution_tests.csv`
+- `eval_inputs/detector_test.csv`
+- `eval_inputs/single_judge_test.csv`
+- `eval_inputs/pairwise_test_pairs.csv`
+- `detector/tfidf_lr_word/predictions.csv`
+- `detector/tfidf_lr_char/predictions.csv`
+- `aggregate/run_summary.yaml`
+- `verification/cell_verification.json`
+- `verification/cell_verification.txt`
+
+## Legacy Full Job Note
+
+The older one-cell full `.sbatch` files remain under `unified_pipeline/scripts/slurm/` for historical traceability. Use the v2 array above for the clean nine-cell rerun; it caps concurrency at three tasks with `#SBATCH --array=0-8%3`.

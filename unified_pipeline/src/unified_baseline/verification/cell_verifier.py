@@ -50,6 +50,9 @@ class VerificationReport:
     sanity_summary_path: str | None = None
     parsed_gate_values: dict[str, Any] = field(default_factory=dict)
     accepted_best_count: int = 0
+    in_range_count: int = 0
+    closest_valid_rate: float = 0.0
+    length_error_summary: dict[str, Any] = field(default_factory=dict)
     detector_exclusion_count: int = 0
 
     def add(self, name: str, ok: bool, **details: Any) -> None:
@@ -74,6 +77,9 @@ class VerificationReport:
             "sanity_summary_path": self.sanity_summary_path,
             "parsed_gate_values": self.parsed_gate_values,
             "accepted_best_count": self.accepted_best_count,
+            "in_range_count": self.in_range_count,
+            "closest_valid_rate": self.closest_valid_rate,
+            "length_error_summary": self.length_error_summary,
             "detector_exclusion_count": self.detector_exclusion_count,
             "blocking_failures": self.blocking_failures,
             "nonblocking_warnings": self.nonblocking_warnings,
@@ -99,7 +105,7 @@ def verify_cell(
 
     _check_stage_statuses(report, artifacts)
     split_rows = _check_splits(report, artifacts, expected)
-    generated_result = _check_generated(report, artifacts, expected)
+    generated_result = _check_generated(report, artifacts, expected, matrix=matrix, cell=cell)
     _check_sanity_contract(report, artifacts, generated_result, expected)
     detector_rows = _check_eval_inputs(report, artifacts, expected)
     _check_detector_single_alignment(report, artifacts, detector_rows)
@@ -190,10 +196,22 @@ def _check_split_overlap(report: VerificationReport, split_rows: dict[str, list[
         report.add(f"split_overlap:{left}:{right}", not overlap, overlap_count=len(overlap))
 
 
-def _check_generated(report: VerificationReport, artifacts: ArtifactPaths, expected: dict[str, Any]) -> dict[str, Any]:
+def _check_generated(
+    report: VerificationReport,
+    artifacts: ArtifactPaths,
+    expected: dict[str, Any],
+    *,
+    matrix: dict[str, Any],
+    cell: dict[str, Any],
+) -> dict[str, Any]:
     generated_train = _read_csv(artifacts.generated_train_clean)
     generated_test = _read_csv(artifacts.generated_test_clean)
-    accepted_best_count = _accepted_best_count(generated_train) + _accepted_best_count(generated_test)
+    selection = _selection_summary({"train": generated_train, "test": generated_test})
+    accepted_best_count = int(selection["overall"]["closest_valid_count"])
+    in_range_count = int(selection["overall"]["in_range_count"])
+    no_parsed_count = int(selection["overall"]["no_parsed_count"])
+    closest_valid_authorized = _closest_valid_authorized(matrix, cell=cell, run_mode=report.run_mode)
+    row_authorization_failures = _closest_valid_missing_row_authorization(generated_train + generated_test)
     report.add(
         "generated_train_count",
         len(generated_train) == int(expected["generated_train"]),
@@ -209,8 +227,10 @@ def _check_generated(report: VerificationReport, artifacts: ArtifactPaths, expec
     for name, rows in (("train", generated_train), ("test", generated_test)):
         ids = _ids(rows)
         blanks = [row.get("review_id", "") for row in rows if not row.get("text", "").strip()]
+        parse_failed = [row.get("review_id", "") for row in rows if not _as_bool(row.get("parsed_ok"))]
         report.add(f"generated_unique:{name}", len(ids) == len(set(ids)), duplicate_count=len(ids) - len(set(ids)))
         report.add(f"generated_no_blank:{name}", not blanks, blank_count=len(blanks))
+        report.add(f"generated_parsed_ok:{name}", not parse_failed, parse_failure_count=len(parse_failed))
 
     detector_exclusion_count = 0
     language_failure_count = 0
@@ -232,13 +252,39 @@ def _check_generated(report: VerificationReport, artifacts: ArtifactPaths, expec
         )
         report.add(f"language_validation:{split_name}", not language_failed, failure_count=len(language_failed))
     report.accepted_best_count = accepted_best_count
+    report.in_range_count = in_range_count
+    report.closest_valid_rate = float(selection["overall"]["closest_valid_rate"])
+    report.length_error_summary = selection
     report.detector_exclusion_count = detector_exclusion_count
     report.item_level_result = {
         "accepted_best_count": accepted_best_count,
+        "in_range_count": in_range_count,
+        "closest_valid_count": accepted_best_count,
+        "closest_valid_rate": report.closest_valid_rate,
+        "closest_valid_authorized": closest_valid_authorized,
+        "no_parsed_attempt_count": no_parsed_count,
+        "length_error_summary": selection,
         "detector_exclusion_count": detector_exclusion_count,
         "language_failure_count": language_failure_count,
     }
-    report.add("accepted_best_final_rows", accepted_best_count == 0, accepted_best_count=accepted_best_count)
+    report.add(
+        "accepted_best_final_rows",
+        accepted_best_count == 0 or closest_valid_authorized,
+        accepted_best_count=accepted_best_count,
+        in_range_count=in_range_count,
+        closest_valid_rate=report.closest_valid_rate,
+        closest_valid_authorized=closest_valid_authorized,
+        run_mode=report.run_mode,
+    )
+    report.add(
+        "closest_valid_row_authorization",
+        not row_authorization_failures,
+        missing_row_authorization_count=len(row_authorization_failures),
+    )
+    report.add("no_unparsed_final_rows", no_parsed_count == 0, no_parsed_attempt_count=no_parsed_count)
+    if accepted_best_count > 0 and closest_valid_authorized:
+        report.warn(f"authorized closest-valid out-of-range final rows: {accepted_best_count}")
+    _check_attempt_log(report, artifacts, expected, matrix=matrix)
     return report.item_level_result
 
 
@@ -285,7 +331,12 @@ def _check_sanity_contract(
         report.add("sanity_distribution_smoke_gate", distribution_ok, length_gate=length_gate)
     else:
         full_ok = length_gate == "pass" and overall_gate == "pass"
-        report.distribution_level_result = {"status": "pass" if full_ok else "fail", "parsed_gates": parsed}
+        report.distribution_level_result = {
+            "status": "pass" if full_ok else "fail",
+            "parsed_gates": parsed,
+            "word_count_summary": _read_csv(artifacts.sanity_word_count_summary),
+            "word_count_distribution_tests": _read_csv(artifacts.sanity_word_count_distribution_tests),
+        }
         report.add("sanity_full_length_gate", length_gate == "pass", length_gate=length_gate)
         report.add("sanity_full_overall_gate", overall_gate == "pass", overall_sanity_gate=overall_gate)
         for gate_name in ("duplicate_gate", "repetition_gate"):
@@ -294,7 +345,11 @@ def _check_sanity_contract(
         tfidf_gate = gates.get("tfidf_gate")
         report.add("sanity_full_component:tfidf_gate", tfidf_gate in {"pass", "caution"}, actual=tfidf_gate)
     item_ok = (
-        int(generated_result.get("accepted_best_count", 0)) == 0
+        (
+            int(generated_result.get("accepted_best_count", 0)) == 0
+            or bool(generated_result.get("closest_valid_authorized"))
+        )
+        and int(generated_result.get("no_parsed_attempt_count", 0)) == 0
         and int(generated_result.get("detector_exclusion_count", 0)) == 0
         and int(generated_result.get("language_failure_count", 0)) == 0
     )
@@ -443,6 +498,16 @@ def _check_provenance(report: VerificationReport, artifacts: ArtifactPaths, cell
     )
     for key in ("started_at_utc", "completed_at_utc", "final_run_outcome", "final_verifier_outcome"):
         report.add(f"provenance_completion:{key}", key in provenance, actual=provenance.get(key))
+    matrix_contract = provenance.get("matrix") if isinstance(provenance.get("matrix"), dict) else {}
+    if report.run_mode == "full":
+        report.add(
+            "provenance_matrix_contract",
+            matrix_contract.get("cell_id") == cell.get("cell_id")
+            and isinstance(matrix_contract.get("expected_counts"), dict)
+            and isinstance(matrix_contract.get("retry_policy"), dict),
+            expected_cell_id=cell.get("cell_id"),
+            actual_cell_id=matrix_contract.get("cell_id"),
+        )
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -460,22 +525,165 @@ def _as_bool(value: str | None) -> bool:
     return str(value).strip().casefold() in {"1", "true", "yes"}
 
 
-def _accepted_best_count(rows: list[dict[str, str]]) -> int:
-    count = 0
+def _selection_summary(rows_by_split: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
+    by_split = {split: _selection_summary_for_rows(rows) for split, rows in rows_by_split.items()}
+    overall_rows = [row for rows in rows_by_split.values() for row in rows]
+    by_split["overall"] = _selection_summary_for_rows(overall_rows)
+    return by_split
+
+
+def _selection_summary_for_rows(rows: list[dict[str, str]]) -> dict[str, Any]:
+    in_range_count = 0
+    closest_valid_count = 0
+    no_parsed_count = 0
+    signed_errors: list[float] = []
+    absolute_errors: list[float] = []
     for row in rows:
-        metadata = row.get("metadata_json", "")
-        if "accepted_best" in metadata:
+        metadata = _metadata(row)
+        statuses = (
+            str(metadata.get("length_match_final_status", "")),
+            str(metadata.get("distribution_match_final_status", "")),
+        )
+        if any(status in {"accepted_in_range", "accepted_distribution_match"} for status in statuses):
+            in_range_count += 1
+        if any(status.startswith("accepted_best") for status in statuses):
+            closest_valid_count += 1
+        if any(status == "no_parsed_attempt" for status in statuses):
+            no_parsed_count += 1
+        actual = _optional_float(metadata.get("actual_word_count"))
+        target = _optional_float(metadata.get("target_word_count"))
+        if actual is not None and target is not None:
+            signed = actual - target
+            signed_errors.append(signed)
+            absolute_errors.append(abs(signed))
+    return {
+        "row_count": len(rows),
+        "in_range_count": in_range_count,
+        "closest_valid_count": closest_valid_count,
+        "closest_valid_rate": _rate(closest_valid_count, len(rows)),
+        "no_parsed_count": no_parsed_count,
+        "mean_signed_word_error": _mean(signed_errors),
+        "mean_absolute_word_error": _mean(absolute_errors),
+        "max_absolute_word_error": max(absolute_errors) if absolute_errors else None,
+    }
+
+
+def _metadata(row: dict[str, str]) -> dict[str, Any]:
+    raw = row.get("metadata_json", "")
+    if not raw.strip():
+        return {}
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def _closest_valid_authorized(matrix: dict[str, Any], *, cell: dict[str, Any], run_mode: str) -> bool:
+    del cell
+    if run_mode != "full":
+        return False
+    retry = matrix.get("retry_policy") if isinstance(matrix.get("retry_policy"), dict) else {}
+    contract = (
+        retry.get("selection_policy_contract")
+        if isinstance(retry.get("selection_policy_contract"), dict)
+        else {}
+    )
+    return bool(
+        retry.get("length_match_accept_best_on_failure")
+        and contract.get("allow_closest_valid_out_of_range")
+        and retry.get("length_match_max_attempts") == 5
+    )
+
+
+def _closest_valid_missing_row_authorization(rows: list[dict[str, str]]) -> list[str]:
+    failures: list[str] = []
+    for row in rows:
+        metadata = _metadata(row)
+        statuses = (
+            str(metadata.get("length_match_final_status", "")),
+            str(metadata.get("distribution_match_final_status", "")),
+        )
+        if not any(status.startswith("accepted_best") for status in statuses):
+            continue
+        row_authorized = (
+            _as_bool(str(metadata.get("length_match_accept_best_on_failure", "")))
+            or _as_bool(str(metadata.get("distribution_match_accept_best_on_failure", "")))
+        )
+        if not row_authorized:
+            failures.append(row.get("review_id", ""))
+    return failures
+
+
+def _check_attempt_log(
+    report: VerificationReport,
+    artifacts: ArtifactPaths,
+    expected: dict[str, Any],
+    *,
+    matrix: dict[str, Any],
+) -> None:
+    retry = matrix.get("retry_policy") if isinstance(matrix.get("retry_policy"), dict) else {}
+    if retry.get("length_match_mode") == "none":
+        return
+    path = (
+        artifacts.generation_attempts_distmatched
+        if retry.get("length_match_mode") == "empirical_distribution"
+        else artifacts.generation_attempts_lenmatched
+    )
+    rows = _read_jsonl(path)
+    expected_final_count = int(expected["generated_train"]) + int(expected["generated_test"])
+    accepted_final_count = sum(1 for row in rows if bool(row.get("accepted_final")))
+    missing_reasons = [
+        row
+        for row in rows
+        if bool(row.get("accepted_final")) and "rejection_reason" not in row
+    ]
+    report.add(
+        "generation_attempt_log",
+        path.exists() and accepted_final_count == expected_final_count and not missing_reasons,
+        path=str(path),
+        accepted_final_count=accepted_final_count,
+        expected_final_count=expected_final_count,
+        accepted_final_missing_selection_reason_count=len(missing_reasons),
+    )
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    rows: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
             try:
-                payload = json.loads(metadata)
+                payload = json.loads(line)
             except json.JSONDecodeError:
-                payload = {}
-            statuses = (
-                str(payload.get("length_match_final_status", "")),
-                str(payload.get("distribution_match_final_status", "")),
-            )
-            if any(status.startswith("accepted_best") for status in statuses):
-                count += 1
-    return count
+                rows.append({})
+                continue
+            rows.append(payload if isinstance(payload, dict) else {})
+    return rows
+
+
+def _optional_float(value: Any) -> float | None:
+    try:
+        if value is None or value == "":
+            return None
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _rate(numerator: int, denominator: int) -> float:
+    if denominator <= 0:
+        return 0.0
+    return numerator / denominator
+
+
+def _mean(values: list[float]) -> float | None:
+    if not values:
+        return None
+    return sum(values) / len(values)
 
 
 def _format_text_report(report: VerificationReport) -> str:
@@ -484,7 +692,10 @@ def _format_text_report(report: VerificationReport) -> str:
         f"run_root: {report.run_root}",
         f"run_mode: {report.run_mode}",
         f"ok: {str(report.ok).lower()}",
+        f"in_range_count: {report.in_range_count}",
         f"accepted_best_count: {report.accepted_best_count}",
+        f"closest_valid_rate: {report.closest_valid_rate:.6g}",
+        f"length_error_summary: {json.dumps(report.length_error_summary, sort_keys=True)}",
         f"detector_exclusion_count: {report.detector_exclusion_count}",
         f"sanity_summary_path: {report.sanity_summary_path}",
         f"blocking_failures: {', '.join(report.blocking_failures) if report.blocking_failures else 'none'}",

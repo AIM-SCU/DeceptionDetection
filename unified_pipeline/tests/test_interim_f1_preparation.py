@@ -48,6 +48,21 @@ class InterimF1PreparationTests(unittest.TestCase):
             {"llama31", "qwen3", "qwen35"},
         )
 
+    def test_full_matrix_v2_explicitly_authorizes_closest_valid_selection(self) -> None:
+        matrix = self._load_json(INTERIM_CONFIG_DIR / "full_matrix_v2.json")
+
+        self.assertEqual(matrix["matrix_id"], "interim_f1_full_matrix_v2")
+        self.assertEqual(matrix["output_root"], "unified_pipeline/runs/interim_f1_full_matrix_v2")
+        self.assertTrue(matrix["retry_policy"]["length_match_accept_best_on_failure"])
+        self.assertEqual(matrix["retry_policy"]["length_match_max_attempts"], 5)
+        contract = matrix["retry_policy"]["selection_policy_contract"]
+        self.assertTrue(contract["allow_closest_valid_out_of_range"])
+        self.assertTrue(contract["record_all_attempts"])
+        self.assertEqual(len(matrix["cells"]), 9)
+        self.assertEqual(len({cell["cell_id"] for cell in matrix["cells"]}), 9)
+        self.assertEqual(len({cell["run_id"] for cell in matrix["cells"]}), 9)
+        self.assertTrue(all(cell["run_id"].endswith("_v2") for cell in matrix["cells"]))
+
     def test_smoke_matrix_has_six_cells_and_tiny_contracts(self) -> None:
         matrix = self._load_json(INTERIM_CONFIG_DIR / "smoke_matrix_v1.json")
 
@@ -134,17 +149,96 @@ class InterimF1PreparationTests(unittest.TestCase):
         failed = {check["name"] for check in report.checks if not check["ok"]}
         self.assertIn("sanity_full_length_gate", failed)
 
-    def test_cell_verifier_rejects_final_accepted_best_row(self) -> None:
+    def test_cell_verifier_rejects_final_accepted_best_row_in_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="smoke", sanity_gate="fail")
-            rows = list(csv.DictReader((run_root / "generation" / "generated_test_clean.csv").open()))
+            with (run_root / "generation" / "generated_test_clean.csv").open() as handle:
+                rows = list(csv.DictReader(handle))
             rows[0]["metadata_json"] = json.dumps({"length_match_final_status": "accepted_best_out_of_range"})
             self._write_csv(run_root / "generation" / "generated_test_clean.csv", rows[0].keys(), rows)
             report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
 
         self.assertFalse(report.ok)
         self.assertIn("accepted_best_final_rows", {check["name"] for check in report.checks if not check["ok"]})
+
+    def test_cell_verifier_allows_authorized_full_closest_valid_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(
+                tmp,
+                run_mode="full",
+                sanity_gate="pass",
+                authorize_closest_valid=True,
+                closest_valid_test_rows=1,
+            )
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertTrue(report.ok, report.to_dict())
+        self.assertEqual(report.accepted_best_count, 1)
+        self.assertEqual(report.in_range_count, 5)
+        self.assertAlmostEqual(report.closest_valid_rate, 1 / 6)
+        self.assertEqual(report.item_level_result["length_error_summary"]["test"]["closest_valid_count"], 1)
+
+    def test_cell_verifier_fails_authorized_closest_valid_when_distribution_gate_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(
+                tmp,
+                run_mode="full",
+                sanity_gate="fail",
+                authorize_closest_valid=True,
+                closest_valid_test_rows=1,
+            )
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("sanity_full_length_gate", failed)
+
+    def test_cell_verifier_fails_when_any_generated_row_is_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            with (run_root / "generation" / "generated_test_clean.csv").open() as handle:
+                rows = list(csv.DictReader(handle))
+            self._write_csv(run_root / "generation" / "generated_test_clean.csv", rows[0].keys(), rows[:-1])
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("generated_test_count", failed)
+
+    def test_cell_verifier_fails_when_detector_exclusions_occur(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            with (run_root / "integrity" / "generated_test_flags.csv").open() as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0]["detector_exclusion_reason"] = "blank_after_parse"
+            rows[0]["usable_for_detector"] = "false"
+            self._write_csv(run_root / "integrity" / "generated_test_flags.csv", rows[0].keys(), rows)
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("detector_exclusions:test", failed)
+
+    def test_cell_verifier_fails_when_closest_valid_was_not_authorized(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(
+                tmp,
+                run_mode="full",
+                sanity_gate="pass",
+                authorize_closest_valid=False,
+                closest_valid_test_rows=1,
+            )
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("accepted_best_final_rows", failed)
 
     def test_cell_verifier_rejects_failed_llama_v1_smokes(self) -> None:
         matrix_path = INTERIM_CONFIG_DIR / "smoke_matrix_v1.json"
@@ -222,14 +316,36 @@ class InterimF1PreparationTests(unittest.TestCase):
             detector_backend="tfidf_lr_word_char",
         )
 
-    def _write_verifier_fixture(self, tmp: Path, *, run_mode: str = "smoke", sanity_gate: str = "pass") -> tuple[Path, Path]:
+    def _write_verifier_fixture(
+        self,
+        tmp: Path,
+        *,
+        run_mode: str = "smoke",
+        sanity_gate: str = "pass",
+        authorize_closest_valid: bool = False,
+        closest_valid_test_rows: int = 0,
+    ) -> tuple[Path, Path]:
         run_root = tmp / "run"
         artifacts = ArtifactPaths(run_root)
         matrix_path = tmp / "matrix.json"
+        retry_policy = {
+            "length_match_mode": "word_count",
+            "length_match_reference_split": "train",
+            "length_match_enforcement": "resample",
+            "length_match_max_attempts": 5,
+            "length_match_accept_best_on_failure": authorize_closest_valid,
+            "selection_policy_contract": {
+                "allow_closest_valid_out_of_range": authorize_closest_valid,
+                "record_all_attempts": True,
+            },
+            "generated_text_wrapper_policy": "fail",
+        }
         matrix_path.write_text(
             json.dumps(
                 {
                     "run_mode": run_mode,
+                    "matrix_id": "synthetic_matrix",
+                    "retry_policy": retry_policy,
                     "cells": [
                         {
                             "cell_id": "synthetic",
@@ -279,10 +395,24 @@ class InterimF1PreparationTests(unittest.TestCase):
         )
         generated_train = [self._generated(f"gtr{i}", "train") for i in range(3)]
         generated_test = [self._generated(f"gte{i}", "test") for i in range(3)]
+        for index, row in enumerate(generated_train):
+            row["metadata_json"] = self._length_metadata(index=index, status="accepted_in_range")
+        for index, row in enumerate(generated_test):
+            status = "accepted_best_out_of_range" if index < closest_valid_test_rows else "accepted_in_range"
+            row["metadata_json"] = self._length_metadata(
+                index=index,
+                status=status,
+                accept_best_on_failure=authorize_closest_valid,
+            )
         self._write_csv(artifacts.generated_train_clean, GENERATED_COLUMNS, generated_train)
         self._write_csv(artifacts.generated_test_clean, GENERATED_COLUMNS, generated_test)
         self._write_csv(artifacts.generated_train_flags, GENERATED_COLUMNS + INTEGRITY_FLAG_COLUMNS, [self._flag(row) for row in generated_train])
         self._write_csv(artifacts.generated_test_flags, GENERATED_COLUMNS + INTEGRITY_FLAG_COLUMNS, [self._flag(row) for row in generated_test])
+        attempt_rows = [
+            self._attempt_row(row["review_id"], split=row["split"], metadata_json=row["metadata_json"])
+            for row in generated_train + generated_test
+        ]
+        self._write_jsonl(artifacts.generation_attempts_lenmatched, attempt_rows)
         detector_train = [self._eval(f"htr{i}", "human", "train") for i in range(3)] + [
             self._eval(f"gtr{i}", "generated", "train") for i in range(3)
         ]
@@ -345,6 +475,56 @@ class InterimF1PreparationTests(unittest.TestCase):
             ),
             encoding="utf-8",
         )
+        self._write_csv(
+            artifacts.sanity_word_count_summary,
+            [
+                "source_type",
+                "split",
+                "n",
+                "accepted_best_out_of_range_count",
+                "accepted_best_out_of_range_rate",
+                "mean_length_match_distance_to_range",
+            ],
+            [
+                {
+                    "source_type": "ai_generated",
+                    "split": "train",
+                    "n": "3",
+                    "accepted_best_out_of_range_count": "0",
+                    "accepted_best_out_of_range_rate": "0",
+                    "mean_length_match_distance_to_range": "0",
+                },
+                {
+                    "source_type": "ai_generated",
+                    "split": "test",
+                    "n": "3",
+                    "accepted_best_out_of_range_count": str(closest_valid_test_rows),
+                    "accepted_best_out_of_range_rate": str(closest_valid_test_rows / 3),
+                    "mean_length_match_distance_to_range": "1",
+                },
+            ],
+        )
+        self._write_csv(
+            artifacts.sanity_word_count_distribution_tests,
+            [
+                "split",
+                "n_real",
+                "n_ai",
+                "median_word_ratio_ai_vs_real",
+                "word_ks_statistic",
+                "word_wasserstein_distance",
+            ],
+            [
+                {
+                    "split": "test",
+                    "n_real": "3",
+                    "n_ai": "3",
+                    "median_word_ratio_ai_vs_real": "1.0",
+                    "word_ks_statistic": "0",
+                    "word_wasserstein_distance": "0",
+                }
+            ],
+        )
         artifacts.provenance.parent.mkdir(parents=True, exist_ok=True)
         artifacts.provenance.write_text(
             json.dumps(
@@ -357,8 +537,18 @@ class InterimF1PreparationTests(unittest.TestCase):
                     "model": {},
                     "decoding": {},
                     "random_seeds": {},
-                    "retry_policy": {},
+                    "retry_policy": retry_policy,
                     "input_split_contract": {},
+                    "matrix": {
+                        "matrix_id": "synthetic_matrix",
+                        "cell_id": "synthetic",
+                        "condition": "synthetic",
+                        "expected_counts": {
+                            "generated_train": 3,
+                            "generated_test": 3,
+                        },
+                        "retry_policy": retry_policy,
+                    },
                     "started_at_utc": "2026-07-15T00:00:00+00:00",
                     "completed_at_utc": "2026-07-15T00:01:00+00:00",
                     "final_run_outcome": "verified",
@@ -381,6 +571,41 @@ class InterimF1PreparationTests(unittest.TestCase):
             "sentiment": "POS",
             "source": "human",
             "metadata_json": "",
+        }
+
+    def _length_metadata(
+        self,
+        *,
+        index: int,
+        status: str,
+        accept_best_on_failure: bool = False,
+    ) -> str:
+        target = 10 + index
+        actual = target if status == "accepted_in_range" else target + 4
+        return json.dumps(
+            {
+                "target_word_count": target,
+                "target_word_count_min": target - 1,
+                "target_word_count_max": target + 1,
+                "actual_word_count": actual,
+                "length_within_target_range": status == "accepted_in_range",
+                "accepted_by_length_match": status == "accepted_in_range",
+                "length_match_final_status": status,
+                "length_match_distance_to_range": 0 if status == "accepted_in_range" else 3,
+                "length_match_accept_best_on_failure": accept_best_on_failure,
+            }
+        )
+
+    def _attempt_row(self, review_id: str, *, split: str, metadata_json: str) -> dict[str, object]:
+        metadata = json.loads(metadata_json)
+        return {
+            "review_id": review_id,
+            "split": split,
+            "attempt_number": 1,
+            "accepted_final": True,
+            "rejection_reason": None
+            if metadata["length_match_final_status"] == "accepted_in_range"
+            else metadata["length_match_final_status"],
         }
 
     def _generated(self, review_id: str, split: str) -> dict[str, str]:
@@ -480,6 +705,12 @@ class InterimF1PreparationTests(unittest.TestCase):
             writer.writeheader()
             for row in rows:
                 writer.writerow({field: row.get(field, "") for field in fieldnames})
+
+    def _write_jsonl(self, path: Path, rows: list[dict[str, object]]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row) + "\n")
 
 
 if __name__ == "__main__":
