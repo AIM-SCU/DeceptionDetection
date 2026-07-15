@@ -1,0 +1,11 @@
+{
+  "attempt_budget": 5,
+  "length_ratio_high": 1.1,
+  "length_ratio_low": 0.9,
+  "output_format": "plain_text",
+  "repair_round": 1,
+  "repair_version": "repair_v1",
+  "require_no_closest_valid_fallback": true,
+  "review_field": "Review",
+  "schema_version": 1
+}
