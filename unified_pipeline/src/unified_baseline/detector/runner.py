@@ -190,6 +190,8 @@ def _detector_backend_plan(detector_backend: str) -> tuple[str, ...]:
         return ("tfidf_lr_word",)
     if detector_backend == "tfidf_lr_char":
         return ("tfidf_lr_char",)
+    if detector_backend == "tfidf_lr_word_char":
+        return ("tfidf_lr_word", "tfidf_lr_char")
     if detector_backend == "length_only_lr":
         return ("length_only_lr",)
     if detector_backend == "both":

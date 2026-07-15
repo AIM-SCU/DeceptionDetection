@@ -177,7 +177,16 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertFalse(config.distribution_match_require_section_presence)
 
     def test_detector_backend_choices_parse(self) -> None:
-        for backend in ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all"):
+        for backend in (
+            "xlmr",
+            "tfidf_lr_word",
+            "tfidf_lr_char",
+            "tfidf_lr",
+            "tfidf_lr_word_char",
+            "length_only_lr",
+            "both",
+            "all",
+        ):
             with self.subTest(backend=backend):
                 with tempfile.TemporaryDirectory() as tmpdir:
                     parser = build_parser()

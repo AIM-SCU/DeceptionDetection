@@ -127,6 +127,7 @@ class TfidfDetectorTests(unittest.TestCase):
             "tfidf_lr_word": ("tfidf_lr_word",),
             "tfidf_lr_char": ("tfidf_lr_char",),
             "tfidf_lr": ("tfidf_lr_word",),
+            "tfidf_lr_word_char": ("tfidf_lr_word", "tfidf_lr_char"),
             "length_only_lr": ("length_only_lr",),
             "both": ("xlmr", "tfidf_lr_word"),
             "all": ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "length_only_lr"),
@@ -176,6 +177,9 @@ class TfidfDetectorTests(unittest.TestCase):
                     self.assertIn("predictions_path", scoreboard_rows[0])
                     if backend == "tfidf_lr":
                         self.assertEqual(result.metrics["detector_backend_alias_resolved_to"], "tfidf_lr_word")
+                    if backend == "tfidf_lr_word_char":
+                        self.assertEqual(result.metrics["detector_backend"], "tfidf_lr_word")
+                        self.assertNotIn("xlmr", summary["executed_backends"])
 
     def test_train_fraction_ablation_writes_expected_csv(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

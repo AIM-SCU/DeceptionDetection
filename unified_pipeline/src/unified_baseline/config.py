@@ -69,7 +69,16 @@ LENGTH_MATCH_MODES = ("none", "word_count", "empirical_distribution")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
 LENGTH_MATCH_ENFORCEMENTS = ("none", "resample")
 LENGTH_MATCH_BEST_ATTEMPT_METRICS = ("absolute_distance_to_range",)
-DETECTOR_BACKENDS = ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all")
+DETECTOR_BACKENDS = (
+    "xlmr",
+    "tfidf_lr_word",
+    "tfidf_lr_char",
+    "tfidf_lr",
+    "tfidf_lr_word_char",
+    "length_only_lr",
+    "both",
+    "all",
+)
 TFIDF_ANALYZERS = ("word", "char")
 TFIDF_LR_CLASS_WEIGHTS = ("none", "balanced")
 GENERATED_TEXT_WRAPPER_POLICIES = ("warn", "fail")

@@ -1,0 +1,17 @@
+{
+  "exemplar": [
+    "maideup_en_review_0001",
+    "maideup_en_review_0007",
+    "maideup_en_review_0012"
+  ],
+  "train": [
+    "maideup_en_review_0002",
+    "maideup_en_review_0003",
+    "maideup_en_review_0005"
+  ],
+  "test": [
+    "maideup_en_review_0004",
+    "maideup_en_review_0023",
+    "maideup_en_review_0035"
+  ]
+}

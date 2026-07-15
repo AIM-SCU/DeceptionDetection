@@ -1,0 +1,10 @@
+{
+  "prompt_version": "nepali_movie_judge_pairwise_v3_tie",
+  "system_prompt": "You are a careful evaluator of Nepali movie reviews. Return VALID JSON ONLY (no markdown, no extra text). Given TWO Nepali movie reviews A and B, determine whether A is more likely human-written, B is more likely human-written, or whether they are similarly likely human-written (TIE). Base your decision only on evidence in the text.",
+  "user_prompt_template": "Language: Nepali (Devanagari)\nDomain: movie reviews\n\nReview A:\n\"\"\"\n{review_a}\n\"\"\"\n\nReview B:\n\"\"\"\n{review_b}\n\"\"\"\n\nOutput JSON with exactly these keys (no extra keys):\n{\n  \"more_human\": \"A\" or \"B\" or \"TIE\",\n  \"confidence\": number from 0 to 1 (confidence in the more_human decision),\n  \"rationale\": string (<= 50 words; do not mention JSON or include extra keys)\n}\n",
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 220
+  }
+}

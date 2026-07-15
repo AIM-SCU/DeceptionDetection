@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment": "interim_f1_matched_eval",
+  "policy": {
+    "identical_split_ids_across_generators": true,
+    "nepali_fs2_and_zs_share_human_split_ids": true,
+    "overlap_required_to_be_zero": true
+  },
+  "conditions": [
+    {
+      "condition": "english_lenmatched",
+      "source_dataset": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/languages/english/datasets/human_reviews_normalized__maideup_baseline_en.csv",
+      "split_manifest": "unified_pipeline/configs/english/splits/maideup_baseline_split_manifest_v1.json",
+      "seed": 12345,
+      "expected_counts": {
+        "human_train": 640,
+        "human_test": 160,
+        "human_exemplar": 200
+      },
+      "expected_uniqueness": true,
+      "expected_overlap": 0
+    },
+    {
+      "condition": "nepali_fs2_lenmatched",
+      "source_dataset": "languages/nepali/datasets/yt_nepali_movie_reviews/processed/processed_clean.csv",
+      "split_manifest": "unified_pipeline/configs/nepali/splits/yt_nepali_movie_reviews_split_manifest_v1.json",
+      "seed": 12345,
+      "expected_counts": {
+        "human_train": 354,
+        "human_test": 111,
+        "human_exemplar": 88
+      },
+      "expected_uniqueness": true,
+      "expected_overlap": 0,
+      "shares_split_ids_with": "nepali_zs_lenmatched"
+    },
+    {
+      "condition": "nepali_zs_lenmatched",
+      "source_dataset": "languages/nepali/datasets/yt_nepali_movie_reviews/processed/processed_clean.csv",
+      "split_manifest": "unified_pipeline/configs/nepali/splits/yt_nepali_movie_reviews_split_manifest_v1.json",
+      "seed": 12345,
+      "expected_counts": {
+        "human_train": 354,
+        "human_test": 111,
+        "human_exemplar": 88
+      },
+      "expected_uniqueness": true,
+      "expected_overlap": 0,
+      "shares_split_ids_with": "nepali_fs2_lenmatched"
+    }
+  ]
+}
