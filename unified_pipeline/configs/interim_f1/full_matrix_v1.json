@@ -6,6 +6,7 @@
   "output_root": "unified_pipeline/runs/interim_f1_full_matrix_v1",
   "python_executable": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/bin/python",
   "conda_environment": "deceptiondetect_qwen35",
+  "run_mode": "full",
   "detector_backend": "tfidf_lr_word_char",
   "skip_single_judge": true,
   "skip_pairwise": true,
