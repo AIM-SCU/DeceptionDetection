@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import random
 import shutil
@@ -17,11 +18,12 @@ from pathlib import Path
 from typing import Any
 
 from .artifacts import ArtifactPaths
+from .config import yaml
 from .data.preprocess import normalize_text
 from .data.schema import GeneratedReviewRow, load_canonical_rows, load_generated_rows, write_generated_csv
 from .generation.backend_registry import GenerationRequest, get_generation_backend
 from .generation.exemplar_selector import select_exemplars
-from .generation.length_matching import count_chars, count_words
+from .generation.length_matching import compute_target_word_range, count_chars, count_words
 from .generation.length_matching import LengthTarget
 from .generation.parser import parse_generation_output
 from .generation.prompt_loader import LoadedGenerationPrompt, load_generation_prompt
@@ -56,10 +58,33 @@ REPAIR_ATTEMPT_LOG = "repair_attempts_lenmatched.jsonl"
 CHECKPOINT_NAME = "repair_checkpoint.json"
 COMPLETION_NAME = "repair_completion.json"
 PROVENANCE_NAME = "repair_provenance.json"
+TOKEN_BUDGET_TOKENS_PER_WORD_SAFETY_MULTIPLIER = 1.35
+TOKEN_BUDGET_ADDITIVE_SAFETY_TOKENS = 32
+TOKEN_BUDGET_UPPER_SAFETY_CAP = 4096
 
 
 class RepairGenerationError(RuntimeError):
     pass
+
+
+@dataclass(frozen=True, slots=True)
+class RepairTokenBudget:
+    parent_max_new_tokens: int
+    effective_max_new_tokens: int
+    prompt_token_count: int | None
+    context_window: int | None
+    available_context_tokens: int | None
+    source_token_count: int | None
+    source_word_count: int
+    tokens_per_word_estimate: float
+    allowed_max_words: int
+    required_tokens_for_allowed_max: int
+    safety_multiplier: float
+    additive_safety_tokens: int
+    upper_safety_cap: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,8 +154,10 @@ class ProductionRepairGenerator:
     backend: Any
     human_by_id: dict[str, Any]
     exemplar_by_id: dict[str, Any]
+    last_token_budget_metadata: dict[str, Any] | None = None
 
     def __call__(self, entry: dict[str, Any], seed: int, attempt_number: int) -> str:
+        self.last_token_budget_metadata = {}
         key = (entry["split"], entry["review_id"])
         parent_row = self.context["parent_by_key"][key]
         target_row = self.human_by_id.get(str(entry["source_human_review_id"]))
@@ -168,9 +195,39 @@ class ProductionRepairGenerator:
             temperature=self.generation_settings.temperature,
             top_p=self.generation_settings.top_p,
             max_new_tokens=self.generation_settings.max_new_tokens,
-            thinking_enabled=bool((self.context["manifest"].get("generator") or {}).get("decoding", {}).get("thinking_enabled", False)),
+            thinking_enabled=bool(
+                (self.context["manifest"].get("generator") or {})
+                .get("decoding", {})
+                .get("thinking_enabled", False)
+            ),
             structured_output=self.prompt.output_format == "json",
             extra_generation_params=dict(self.generation_settings.extra_generation_params),
+        )
+        budget = self._target_aware_token_budget(
+            entry=entry,
+            parent_row=parent_row,
+            target_row=target_row,
+            messages=messages,
+            thinking_enabled=request.thinking_enabled,
+        )
+        self.last_token_budget_metadata = budget.to_dict()
+        request = GenerationRequest(
+            prompt_name=request.prompt_name,
+            prompt_version=request.prompt_version,
+            review_field=request.review_field,
+            score_field=request.score_field,
+            messages=request.messages,
+            target_row=request.target_row,
+            selected_exemplar_ids=request.selected_exemplar_ids,
+            generation_attempt=request.generation_attempt,
+            generator_backend=request.generator_backend,
+            seed=request.seed,
+            temperature=request.temperature,
+            top_p=request.top_p,
+            max_new_tokens=budget.effective_max_new_tokens,
+            thinking_enabled=request.thinking_enabled,
+            structured_output=request.structured_output,
+            extra_generation_params=request.extra_generation_params,
         )
         _seed_host_rngs(seed)
         raw_output = self.backend.generate(request)
@@ -207,10 +264,11 @@ class ProductionRepairGenerator:
     def _length_target(self, parent_row: GeneratedReviewRow, entry: dict[str, Any], seed: int) -> LengthTarget:
         metadata = parent_row.metadata_dict()
         target = int(entry["target_word_count"])
+        minimum, maximum = _allowed_word_interval(entry, parent_row)
         return LengthTarget(
             target_word_count=target,
-            target_word_count_min=int(metadata.get("target_word_count_min", max(1, int(target * RATIO_LOW)))),
-            target_word_count_max=int(metadata.get("target_word_count_max", max(1, int(target * RATIO_HIGH)))),
+            target_word_count_min=minimum,
+            target_word_count_max=maximum,
             target_char_count=int(metadata.get("target_char_count", count_chars(parent_row.text))),
             target_length_bucket=str(metadata.get("target_length_bucket", "")),
             length_match_mode=str(metadata.get("length_match_mode", "word_count")),
@@ -218,6 +276,69 @@ class ProductionRepairGenerator:
             length_match_profile_key=str(metadata.get("length_match_profile_key", "")),
             source_distribution_group=str(metadata.get("source_distribution_group", "")),
             row_generation_seed=seed,
+        )
+
+    def _target_aware_token_budget(
+        self,
+        *,
+        entry: dict[str, Any],
+        parent_row: GeneratedReviewRow,
+        target_row: Any,
+        messages: tuple[Any, ...],
+        thinking_enabled: bool,
+    ) -> RepairTokenBudget:
+        parent_max_new_tokens = int(self.generation_settings.max_new_tokens)
+        _allowed_min, allowed_max = _allowed_word_interval(entry, parent_row)
+        prompt_inspection = self.backend.inspect_prompt_token_budget(
+            messages,
+            thinking_enabled=thinking_enabled,
+        )
+        prompt_token_count = int(prompt_inspection.prompt_token_count)
+        context_window = prompt_inspection.context_window
+        available_context = None if context_window is None else int(context_window) - prompt_token_count
+        if available_context is not None and available_context <= 0:
+            raise RepairGenerationError(
+                f"rendered repair prompt leaves no generation context for {entry['split']}:{entry['review_id']}: "
+                f"prompt_tokens={prompt_token_count} context_window={context_window}"
+            )
+
+        source_word_count = max(1, count_words(target_row.text, language=getattr(target_row, "language", None)))
+        source_token_count = int(self.backend.count_text_tokens(str(target_row.text)))
+        tokens_per_word = max(1.0, source_token_count / source_word_count)
+        required_tokens = int(
+            math.ceil(
+                allowed_max
+                * tokens_per_word
+                * TOKEN_BUDGET_TOKENS_PER_WORD_SAFETY_MULTIPLIER
+            )
+            + TOKEN_BUDGET_ADDITIVE_SAFETY_TOKENS
+        )
+        if required_tokens > TOKEN_BUDGET_UPPER_SAFETY_CAP:
+            raise RepairGenerationError(
+                f"target-aware token budget exceeds safety cap for {entry['split']}:{entry['review_id']}: "
+                f"required={required_tokens} cap={TOKEN_BUDGET_UPPER_SAFETY_CAP}"
+            )
+        effective = max(parent_max_new_tokens, required_tokens)
+        if available_context is not None and effective > available_context:
+            raise RepairGenerationError(
+                f"target-aware token budget does not fit context for {entry['split']}:{entry['review_id']}: "
+                f"effective_max_new_tokens={effective} available_context_tokens={available_context} "
+                f"prompt_tokens={prompt_token_count} context_window={context_window}"
+            )
+        return RepairTokenBudget(
+            parent_max_new_tokens=parent_max_new_tokens,
+            effective_max_new_tokens=effective,
+            prompt_token_count=prompt_token_count,
+            context_window=context_window,
+            available_context_tokens=available_context,
+            source_token_count=source_token_count,
+            source_word_count=source_word_count,
+            tokens_per_word_estimate=tokens_per_word,
+            allowed_max_words=allowed_max,
+            required_tokens_for_allowed_max=required_tokens,
+            safety_multiplier=TOKEN_BUDGET_TOKENS_PER_WORD_SAFETY_MULTIPLIER,
+            additive_safety_tokens=TOKEN_BUDGET_ADDITIVE_SAFETY_TOKENS,
+            upper_safety_cap=TOKEN_BUDGET_UPPER_SAFETY_CAP,
         )
 
 
@@ -403,6 +524,7 @@ def run_repair_generation(
                     repair_attempt_number=attempt_number,
                 )
                 raw_output = generator(entry, seed, attempt_number)
+                token_budget = dict(getattr(generator, "last_token_budget_metadata", None) or {})
                 attempt = _evaluate_attempt(
                     entry=entry,
                     parent_row=parent_row,
@@ -412,6 +534,7 @@ def run_repair_generation(
                     config=config,
                     language=context["language"],
                     forbidden=forbidden,
+                    token_budget=token_budget,
                 )
                 selected = not attempt["rejection_reasons"]
                 attempt["selected_as_canonical_replacement"] = selected
@@ -524,16 +647,6 @@ def _validate_production_repair_contract(context: dict[str, Any]) -> None:
         if cell.get(key) is None and key in common:
             cell[key] = common[key]
     cell["thinking_enabled"] = bool(cell.get("thinking_enabled", False))
-    decoding = generator.get("decoding") or {}
-    expected_decoding = {
-        "generator_temperature": float(cell["generator_temperature"]),
-        "generator_top_p": float(cell["generator_top_p"]),
-        "generator_max_new_tokens": int(cell["generator_max_new_tokens"]),
-        "thinking_enabled": bool(cell["thinking_enabled"]),
-    }
-    for key, expected in expected_decoding.items():
-        if key in decoding and decoding[key] != expected:
-            raise RepairGenerationError(f"manifest decoding mismatch for {key}")
 
 
 def _validate_prompt_and_decoding(
@@ -546,7 +659,8 @@ def _validate_prompt_and_decoding(
         raise RepairGenerationError("manifest prompt_name does not match loaded prompt")
     if generator.get("prompt_version") and str(generator["prompt_version"]) != prompt.prompt_version:
         raise RepairGenerationError("manifest prompt_version does not match loaded prompt")
-    decoding = generator.get("decoding") or {}
+    parent_decoding = _parent_effective_decoding(context["parent_run_root"])
+    decoding = parent_decoding or (generator.get("decoding") or {})
     expected = {
         "generator_temperature": generation_settings.temperature,
         "generator_top_p": generation_settings.top_p,
@@ -556,6 +670,28 @@ def _validate_prompt_and_decoding(
     for key, value in expected.items():
         if key in decoding and decoding[key] != value:
             raise RepairGenerationError(f"effective decoding mismatch for {key}")
+
+
+def _parent_effective_decoding(parent_run_root: Path) -> dict[str, Any]:
+    summary_path = ArtifactPaths(parent_run_root).generation_summary
+    if not summary_path.exists() or yaml is None:
+        return {}
+    payload = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, Mapping):
+        return {}
+    effective = payload.get("effective_generation_settings")
+    if not isinstance(effective, Mapping):
+        return {}
+    out: dict[str, Any] = {}
+    if "temperature" in effective:
+        out["generator_temperature"] = float(effective["temperature"])
+    if "top_p" in effective:
+        out["generator_top_p"] = float(effective["top_p"])
+    if "max_new_tokens" in effective:
+        out["generator_max_new_tokens"] = int(effective["max_new_tokens"])
+    if "thinking_enabled" in payload:
+        out["thinking_enabled"] = bool(payload["thinking_enabled"])
+    return out
 
 
 def _seed_host_rngs(seed: int) -> None:
@@ -668,12 +804,14 @@ def _evaluate_attempt(
     config: RepairGenerationConfig,
     language: str,
     forbidden: Mapping[str, str],
+    token_budget: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     parsed = parse_generation_output(raw_output, output_format=config.output_format, review_field=config.review_field)
     text = parsed.text if parsed.parsed_ok else ""
     actual = count_words(text, language=language)
-    target = float(entry.get("target_word_count") or 0)
+    target = int(entry.get("target_word_count") or 0)
     ratio = actual / target if target > 0 else None
+    allowed_min, allowed_max = _allowed_word_interval(entry, parent_row)
     row = _attempt_row(parent_row, entry, raw_output, parsed.parsed_ok, text, attempt_number, parsed.metadata_json)
     language_result = check_language_rows([row], language=language)[0]
     wrapper = detect_generated_text_wrapper(row)
@@ -690,8 +828,8 @@ def _evaluate_attempt(
         rejection.append("wrapper_invalid")
     if target <= 0:
         rejection.append("invalid_target_length")
-    elif ratio is None or ratio < config.length_ratio_low or ratio > config.length_ratio_high:
-        rejection.append("length_ratio_out_of_range")
+    elif actual < allowed_min or actual > allowed_max:
+        rejection.append("outside_original_allowed_word_interval")
     if normalized and normalized == original_normalized:
         rejection.append("reproduces_original_invalid_text")
     if normalized and normalized in forbidden:
@@ -715,8 +853,14 @@ def _evaluate_attempt(
         "wrapper_reasons": list(wrapper.reasons) if wrapper else [],
         "actual_word_count": actual,
         "target_word_count": target,
+        "allowed_word_count_min": allowed_min,
+        "allowed_word_count_max": allowed_max,
         "actual_target_ratio": ratio,
         "length_rule": _length_rule_for_entry(entry),
+        "replacement_acceptance_rule": "original_item_allowed_word_interval",
+        "selection_ratio_rule": f"{config.length_ratio_low:.2f}_{config.length_ratio_high:.2f}",
+        "token_budget": dict(token_budget or {}),
+        **_flatten_token_budget_for_log(token_budget or {}),
         "collision_pass": not any(reason.startswith("text_collision:") for reason in rejection),
         "rejection_reasons": rejection,
     }
@@ -739,6 +883,9 @@ def _make_replacement_row(
             "actual_word_count": attempt["actual_word_count"],
             "actual_char_count": count_chars(attempt["parsed_text"]),
             "current_actual_target_ratio": attempt["actual_target_ratio"],
+            "target_word_count_min": attempt["allowed_word_count_min"],
+            "target_word_count_max": attempt["allowed_word_count_max"],
+            "length_within_target_range": True,
             "length_match_final_status": "repair_in_range",
             "parsed_ok": True,
             "rejection_reason": None,
@@ -925,6 +1072,24 @@ def _write_repair_provenance(
             "parent_generation_hashes": manifest["parent_generation_hashes"],
             "parent_attempt_log_hash": manifest["parent_generation_hashes"].get("generation_attempts_lenmatched"),
             "generator": manifest.get("generator"),
+            "replacement_acceptance": {
+                "rule": "original_item_allowed_word_interval",
+                "interval_source": "parent target_word_count_min/max metadata, fallback compute_target_word_range",
+                "selection_ratio_rule": f"{RATIO_LOW:.2f}_{RATIO_HIGH:.2f}",
+                "closest_valid_fallback_allowed": False,
+            },
+            "target_aware_token_budgeting": {
+                "enabled": True,
+                "parent_cap_floor": True,
+                "formula": (
+                    "max(parent_max_new_tokens, ceil(allowed_max_words * tokens_per_word_estimate * "
+                    f"{TOKEN_BUDGET_TOKENS_PER_WORD_SAFETY_MULTIPLIER}) + "
+                    f"{TOKEN_BUDGET_ADDITIVE_SAFETY_TOKENS})"
+                ),
+                "tokens_per_word_source": "production tokenizer on source human target text",
+                "upper_safety_cap": TOKEN_BUDGET_UPPER_SAFETY_CAP,
+                "context_window_policy": "fail before inference when effective_max_new_tokens exceeds available context",
+            },
             "code": _git_identity(context["repo_root"]),
             "runtime": {"python": sys.version, "cuda_used": False, "model_loaded": False},
             "execution_command": context["command"],
@@ -992,6 +1157,9 @@ def _replacement_row_from_checkpoint(
             "actual_word_count": count_words(text),
             "actual_char_count": count_chars(text),
             "current_actual_target_ratio": count_words(text) / float(entry["target_word_count"]),
+            "target_word_count_min": _allowed_word_interval(entry, parent_row)[0],
+            "target_word_count_max": _allowed_word_interval(entry, parent_row)[1],
+            "length_within_target_range": True,
             "parsed_ok": True,
             "rejection_reason": None,
         }
@@ -1136,8 +1304,39 @@ def _acceptance_rule_counts(entries: list[dict[str, Any]]) -> dict[str, int]:
 def _length_rule_for_entry(entry: dict[str, Any]) -> str:
     reasons = set(entry.get("repair_reasons") or [])
     if "outside_individual_length_ratio_band_0.90_1.10" in reasons or "closest_valid_out_of_range" in reasons:
-        return "strict_ratio_band_0.90_1.10"
+        return "selected_by_ratio_band_0.90_1.10_repaired_by_original_interval"
     return "strict_original_item_range_no_closest_fallback"
+
+
+def _allowed_word_interval(entry: Mapping[str, Any], parent_row: GeneratedReviewRow) -> tuple[int, int]:
+    metadata = parent_row.metadata_dict()
+    raw_min = metadata.get("target_word_count_min")
+    raw_max = metadata.get("target_word_count_max")
+    if raw_min is not None and raw_max is not None:
+        try:
+            minimum = int(raw_min)
+            maximum = int(raw_max)
+        except (TypeError, ValueError):
+            minimum, maximum = compute_target_word_range(int(entry.get("target_word_count") or 0))
+        else:
+            if minimum > 0 and maximum >= minimum:
+                return minimum, maximum
+    return compute_target_word_range(int(entry.get("target_word_count") or 0))
+
+
+def _flatten_token_budget_for_log(token_budget: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "requested_parent_max_new_tokens": token_budget.get("parent_max_new_tokens"),
+        "effective_target_aware_max_new_tokens": token_budget.get("effective_max_new_tokens"),
+        "prompt_token_count": token_budget.get("prompt_token_count"),
+        "context_window": token_budget.get("context_window"),
+        "available_context_tokens": token_budget.get("available_context_tokens"),
+        "tokens_per_word_estimate": token_budget.get("tokens_per_word_estimate"),
+        "token_budget_required_for_allowed_max": token_budget.get("required_tokens_for_allowed_max"),
+        "token_budget_safety_multiplier": token_budget.get("safety_multiplier"),
+        "token_budget_additive_safety_tokens": token_budget.get("additive_safety_tokens"),
+        "token_budget_upper_safety_cap": token_budget.get("upper_safety_cap"),
+    }
 
 
 def _normalized_text(value: Any) -> str:

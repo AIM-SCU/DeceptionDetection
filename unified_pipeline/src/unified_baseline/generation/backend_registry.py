@@ -8,7 +8,7 @@ from typing import Any, Protocol
 
 from ..data.preprocess import normalize_token
 from ..data.schema import CanonicalReviewRow
-from ..runtime.local_generation import get_local_chat_runtime
+from ..runtime.local_generation import PromptTokenBudgetInspection, get_local_chat_runtime
 from ..runtime.model_registry import (
     ResolvedLocalModel,
     available_real_local_backends,
@@ -109,6 +109,27 @@ class LocalGenerationBackend:
         )
         self.last_generation_metadata = dict(getattr(runtime, "last_generation_metadata", {}) or {})
         return output
+
+    def inspect_prompt_token_budget(
+        self,
+        messages,
+        *,
+        thinking_enabled: bool = False,
+    ) -> PromptTokenBudgetInspection:
+        runtime = get_local_chat_runtime(
+            self.resolved_model,
+            device_preference=self.device_preference,
+            adapter_path=self.adapter_path,
+        )
+        return runtime.inspect_prompt_token_budget(messages, thinking_enabled=thinking_enabled)
+
+    def count_text_tokens(self, text: str) -> int:
+        runtime = get_local_chat_runtime(
+            self.resolved_model,
+            device_preference=self.device_preference,
+            adapter_path=self.adapter_path,
+        )
+        return runtime.count_text_tokens(text)
 
 
 def _deterministic_score(request: GenerationRequest, sentiment_key: str) -> int:

@@ -49,6 +49,7 @@ class CheckpointMetadata:
     model_type: str | None
     architectures: tuple[str, ...]
     torch_dtype: str | None
+    context_window: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,12 +168,35 @@ def _read_checkpoint_metadata(model_path: Path, *, backend_name: str) -> Checkpo
 
     raw_torch_dtype = raw.get("torch_dtype")
     torch_dtype = str(raw_torch_dtype) if isinstance(raw_torch_dtype, str) else None
+    context_window = _first_positive_int(
+        raw,
+        (
+            "max_position_embeddings",
+            "max_sequence_length",
+            "seq_length",
+            "model_max_length",
+            "n_positions",
+        ),
+    )
     return CheckpointMetadata(
         config_path=config_path,
         model_type=model_type,
         architectures=architectures,
         torch_dtype=torch_dtype,
+        context_window=context_window,
     )
+
+
+def _first_positive_int(raw: dict[str, object], keys: tuple[str, ...]) -> int | None:
+    for key in keys:
+        value = raw.get(key)
+        try:
+            parsed = int(value) if value is not None else None
+        except (TypeError, ValueError):
+            continue
+        if parsed is not None and 0 < parsed < 10**9:
+            return parsed
+    return None
 
 
 def _validate_checkpoint_family(spec: LocalModelSpec, checkpoint: CheckpointMetadata) -> None:

@@ -1,5 +1,7 @@
 # Interim F1 Repair Smoke 1
 
+`repair_v1_smoke1` is superseded by `repair_v1_smoke2`. Do not submit the smoke1 Slurm array.
+
 `repair_v1_smoke1` is a noncanonical repair-generation smoke array derived from the committed `repair_v1` manifests. It is only for validating real production backend integration and strict repair success on a representative subset.
 
 It must write only to:

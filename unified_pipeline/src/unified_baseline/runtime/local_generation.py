@@ -28,6 +28,13 @@ class EffectiveGenerationSettings:
     extra_generation_params: dict[str, Any]
 
 
+@dataclass(frozen=True, slots=True)
+class PromptTokenBudgetInspection:
+    prompt_token_count: int
+    context_window: int | None
+    rendered_prompt_length: int
+
+
 @dataclass(slots=True)
 class LocalChatModelRuntime:
     resolved_model: ResolvedLocalModel
@@ -149,7 +156,45 @@ class LocalChatModelRuntime:
     def _ensure_loaded(self) -> None:
         if self._model is not None:
             return
+        self._ensure_tokenizer_loaded()
+        self._model = self._load_model()
 
+    def inspect_prompt_token_budget(
+        self,
+        messages: Sequence[ChatMessageLike],
+        *,
+        thinking_enabled: bool = False,
+    ) -> PromptTokenBudgetInspection:
+        self._ensure_tokenizer_loaded()
+        model_inputs, render_result = self._tokenize_messages(
+            messages,
+            thinking_enabled=thinking_enabled,
+        )
+        return PromptTokenBudgetInspection(
+            prompt_token_count=_count_input_tokens(model_inputs.get("input_ids")),
+            context_window=_resolve_context_window(
+                tokenizer=self._tokenizer,
+                checkpoint_context_window=self.resolved_model.checkpoint.context_window,
+            ),
+            rendered_prompt_length=len(render_result.text),
+        )
+
+    def count_text_tokens(self, text: str) -> int:
+        self._ensure_tokenizer_loaded()
+        try:
+            encoded = self._tokenizer(str(text), return_tensors=None)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Failed to tokenize text for backend {self.resolved_model.spec.backend_name!r} "
+                f"from {self.resolved_model.model_path}"
+            ) from exc
+        if isinstance(encoded, Mapping):
+            return _count_input_tokens(encoded.get("input_ids"))
+        return _count_input_tokens(encoded)
+
+    def _ensure_tokenizer_loaded(self) -> None:
+        if self._tokenizer is not None:
+            return
         transformers = importlib.import_module("transformers")
         self._transformers = transformers
         self._preflight_transformers_support()
@@ -165,7 +210,6 @@ class LocalChatModelRuntime:
         self._torch = torch
         self._device = _resolve_device(torch, self.device_preference)
         self._tokenizer = self._load_tokenizer()
-        self._model = self._load_model()
 
     def unload(self) -> bool:
         backend_name = self.resolved_model.spec.backend_name
@@ -451,6 +495,40 @@ def unload_all_local_chat_runtimes() -> int:
         if unload_local_chat_runtime(cache_key):
             unloaded_count += 1
     return unloaded_count
+
+
+def _count_input_tokens(input_ids: Any) -> int:
+    if input_ids is None:
+        return 0
+    shape = getattr(input_ids, "shape", None)
+    if shape is not None:
+        try:
+            if len(shape) >= 2:
+                return int(shape[-1])
+            if len(shape) == 1:
+                return int(shape[0])
+        except Exception:
+            pass
+    try:
+        if input_ids and isinstance(input_ids[0], (list, tuple)):
+            return len(input_ids[0])
+        return len(input_ids)
+    except Exception:
+        return 0
+
+
+def _resolve_context_window(*, tokenizer: Any, checkpoint_context_window: int | None) -> int | None:
+    candidates: list[int] = []
+    raw_tokenizer_window = getattr(tokenizer, "model_max_length", None)
+    try:
+        tokenizer_window = int(raw_tokenizer_window) if raw_tokenizer_window is not None else None
+    except (TypeError, ValueError):
+        tokenizer_window = None
+    if tokenizer_window is not None and 0 < tokenizer_window < 10**9:
+        candidates.append(tokenizer_window)
+    if checkpoint_context_window is not None and checkpoint_context_window > 0:
+        candidates.append(int(checkpoint_context_window))
+    return min(candidates) if candidates else None
 
 
 def compute_generated_token_metadata(

@@ -1,0 +1,190 @@
+{
+  "collision_groups": [
+    {
+      "group_id": "train_test_overlap_001",
+      "normalized_text_sha256": "7e512ecd4fe638afedceda15d0a71a104fb6fed45ae97fbfb29971b88517deaf",
+      "selected_review_ids": [
+        "train:gen_train_333",
+        "test:gen_test_285"
+      ],
+      "test_members": [
+        "gen_test_285"
+      ],
+      "train_members": [
+        "gen_train_333"
+      ],
+      "type": "generated_train_test_overlap"
+    }
+  ],
+  "creation_command": "python unified_pipeline/scripts/build_interim_f1_repair_manifest.py --matrix unified_pipeline/configs/interim_f1/full_matrix_v2.json --output-dir unified_pipeline/configs/interim_f1/repair_v1 --repair-version repair_v1 --future-output-root unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "digests": {
+    "complete_parent_population_digest": "56c268d6156fec5643e1698636bb5052274f22816c16b953a783f58603a38889",
+    "targeted_parent_rows_digest": "0b73ab98cfc7d3ca796a00ff33b3d12771f071bc43e25bf735df324232bc09b0",
+    "untouched_test_rows_digest": "e3e051e70cf14fcd907ec8aec6370c32f388f97d4adea9e2e09275048d761c92",
+    "untouched_train_rows_digest": "5337f362343254ff4cb77273051ee5dcafac49c9ae894c29ca023845fe9ce15b"
+  },
+  "future_output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "generator": {
+    "backend": "qwen3",
+    "decoding": {
+      "generator_max_new_tokens": 512,
+      "generator_temperature": 0.7,
+      "generator_top_p": 0.95,
+      "thinking_enabled": false
+    },
+    "model_identity": {
+      "backend_key": "qwen3",
+      "loader_kind": "causal_lm"
+    },
+    "prompt_config": "configs/nepali/gen/fs2_nepali_lenmatched_v1.json",
+    "prompt_name": "fs2_nepali_lenmatched_v1",
+    "prompt_version": "nepali_movie_fs2_lenmatched_v1"
+  },
+  "manifest_sha256": "499cfa2385d869fc5de5fd0220e53c15cf3f59116a42e550af752fdc56981d8c",
+  "matrix_cell_id": "nepali_fs2_qwen3",
+  "overlapping_reason_entry_count": 2,
+  "parent_commit_sha": "9910b9751dd9d25ccbaffb1ff41c8f1af1469c66",
+  "parent_generation_hashes": {
+    "generated_test_clean": "d0447be5e1fa8af10c3d590a97bf29d2aa9eb3e15559039a185392c4814a7b4b",
+    "generated_train_clean": "2f08b8de6624d617a1f644b819b06e18834e97462ab7be4310059e96da725ecf",
+    "generation_attempts_lenmatched": "a62a02df8d299e25c212c1f29bd3cfb36de8763bc256694834b126f690a33210"
+  },
+  "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+  "parent_matrix_id": "interim_f1_full_matrix_v2",
+  "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+  "parent_population_counts": {
+    "generated_test": 111,
+    "generated_total": 465,
+    "generated_train": 354
+  },
+  "parent_provenance_sha256": "b4efb705bed46ee04c0289a094caeb082e65c9cc9959f3567c7e1066e615710f",
+  "parent_run_id": "interim_f1_nepali_fs2_qwen3_v2",
+  "reason_counts": {
+    "detector_excluded": 2,
+    "generated_train_test_overlap": 2,
+    "outside_individual_length_ratio_band_0.90_1.10": 341
+  },
+  "repair_entries": [
+    {
+      "canonical_order_key": "0:000168:gen_train_333",
+      "collision_group_ids": [
+        "train_test_overlap_001"
+      ],
+      "current_actual_target_ratio": 1.666666666667,
+      "current_actual_word_count": 5,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen3",
+      "matrix_cell_id": "nepali_fs2_qwen3",
+      "original_generated_text_sha256": "7e512ecd4fe638afedceda15d0a71a104fb6fed45ae97fbfb29971b88517deaf",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "dd7ec55da9764e73516c782e594e51150be2ce81d1c8881bb650e197bad5ed84",
+      "parent_run_id": "interim_f1_nepali_fs2_qwen3_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "generated_train_test_overlap",
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke2",
+      "review_id": "gen_train_333",
+      "source_human_review_id": "333",
+      "split": "train",
+      "target_word_count": 3
+    },
+    {
+      "canonical_order_key": "0:000181:gen_train_352",
+      "collision_group_ids": [],
+      "current_actual_target_ratio": 1.333333333333,
+      "current_actual_word_count": 16,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen3",
+      "matrix_cell_id": "nepali_fs2_qwen3",
+      "original_generated_text_sha256": "c62aea022e0caa74ecc83c5b83ccc8cc1127d578e54ac17362c722b8f4bd61f7",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "492e00d4962fad7f577cd10a47a03c2e544cb8f8f1e0fe17fc73589e3ad26abf",
+      "parent_run_id": "interim_f1_nepali_fs2_qwen3_v2",
+      "repair_reasons": [
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke2",
+      "review_id": "gen_train_352",
+      "source_human_review_id": "352",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "canonical_order_key": "1:000097:gen_test_544",
+      "collision_group_ids": [],
+      "current_actual_target_ratio": 0.642857142857,
+      "current_actual_word_count": 18,
+      "current_length_match_final_status": "accepted_best_out_of_range",
+      "generator_backend": "qwen3",
+      "matrix_cell_id": "nepali_fs2_qwen3",
+      "original_generated_text_sha256": "3b88c95b436ebfc3f3234bf4032d16355dafd99fbe7128df8328a4b997a3a55a",
+      "parent_row_artifact": "generation/generated_test_clean.csv",
+      "parent_row_sha256": "77301b2316f2e1ccd854822a66875d4b6bd30956dd2053ae83848a285494a2cb",
+      "parent_run_id": "interim_f1_nepali_fs2_qwen3_v2",
+      "repair_reasons": [
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke2",
+      "review_id": "gen_test_544",
+      "source_human_review_id": "544",
+      "split": "test",
+      "target_word_count": 28
+    }
+  ],
+  "repair_seed_namespace": {
+    "algorithm": "sha256_first_16_hex_mod_2^63",
+    "base_experiment_seed": 12345,
+    "fields": [
+      "interim_f1_repair_seed_v1",
+      "base_experiment_seed",
+      "matrix_cell_id",
+      "split",
+      "review_id",
+      "repair_version",
+      "repair_round",
+      "repair_attempt_number"
+    ],
+    "noncanonical_smoke_only": true,
+    "parent_repair_version": "repair_v1",
+    "smoke_id": "repair_v1_smoke2",
+    "supersedes": "repair_v1_smoke1"
+  },
+  "repair_version": "repair_v1_smoke2",
+  "schema_version": 1,
+  "smoke_manifest": {
+    "canonical_experiment_output": false,
+    "designation": "noncanonical_smoke_only",
+    "deterministic_subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by full manifest canonical ordering",
+    "parent_full_manifest_path": "unified_pipeline/configs/interim_f1/repair_v1/nepali_fs2_qwen3.repair_manifest.json",
+    "parent_full_manifest_sha256": "c4aba2b20d98f16184b4541ed94c63f0ac46049205d0a71b2a71a5f786a4f5c5",
+    "replacement_acceptance_rule": "original_item_allowed_word_interval",
+    "selected_ids": [
+      "train:gen_train_333",
+      "train:gen_train_352",
+      "test:gen_test_544"
+    ],
+    "selected_target_word_counts": [
+      3,
+      12,
+      28
+    ],
+    "smoke_id": "repair_v1_smoke2",
+    "smoke_manifest_hash_field": "manifest_sha256",
+    "smoke_seed_namespace": "repair_v1_smoke2",
+    "supersedes": "repair_v1_smoke1",
+    "uses_target_aware_token_budgeting": true
+  },
+  "source_split_hashes": {
+    "exemplar": "75fde2164f2d478b91a188c08a8ccb8999db73b4d4a3f6314f953e035c290c35",
+    "test": "596c3c44e6ce61fb279fb6fff4afd647b91085e1bf007004f14c07cd6f3d93f5",
+    "train": "d14e19649bf1a7a50926ab2d9d301ab9fec8efbd7df40ffb63a568c2ca6f99e5"
+  },
+  "target_counts": {
+    "test": 1,
+    "total": 3,
+    "train": 2
+  },
+  "target_selection_rule": "integrity_plus_ratio_band_0.90_1.10"
+}

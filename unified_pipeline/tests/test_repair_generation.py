@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 SRC_DIR = Path(__file__).resolve().parents[1] / "src"
@@ -38,20 +39,22 @@ class RepairGenerationTests(unittest.TestCase):
             self.assertFalse(new_artifacts.detector_dir.exists())
             self.assertFalse(new_artifacts.eval_inputs_dir.exists())
 
-    def test_ratio_closest_and_overlapping_reasons_require_strict_band(self) -> None:
+    def test_ratio_closest_and_overlapping_reasons_use_original_interval(self) -> None:
         for rule in ("ratio", "closest", "overlap"):
             with self.subTest(rule=rule), tempfile.TemporaryDirectory() as tmpdir:
                 fx = self._fixture(Path(tmpdir), rule=rule)
                 result = rg.run_repair_generation(
                     **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=2)),
                     generator=self._sequence_generator([
-                        "one two three four five six seven eight",
-                        "one two three four five six seven eight nine ten",
+                        "one two three four",
+                        "one two three four five",
                     ]),
                 )
                 self.assertEqual(result.outcome, "success")
                 attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
-                self.assertIn("length_ratio_out_of_range", attempts[0]["rejection_reasons"])
+                self.assertIn("outside_original_allowed_word_interval", attempts[0]["rejection_reasons"])
+                self.assertEqual(attempts[0]["allowed_word_count_min"], 5)
+                self.assertEqual(attempts[0]["allowed_word_count_max"], 15)
                 self.assertTrue(attempts[1]["selected_as_canonical_replacement"])
 
     def test_rejects_invalid_outputs_and_aggregates_unresolved_without_canonical_merge(self) -> None:
@@ -187,6 +190,13 @@ class RepairGenerationTests(unittest.TestCase):
                 name = "qwen3"
                 mode = "local_transformers"
 
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del messages, thinking_enabled
+                    return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
                 def generate(self, request):
                     calls.append(request)
                     return ten_words("repair")
@@ -208,6 +218,10 @@ class RepairGenerationTests(unittest.TestCase):
             self.assertEqual(calls[0].top_p, 0.95)
             self.assertEqual(calls[0].max_new_tokens, 512)
             self.assertEqual(calls[0].seed, self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)[0]["seed"])
+            attempt = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)[0]
+            self.assertEqual(attempt["requested_parent_max_new_tokens"], 512)
+            self.assertEqual(attempt["effective_target_aware_max_new_tokens"], 512)
+            self.assertEqual(attempt["prompt_token_count"], 64)
 
     def test_production_adapter_resolves_llama_without_real_loading(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -227,6 +241,73 @@ class RepairGenerationTests(unittest.TestCase):
             loader.assert_called_once()
             self.assertEqual(generator.backend.name, "llama31")
 
+    def test_long_target_receives_target_aware_budget_without_changing_sampling(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3", target_words=548)
+            calls = []
+
+            class Backend:
+                name = "qwen3"
+                mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del messages, thinking_enabled
+                    return SimpleNamespace(prompt_token_count=128, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
+                def generate(self, request):
+                    calls.append(request)
+                    return " ".join(f"repair{i}" for i in range(548))
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    result = rg.run_repair_generation(**fx.run_kwargs(), generator=generator)
+                finally:
+                    generator.close()
+
+            self.assertEqual(result.outcome, "success")
+            self.assertEqual(len(calls), 1)
+            self.assertGreater(calls[0].max_new_tokens, 512)
+            self.assertEqual(calls[0].temperature, 0.7)
+            self.assertEqual(calls[0].top_p, 0.95)
+            attempt = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)[0]
+            self.assertEqual(attempt["target_word_count"], 548)
+            self.assertEqual(attempt["allowed_word_count_min"], 438)
+            self.assertEqual(attempt["allowed_word_count_max"], 658)
+            self.assertEqual(attempt["effective_target_aware_max_new_tokens"], calls[0].max_new_tokens)
+
+    def test_target_aware_budget_context_overflow_fails_before_inference(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3", target_words=548)
+            calls = []
+
+            class Backend:
+                name = "qwen3"
+                mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del messages, thinking_enabled
+                    return SimpleNamespace(prompt_token_count=900, context_window=1000)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
+                def generate(self, request):
+                    calls.append(request)
+                    return "should not run"
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    with self.assertRaises(rg.RepairGenerationError):
+                        rg.run_repair_generation(**fx.run_kwargs(), generator=generator)
+                finally:
+                    generator.close()
+            self.assertEqual(calls, [])
+
     def test_production_adapter_retries_restart_and_validation_before_loading(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             base = Path(tmpdir)
@@ -237,6 +318,13 @@ class RepairGenerationTests(unittest.TestCase):
             class Backend:
                 name = "qwen35"
                 mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del messages, thinking_enabled
+                    return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
 
                 def generate(self, request):
                     calls.append(request)
@@ -296,6 +384,7 @@ class RepairGenerationTests(unittest.TestCase):
         human_text: str = "",
         backend: str = "fake",
         cell_id: str = "cell",
+        target_words: int = 10,
     ) -> "_Fixture":
         tmp.mkdir(parents=True, exist_ok=True)
         parent_root = tmp / "runs" / "parents"
@@ -303,8 +392,15 @@ class RepairGenerationTests(unittest.TestCase):
         parent_run = parent_root / run_id
         artifacts = ArtifactPaths(parent_run)
         train_rows = [
-            self._generated_row("gen_train_h1", "h1", "untouched text", 10, 10, backend=backend),
-            self._generated_row("gen_train_h2", "h2", "invalid duplicate text", 4 if rule in {"ratio", "overlap"} else 10, 10, backend=backend),
+            self._generated_row("gen_train_h1", "h1", "untouched text", target_words, target_words, backend=backend),
+            self._generated_row(
+                "gen_train_h2",
+                "h2",
+                "invalid duplicate text",
+                max(1, int(target_words * 0.5)) if rule in {"ratio", "overlap"} else target_words,
+                target_words,
+                backend=backend,
+            ),
         ]
         expected_count = 1
         integrity_only = {"cell"}
@@ -446,7 +542,17 @@ class RepairGenerationTests(unittest.TestCase):
         }
 
     def _metadata(self, actual: int, target: int, *, status: str = "accepted_in_range") -> str:
-        return json.dumps({"actual_word_count": actual, "target_word_count": target, "length_match_final_status": status}, sort_keys=True)
+        minimum, maximum = rg.compute_target_word_range(target)
+        return json.dumps(
+            {
+                "actual_word_count": actual,
+                "target_word_count": target,
+                "target_word_count_min": minimum,
+                "target_word_count_max": maximum,
+                "length_match_final_status": status,
+            },
+            sort_keys=True,
+        )
 
     def _flag(self, row: dict[str, str]) -> dict[str, str]:
         out = dict(row)
