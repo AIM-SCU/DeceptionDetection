@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -21,7 +23,12 @@ from unified_baseline.data.schema import (
     INTEGRITY_FLAG_COLUMNS,
     PAIRWISE_EVAL_INPUT_COLUMNS,
 )
-from unified_baseline.provenance import build_run_provenance
+from unified_baseline.provenance import (
+    MATRIX_CONTRACT_ENV,
+    build_matrix_contract,
+    build_run_provenance,
+    upsert_matrix_provenance,
+)
 from unified_baseline.runtime.model_registry import CheckpointMetadata, LocalModelSpec, ResolvedLocalModel
 from unified_baseline.verification.cell_verifier import verify_cell
 
@@ -269,6 +276,168 @@ class InterimF1PreparationTests(unittest.TestCase):
         self.assertFalse(report.ok)
         failed = {check["name"] for check in report.checks if not check["ok"]}
         self.assertIn("detector_predictions:tfidf_lr_char", failed)
+
+    def test_cell_verifier_sees_matrix_cell_id_and_passes_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertTrue(report.ok, report.to_dict())
+        checks = {check["name"]: check for check in report.checks}
+        self.assertTrue(checks["provenance_matrix_contract"]["ok"])
+        self.assertEqual(checks["provenance_matrix_contract"]["actual_cell_id"], "synthetic")
+
+    def test_cell_verifier_fails_wrong_matrix_cell_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            self._mutate_provenance_matrix_cell_id(run_root, "wrong_cell")
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        checks = {check["name"]: check for check in report.checks}
+        self.assertFalse(checks["provenance_matrix_contract"]["ok"])
+        self.assertEqual(checks["provenance_matrix_contract"]["actual_cell_id"], "wrong_cell")
+
+    def test_cell_verifier_fails_missing_matrix_cell_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            self._mutate_provenance_matrix_cell_id(run_root, None)
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        checks = {check["name"]: check for check in report.checks}
+        self.assertFalse(checks["provenance_matrix_contract"]["ok"])
+        self.assertIsNone(checks["provenance_matrix_contract"]["actual_cell_id"])
+
+    def test_bootstrap_provenance_preserves_matrix_contract_from_environment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            model_path = tmp / "model"
+            model_path.mkdir()
+            (model_path / "config.json").write_text('{"model_type":"mock"}\n', encoding="utf-8")
+            config = self._make_config(tmp)
+            matrix_contract = {
+                "matrix_id": "synthetic_matrix",
+                "cell_id": "synthetic",
+                "run_id": config.run_id,
+                "run_mode": config.run_mode,
+                "expected_counts": {"generated_train": 3},
+                "retry_policy": {"length_match_max_attempts": 5},
+            }
+            resolved = ResolvedLocalModel(
+                spec=LocalModelSpec(
+                    backend_name="qwen3",
+                    default_path=model_path,
+                    loader_kind="causal_lm",
+                    expected_model_types=("mock",),
+                    expected_architecture_markers=("Mock",),
+                ),
+                model_path=model_path,
+                checkpoint=CheckpointMetadata(
+                    config_path=model_path / "config.json",
+                    model_type="mock",
+                    architectures=("MockForCausalLM",),
+                    torch_dtype="bfloat16",
+                ),
+            )
+
+            with (
+                patch("unified_baseline.provenance.resolve_local_model", return_value=resolved),
+                patch.dict(os.environ, {MATRIX_CONTRACT_ENV: json.dumps(matrix_contract)}),
+            ):
+                payload = json.loads(
+                    build_run_provenance(config=config, cli_command="python run.py", repo_root=tmp)
+                )
+
+        self.assertEqual(payload["matrix"], matrix_contract)
+
+    def test_pipeline_failure_records_completion_and_matrix_outcome(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, _ = self._write_verifier_fixture(tmp, run_mode="full")
+            matrix = self._load_json(matrix_path)
+            cell = matrix["cells"][0]
+            provenance_path = tmp / "failed_run" / "config" / "provenance.json"
+            contract = build_matrix_contract(matrix=matrix, cell=cell)
+
+            upsert_matrix_provenance(
+                provenance_path,
+                matrix_contract=contract,
+                repo_root=tmp,
+                run_id="run",
+                run_mode="full",
+                final_run_outcome="pipeline_failed",
+                final_verifier_outcome=None,
+                completed=True,
+            )
+            payload = self._load_json(provenance_path)
+
+        self.assertEqual(payload["final_run_outcome"], "pipeline_failed")
+        self.assertIsNone(payload["final_verifier_outcome"])
+        self.assertIsNotNone(payload["completed_at_utc"])
+        self.assertEqual(payload["matrix"]["cell_id"], "synthetic")
+
+    def test_verifier_failure_record_keeps_initial_matrix_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, _ = self._write_verifier_fixture(tmp, run_mode="full")
+            matrix = self._load_json(matrix_path)
+            cell = matrix["cells"][0]
+            provenance_path = tmp / "run" / "config" / "provenance.json"
+            contract = build_matrix_contract(matrix=matrix, cell=cell)
+            upsert_matrix_provenance(
+                provenance_path,
+                matrix_contract=contract,
+                repo_root=tmp,
+                run_id="run",
+                run_mode="full",
+                final_run_outcome="pipeline_succeeded",
+                final_verifier_outcome=None,
+                completed=True,
+            )
+            initial_matrix = self._load_json(provenance_path)["matrix"]
+
+            upsert_matrix_provenance(
+                provenance_path,
+                matrix_contract=contract,
+                repo_root=tmp,
+                run_id="run",
+                run_mode="full",
+                final_run_outcome="verification_failed",
+                final_verifier_outcome="fail",
+                completed=True,
+            )
+            payload = self._load_json(provenance_path)
+
+        self.assertEqual(payload["final_run_outcome"], "verification_failed")
+        self.assertEqual(payload["final_verifier_outcome"], "fail")
+        self.assertEqual(payload["matrix"], initial_matrix)
+        self.assertEqual(payload["matrix"]["cell_id"], "synthetic")
+
+    def test_rerun_verification_does_not_change_scientific_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            scientific_paths = self._scientific_artifact_paths(run_root)
+            before = {path: self._sha256(path) for path in scientific_paths}
+
+            report = verify_cell(
+                run_root=run_root,
+                matrix_spec_path=matrix_path,
+                cell_id="synthetic",
+                json_report_path=run_root / "verification" / "cell_verification.json",
+                text_report_path=run_root / "verification" / "cell_verification.txt",
+            )
+            after = {path: self._sha256(path) for path in scientific_paths}
+
+        self.assertTrue(report.ok, report.to_dict())
+        self.assertEqual(after, before)
 
     def _load_json(self, path: Path) -> dict:
         with path.open("r", encoding="utf-8") as handle:
@@ -559,6 +728,44 @@ class InterimF1PreparationTests(unittest.TestCase):
             encoding="utf-8",
         )
         return matrix_path, run_root
+
+    def _mutate_provenance_matrix_cell_id(self, run_root: Path, value: str | None) -> None:
+        path = ArtifactPaths(run_root).provenance
+        payload = self._load_json(path)
+        if value is None:
+            payload["matrix"].pop("cell_id", None)
+        else:
+            payload["matrix"]["cell_id"] = value
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+    def _scientific_artifact_paths(self, run_root: Path) -> list[Path]:
+        artifacts = ArtifactPaths(run_root)
+        return [
+            artifacts.train_split,
+            artifacts.test_split,
+            artifacts.exemplar_split,
+            artifacts.generated_train_clean,
+            artifacts.generated_test_clean,
+            artifacts.generated_train_flags,
+            artifacts.generated_test_flags,
+            artifacts.generation_attempts_lenmatched,
+            artifacts.sanity_summary_json,
+            artifacts.sanity_word_count_summary,
+            artifacts.sanity_word_count_distribution_tests,
+            artifacts.detector_train,
+            artifacts.detector_test,
+            artifacts.single_judge_test,
+            artifacts.pairwise_test_pairs,
+            artifacts.detector_dir / "tfidf_lr_word" / "predictions.csv",
+            artifacts.detector_dir / "tfidf_lr_char" / "predictions.csv",
+        ]
+
+    def _sha256(self, path: Path) -> str:
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
 
     def _canonical(self, review_id: str, split: str) -> dict[str, str]:
         return {

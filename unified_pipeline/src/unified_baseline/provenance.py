@@ -34,6 +34,8 @@ MODEL_METADATA_FILES: tuple[str, ...] = (
     "model.safetensors.index.json",
 )
 
+MATRIX_CONTRACT_ENV = "INTERIM_F1_MATRIX_CONTRACT_JSON"
+
 
 def build_run_provenance(*, config: ResolvedConfig, cli_command: str, repo_root: Path) -> str:
     started_at = datetime.now(timezone.utc).isoformat()
@@ -99,7 +101,102 @@ def build_run_provenance(*, config: ResolvedConfig, cli_command: str, repo_root:
         },
         "stage_status": "written_at_bootstrap_before_stage_execution",
     }
+    matrix_contract = matrix_contract_from_environment()
+    if matrix_contract is not None:
+        payload["matrix"] = matrix_contract
     return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def build_matrix_contract(*, matrix: dict[str, Any], cell: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "matrix_id": matrix.get("matrix_id"),
+        "experiment": matrix.get("experiment"),
+        "cell_id": cell.get("cell_id"),
+        "condition": cell.get("condition"),
+        "generator_backend": cell.get("generator_backend"),
+        "run_id": cell.get("run_id"),
+        "run_mode": matrix.get("run_mode", cell.get("run_mode")),
+        "output_root": matrix.get("output_root"),
+        "expected_counts": cell.get("expected_counts"),
+        "retry_policy": matrix.get("retry_policy"),
+        "required_stage_contract": matrix.get("required_stage_contract"),
+        "prompt_config_paths": {
+            "generation": cell.get("gen_prompt_config"),
+            "single_judge": cell.get("single_judge_prompt_config"),
+            "pairwise_judge": cell.get("pairwise_judge_prompt_config"),
+        },
+        "split_contract": {
+            "human_dataset": cell.get("human_dataset"),
+            "split_manifest": cell.get("split_manifest"),
+            "expected_counts": cell.get("expected_counts"),
+        },
+    }
+
+
+def matrix_contract_from_environment() -> dict[str, Any] | None:
+    raw = os.environ.get(MATRIX_CONTRACT_ENV)
+    if not raw:
+        return None
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{MATRIX_CONTRACT_ENV} must be a JSON object") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"{MATRIX_CONTRACT_ENV} must be a JSON object")
+    return payload
+
+
+def upsert_matrix_provenance(
+    provenance_path: Path,
+    *,
+    matrix_contract: dict[str, Any],
+    repo_root: Path,
+    run_id: str,
+    run_mode: str | None,
+    final_run_outcome: str,
+    final_verifier_outcome: str | None,
+    completed: bool,
+) -> None:
+    now = datetime.now(timezone.utc).isoformat()
+    if provenance_path.exists():
+        payload = json.loads(provenance_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError(f"expected provenance JSON object: {provenance_path}")
+    else:
+        payload = {
+            "schema_version": 1,
+            "created_at_utc": now,
+            "started_at_utc": now,
+            "run": {
+                "run_id": run_id,
+                "run_mode": run_mode,
+                "condition": matrix_contract.get("condition"),
+                "generator_backend": matrix_contract.get("generator_backend"),
+            },
+            "git": _git_metadata(repo_root),
+        }
+    payload.setdefault("schema_version", 1)
+    payload.setdefault("created_at_utc", now)
+    payload.setdefault("started_at_utc", now)
+    run_payload = payload.get("run") if isinstance(payload.get("run"), dict) else {}
+    run_payload["run_id"] = run_id
+    if run_mode is not None:
+        run_payload["run_mode"] = run_mode
+    if matrix_contract.get("condition") is not None:
+        run_payload.setdefault("condition", matrix_contract.get("condition"))
+    if matrix_contract.get("generator_backend") is not None:
+        run_payload.setdefault("generator_backend", matrix_contract.get("generator_backend"))
+    payload["run"] = run_payload
+    payload["matrix"] = matrix_contract
+    payload.setdefault("git", _git_metadata(repo_root))
+    payload["completed_at_utc"] = now if completed else None
+    payload["final_run_outcome"] = final_run_outcome
+    payload["final_verifier_outcome"] = final_verifier_outcome
+    provenance_path.parent.mkdir(parents=True, exist_ok=True)
+    provenance_path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _condition_name(config: ResolvedConfig) -> str:

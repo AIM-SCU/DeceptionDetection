@@ -3,14 +3,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_ROOT = REPO_ROOT / "unified_pipeline"
+SRC_DIR = PIPELINE_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from unified_baseline.provenance import (
+    MATRIX_CONTRACT_ENV,
+    build_matrix_contract,
+    upsert_matrix_provenance,
+)
+
 PRIMARY = PIPELINE_ROOT / "scripts" / "run_unified_primary.py"
 VERIFY = PIPELINE_ROOT / "scripts" / "verify_interim_f1_cell.py"
 
@@ -21,6 +32,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cell-id", required=True)
     parser.add_argument("--dry-run", action="store_true", help="Print commands without executing the pipeline.")
     parser.add_argument("--resume", action="store_true", help="Resume an existing run root.")
+    parser.add_argument(
+        "--finalize-provenance-only",
+        action="store_true",
+        help="Update only matrix/provenance lifecycle fields for an existing run root.",
+    )
+    parser.add_argument(
+        "--final-run-outcome",
+        choices=("running", "pipeline_failed", "pipeline_succeeded", "verified", "verification_failed"),
+    )
+    parser.add_argument("--final-verifier-outcome", choices=("pass", "fail", "none"))
     args = parser.parse_args(argv)
 
     matrix_spec_path = _resolve_path(args.matrix_spec)
@@ -28,22 +49,71 @@ def main(argv: list[str] | None = None) -> int:
     cell = _find_cell(matrix, args.cell_id)
     command = _build_pipeline_command(matrix, cell, resume=args.resume)
     verify_command = _build_verify_command(matrix, cell, matrix_spec_path=matrix_spec_path)
+    matrix_contract = build_matrix_contract(matrix=matrix, cell=cell)
+    run_mode = str(matrix.get("run_mode", cell.get("run_mode", "full")))
+    provenance_path = _provenance_path(matrix, cell)
 
     print("pipeline_command=" + shlex.join(command))
     print("verify_command=" + shlex.join(verify_command))
     if args.dry_run:
         return 0
+    if args.finalize_provenance_only:
+        if args.final_run_outcome is None:
+            parser.error("--finalize-provenance-only requires --final-run-outcome")
+        verifier_outcome = None if args.final_verifier_outcome in {None, "none"} else args.final_verifier_outcome
+        _write_matrix_provenance(
+            provenance_path,
+            matrix_contract=matrix_contract,
+            run_id=str(cell["run_id"]),
+            run_mode=run_mode,
+            final_run_outcome=args.final_run_outcome,
+            final_verifier_outcome=verifier_outcome,
+            completed=args.final_run_outcome != "running",
+        )
+        return 0
 
-    completed = subprocess.run(command, cwd=REPO_ROOT, check=False)
+    _write_matrix_provenance(
+        provenance_path,
+        matrix_contract=matrix_contract,
+        run_id=str(cell["run_id"]),
+        run_mode=run_mode,
+        final_run_outcome="running",
+        final_verifier_outcome=None,
+        completed=False,
+    )
+
+    env = dict(os.environ)
+    env[MATRIX_CONTRACT_ENV] = json.dumps(matrix_contract, sort_keys=True, ensure_ascii=False)
+    completed = subprocess.run(command, cwd=REPO_ROOT, check=False, env=env)
     if completed.returncode != 0:
-        _update_provenance_outcome(cell, matrix, final_run_outcome="pipeline_failed", final_verifier_outcome=None)
+        _write_matrix_provenance(
+            provenance_path,
+            matrix_contract=matrix_contract,
+            run_id=str(cell["run_id"]),
+            run_mode=run_mode,
+            final_run_outcome="pipeline_failed",
+            final_verifier_outcome=None,
+            completed=True,
+        )
         return completed.returncode
-    verified = subprocess.run(verify_command, cwd=REPO_ROOT, check=False)
-    _update_provenance_outcome(
-        cell,
-        matrix,
+    _write_matrix_provenance(
+        provenance_path,
+        matrix_contract=matrix_contract,
+        run_id=str(cell["run_id"]),
+        run_mode=run_mode,
+        final_run_outcome="pipeline_succeeded",
+        final_verifier_outcome=None,
+        completed=True,
+    )
+    verified = subprocess.run(verify_command, cwd=REPO_ROOT, check=False, env=env)
+    _write_matrix_provenance(
+        provenance_path,
+        matrix_contract=matrix_contract,
+        run_id=str(cell["run_id"]),
+        run_mode=run_mode,
         final_run_outcome="verified" if verified.returncode == 0 else "verification_failed",
         final_verifier_outcome="pass" if verified.returncode == 0 else "fail",
+        completed=True,
     )
     return verified.returncode
 
@@ -177,47 +247,29 @@ def _resolve_path(path: Path) -> Path:
     return REPO_ROOT / path
 
 
-def _update_provenance_outcome(
-    cell: dict[str, Any],
-    matrix: dict[str, Any],
+def _provenance_path(matrix: dict[str, Any], cell: dict[str, Any]) -> Path:
+    return _resolve_path(Path(matrix["output_root"])) / str(cell["run_id"]) / "config" / "provenance.json"
+
+
+def _write_matrix_provenance(
+    provenance_path: Path,
     *,
+    matrix_contract: dict[str, Any],
+    run_id: str,
+    run_mode: str,
     final_run_outcome: str,
     final_verifier_outcome: str | None,
+    completed: bool,
 ) -> None:
-    provenance_path = _resolve_path(Path(matrix["output_root"])) / str(cell["run_id"]) / "config" / "provenance.json"
-    if not provenance_path.exists():
-        return
-    payload = json.loads(provenance_path.read_text(encoding="utf-8"))
-    from datetime import datetime, timezone
-
-    payload["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
-    payload["final_run_outcome"] = final_run_outcome
-    payload["final_verifier_outcome"] = final_verifier_outcome
-    payload["matrix"] = {
-        "matrix_id": matrix.get("matrix_id"),
-        "experiment": matrix.get("experiment"),
-        "cell_id": cell.get("cell_id"),
-        "condition": cell.get("condition"),
-        "generator_backend": cell.get("generator_backend"),
-        "run_mode": matrix.get("run_mode", cell.get("run_mode")),
-        "output_root": matrix.get("output_root"),
-        "expected_counts": cell.get("expected_counts"),
-        "retry_policy": matrix.get("retry_policy"),
-        "required_stage_contract": matrix.get("required_stage_contract"),
-        "prompt_config_paths": {
-            "generation": cell.get("gen_prompt_config"),
-            "single_judge": cell.get("single_judge_prompt_config"),
-            "pairwise_judge": cell.get("pairwise_judge_prompt_config"),
-        },
-        "split_contract": {
-            "human_dataset": cell.get("human_dataset"),
-            "split_manifest": cell.get("split_manifest"),
-            "expected_counts": cell.get("expected_counts"),
-        },
-    }
-    provenance_path.write_text(
-        json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+    upsert_matrix_provenance(
+        provenance_path,
+        matrix_contract=matrix_contract,
+        repo_root=REPO_ROOT,
+        run_id=run_id,
+        run_mode=run_mode,
+        final_run_outcome=final_run_outcome,
+        final_verifier_outcome=final_verifier_outcome,
+        completed=completed,
     )
 
 
