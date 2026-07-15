@@ -68,6 +68,10 @@ class ArtifactPaths:
         return self.config_dir / "cli_command.txt"
 
     @property
+    def provenance(self) -> Path:
+        return self.config_dir / "provenance.json"
+
+    @property
     def exemplar_split(self) -> Path:
         return self.splits_dir / "exemplar.csv"
 
@@ -291,6 +295,7 @@ class ArtifactPaths:
         return (
             self.resolved_config,
             self.cli_command,
+            self.provenance,
             self.exemplar_split,
             self.train_split,
             self.test_split,

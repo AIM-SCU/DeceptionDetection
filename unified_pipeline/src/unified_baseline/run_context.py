@@ -8,6 +8,7 @@ from typing import Any
 
 from .artifacts import ArtifactPaths
 from .config import ResolvedConfig, dump_yaml_text
+from .provenance import build_run_provenance
 
 
 @dataclass(slots=True)
@@ -59,8 +60,17 @@ class RunContext:
         self.prepare()
         self.write_yaml_file(self.artifacts.resolved_config, self.config.to_dict())
         self.artifacts.cli_command.write_text(f"{cli_command}\n", encoding="utf-8")
+        self.artifacts.provenance.write_text(
+            build_run_provenance(
+                config=self.config,
+                cli_command=cli_command,
+                repo_root=Path.cwd(),
+            ),
+            encoding="utf-8",
+        )
         self.logger.info("Wrote bootstrap config to %s", self.artifacts.resolved_config)
         self.logger.info("Wrote CLI command to %s", self.artifacts.cli_command)
+        self.logger.info("Wrote provenance to %s", self.artifacts.provenance)
 
     def write_stage_status(self, stage_name: str, status: str) -> None:
         path = self.artifacts.stage_status_path(stage_name)

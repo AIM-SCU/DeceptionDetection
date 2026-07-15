@@ -1,0 +1,412 @@
+from __future__ import annotations
+
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+SRC_DIR = Path(__file__).resolve().parents[1] / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from unified_baseline.artifacts import ArtifactPaths
+from unified_baseline.config import ResolvedConfig
+from unified_baseline.data.schema import (
+    CANONICAL_COLUMNS,
+    EVAL_INPUT_REVIEW_COLUMNS,
+    GENERATED_COLUMNS,
+    INTEGRITY_FLAG_COLUMNS,
+    PAIRWISE_EVAL_INPUT_COLUMNS,
+)
+from unified_baseline.provenance import build_run_provenance
+from unified_baseline.runtime.model_registry import CheckpointMetadata, LocalModelSpec, ResolvedLocalModel
+from unified_baseline.verification.cell_verifier import verify_cell
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+INTERIM_CONFIG_DIR = REPO_ROOT / "unified_pipeline" / "configs" / "interim_f1"
+
+
+class InterimF1PreparationTests(unittest.TestCase):
+    def test_full_matrix_has_nine_unique_cells_and_tfidf_word_char_detector(self) -> None:
+        matrix = self._load_json(INTERIM_CONFIG_DIR / "full_matrix_v1.json")
+
+        self.assertEqual(matrix["detector_backend"], "tfidf_lr_word_char")
+        self.assertFalse(matrix["retry_policy"]["length_match_accept_best_on_failure"])
+        self.assertEqual(len(matrix["cells"]), 9)
+        self.assertEqual(len({cell["cell_id"] for cell in matrix["cells"]}), 9)
+        self.assertEqual(len({cell["run_id"] for cell in matrix["cells"]}), 9)
+        self.assertEqual(
+            {cell["condition"] for cell in matrix["cells"]},
+            {"english_lenmatched", "nepali_fs2_lenmatched", "nepali_zs_lenmatched"},
+        )
+        self.assertEqual(
+            {cell["generator_backend"] for cell in matrix["cells"]},
+            {"llama31", "qwen3", "qwen35"},
+        )
+
+    def test_smoke_matrix_has_six_cells_and_tiny_contracts(self) -> None:
+        matrix = self._load_json(INTERIM_CONFIG_DIR / "smoke_matrix_v1.json")
+
+        self.assertEqual(len(matrix["cells"]), 6)
+        for cell in matrix["cells"]:
+            self.assertEqual(cell["expected_counts"]["generated_train"], 3)
+            self.assertEqual(cell["expected_counts"]["generated_test"], 3)
+            self.assertEqual(cell["expected_counts"]["detector_test"], 6)
+            self.assertEqual(cell["expected_counts"]["pairwise_swapped_physical_rows"], 18)
+
+    def test_provenance_contains_required_fields_without_hashing_weights(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            model_path = tmp / "model"
+            model_path.mkdir()
+            (model_path / "config.json").write_text('{"model_type":"mock"}\n', encoding="utf-8")
+            config = self._make_config(tmp)
+            resolved = ResolvedLocalModel(
+                spec=LocalModelSpec(
+                    backend_name="qwen3",
+                    default_path=model_path,
+                    loader_kind="causal_lm",
+                    expected_model_types=("mock",),
+                    expected_architecture_markers=("Mock",),
+                ),
+                model_path=model_path,
+                checkpoint=CheckpointMetadata(
+                    config_path=model_path / "config.json",
+                    model_type="mock",
+                    architectures=("MockForCausalLM",),
+                    torch_dtype="bfloat16",
+                ),
+            )
+
+            with patch("unified_baseline.provenance.resolve_local_model", return_value=resolved):
+                payload = json.loads(
+                    build_run_provenance(
+                        config=config,
+                        cli_command="python run_unified_primary.py --help",
+                        repo_root=tmp,
+                    )
+                )
+
+        for key in (
+            "git",
+            "cli",
+            "environment",
+            "packages",
+            "cuda",
+            "model",
+            "decoding",
+            "random_seeds",
+            "retry_policy",
+            "input_split_contract",
+        ):
+            self.assertIn(key, payload)
+        self.assertIn("config.json", payload["model"]["metadata_files"])
+        self.assertNotIn("model.safetensors", payload["model"]["metadata_files"])
+
+    def test_cell_verifier_passes_complete_synthetic_cell(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp)
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertTrue(report.ok, report.to_dict())
+
+    def test_cell_verifier_fails_missing_char_predictions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp)
+            (run_root / "detector" / "tfidf_lr_char" / "predictions.csv").unlink()
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("detector_predictions:tfidf_lr_char", failed)
+
+    def _load_json(self, path: Path) -> dict:
+        with path.open("r", encoding="utf-8") as handle:
+            return json.load(handle)
+
+    def _make_config(self, tmp: Path) -> ResolvedConfig:
+        for name in ("human.csv", "split.json", "gen.json", "single.json", "pairwise.json"):
+            (tmp / name).write_text("{}\n", encoding="utf-8")
+        return ResolvedConfig(
+            run_id="test_run",
+            language="english",
+            domain="hotel_reviews",
+            human_dataset=tmp / "human.csv",
+            split_manifest=tmp / "split.json",
+            gen_prompt_config=tmp / "gen.json",
+            single_judge_prompt_config=tmp / "single.json",
+            pairwise_judge_prompt_config=tmp / "pairwise.json",
+            generator_backend="qwen3",
+            judge_backend="qwen3",
+            single_judge_backend="qwen3",
+            pairwise_judge_backend="qwen3",
+            generator_temperature=0.7,
+            generator_top_p=0.95,
+            generator_max_new_tokens=128,
+            judge_temperature=0.0,
+            judge_top_p=1.0,
+            judge_max_new_tokens=128,
+            k_match=3,
+            resume=False,
+            overwrite=False,
+            start_from=None,
+            stop_after="aggregate",
+            skip_detector=False,
+            skip_single_judge=True,
+            skip_pairwise=True,
+            seed=12345,
+            num_workers=1,
+            test_retest_fraction=0.2,
+            out_root=tmp / "runs",
+            run_root=tmp / "runs" / "test_run",
+            length_match_mode="word_count",
+            length_match_enforcement="resample",
+            length_match_max_attempts=5,
+            length_match_accept_best_on_failure=False,
+            detector_backend="tfidf_lr_word_char",
+        )
+
+    def _write_verifier_fixture(self, tmp: Path) -> tuple[Path, Path]:
+        run_root = tmp / "run"
+        artifacts = ArtifactPaths(run_root)
+        matrix_path = tmp / "matrix.json"
+        matrix_path.write_text(
+            json.dumps(
+                {
+                    "cells": [
+                        {
+                            "cell_id": "synthetic",
+                            "run_id": "run",
+                            "generator_backend": "qwen3",
+                            "expected_counts": {
+                                "human_train": 3,
+                                "human_test": 3,
+                                "human_exemplar": 3,
+                                "generated_train": 3,
+                                "generated_test": 3,
+                                "detector_train": 6,
+                                "detector_test": 6,
+                                "single_input": 6,
+                                "pairwise_primary_generated_clusters": 3,
+                                "pairwise_primary_logical_comparisons": 9,
+                                "pairwise_swapped_physical_rows": 18,
+                            },
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        for stage, status in (
+            ("load_and_split", "complete"),
+            ("generate", "complete"),
+            ("integrity", "complete"),
+            ("sanity", "complete"),
+            ("build_eval_inputs", "complete"),
+            ("detector", "complete"),
+            ("single_judge", "skipped"),
+            ("pairwise", "skipped"),
+            ("aggregate", "complete"),
+        ):
+            path = artifacts.stage_status_path(stage)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(status + "\n", encoding="utf-8")
+
+        self._write_csv(artifacts.train_split, CANONICAL_COLUMNS, [self._canonical(f"htr{i}", "train") for i in range(3)])
+        self._write_csv(artifacts.test_split, CANONICAL_COLUMNS, [self._canonical(f"hte{i}", "test") for i in range(3)])
+        self._write_csv(
+            artifacts.exemplar_split,
+            CANONICAL_COLUMNS,
+            [self._canonical(f"hex{i}", "exemplar") for i in range(3)],
+        )
+        generated_train = [self._generated(f"gtr{i}", "train") for i in range(3)]
+        generated_test = [self._generated(f"gte{i}", "test") for i in range(3)]
+        self._write_csv(artifacts.generated_train_clean, GENERATED_COLUMNS, generated_train)
+        self._write_csv(artifacts.generated_test_clean, GENERATED_COLUMNS, generated_test)
+        self._write_csv(artifacts.generated_train_flags, GENERATED_COLUMNS + INTEGRITY_FLAG_COLUMNS, [self._flag(row) for row in generated_train])
+        self._write_csv(artifacts.generated_test_flags, GENERATED_COLUMNS + INTEGRITY_FLAG_COLUMNS, [self._flag(row) for row in generated_test])
+        detector_train = [self._eval(f"htr{i}", "human", "train") for i in range(3)] + [
+            self._eval(f"gtr{i}", "generated", "train") for i in range(3)
+        ]
+        detector_test = [self._eval(f"hte{i}", "human", "test") for i in range(3)] + [
+            self._eval(f"gte{i}", "generated", "test") for i in range(3)
+        ]
+        self._write_csv(artifacts.detector_train, EVAL_INPUT_REVIEW_COLUMNS, detector_train)
+        self._write_csv(artifacts.detector_test, EVAL_INPUT_REVIEW_COLUMNS, detector_test)
+        self._write_csv(artifacts.single_judge_test, EVAL_INPUT_REVIEW_COLUMNS, detector_test)
+        self._write_csv(artifacts.pairwise_test_pairs, PAIRWISE_EVAL_INPUT_COLUMNS, self._pairwise_rows())
+        for backend in ("tfidf_lr_word", "tfidf_lr_char"):
+            pred_path = artifacts.detector_dir / backend / "predictions.csv"
+            rows = [
+                {
+                    **row,
+                    "label_id": "0" if row["label"] == "human" else "1",
+                    "pred_label": row["label"],
+                    "pred_label_id": "0" if row["label"] == "human" else "1",
+                    "prob_human": "0.9" if row["label"] == "human" else "0.1",
+                    "prob_generated": "0.1" if row["label"] == "human" else "0.9",
+                }
+                for row in detector_test
+            ]
+            self._write_csv(
+                pred_path,
+                [
+                    "review_id",
+                    "text",
+                    "label",
+                    "label_id",
+                    "pred_label",
+                    "pred_label_id",
+                    "prob_human",
+                    "prob_generated",
+                    "split",
+                    "language",
+                    "domain",
+                    "sentiment",
+                    "source",
+                ],
+                rows,
+            )
+            (artifacts.detector_dir / backend / "metrics.yaml").write_text("f1: 1.0\n", encoding="utf-8")
+        artifacts.provenance.parent.mkdir(parents=True, exist_ok=True)
+        artifacts.provenance.write_text(
+            json.dumps(
+                {
+                    "git": {},
+                    "cli": {},
+                    "environment": {},
+                    "packages": {},
+                    "cuda": {},
+                    "model": {},
+                    "decoding": {},
+                    "random_seeds": {},
+                    "retry_policy": {},
+                    "input_split_contract": {},
+                    "run": {"run_id": "run", "generator_backend": "qwen3"},
+                }
+            ),
+            encoding="utf-8",
+        )
+        return matrix_path, run_root
+
+    def _canonical(self, review_id: str, split: str) -> dict[str, str]:
+        return {
+            "review_id": review_id,
+            "text": f"{review_id} text",
+            "label": "human",
+            "split": split,
+            "language": "english",
+            "domain": "hotel_reviews",
+            "sentiment": "POS",
+            "source": "human",
+            "metadata_json": "",
+        }
+
+    def _generated(self, review_id: str, split: str) -> dict[str, str]:
+        return {
+            "review_id": review_id,
+            "source_human_review_id": review_id.replace("g", "h"),
+            "text": f"{review_id} generated text",
+            "label": "generated",
+            "split": split,
+            "language": "english",
+            "domain": "hotel_reviews",
+            "sentiment": "POS",
+            "source": "qwen3",
+            "generator_backend": "qwen3",
+            "prompt_name": "prompt",
+            "prompt_version": "v1",
+            "generation_attempt": "1",
+            "raw_output": "{}",
+            "parsed_ok": "true",
+            "metadata_json": "",
+        }
+
+    def _flag(self, row: dict[str, str]) -> dict[str, str]:
+        return {
+            **row,
+            "has_required_fields": "true",
+            "is_blank_text": "false",
+            "usable": "true",
+            "usable_for_detector": "true",
+            "detector_exclusion_reason": "",
+            "dup_exact_within_split": "false",
+            "dup_exact_global": "false",
+            "matches_exemplar_exact": "false",
+            "matches_human_train_exact": "false",
+            "matches_human_test_exact": "false",
+            "matches_any_human_exact": "false",
+            "language_check_applied": "true",
+            "expected_script_present": "true",
+            "unexpected_script_present": "false",
+            "language_check_pass": "true",
+        }
+
+    def _eval(self, review_id: str, label: str, split: str) -> dict[str, str]:
+        return {
+            "review_id": review_id,
+            "text": f"{review_id} text",
+            "label": label,
+            "split": split,
+            "language": "english",
+            "domain": "hotel_reviews",
+            "sentiment": "POS",
+            "source": "human" if label == "human" else "qwen3",
+            "metadata_json": "",
+            "source_human_review_id": "",
+            "generator_backend": "" if label == "human" else "qwen3",
+            "prompt_name": "",
+            "prompt_version": "",
+        }
+
+    def _pairwise_rows(self) -> list[dict[str, str]]:
+        rows = []
+        for generated_index in range(3):
+            for k_index in range(3):
+                group = f"primary_gte{generated_index}_hte{k_index}_{k_index}"
+                for swap_flag, left_label, right_label in (
+                    ("false", "generated", "human"),
+                    ("true", "human", "generated"),
+                ):
+                    rows.append(
+                        {
+                            "pair_id": f"{group}_{swap_flag}",
+                            "comparison_group_id": group,
+                            "pair_family": "primary",
+                            "swap_flag": swap_flag,
+                            "k_index": str(k_index),
+                            "anchor_review_id": f"gte{generated_index}",
+                            "anchor_label": "generated",
+                            "generated_review_id": f"gte{generated_index}",
+                            "human_review_id": f"hte{k_index}",
+                            "left_review_id": f"gte{generated_index}" if left_label == "generated" else f"hte{k_index}",
+                            "right_review_id": f"hte{k_index}" if right_label == "human" else f"gte{generated_index}",
+                            "left_text": "left",
+                            "right_text": "right",
+                            "left_label": left_label,
+                            "right_label": right_label,
+                            "language": "english",
+                            "domain": "hotel_reviews",
+                            "sentiment": "POS",
+                        }
+                    )
+        return rows
+
+    def _write_csv(self, path: Path, fieldnames: list[str] | tuple[str, ...], rows: list[dict[str, str]]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(fieldnames))
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({field: row.get(field, "") for field in fieldnames})
+
+
+if __name__ == "__main__":
+    unittest.main()

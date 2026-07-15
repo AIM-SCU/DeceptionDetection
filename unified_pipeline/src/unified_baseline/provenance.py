@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from importlib import metadata
+from pathlib import Path
+from typing import Any
+
+from .config import ResolvedConfig
+from .runtime.model_registry import resolve_local_model
+
+
+PACKAGE_NAMES: tuple[str, ...] = (
+    "torch",
+    "transformers",
+    "accelerate",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "peft",
+)
+
+MODEL_METADATA_FILES: tuple[str, ...] = (
+    "config.json",
+    "generation_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "model.safetensors.index.json",
+)
+
+
+def build_run_provenance(*, config: ResolvedConfig, cli_command: str, repo_root: Path) -> str:
+    payload = {
+        "schema_version": 1,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "run": {
+            "run_id": config.run_id,
+            "condition": _condition_name(config),
+            "language": config.language,
+            "domain": config.domain,
+            "generator_backend": config.generator_backend,
+            "single_judge_backend": config.single_judge_backend,
+            "pairwise_judge_backend": config.pairwise_judge_backend,
+            "out_root": str(config.out_root),
+            "run_root": str(config.run_root),
+        },
+        "git": _git_metadata(repo_root),
+        "cli": {"command": cli_command},
+        "environment": _environment_metadata(),
+        "packages": _package_versions(),
+        "cuda": _cuda_metadata(),
+        "model": _model_metadata(config),
+        "decoding": {
+            "generator_temperature": config.generator_temperature,
+            "generator_top_p": config.generator_top_p,
+            "generator_max_new_tokens": config.generator_max_new_tokens,
+            "thinking_enabled": config.thinking_enabled,
+        },
+        "random_seeds": {
+            "seed": config.seed,
+            "length_match_seed": config.length_match_seed,
+            "detector_fraction_seeds": list(config.detector_fraction_seeds),
+        },
+        "retry_policy": {
+            "length_match_mode": config.length_match_mode,
+            "length_match_enforcement": config.length_match_enforcement,
+            "length_match_max_attempts": config.length_match_max_attempts,
+            "length_match_accept_best_on_failure": config.length_match_accept_best_on_failure,
+            "length_match_best_attempt_metric": config.length_match_best_attempt_metric,
+            "generated_text_wrapper_policy": config.generated_text_wrapper_policy,
+        },
+        "input_split_contract": {
+            "human_dataset": str(config.human_dataset),
+            "split_manifest": str(config.split_manifest),
+            "gen_prompt_config": str(config.gen_prompt_config),
+            "single_judge_prompt_config": str(config.single_judge_prompt_config),
+            "pairwise_judge_prompt_config": str(config.pairwise_judge_prompt_config),
+        },
+        "detector": {
+            "detector_backend": config.detector_backend,
+            "tfidf_ngram_min": config.tfidf_ngram_min,
+            "tfidf_ngram_max": config.tfidf_ngram_max,
+            "tfidf_char_ngram_min": config.tfidf_char_ngram_min,
+            "tfidf_char_ngram_max": config.tfidf_char_ngram_max,
+            "tfidf_lr_c": config.tfidf_lr_c,
+            "tfidf_lr_max_iter": config.tfidf_lr_max_iter,
+        },
+        "stage_status": "written_at_bootstrap_before_stage_execution",
+    }
+    return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def _condition_name(config: ResolvedConfig) -> str:
+    prompt_name = config.gen_prompt_config.name
+    if config.language == "english":
+        return "english_lenmatched"
+    if "fs2" in prompt_name:
+        return "nepali_fs2_lenmatched"
+    if "zs" in prompt_name:
+        return "nepali_zs_lenmatched"
+    return f"{config.language}_{config.domain}"
+
+
+def _git_metadata(repo_root: Path) -> dict[str, Any]:
+    return {
+        "repo_root": str(repo_root),
+        "commit_sha": _run_git(repo_root, "rev-parse", "HEAD"),
+        "branch": _run_git(repo_root, "branch", "--show-current"),
+        "dirty_status": _run_git(repo_root, "status", "--short"),
+    }
+
+
+def _run_git(repo_root: Path, *args: str) -> str | None:
+    try:
+        completed = subprocess.run(
+            ("git", *args),
+            cwd=repo_root,
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+    except OSError:
+        return None
+    if completed.returncode != 0:
+        return None
+    return completed.stdout.strip()
+
+
+def _environment_metadata() -> dict[str, Any]:
+    return {
+        "python_executable": sys.executable,
+        "python_version": sys.version.split()[0],
+        "platform": platform.platform(),
+        "conda_default_env": os.environ.get("CONDA_DEFAULT_ENV"),
+        "conda_prefix": os.environ.get("CONDA_PREFIX"),
+    }
+
+
+def _package_versions() -> dict[str, str | None]:
+    versions: dict[str, str | None] = {}
+    for package_name in PACKAGE_NAMES:
+        try:
+            versions[package_name] = metadata.version(package_name)
+        except metadata.PackageNotFoundError:
+            versions[package_name] = None
+    return versions
+
+
+def _cuda_metadata() -> dict[str, Any]:
+    payload: dict[str, Any] = {"torch_cuda_available": None, "torch_cuda_version": None, "visible_gpus": []}
+    try:
+        import torch  # type: ignore
+
+        payload["torch_cuda_available"] = bool(torch.cuda.is_available())
+        payload["torch_cuda_version"] = getattr(torch.version, "cuda", None)
+    except Exception as exc:  # pragma: no cover - environment dependent.
+        payload["torch_error"] = type(exc).__name__
+
+    try:
+        completed = subprocess.run(
+            ("nvidia-smi", "--query-gpu=name", "--format=csv,noheader"),
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+    except OSError:
+        return payload
+    if completed.returncode == 0:
+        payload["visible_gpus"] = [line.strip() for line in completed.stdout.splitlines() if line.strip()]
+    return payload
+
+
+def _model_metadata(config: ResolvedConfig) -> dict[str, Any]:
+    try:
+        resolved = resolve_local_model(
+            config.generator_backend,
+            model_path_override=config.generator_model_path_override,
+        )
+    except Exception as exc:
+        return {
+            "backend_key": config.generator_backend,
+            "local_path": str(config.generator_model_path_override) if config.generator_model_path_override else None,
+            "metadata_files": {},
+            "metadata_error": f"{type(exc).__name__}: {exc}",
+        }
+    model_path = resolved.model_path
+    metadata_files = {}
+    for relative_name in MODEL_METADATA_FILES:
+        path = model_path / relative_name
+        if path.exists() and path.is_file():
+            metadata_files[relative_name] = {
+                "size_bytes": path.stat().st_size,
+                "sha256": _sha256(path),
+            }
+    return {
+        "backend_key": resolved.spec.backend_name,
+        "loader_kind": resolved.spec.loader_kind,
+        "local_path": str(model_path),
+        "adapter_path": str(config.generator_adapter_path) if config.generator_adapter_path is not None else None,
+        "metadata_files": metadata_files,
+    }
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
