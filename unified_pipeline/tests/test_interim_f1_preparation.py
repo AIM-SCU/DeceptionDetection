@@ -51,7 +51,10 @@ class InterimF1PreparationTests(unittest.TestCase):
     def test_smoke_matrix_has_six_cells_and_tiny_contracts(self) -> None:
         matrix = self._load_json(INTERIM_CONFIG_DIR / "smoke_matrix_v1.json")
 
-        self.assertEqual(len(matrix["cells"]), 6)
+        self.assertEqual(matrix["run_mode"], "smoke")
+        self.assertEqual(len(matrix["cells"]), 8)
+        self.assertIn("smoke_english_llama31_v2", {cell["cell_id"] for cell in matrix["cells"]})
+        self.assertIn("smoke_nepali_fs2_llama31_v2", {cell["cell_id"] for cell in matrix["cells"]})
         for cell in matrix["cells"]:
             self.assertEqual(cell["expected_counts"]["generated_train"], 3)
             self.assertEqual(cell["expected_counts"]["generated_test"], 3)
@@ -102,18 +105,64 @@ class InterimF1PreparationTests(unittest.TestCase):
             "random_seeds",
             "retry_policy",
             "input_split_contract",
+            "started_at_utc",
+            "completed_at_utc",
+            "final_run_outcome",
+            "final_verifier_outcome",
         ):
             self.assertIn(key, payload)
+        self.assertEqual(payload["run"]["run_mode"], "full")
         self.assertIn("config.json", payload["model"]["metadata_files"])
         self.assertNotIn("model.safetensors", payload["model"]["metadata_files"])
 
-    def test_cell_verifier_passes_complete_synthetic_cell(self) -> None:
+    def test_cell_verifier_passes_tiny_smoke_with_nonapplicable_distribution_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
-            matrix_path, run_root = self._write_verifier_fixture(tmp)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="smoke", sanity_gate="fail")
             report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
 
         self.assertTrue(report.ok, report.to_dict())
+        self.assertEqual(report.distribution_level_result["status"], "not_applicable_for_smoke_sample_size")
+
+    def test_cell_verifier_rejects_same_tiny_population_as_full_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full", sanity_gate="fail")
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("sanity_full_length_gate", failed)
+
+    def test_cell_verifier_rejects_final_accepted_best_row(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="smoke", sanity_gate="fail")
+            rows = list(csv.DictReader((run_root / "generation" / "generated_test_clean.csv").open()))
+            rows[0]["metadata_json"] = json.dumps({"length_match_final_status": "accepted_best_out_of_range"})
+            self._write_csv(run_root / "generation" / "generated_test_clean.csv", rows[0].keys(), rows)
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        self.assertIn("accepted_best_final_rows", {check["name"] for check in report.checks if not check["ok"]})
+
+    def test_cell_verifier_rejects_failed_llama_v1_smokes(self) -> None:
+        matrix_path = INTERIM_CONFIG_DIR / "smoke_matrix_v1.json"
+        old_runs = (
+            (
+                "smoke_english_llama31",
+                REPO_ROOT / "unified_pipeline/runs/interim_f1_full_matrix_v1_smoke/interim_f1_smoke_english_llama31_v1",
+            ),
+            (
+                "smoke_nepali_fs2_llama31",
+                REPO_ROOT / "unified_pipeline/runs/interim_f1_full_matrix_v1_smoke/interim_f1_smoke_nepali_fs2_llama31_v1",
+            ),
+        )
+        for cell_id, run_root in old_runs:
+            with self.subTest(cell_id=cell_id):
+                self.assertTrue(run_root.exists())
+                report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id=cell_id)
+                self.assertFalse(report.ok)
 
     def test_cell_verifier_fails_missing_char_predictions(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -173,17 +222,19 @@ class InterimF1PreparationTests(unittest.TestCase):
             detector_backend="tfidf_lr_word_char",
         )
 
-    def _write_verifier_fixture(self, tmp: Path) -> tuple[Path, Path]:
+    def _write_verifier_fixture(self, tmp: Path, *, run_mode: str = "smoke", sanity_gate: str = "pass") -> tuple[Path, Path]:
         run_root = tmp / "run"
         artifacts = ArtifactPaths(run_root)
         matrix_path = tmp / "matrix.json"
         matrix_path.write_text(
             json.dumps(
                 {
+                    "run_mode": run_mode,
                     "cells": [
                         {
                             "cell_id": "synthetic",
                             "run_id": "run",
+                            "run_mode": run_mode,
                             "generator_backend": "qwen3",
                             "expected_counts": {
                                 "human_train": 3,
@@ -275,6 +326,25 @@ class InterimF1PreparationTests(unittest.TestCase):
                 rows,
             )
             (artifacts.detector_dir / backend / "metrics.yaml").write_text("f1: 1.0\n", encoding="utf-8")
+        artifacts.sanity_summary_json.parent.mkdir(parents=True, exist_ok=True)
+        artifacts.sanity_summary_json.write_text(
+            json.dumps(
+                {
+                    "status": "complete_non_blocking",
+                    "non_blocking": True,
+                    "length_gate": sanity_gate,
+                    "overall_sanity_gate": sanity_gate,
+                    "gates": {
+                        "length_gate": sanity_gate,
+                        "overall_sanity_gate": sanity_gate,
+                        "duplicate_gate": sanity_gate,
+                        "repetition_gate": "pass",
+                        "tfidf_gate": "pass",
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
         artifacts.provenance.parent.mkdir(parents=True, exist_ok=True)
         artifacts.provenance.write_text(
             json.dumps(
@@ -289,7 +359,11 @@ class InterimF1PreparationTests(unittest.TestCase):
                     "random_seeds": {},
                     "retry_policy": {},
                     "input_split_contract": {},
-                    "run": {"run_id": "run", "generator_backend": "qwen3"},
+                    "started_at_utc": "2026-07-15T00:00:00+00:00",
+                    "completed_at_utc": "2026-07-15T00:01:00+00:00",
+                    "final_run_outcome": "verified",
+                    "final_verifier_outcome": "pass",
+                    "run": {"run_id": "run", "generator_backend": "qwen3", "run_mode": run_mode},
                 }
             ),
             encoding="utf-8",

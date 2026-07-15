@@ -36,8 +36,15 @@ def main(argv: list[str] | None = None) -> int:
 
     completed = subprocess.run(command, cwd=REPO_ROOT, check=False)
     if completed.returncode != 0:
+        _update_provenance_outcome(cell, matrix, final_run_outcome="pipeline_failed", final_verifier_outcome=None)
         return completed.returncode
     verified = subprocess.run(verify_command, cwd=REPO_ROOT, check=False)
+    _update_provenance_outcome(
+        cell,
+        matrix,
+        final_run_outcome="verified" if verified.returncode == 0 else "verification_failed",
+        final_verifier_outcome="pass" if verified.returncode == 0 else "fail",
+    )
     return verified.returncode
 
 
@@ -125,6 +132,8 @@ def _build_pipeline_command(matrix: dict[str, Any], cell: dict[str, Any], *, res
         "--no_length_match_accept_best_on_failure",
         "--generated_text_wrapper_policy",
         str(retry["generated_text_wrapper_policy"]),
+        "--run_mode",
+        str(matrix.get("run_mode", cell.get("run_mode", "full"))),
         "--detector_backend",
         str(matrix["detector_backend"]),
         "--stop_after",
@@ -163,6 +172,28 @@ def _resolve_path(path: Path) -> Path:
     if path.is_absolute():
         return path
     return REPO_ROOT / path
+
+
+def _update_provenance_outcome(
+    cell: dict[str, Any],
+    matrix: dict[str, Any],
+    *,
+    final_run_outcome: str,
+    final_verifier_outcome: str | None,
+) -> None:
+    provenance_path = _resolve_path(Path(matrix["output_root"])) / str(cell["run_id"]) / "config" / "provenance.json"
+    if not provenance_path.exists():
+        return
+    payload = json.loads(provenance_path.read_text(encoding="utf-8"))
+    from datetime import datetime, timezone
+
+    payload["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    payload["final_run_outcome"] = final_run_outcome
+    payload["final_verifier_outcome"] = final_verifier_outcome
+    provenance_path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

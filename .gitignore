@@ -13,3 +13,5 @@ cache/
 artifacts/
 runs/
 .vendor/
+unified_pipeline/runs/
+unified_pipeline/slurm_logs/

@@ -36,11 +36,17 @@ MODEL_METADATA_FILES: tuple[str, ...] = (
 
 
 def build_run_provenance(*, config: ResolvedConfig, cli_command: str, repo_root: Path) -> str:
+    started_at = datetime.now(timezone.utc).isoformat()
     payload = {
         "schema_version": 1,
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": started_at,
+        "started_at_utc": started_at,
+        "completed_at_utc": None,
+        "final_run_outcome": "running",
+        "final_verifier_outcome": None,
         "run": {
             "run_id": config.run_id,
+            "run_mode": config.run_mode,
             "condition": _condition_name(config),
             "language": config.language,
             "domain": config.domain,
@@ -112,8 +118,24 @@ def _git_metadata(repo_root: Path) -> dict[str, Any]:
         "repo_root": str(repo_root),
         "commit_sha": _run_git(repo_root, "rev-parse", "HEAD"),
         "branch": _run_git(repo_root, "branch", "--show-current"),
-        "dirty_status": _run_git(repo_root, "status", "--short"),
+        "dirty_status": _run_git(repo_root, "status", "--short", "--untracked-files=all"),
     }
+
+
+def update_run_provenance_outcome(
+    provenance_path: Path,
+    *,
+    final_run_outcome: str,
+    final_verifier_outcome: str | None,
+) -> None:
+    payload = json.loads(provenance_path.read_text(encoding="utf-8"))
+    payload["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    payload["final_run_outcome"] = final_run_outcome
+    payload["final_verifier_outcome"] = final_verifier_outcome
+    provenance_path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _run_git(repo_root: Path, *args: str) -> str | None:
