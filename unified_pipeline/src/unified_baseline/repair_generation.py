@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -27,6 +28,7 @@ from .generation.length_matching import compute_target_word_range, count_chars, 
 from .generation.length_matching import LengthTarget
 from .generation.parser import parse_generation_output
 from .generation.prompt_loader import LoadedGenerationPrompt, load_generation_prompt
+from .generation.prompt_loader import PromptMessage
 from .generation.runner import (
     _build_exemplar_prompt_values,
     _build_row_prompt_values,
@@ -61,6 +63,11 @@ PROVENANCE_NAME = "repair_provenance.json"
 TOKEN_BUDGET_TOKENS_PER_WORD_SAFETY_MULTIPLIER = 1.35
 TOKEN_BUDGET_ADDITIVE_SAFETY_TOKENS = 32
 TOKEN_BUDGET_UPPER_SAFETY_CAP = 4096
+LENGTH_FEEDBACK_TEMPLATE_VERSION = "repair_length_feedback_v1"
+LENGTH_FEEDBACK_TEMPLATE_IDS = {
+    "english": "repair_length_feedback_en_v1",
+    "nepali": "repair_length_feedback_ne_v1",
+}
 
 
 class RepairGenerationError(RuntimeError):
@@ -143,7 +150,7 @@ class RepairResult:
     outcome: str
 
 
-FakeOrRealGenerator = Callable[[dict[str, Any], int, int], str]
+FakeOrRealGenerator = Callable[..., str]
 
 
 @dataclass(slots=True)
@@ -155,9 +162,17 @@ class ProductionRepairGenerator:
     human_by_id: dict[str, Any]
     exemplar_by_id: dict[str, Any]
     last_token_budget_metadata: dict[str, Any] | None = None
+    last_retry_feedback_metadata: dict[str, Any] | None = None
 
-    def __call__(self, entry: dict[str, Any], seed: int, attempt_number: int) -> str:
+    def __call__(
+        self,
+        entry: dict[str, Any],
+        seed: int,
+        attempt_number: int,
+        retry_context: Mapping[str, Any] | None = None,
+    ) -> str:
         self.last_token_budget_metadata = {}
+        self.last_retry_feedback_metadata = None
         key = (entry["split"], entry["review_id"])
         parent_row = self.context["parent_by_key"][key]
         target_row = self.human_by_id.get(str(entry["source_human_review_id"]))
@@ -181,6 +196,14 @@ class ProductionRepairGenerator:
             target_review_id=str(target_row.review_id),
             source_human_review_id=str(target_row.review_id),
         )
+        feedback = _render_retry_feedback(
+            retry_context=retry_context,
+            prompt_language=self.prompt.language,
+            output_format=self.prompt.output_format,
+        )
+        if feedback is not None:
+            messages = (*messages, PromptMessage(role="user", content=feedback["rendered_feedback"]))
+            self.last_retry_feedback_metadata = feedback["metadata"]
         request = GenerationRequest(
             prompt_name=self.prompt.prompt_name,
             prompt_version=self.prompt.prompt_version,
@@ -490,6 +513,7 @@ def run_repair_generation(
     checkpoint = _load_checkpoint(checkpoint_path)
     _validate_checkpoint_identity(checkpoint, context)
     completed = _completed_from_checkpoint(checkpoint)
+    in_progress = _in_progress_from_checkpoint(checkpoint)
     replacement_rows: dict[tuple[str, str], GeneratedReviewRow] = {}
     replacement_hashes: dict[str, str] = {}
     for item in completed:
@@ -513,7 +537,9 @@ def run_repair_generation(
                 continue
             parent_row = context["parent_by_key"][key]
             item_accepted = False
-            for attempt_number in range(1, config.attempt_budget + 1):
+            prior_attempt = in_progress.get(f"{key[0]}:{key[1]}")
+            start_attempt = int(prior_attempt["attempt_number"]) + 1 if prior_attempt else 1
+            for attempt_number in range(start_attempt, config.attempt_budget + 1):
                 seed = repair_seed(
                     base_seed=context["base_seed"],
                     matrix_cell_id=cell_id,
@@ -523,8 +549,10 @@ def run_repair_generation(
                     repair_round=config.repair_round,
                     repair_attempt_number=attempt_number,
                 )
-                raw_output = generator(entry, seed, attempt_number)
+                retry_context = _retry_context_from_attempt(prior_attempt)
+                raw_output = _call_generator(generator, entry, seed, attempt_number, retry_context)
                 token_budget = dict(getattr(generator, "last_token_budget_metadata", None) or {})
+                retry_feedback = dict(getattr(generator, "last_retry_feedback_metadata", None) or {})
                 attempt = _evaluate_attempt(
                     entry=entry,
                     parent_row=parent_row,
@@ -535,6 +563,7 @@ def run_repair_generation(
                     language=context["language"],
                     forbidden=forbidden,
                     token_budget=token_budget,
+                    retry_feedback=retry_feedback,
                 )
                 selected = not attempt["rejection_reasons"]
                 attempt["selected_as_canonical_replacement"] = selected
@@ -543,6 +572,9 @@ def run_repair_generation(
                 attempt_log.flush()
                 os.fsync(attempt_log.fileno())
                 if not selected:
+                    prior_attempt = attempt
+                    in_progress[f"{key[0]}:{key[1]}"] = _checkpoint_attempt_state(attempt)
+                    _write_checkpoint(checkpoint_path, context, completed, unresolved=[], in_progress=in_progress)
                     continue
                 row = _make_replacement_row(parent_row, entry, attempt, config)
                 replacement_rows[key] = row
@@ -563,9 +595,11 @@ def run_repair_generation(
                         "parent_generation_hashes": manifest["parent_generation_hashes"],
                         "config_sha256": config.sha256,
                         "seed_namespace": manifest["repair_seed_namespace"],
+                        "retry_feedback": attempt["retry_feedback"],
                     }
                 )
-                _write_checkpoint(checkpoint_path, context, completed, unresolved=[])
+                in_progress.pop(f"{key[0]}:{key[1]}", None)
+                _write_checkpoint(checkpoint_path, context, completed, unresolved=[], in_progress=in_progress)
                 accepted_since_start += 1
                 item_accepted = True
                 if stop_after_accepts is not None and accepted_since_start >= stop_after_accepts:
@@ -575,7 +609,7 @@ def run_repair_generation(
                 unresolved.append(f"{entry['split']}:{entry['review_id']}")
 
     if unresolved:
-        _write_checkpoint(checkpoint_path, context, completed, unresolved=unresolved)
+        _write_checkpoint(checkpoint_path, context, completed, unresolved=unresolved, in_progress=in_progress)
         _write_completion_report(artifacts.generation_dir / COMPLETION_NAME, context, completed, unresolved, outcome="failed")
         return RepairResult(
             cell_id=cell_id,
@@ -805,6 +839,7 @@ def _evaluate_attempt(
     language: str,
     forbidden: Mapping[str, str],
     token_budget: Mapping[str, Any] | None = None,
+    retry_feedback: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     parsed = parse_generation_output(raw_output, output_format=config.output_format, review_field=config.review_field)
     text = parsed.text if parsed.parsed_ok else ""
@@ -861,9 +896,185 @@ def _evaluate_attempt(
         "selection_ratio_rule": f"{config.length_ratio_low:.2f}_{config.length_ratio_high:.2f}",
         "token_budget": dict(token_budget or {}),
         **_flatten_token_budget_for_log(token_budget or {}),
+        "retry_feedback": dict(retry_feedback or {}),
+        **_flatten_retry_feedback_for_log(retry_feedback or {}),
         "collision_pass": not any(reason.startswith("text_collision:") for reason in rejection),
         "rejection_reasons": rejection,
     }
+
+
+def _call_generator(
+    generator: FakeOrRealGenerator,
+    entry: dict[str, Any],
+    seed: int,
+    attempt_number: int,
+    retry_context: Mapping[str, Any] | None,
+) -> str:
+    signature = inspect.signature(generator)
+    if any(param.kind == inspect.Parameter.VAR_KEYWORD for param in signature.parameters.values()):
+        return generator(entry, seed, attempt_number, retry_context=retry_context)
+    if "retry_context" in signature.parameters:
+        return generator(entry, seed, attempt_number, retry_context=retry_context)
+    positional = [
+        param
+        for param in signature.parameters.values()
+        if param.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    if any(param.kind == inspect.Parameter.VAR_POSITIONAL for param in signature.parameters.values()) or len(positional) >= 4:
+        return generator(entry, seed, attempt_number, retry_context)
+    return generator(entry, seed, attempt_number)
+
+
+def _retry_context_from_attempt(attempt: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    if not attempt:
+        return None
+    reasons = [str(reason) for reason in attempt.get("rejection_reasons") or ()]
+    if not reasons:
+        return None
+    target = int(attempt.get("target_word_count") or 0)
+    actual = int(attempt.get("actual_word_count") or 0)
+    allowed_min = int(attempt.get("allowed_word_count_min") or 0)
+    allowed_max = int(attempt.get("allowed_word_count_max") or 0)
+    parsed_text = str(attempt.get("parsed_text") or "")
+    base = {
+        "previous_attempt_number": int(attempt.get("attempt_number") or 0),
+        "previous_word_count": actual,
+        "target_word_count": target,
+        "allowed_word_count_min": allowed_min,
+        "allowed_word_count_max": allowed_max,
+        "previous_parsed_text": parsed_text,
+    }
+    has_collision = any(reason.startswith("text_collision:") for reason in reasons)
+    if has_collision:
+        direction = "shorten" if actual > allowed_max else "expand" if actual < allowed_min else "maintain"
+        return {
+            **base,
+            "retry_kind": "collision",
+            "direction": direction,
+            "collision_reasons": [reason for reason in reasons if reason.startswith("text_collision:")],
+        }
+    if reasons == ["outside_original_allowed_word_interval"]:
+        direction = "shorten" if actual > allowed_max else "expand"
+        return {
+            **base,
+            "retry_kind": "length_feedback",
+            "direction": direction,
+        }
+    return None
+
+
+def _render_retry_feedback(
+    *,
+    retry_context: Mapping[str, Any] | None,
+    prompt_language: str,
+    output_format: str,
+) -> dict[str, Any] | None:
+    if not retry_context:
+        return None
+    language = "nepali" if str(prompt_language).casefold() == "nepali" else "english"
+    template_id = LENGTH_FEEDBACK_TEMPLATE_IDS[language]
+    direction = str(retry_context.get("direction") or "maintain")
+    rendered = _render_nepali_retry_feedback(retry_context, output_format) if language == "nepali" else _render_english_retry_feedback(retry_context, output_format)
+    metadata = {
+        "template_id": template_id,
+        "template_version": LENGTH_FEEDBACK_TEMPLATE_VERSION,
+        "template_language": language,
+        "rendered_feedback_sha256": _sha256_text(rendered),
+        "retry_kind": retry_context.get("retry_kind"),
+        "previous_attempt_number": retry_context.get("previous_attempt_number"),
+        "previous_word_count": retry_context.get("previous_word_count"),
+        "direction": direction,
+        "target_word_count": retry_context.get("target_word_count"),
+        "allowed_word_count_min": retry_context.get("allowed_word_count_min"),
+        "allowed_word_count_max": retry_context.get("allowed_word_count_max"),
+    }
+    return {"rendered_feedback": rendered, "metadata": metadata}
+
+
+def _render_english_retry_feedback(retry_context: Mapping[str, Any], output_format: str) -> str:
+    target = retry_context["target_word_count"]
+    allowed_min = retry_context["allowed_word_count_min"]
+    allowed_max = retry_context["allowed_word_count_max"]
+    previous = retry_context["previous_word_count"]
+    direction = str(retry_context.get("direction") or "maintain")
+    relation = "too long" if direction == "shorten" else "too short" if direction == "expand" else "not distinct enough"
+    schema = "the original required JSON schema" if output_format == "json" else "only the review text"
+    distinct = ""
+    if retry_context.get("retry_kind") == "collision":
+        distinct = "\nAlso make the review substantively distinct from prior generated or source reviews; do not reuse the same wording."
+    return (
+        "Length-control retry.\n"
+        f"The previous valid draft was {previous} words, which was {relation}.\n"
+        f"Write the replacement review at about {target} words and within {allowed_min}-{allowed_max} words.\n"
+        "Preserve the requested sentiment/rating and all substantive review constraints from the original prompt.\n"
+        f"Return {schema}; do not add explanations, headings, bullets, or code fences."
+        f"{distinct}\n"
+        "Previous parsed draft for rewriting only; the original prompt remains authoritative:\n"
+        "<previous_draft>\n"
+        f"{retry_context.get('previous_parsed_text', '')}\n"
+        "</previous_draft>"
+    )
+
+
+def _render_nepali_retry_feedback(retry_context: Mapping[str, Any], output_format: str) -> str:
+    target = retry_context["target_word_count"]
+    allowed_min = retry_context["allowed_word_count_min"]
+    allowed_max = retry_context["allowed_word_count_max"]
+    previous = retry_context["previous_word_count"]
+    direction = str(retry_context.get("direction") or "maintain")
+    relation = "धेरै लामो" if direction == "shorten" else "धेरै छोटो" if direction == "expand" else "अरू समीक्षासँग धेरै मिल्दोजुल्दो"
+    schema = "पहिलेकै आवश्यक JSON schema मात्र" if output_format == "json" else "समीक्षाको पाठ मात्र"
+    distinct = ""
+    if retry_context.get("retry_kind") == "collision":
+        distinct = "\nसमीक्षा पहिलेका generated वा source समीक्षाभन्दा स्पष्ट रूपमा फरक बनाउनुहोस्; उही शब्दावली नदोहोर्याउनुहोस्।"
+    return (
+        "लम्बाइ-नियन्त्रण retry।\n"
+        f"अघिल्लो मान्य draft {previous} शब्दको थियो, जुन {relation} भयो।\n"
+        f"बदलिएको समीक्षा करिब {target} शब्द र {allowed_min}-{allowed_max} शब्दभित्र लेख्नुहोस्।\n"
+        "मूल prompt मा मागिएको sentiment/rating र सबै substantive review constraints जस्ताको तस्तै राख्नुहोस्।\n"
+        f"{schema} फर्काउनुहोस्; explanation, heading, bullet, वा code fence नदिनुहोस्।"
+        f"{distinct}\n"
+        "तलको parsed draft rewrite का लागि मात्र हो; मूल prompt नै authoritative रहन्छ:\n"
+        "<previous_draft>\n"
+        f"{retry_context.get('previous_parsed_text', '')}\n"
+        "</previous_draft>"
+    )
+
+
+def _flatten_retry_feedback_for_log(retry_feedback: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "retry_feedback_template_id": retry_feedback.get("template_id"),
+        "retry_feedback_template_version": retry_feedback.get("template_version"),
+        "retry_feedback_template_language": retry_feedback.get("template_language"),
+        "retry_feedback_rendered_sha256": retry_feedback.get("rendered_feedback_sha256"),
+        "retry_feedback_kind": retry_feedback.get("retry_kind"),
+        "retry_feedback_previous_attempt_number": retry_feedback.get("previous_attempt_number"),
+        "retry_feedback_previous_word_count": retry_feedback.get("previous_word_count"),
+        "retry_feedback_direction": retry_feedback.get("direction"),
+        "retry_feedback_target_word_count": retry_feedback.get("target_word_count"),
+        "retry_feedback_allowed_word_count_min": retry_feedback.get("allowed_word_count_min"),
+        "retry_feedback_allowed_word_count_max": retry_feedback.get("allowed_word_count_max"),
+    }
+
+
+def _checkpoint_attempt_state(attempt: Mapping[str, Any]) -> dict[str, Any]:
+    keys = (
+        "split",
+        "review_id",
+        "attempt_number",
+        "parsed_text",
+        "parsed_ok",
+        "language_check_pass",
+        "wrapper_pass",
+        "collision_pass",
+        "actual_word_count",
+        "target_word_count",
+        "allowed_word_count_min",
+        "allowed_word_count_max",
+        "rejection_reasons",
+        "retry_feedback",
+    )
+    return {key: attempt.get(key) for key in keys}
 
 
 def _make_replacement_row(
@@ -1090,6 +1301,20 @@ def _write_repair_provenance(
                 "upper_safety_cap": TOKEN_BUDGET_UPPER_SAFETY_CAP,
                 "context_window_policy": "fail before inference when effective_max_new_tokens exceeds available context",
             },
+            "length_feedback_retry": {
+                "enabled": True,
+                "template_version": LENGTH_FEEDBACK_TEMPLATE_VERSION,
+                "template_ids": LENGTH_FEEDBACK_TEMPLATE_IDS,
+                "quality_control_correction": True,
+                "uses_only_generation_time_validity": True,
+                "uses_detector_or_judge_outcomes": False,
+                "applies_uniformly_to_valid_out_of_range_drafts": True,
+                "attempt_budget": context["config"].attempt_budget,
+                "attempt_1_prompt_unchanged": True,
+                "acceptance_rule": "original_item_allowed_word_interval",
+                "no_closest_valid_fallback": True,
+                "final_gates_unchanged": ["integrity", "length", "sanity"],
+            },
             "code": _git_identity(context["repo_root"]),
             "runtime": {"python": sys.version, "cuda_used": False, "model_loaded": False},
             "execution_command": context["command"],
@@ -1100,13 +1325,21 @@ def _write_repair_provenance(
     _atomic_write_json(path, payload)
 
 
-def _write_checkpoint(path: Path, context: dict[str, Any], completed: list[dict[str, Any]], *, unresolved: list[str]) -> None:
+def _write_checkpoint(
+    path: Path,
+    context: dict[str, Any],
+    completed: list[dict[str, Any]],
+    *,
+    unresolved: list[str],
+    in_progress: Mapping[str, Any] | None = None,
+) -> None:
     payload = _identity_payload(context)
     payload.update(
         {
             "completed": completed,
             "completed_count": len(completed),
             "unresolved": unresolved,
+            "in_progress": dict(in_progress or {}),
             "updated_at": _now(),
         }
     )
@@ -1135,6 +1368,15 @@ def _completed_from_checkpoint(checkpoint: dict[str, Any] | None) -> list[dict[s
     if not isinstance(completed, list):
         raise RepairGenerationError("checkpoint completed payload must be a list")
     return [dict(item) for item in completed]
+
+
+def _in_progress_from_checkpoint(checkpoint: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    if checkpoint is None:
+        return {}
+    in_progress = checkpoint.get("in_progress", {})
+    if not isinstance(in_progress, dict):
+        raise RepairGenerationError("checkpoint in_progress payload must be a mapping")
+    return {str(key): dict(value) for key, value in in_progress.items() if isinstance(value, Mapping)}
 
 
 def _replacement_row_from_checkpoint(

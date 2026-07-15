@@ -360,6 +360,215 @@ class RepairGenerationTests(unittest.TestCase):
                     rg.build_production_repair_generator(**fx.dry_kwargs())
                 bad_loader.assert_not_called()
 
+    def test_length_feedback_retry_prompt_metadata_and_stop_after_success(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3")
+            calls = []
+            ten_words = self._ten_words
+
+            class Backend:
+                name = "qwen3"
+                mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del thinking_enabled
+                    calls.append(tuple(message.content for message in messages))
+                    return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
+                def generate(self, request):
+                    if len(calls) == 1:
+                        return "too short"
+                    return ten_words("repair")
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    result = rg.run_repair_generation(
+                        **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=5)),
+                        generator=generator,
+                    )
+                finally:
+                    generator.close()
+
+            self.assertEqual(result.outcome, "success")
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0], calls[1][:-1])
+            self.assertNotIn("Length-control retry", "\n".join(calls[0]))
+            feedback = calls[1][-1]
+            self.assertIn("Length-control retry", feedback)
+            self.assertIn("previous valid draft was 2 words", feedback)
+            self.assertIn("too short", feedback)
+            self.assertIn("about 10 words", feedback)
+            self.assertIn("within 5-15 words", feedback)
+            self.assertIn("Preserve the requested sentiment/rating", feedback)
+            self.assertIn("<previous_draft>\ntoo short\n</previous_draft>", feedback)
+            attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[1]["retry_feedback_direction"], "expand")
+            self.assertEqual(attempts[1]["retry_feedback_previous_word_count"], 2)
+            self.assertEqual(attempts[1]["retry_feedback_target_word_count"], 10)
+            self.assertEqual(attempts[1]["retry_feedback_allowed_word_count_min"], 5)
+            self.assertEqual(attempts[1]["retry_feedback_allowed_word_count_max"], 15)
+            self.assertEqual(attempts[1]["retry_feedback_template_language"], "english")
+            self.assertEqual(attempts[1]["retry_feedback_template_version"], rg.LENGTH_FEEDBACK_TEMPLATE_VERSION)
+            provenance = json.loads((result.output_path / "config" / rg.PROVENANCE_NAME).read_text())
+            self.assertTrue(provenance["length_feedback_retry"]["enabled"])
+            self.assertEqual(provenance["length_feedback_retry"]["attempt_budget"], 5)
+
+    def test_length_feedback_shorten_repeated_feedback_and_seed_sequence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3")
+            calls = []
+
+            class Backend:
+                name = "qwen3"
+                mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del thinking_enabled
+                    calls.append(tuple(message.content for message in messages))
+                    return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
+                def generate(self, request):
+                    return " ".join(f"long{i}" for i in range(20))
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                try:
+                    result = rg.run_repair_generation(
+                        **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=3)),
+                        generator=generator,
+                    )
+                finally:
+                    generator.close()
+
+            self.assertEqual(result.outcome, "failed")
+            self.assertEqual(len(calls), 3)
+            self.assertNotIn("Length-control retry", "\n".join(calls[0]))
+            self.assertIn("previous valid draft was 20 words", calls[1][-1])
+            self.assertIn("too long", calls[1][-1])
+            self.assertIn("previous valid draft was 20 words", calls[2][-1])
+            attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual([row["attempt_number"] for row in attempts], [1, 2, 3])
+            self.assertEqual([row["retry_feedback_direction"] for row in attempts], [None, "shorten", "shorten"])
+            expected_seeds = [
+                rm.repair_seed(
+                    base_seed=123,
+                    matrix_cell_id="cell",
+                    split="train",
+                    review_id="gen_train_h2",
+                    repair_version="repair_v1",
+                    repair_round=1,
+                    repair_attempt_number=attempt,
+                )
+                for attempt in (1, 2, 3)
+            ]
+            self.assertEqual([row["seed"] for row in attempts], expected_seeds)
+
+    def test_parse_language_and_collision_retries_use_authoritative_paths(self) -> None:
+        cases = [
+            ("parse", "", "Length-control retry"),
+            ("language", "यो राम्रो छ", "Length-control retry"),
+            ("collision", "human collision text", "substantively distinct"),
+        ]
+        for name, first_output, forbidden_text in cases:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmpdir:
+                fx = self._fixture(Path(tmpdir), rule="ratio", backend="qwen3", human_text="human collision text")
+                calls = []
+
+                class Backend:
+                    name = "qwen3"
+                    mode = "local_transformers"
+
+                    def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                        del thinking_enabled
+                        calls.append(tuple(message.content for message in messages))
+                        return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                    def count_text_tokens(self, text):
+                        return len(str(text).split()) * 2
+
+                    def generate(self, request):
+                        return first_output
+
+                with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                    generator = rg.build_production_repair_generator(**fx.dry_kwargs())
+                    try:
+                        rg.run_repair_generation(
+                            **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=2)),
+                            generator=generator,
+                        )
+                    finally:
+                        generator.close()
+
+                self.assertEqual(len(calls), 2)
+                retry_prompt = calls[1][-1] if len(calls[1]) > len(calls[0]) else ""
+                if name == "collision":
+                    self.assertIn(forbidden_text, retry_prompt)
+                    self.assertIn("within 5-15 words", retry_prompt)
+                else:
+                    self.assertNotIn(forbidden_text, retry_prompt)
+
+    def test_nepali_prompt_language_feedback_is_preserved(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="ratio", backend="llama31", cell_id="nepali_fs2_llama31")
+            prompt = json.loads((fx.tmp / "configs" / "prompt.json").read_text())
+            prompt["system_prompt"] = {"nepali": "नेपालीमा समीक्षा लेख्नुहोस्।"}
+            prompt["user_prompt_templates"] = {
+                "positive": {"nepali": "सकारात्मक समीक्षा लेख्नुहोस्। {length_instruction}"},
+                "negative": {"nepali": "नकारात्मक समीक्षा लेख्नुहोस्। {length_instruction}"},
+            }
+            (fx.tmp / "configs" / "prompt.json").write_text(json.dumps(prompt), encoding="utf-8")
+            matrix = json.loads(fx.matrix_path.read_text())
+            matrix["cells"][0]["language"] = "nepali"
+            fx.matrix_path.write_text(json.dumps(matrix), encoding="utf-8")
+            manifest = json.loads(fx.manifest_path.read_text())
+            manifest["parent_matrix_sha256"] = rg._sha256_file(fx.matrix_path)
+            manifest.pop("manifest_sha256", None)
+            manifest["manifest_sha256"] = rg._digest_json(manifest)
+            fx.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            calls = []
+
+            class Backend:
+                name = "llama31"
+                mode = "local_transformers"
+
+                def inspect_prompt_token_budget(self, messages, *, thinking_enabled=False):
+                    del thinking_enabled
+                    calls.append(tuple(message.content for message in messages))
+                    return SimpleNamespace(prompt_token_count=64, context_window=4096)
+
+                def count_text_tokens(self, text):
+                    return len(str(text).split()) * 2
+
+                def generate(self, request):
+                    if len(calls) == 1:
+                        return "एक दुई"
+                    return " ".join(f"शब्द{i}" for i in range(10))
+
+            with patch.object(rg, "get_generation_backend", return_value=Backend()):
+                generator = rg.build_production_repair_generator(**fx.dry_kwargs(cell_id="nepali_fs2_llama31"))
+                try:
+                    result = rg.run_repair_generation(
+                        **fx.run_kwargs(
+                            cell_id="nepali_fs2_llama31",
+                            config=rg.RepairGenerationConfig(attempt_budget=2),
+                        ),
+                        generator=generator,
+                    )
+                finally:
+                    generator.close()
+
+            self.assertIn("लम्बाइ-नियन्त्रण", calls[1][-1])
+            attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual(attempts[1]["retry_feedback_template_language"], "nepali")
+
     def test_cli_dry_run_default_and_execute_flag_are_loader_safe(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             fx = self._fixture(Path(tmpdir), rule="ratio", backend="llama31", cell_id="nepali_fs2_llama31")

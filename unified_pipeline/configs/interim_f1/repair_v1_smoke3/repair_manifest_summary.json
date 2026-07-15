@@ -1,0 +1,72 @@
+{
+  "canonical_repair_root_must_not_be_used": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "cells": [
+    {
+      "cell_id": "english_qwen3",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke3/english_qwen3.repair_manifest.json",
+      "parent_full_manifest_sha256": "57f37c51ac6a04523fe97dea042c3c4e16661b3afa470af7fbbc5ed50783ce0f",
+      "selected_ids": [
+        "train:gen_train_maideup_en_review_0030",
+        "train:gen_train_maideup_en_review_0078",
+        "train:gen_train_maideup_en_review_0729"
+      ],
+      "selected_target_word_counts": [
+        16,
+        21,
+        21
+      ],
+      "smoke_manifest_sha256": "b3524aa0a7d56a3833c1e174dc9e6aad5099f6d509783e31e62e3fe6a90f0e89",
+      "subset_rule": "smoke2_unresolved_plus_two_16_50_zero_historical_inrange; ties by canonical_order_key",
+      "target_count": 3
+    },
+    {
+      "cell_id": "nepali_fs2_llama31",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke3/nepali_fs2_llama31.repair_manifest.json",
+      "parent_full_manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+      "selected_ids": [
+        "train:gen_train_105",
+        "train:gen_train_127",
+        "test:gen_test_544"
+      ],
+      "selected_target_word_counts": [
+        23,
+        17,
+        28
+      ],
+      "smoke_manifest_sha256": "cb314a125741670163af25d38bce1285790eb2943f3761c79b5f09817a9d4867",
+      "subset_rule": "smoke2_unresolved_plus_two_16_50_zero_historical_inrange; ties by canonical_order_key",
+      "target_count": 3
+    },
+    {
+      "cell_id": "nepali_zs_qwen3",
+      "manifest": "unified_pipeline/configs/interim_f1/repair_v1_smoke3/nepali_zs_qwen3.repair_manifest.json",
+      "parent_full_manifest_sha256": "0390190761911986e5d0a4b8169ad5e0bb758c1d4084f7b62b9b3bdefe2ef72e",
+      "selected_ids": [
+        "train:gen_train_118",
+        "train:gen_train_333",
+        "test:gen_test_544"
+      ],
+      "selected_target_word_counts": [
+        11,
+        3,
+        28
+      ],
+      "smoke_manifest_sha256": "ec25f2c4ec0371cf66268842780c3a8f3349422b918831c4430687a2006aeea5",
+      "subset_rule": "shortest_target_word_count, deterministic_median_target_word_count, longest_target_word_count; ties by canonical_order_key",
+      "target_count": 3
+    }
+  ],
+  "designation": "noncanonical_smoke_only",
+  "manifest_sha256": "e780332e3defea7bd710f0d0232ccd20027d5329f02d5270b035b937a611e2f7",
+  "output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_smoke3",
+  "parent_manifest_dir": "unified_pipeline/configs/interim_f1/repair_v1",
+  "parent_repair_version": "repair_v1",
+  "repair_version": "repair_v1_smoke3",
+  "replacement_acceptance_rule": "original_item_allowed_word_interval",
+  "schema_version": 1,
+  "smoke_id": "repair_v1_smoke3",
+  "supersedes": "repair_v1_smoke2",
+  "target_total": 9,
+  "uses_length_feedback_retry": true,
+  "uses_target_aware_token_budgeting": true
+}

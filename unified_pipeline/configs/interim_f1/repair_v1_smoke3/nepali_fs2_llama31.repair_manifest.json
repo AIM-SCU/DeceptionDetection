@@ -1,0 +1,206 @@
+{
+  "collision_groups": [
+    {
+      "group_id": "train_duplicate_001",
+      "members": [
+        "gen_train_141",
+        "gen_train_598"
+      ],
+      "normalized_text_sha256": "7d3f1a2b7b52244c5d8f9d95c560a13373ff54a37256c29350ab9cf875382956",
+      "preserved_review_id": "gen_train_141",
+      "selected_review_ids": [
+        "gen_train_598"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    },
+    {
+      "group_id": "train_test_overlap_001",
+      "normalized_text_sha256": "efa632b4589e615bcafe38e21152fe5cb4efb005b0d9188494e08e7a37b6d6aa",
+      "selected_review_ids": [
+        "train:gen_train_512",
+        "test:gen_test_421"
+      ],
+      "test_members": [
+        "gen_test_421"
+      ],
+      "train_members": [
+        "gen_train_512"
+      ],
+      "type": "generated_train_test_overlap"
+    },
+    {
+      "group_id": "train_test_overlap_002",
+      "normalized_text_sha256": "2d9546c6afa23aba56ab73bae47ebd0f1fe81865c0781e2b843f5a6809a0b18d",
+      "selected_review_ids": [
+        "train:gen_train_518",
+        "test:gen_test_348"
+      ],
+      "test_members": [
+        "gen_test_348"
+      ],
+      "train_members": [
+        "gen_train_518"
+      ],
+      "type": "generated_train_test_overlap"
+    }
+  ],
+  "creation_command": "python unified_pipeline/scripts/build_interim_f1_repair_manifest.py --matrix unified_pipeline/configs/interim_f1/full_matrix_v2.json --output-dir unified_pipeline/configs/interim_f1/repair_v1 --repair-version repair_v1 --future-output-root unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "digests": {
+    "complete_parent_population_digest": "d79b6433103c47d8ca374f1e47083a9abac512cd528af51df8f0a3762df5b37c",
+    "targeted_parent_rows_digest": "39d059aaacae380cc7474963be2977d786ef197b80e8920e179c480b69e3a9b7",
+    "untouched_test_rows_digest": "b3e1fe062b5a90556e5c08f3dcae6fdab7ffa621398f64e42016d10615eaf3a1",
+    "untouched_train_rows_digest": "28c45aea3ff25978c2033247df20399a92a35e7fc5d8663af84aeea2a4b117aa"
+  },
+  "future_output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_smoke3",
+  "generator": {
+    "backend": "llama31",
+    "decoding": {
+      "generator_max_new_tokens": 512,
+      "generator_temperature": 0.7,
+      "generator_top_p": 0.95,
+      "thinking_enabled": false
+    },
+    "model_identity": {
+      "backend_key": "llama31",
+      "loader_kind": "causal_lm"
+    },
+    "prompt_config": "configs/nepali/gen/fs2_nepali_lenmatched_v1.json",
+    "prompt_name": "fs2_nepali_lenmatched_v1",
+    "prompt_version": "nepali_movie_fs2_lenmatched_v1"
+  },
+  "manifest_sha256": "cb314a125741670163af25d38bce1285790eb2943f3761c79b5f09817a9d4867",
+  "matrix_cell_id": "nepali_fs2_llama31",
+  "overlapping_reason_entry_count": 5,
+  "parent_commit_sha": "9910b9751dd9d25ccbaffb1ff41c8f1af1469c66",
+  "parent_generation_hashes": {
+    "generated_test_clean": "33713ec6171690966a374e29f0665835b1a079f551a0df2592425ba4f902e411",
+    "generated_train_clean": "e01a2e875935e76194b604859335cdc650f6a890dd7d3ce00b4e42ab1d6563cb",
+    "generation_attempts_lenmatched": "7db3845c129a298041b2247f90118944a892e6c19bd2cea6cfee36bb893a314c"
+  },
+  "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+  "parent_matrix_id": "interim_f1_full_matrix_v2",
+  "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+  "parent_population_counts": {
+    "generated_test": 111,
+    "generated_total": 465,
+    "generated_train": 354
+  },
+  "parent_provenance_sha256": "a4380a87199055342277a77f05efc79020012b2a84ce82d8afb7edcf14f0bb33",
+  "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+  "reason_counts": {
+    "detector_excluded": 5,
+    "generated_train_test_overlap": 4,
+    "outside_individual_length_ratio_band_0.90_1.10": 432,
+    "within_split_generated_duplicate_later_member": 1
+  },
+  "repair_entries": [
+    {
+      "canonical_order_key": "0:000010:gen_train_105",
+      "collision_group_ids": [],
+      "current_actual_target_ratio": 0.521739130435,
+      "current_actual_word_count": 12,
+      "current_length_match_final_status": "accepted_best_out_of_range",
+      "generator_backend": "llama31",
+      "matrix_cell_id": "nepali_fs2_llama31",
+      "original_generated_text_sha256": "1e91f23b5e677067a4fd30b984233c3da792fe5dbe83763a26ff59930a5b7fe0",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "263e9ab3e80828eaff646a9167c6c45db14cff78f340d31f154fb68b8878d2ea",
+      "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+      "repair_reasons": [
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke3",
+      "review_id": "gen_train_105",
+      "source_human_review_id": "105",
+      "split": "train",
+      "target_word_count": 23
+    },
+    {
+      "canonical_order_key": "0:000021:gen_train_127",
+      "collision_group_ids": [],
+      "current_actual_target_ratio": 0.529411764706,
+      "current_actual_word_count": 9,
+      "current_length_match_final_status": "accepted_best_out_of_range",
+      "generator_backend": "llama31",
+      "matrix_cell_id": "nepali_fs2_llama31",
+      "original_generated_text_sha256": "bf08ada6a0f483ab423c64977fa4830925ba8ade85459e1fd78fc5fe01e9afba",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "7fa49debf0267fe256311c581321e1ced743e718d9bb3fd28b67c13208e6d9b6",
+      "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+      "repair_reasons": [
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke3",
+      "review_id": "gen_train_127",
+      "source_human_review_id": "127",
+      "split": "train",
+      "target_word_count": 17
+    },
+    {
+      "canonical_order_key": "1:000097:gen_test_544",
+      "collision_group_ids": [],
+      "current_actual_target_ratio": 0.5,
+      "current_actual_word_count": 14,
+      "current_length_match_final_status": "accepted_best_out_of_range",
+      "generator_backend": "llama31",
+      "matrix_cell_id": "nepali_fs2_llama31",
+      "original_generated_text_sha256": "9d6db2825ec000382ad6c541af63bd7988e795d08edfcc2b3c25ef5b69f9ea7b",
+      "parent_row_artifact": "generation/generated_test_clean.csv",
+      "parent_row_sha256": "463df88662800c4de0a9d23b638fe20d8f207eac136f540cd0523057ac8f1cff",
+      "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+      "repair_reasons": [
+        "outside_individual_length_ratio_band_0.90_1.10"
+      ],
+      "repair_version": "repair_v1_smoke3",
+      "review_id": "gen_test_544",
+      "source_human_review_id": "544",
+      "split": "test",
+      "target_word_count": 28
+    }
+  ],
+  "repair_seed_namespace": {
+    "algorithm": "sha256_first_16_hex_mod_2^63",
+    "base_experiment_seed": 12345,
+    "fields": [
+      "interim_f1_repair_seed_v1",
+      "base_experiment_seed",
+      "matrix_cell_id",
+      "split",
+      "review_id",
+      "repair_version",
+      "repair_round",
+      "repair_attempt_number"
+    ],
+    "noncanonical_smoke_only": true,
+    "parent_repair_version": "repair_v1",
+    "smoke_id": "repair_v1_smoke3",
+    "supersedes": "repair_v1_smoke2"
+  },
+  "repair_version": "repair_v1_smoke3",
+  "schema_version": 1,
+  "smoke_manifest": {
+    "canonical_experiment_output": false,
+    "designation": "noncanonical_smoke_only",
+    "parent_full_manifest_path": "unified_pipeline/configs/interim_f1/repair_v1/nepali_fs2_llama31.repair_manifest.json",
+    "parent_full_manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+    "parent_repair_version": "repair_v1",
+    "replacement_acceptance_rule": "original_item_allowed_word_interval",
+    "smoke_id": "repair_v1_smoke3",
+    "smoke_seed_namespace": "repair_v1_smoke3",
+    "supersedes": "repair_v1_smoke2",
+    "uses_length_feedback_retry": true,
+    "uses_target_aware_token_budgeting": true
+  },
+  "source_split_hashes": {
+    "exemplar": "75fde2164f2d478b91a188c08a8ccb8999db73b4d4a3f6314f953e035c290c35",
+    "test": "596c3c44e6ce61fb279fb6fff4afd647b91085e1bf007004f14c07cd6f3d93f5",
+    "train": "d14e19649bf1a7a50926ab2d9d301ab9fec8efbd7df40ffb63a568c2ca6f99e5"
+  },
+  "target_counts": {
+    "test": 1,
+    "total": 3,
+    "train": 2
+  },
+  "target_selection_rule": "smoke2_unresolved_plus_two_16_50_zero_historical_inrange; ties by canonical_order_key"
+}
