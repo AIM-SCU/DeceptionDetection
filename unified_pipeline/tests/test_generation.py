@@ -26,7 +26,12 @@ from unified_baseline.generation.backend_registry import GenerationRequest, Loca
 from unified_baseline.generation.parser import parse_generation_output
 from unified_baseline.generation.prompt_loader import load_generation_prompt
 from unified_baseline.generation.length_matching import LengthTarget
-from unified_baseline.generation.runner import _build_generated_rows, _build_row_prompt_values, _parse_generation_response
+from unified_baseline.generation.runner import (
+    _augment_attempt_rows_with_exemplar_metadata,
+    _build_generated_rows,
+    _build_row_prompt_values,
+    _parse_generation_response,
+)
 from unified_baseline.logging_utils import configure_logging
 from unified_baseline.run_context import RunContext
 from unified_baseline.runtime.chat_formatting import render_chat_prompt
@@ -45,6 +50,21 @@ class SequenceGenerationBackend:
         self.requests.append(request)
         index = min(len(self.requests) - 1, len(self.outputs) - 1)
         return self.outputs[index]
+
+
+def _simple_prompt_values(row: CanonicalReviewRow) -> dict[str, object]:
+    return {
+        "review_id": row.review_id,
+        "source_human_review_id": row.review_id,
+        "text": row.text,
+        "review_text": row.text,
+        "label": row.label,
+        "split": row.split,
+        "language": row.language,
+        "domain": row.domain,
+        "sentiment": row.sentiment,
+        "source": row.source,
+    }
 
 
 class GenerationMilestoneTests(unittest.TestCase):
@@ -70,6 +90,198 @@ class GenerationMilestoneTests(unittest.TestCase):
         self.assertEqual(first.exemplar_review_ids, second.exemplar_review_ids)
         self.assertEqual(len(first.exemplar_rows), prompt.num_exemplars)
         self.assertTrue(all(row.language == target.language for row in first.exemplar_rows))
+
+    def test_kshot_zero_inserts_no_exemplar_assistant_messages(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "k0.json"
+            self._write_kshot_prompt_config(prompt_path, k=0)
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row()
+
+            messages = prompt.render_messages(
+                target_values={"sentiment": "POS", "domain": "movie_reviews"},
+                selected_exemplars=[],
+                target_split="test",
+                target_review_id=target.review_id,
+                source_human_review_id=target.review_id,
+            )
+
+            self.assertEqual(prompt.num_exemplars, 0)
+            self.assertEqual([message.role for message in messages], ["system", "user"])
+            self.assertIn("Write a positive review", messages[-1].content)
+
+    def test_kshot_two_preserves_two_exemplar_demonstrations(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "k2.json"
+            self._write_kshot_prompt_config(prompt_path, k=2)
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row()
+            selected = select_exemplars(self._build_english_exemplar_rows(6), target, prompt, global_seed=11)
+            messages = prompt.render_messages(
+                target_values=_simple_prompt_values(target),
+                selected_exemplars=[_simple_prompt_values(row) for row in selected.exemplar_rows],
+                target_split="test",
+                target_review_id=target.review_id,
+                source_human_review_id=target.review_id,
+            )
+
+            self.assertEqual(len(selected.exemplar_rows), 2)
+            self.assertEqual(sum(1 for message in messages if message.role == "assistant"), 2)
+
+    def test_kshot_four_and_eight_insert_requested_exemplars_when_available(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            target = self._english_target_row()
+            rows = self._build_english_exemplar_rows(10)
+            for k in (4, 8):
+                prompt_path = Path(tmpdir) / f"k{k}.json"
+                self._write_kshot_prompt_config(prompt_path, k=k)
+                prompt = load_generation_prompt(prompt_path, language="english")
+                selected = select_exemplars(rows, target, prompt, global_seed=11)
+                messages = prompt.render_messages(
+                    target_values=_simple_prompt_values(target),
+                    selected_exemplars=[_simple_prompt_values(row) for row in selected.exemplar_rows],
+                    target_split="test",
+                    target_review_id=target.review_id,
+                    source_human_review_id=target.review_id,
+                )
+
+                self.assertEqual(len(selected.exemplar_rows), k)
+                self.assertEqual(sum(1 for message in messages if message.role == "assistant"), k)
+
+    def test_kshot_sentiment_matching_prefers_same_sentiment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "k4.json"
+            self._write_kshot_prompt_config(prompt_path, k=4)
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row(sentiment="NEG")
+
+            selected = select_exemplars(self._build_english_exemplar_rows(10), target, prompt, global_seed=7)
+
+            self.assertEqual(len(selected.exemplar_rows), 4)
+            self.assertTrue(all(row.sentiment == "NEG" for row in selected.exemplar_rows))
+
+    def test_kshot_prevents_eval_split_exemplar_overlap(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "k2.json"
+            self._write_kshot_prompt_config(prompt_path, k=2)
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row()
+            rows = (
+                CanonicalReviewRow("eval1", "Eval row", "human", "test", "english", "movie_reviews", "POS", "human", None),
+                CanonicalReviewRow("ex1", "Exemplar row one", "human", "exemplar", "english", "movie_reviews", "POS", "human", None),
+                CanonicalReviewRow("ex2", "Exemplar row two", "human", "exemplar", "english", "movie_reviews", "POS", "human", None),
+            )
+
+            selected = select_exemplars(rows, target, prompt, global_seed=5)
+
+            self.assertEqual(selected.exemplar_review_ids, ("ex1", "ex2"))
+
+    def test_kshot_insufficient_exemplar_fallback_is_deterministic_and_logged(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "k8.json"
+            self._write_kshot_prompt_config(prompt_path, k=8)
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row()
+            rows = self._build_english_exemplar_rows(3)
+
+            first = select_exemplars(rows, target, prompt, global_seed=13)
+            second = select_exemplars(rows, target, prompt, global_seed=13)
+
+            self.assertEqual(first.exemplar_review_ids, second.exemplar_review_ids)
+            self.assertEqual(len(first.exemplar_rows), 3)
+            self.assertTrue(first.fallback_notes)
+
+    def test_kshot_config_backward_compatibility_defaults_enabled_missing_k_to_two(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "old.json"
+            self._write_kshot_prompt_config(prompt_path, k=None)
+
+            prompt = load_generation_prompt(prompt_path, language="english")
+
+            self.assertTrue(prompt.fewshot.enabled)
+            self.assertEqual(prompt.num_exemplars, 2)
+            self.assertEqual(prompt.fewshot.selection_strategy, "random_same_sentiment")
+
+    def test_phase9_condition_metadata_is_logged_without_changing_prompt_behavior(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "phase9.json"
+            self._write_kshot_prompt_config(prompt_path, k=2)
+            payload = json.loads(prompt_path.read_text(encoding="utf-8"))
+            payload.update(
+                {
+                    "phase9_condition_id": "english_qwen3_concrete_detail",
+                    "artifact_target": "lack of concrete incident/domain detail",
+                    "condition_family": "concrete_detail",
+                    "base_config_path": "unified_pipeline/configs/english/gen/kshot/maideup_distmatched_qwen3_k2_random_v1.json",
+                }
+            )
+            prompt_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row()
+            parsed = parse_generation_output("A concrete review.", output_format="plain_text", review_field="Review")
+            parsed_metadata = json.loads(parsed.metadata_json)
+
+            _raw_row, clean_row = _build_generated_rows(
+                prompt=prompt,
+                target_row=target,
+                split_name="test",
+                generator_backend="qwen3",
+                raw_output="A concrete review.",
+                parsed=parsed,
+                parsed_metadata=parsed_metadata,
+                selected_exemplar_ids=("ex1", "ex2"),
+                generated_text_for_metadata=parsed.text,
+            )
+
+            metadata = json.loads(clean_row.metadata_json or "{}")
+            self.assertEqual(metadata["phase9_condition_id"], "english_qwen3_concrete_detail")
+            self.assertEqual(metadata["artifact_target"], "lack of concrete incident/domain detail")
+            self.assertEqual(metadata["condition_family"], "concrete_detail")
+            self.assertIn("base_config_path", metadata)
+            self.assertEqual(prompt.num_exemplars, 2)
+
+    def test_phase9_attempt_rows_log_condition_and_exemplar_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            prompt_path = Path(tmpdir) / "phase9.json"
+            self._write_kshot_prompt_config(prompt_path, k=2)
+            payload = json.loads(prompt_path.read_text(encoding="utf-8"))
+            payload.update(
+                {
+                    "phase9_condition_id": "english_qwen3_structure_variation",
+                    "artifact_target": "smooth balanced review structure",
+                    "condition_family": "structure_variation",
+                }
+            )
+            prompt_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            prompt = load_generation_prompt(prompt_path, language="english")
+            target = self._english_target_row(sentiment="POS")
+            selected = select_exemplars(self._build_english_exemplar_rows(6), target, prompt, global_seed=19)
+
+            attempt_rows = _augment_attempt_rows_with_exemplar_metadata(
+                (
+                    {
+                        "review_id": "gen_train_target1",
+                        "accepted_final": True,
+                        "phase9_condition_id": payload["phase9_condition_id"],
+                        "artifact_target": payload["artifact_target"],
+                        "condition_family": payload["condition_family"],
+                    },
+                ),
+                prompt=prompt,
+                selected_exemplar_ids=selected.exemplar_review_ids,
+                selected_exemplar_rows=selected.exemplar_rows,
+            )
+
+            attempt = attempt_rows[0]
+            self.assertTrue(attempt["accepted_final"])
+            self.assertEqual(attempt["phase9_condition_id"], "english_qwen3_structure_variation")
+            self.assertEqual(attempt["fewshot_k"], 2)
+            self.assertEqual(attempt["selected_exemplar_count"], 2)
+            self.assertEqual(len(attempt["exemplar_ids"]), 2)
+            self.assertEqual(len(attempt["exemplar_text_hashes"]), 2)
+            self.assertEqual(len(attempt["exemplar_word_counts"]), 2)
+            self.assertEqual(len(attempt["exemplar_char_counts"]), 2)
+            self.assertEqual(attempt["exemplar_source_split"], ["exemplar", "exemplar"])
 
     def test_parser_extracts_review_field_from_json_output(self) -> None:
         result = parse_generation_output(
@@ -302,6 +514,14 @@ class GenerationMilestoneTests(unittest.TestCase):
                 self.assertNotIn("target_word_count", metadata)
                 self.assertNotIn("length_match_mode", metadata)
                 self.assertNotIn("row_generation_seed", metadata)
+                self.assertIn("fewshot_k", metadata)
+                self.assertIn("exemplar_ids", metadata)
+                self.assertIn("exemplar_sentiments", metadata)
+                self.assertIn("exemplar_word_counts", metadata)
+                self.assertIn("exemplar_char_counts", metadata)
+                self.assertIn("exemplar_text_hashes", metadata)
+                self.assertIn("actual_word_count", metadata)
+                self.assertIn("actual_char_count", metadata)
             self.assertFalse(context.artifacts.generation_attempts_lenmatched.exists())
 
             with context.artifacts.generation_summary.open("r", encoding="utf-8") as handle:
@@ -531,6 +751,55 @@ class GenerationMilestoneTests(unittest.TestCase):
             reader = csv.DictReader(handle)
             self.assertEqual(tuple(reader.fieldnames or ()), GENERATED_COLUMNS)
 
+    def test_empirical_distribution_generation_records_metadata_and_sidecar(self) -> None:
+        output = '{"Review": "one two three four five six seven eight nine ten", "Review_Score": 8}'
+
+        context, backend = self._run_distribution_enforcement_generation([output], max_attempts=2)
+
+        self.assertEqual(len(backend.requests), 1)
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_distmatched)
+        self.assertEqual(len(attempts), 1)
+        self.assertTrue(attempts[0]["distribution_gate_pass"])
+        self.assertTrue(attempts[0]["accepted_final"])
+        self.assertEqual(attempts[0]["distribution_match_mode"], "empirical_distribution")
+        self.assertEqual(attempts[0]["target_real_id"], "t1")
+        self.assertEqual(attempts[0]["generated_word_count"], 10)
+        self.assertFalse(context.artifacts.generation_attempts_lenmatched.exists())
+
+        clean_row = load_generated_rows(context.artifacts.generated_train_clean)[0]
+        metadata = json.loads(clean_row.metadata_json or "{}")
+        self.assertEqual(metadata["distribution_match_mode"], "empirical_distribution")
+        self.assertEqual(metadata["distribution_profile_id"], "t1")
+        self.assertTrue(metadata["distribution_gate_pass"])
+        self.assertEqual(metadata["distribution_gate_reason"], "pass")
+        self.assertEqual(metadata["distribution_gate_attempt"], 1)
+        self.assertEqual(metadata["distribution_gate_max_attempts"], 2)
+        self.assertIn("distribution_gate_tolerances", metadata)
+        self.assertIn("generated_char_count", metadata)
+        self.assertIn("generated_sentence_count", metadata)
+        self.assertEqual(metadata["target_review_score"], 8.0)
+
+    def test_empirical_distribution_generation_retries_until_gate_passes(self) -> None:
+        outputs = [
+            '{"Review": "tiny", "Review_Score": 8}',
+            '{"Review": "one two three four five six seven eight nine ten", "Review_Score": 8}',
+        ]
+
+        context, backend = self._run_distribution_enforcement_generation(outputs, max_attempts=3)
+
+        self.assertEqual(len(backend.requests), 2)
+        attempts = self._load_jsonl(context.artifacts.generation_attempts_distmatched)
+        self.assertFalse(attempts[0]["distribution_gate_pass"])
+        self.assertTrue(attempts[1]["distribution_gate_pass"])
+        self.assertFalse(attempts[0]["accepted_final"])
+        self.assertTrue(attempts[1]["accepted_final"])
+
+        clean_row = load_generated_rows(context.artifacts.generated_train_clean)[0]
+        metadata = json.loads(clean_row.metadata_json or "{}")
+        self.assertTrue(metadata["accepted_by_distribution_match"])
+        self.assertEqual(metadata["distribution_match_final_status"], "accepted_distribution_match")
+        self.assertEqual(metadata["distribution_match_attempt_count"], 2)
+
     def test_generation_backend_passes_thinking_enabled_to_runtime(self) -> None:
         capture: dict[str, object] = {}
 
@@ -628,6 +897,70 @@ class GenerationMilestoneTests(unittest.TestCase):
             CanonicalReviewRow("ex6", "Negative 1", "human", "exemplar", "nepali", "movie_reviews", "NEG", "human", None),
         ]
         return rows
+
+    def _english_target_row(self, *, sentiment: str = "POS") -> CanonicalReviewRow:
+        return CanonicalReviewRow(
+            "target1",
+            "A target review",
+            "human",
+            "test",
+            "english",
+            "movie_reviews",
+            sentiment,
+            "human",
+            None,
+        )
+
+    def _build_english_exemplar_rows(self, count: int):
+        rows = []
+        for index in range(count):
+            sentiment = "POS" if index % 2 == 0 else "NEG"
+            rows.append(
+                CanonicalReviewRow(
+                    f"ex{index + 1}",
+                    f"{sentiment} exemplar review {index + 1}",
+                    "human",
+                    "exemplar",
+                    "english",
+                    "movie_reviews",
+                    sentiment,
+                    "human",
+                    None,
+                )
+            )
+        return tuple(rows)
+
+    def _write_kshot_prompt_config(self, path: Path, *, k: int | None) -> None:
+        fewshot = {
+            "enabled": True,
+            "match_sentiment": True,
+            "seed_offset": 0,
+            "exemplar_selection_strategy": "random_same_sentiment",
+            "exemplar_pool_split": "exemplar",
+            "log_exemplar_ids": True,
+            "log_exemplar_metadata": True,
+        }
+        if k is not None:
+            fewshot["k"] = k
+        path.write_text(
+            json.dumps(
+                {
+                    "prompt_version": "kshot_test_v1",
+                    "system_prompt": {"english": "Return plain review text."},
+                    "user_prompt_templates": {
+                        "POS": {"english": "Write a positive review for {domain}."},
+                        "NEG": {"english": "Write a negative review for {domain}."},
+                    },
+                    "output_format": "plain_text",
+                    "assistant_payload_format": "plain_text",
+                    "fewshot": fewshot,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
 
     def _write_human_csv(self, path: Path) -> None:
         path.write_text(
@@ -771,6 +1104,75 @@ class GenerationMilestoneTests(unittest.TestCase):
             generate(context)
         return context, backend
 
+    def _run_distribution_enforcement_generation(
+        self,
+        outputs: list[str],
+        *,
+        max_attempts: int,
+    ) -> tuple[RunContext, SequenceGenerationBackend]:
+        tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpdir.cleanup)
+        tmp = Path(tmpdir.name)
+        human_csv = tmp / "human.csv"
+        split_json = tmp / "splits.json"
+        gen_json = tmp / "distribution_prompt.json"
+        single_json = tmp / "single.json"
+        pairwise_json = tmp / "pairwise.json"
+        single_json.write_text("{}", encoding="utf-8")
+        pairwise_json.write_text("{}", encoding="utf-8")
+        self._write_distribution_human_csv(human_csv)
+        self._write_length_enforcement_manifest(split_json)
+        self._write_length_prompt_config(gen_json)
+
+        config = ResolvedConfig(
+            run_id="generation_distribution_resample_smoke",
+            language="english",
+            domain="movie_reviews",
+            human_dataset=human_csv,
+            split_manifest=split_json,
+            gen_prompt_config=gen_json,
+            single_judge_prompt_config=single_json,
+            pairwise_judge_prompt_config=pairwise_json,
+            generator_backend="sequence_backend",
+            judge_backend="mock_judge",
+            single_judge_backend="mock_judge",
+            pairwise_judge_backend="mock_judge",
+            generator_temperature=0.7,
+            generator_top_p=0.95,
+            generator_max_new_tokens=128,
+            judge_temperature=0.0,
+            judge_top_p=1.0,
+            judge_max_new_tokens=128,
+            k_match=3,
+            resume=False,
+            overwrite=False,
+            start_from=None,
+            stop_after=None,
+            skip_detector=False,
+            skip_single_judge=False,
+            skip_pairwise=False,
+            seed=12345,
+            num_workers=1,
+            test_retest_fraction=0.2,
+            out_root=tmp / "runs",
+            run_root=tmp / "runs" / "generation_distribution_resample_smoke",
+            length_match_mode="empirical_distribution",
+            length_match_reference_split="train",
+            length_match_group_by="language,sentiment",
+            length_match_seed=777,
+            length_match_enforcement="resample",
+            length_match_max_attempts=max_attempts,
+        )
+        logger = configure_logging()
+        context = RunContext(config=config, logger=logger)
+        context.write_bootstrap_files("python smoke")
+        load_and_split(context)
+
+        backend = SequenceGenerationBackend(outputs)
+        with patch("unified_baseline.generation.runner.get_generation_backend", return_value=backend):
+            generate(context)
+        return context, backend
+
     def _write_length_enforcement_human_csv(self, path: Path) -> None:
         text = "one two three four five six seven eight nine ten"
         path.write_text(
@@ -778,6 +1180,19 @@ class GenerationMilestoneTests(unittest.TestCase):
                 [
                     "review_id,text,language,domain,sentiment,source",
                     f"t1,{text},english,movie_reviews,POS,human",
+                ]
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    def _write_distribution_human_csv(self, path: Path) -> None:
+        text = "one two three four five six seven eight nine ten"
+        path.write_text(
+            "\n".join(
+                [
+                    "review_id,text,language,domain,sentiment,source,review_score,upside_raw,downside_raw",
+                    f"t1,{text},english,movie_reviews,POS,human,8,one two three four five,",
                 ]
             )
             + "\n",

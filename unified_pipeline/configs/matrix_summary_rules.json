@@ -1,0 +1,14 @@
+{
+  "catastrophic_dup_exact_global_rate_gte": 0.95,
+  "catastrophic_unique_count_lte": 2,
+  "warning_dup_exact_global_rate_gte": 0.1,
+  "blank_rate_fail_gte": 0.05,
+  "blank_rate_warning_gte": 0.01,
+  "min_usable_rate_for_pass": 0.99,
+  "min_usable_rate_for_warning": 0.95,
+  "min_language_check_pass_rate_for_pass": 0.99,
+  "min_language_check_pass_rate_for_warning": 0.95,
+  "single_judge_midpoint_low": 0.45,
+  "single_judge_midpoint_high": 0.55,
+  "single_judge_low_std_lte": 0.05
+}

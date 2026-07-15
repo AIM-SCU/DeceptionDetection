@@ -23,6 +23,7 @@ from unified_baseline.data.schema import (
     write_generated_csv,
 )
 from unified_baseline.integrity.duplicate_checks import check_duplicate_rows
+from unified_baseline.integrity.generated_text_wrappers import detect_generated_text_wrapper
 from unified_baseline.integrity.leakage_checks import check_leakage_rows
 from unified_baseline.integrity.schema_checks import check_generated_row_schema
 from unified_baseline.logging_utils import configure_logging
@@ -151,6 +152,7 @@ class IntegrityMilestoneTests(unittest.TestCase):
             self.assertTrue(context.artifacts.generated_test_flags.exists())
             self.assertTrue(context.artifacts.integrity_summary.exists())
             self.assertTrue(context.artifacts.detector_leakage_report.exists())
+            self.assertTrue(context.artifacts.generated_text_wrapper_report.exists())
             self.assertEqual(context.artifacts.stage_status_path("integrity").read_text(encoding="utf-8").strip(), "complete")
 
             with context.artifacts.generated_train_flags.open("r", encoding="utf-8", newline="") as handle:
@@ -182,12 +184,122 @@ class IntegrityMilestoneTests(unittest.TestCase):
             self.assertEqual(summary["test_language_check_pass_count"], 4)
             self.assertEqual(summary["detector_gate"]["detector_validity_status"], "invalid")
             self.assertIn("no_usable_generated_train_rows_for_detector", summary["detector_gate"]["detector_validity_reasons"])
+            self.assertEqual(summary["generated_text_wrapper"]["status"], "pass")
+            self.assertEqual(summary["generated_text_wrapper"]["suspicious_wrapper_count"], 0)
 
             with context.artifacts.detector_leakage_report.open("r", encoding="utf-8") as handle:
                 detector_report = json.load(handle)
             self.assertEqual(detector_report["generated_train_test_overlap_count"], 2)
             self.assertEqual(detector_report["generated_vs_human_exact_leakage_count"], 4)
             self.assertEqual(detector_report["generated_vs_exemplar_exact_leakage_count"], 1)
+
+    def test_generated_text_wrapper_detector_passes_clean_text(self) -> None:
+        finding = detect_generated_text_wrapper(self._generated_row("g1", "A clean hotel review.", "train"))
+
+        self.assertIsNone(finding)
+
+    def test_generated_text_wrapper_detector_flags_json_text(self) -> None:
+        finding = detect_generated_text_wrapper(
+            self._generated_row("g1", '{"Review": "A wrapped review.", "Review_Score": 10}', "train")
+        )
+
+        self.assertIsNotNone(finding)
+        assert finding is not None
+        self.assertIn("contains_review_score", finding.reasons)
+        self.assertIn("json_object_contains_review_field", finding.reasons)
+        self.assertIn("Review", finding.json_keys)
+
+    def test_mock_generator_wrapper_text_warns_without_breaking_integrity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            context = self._make_integrity_context(Path(tmpdir), generator_backend="mock_generator")
+            self._write_human_fixture_files(context)
+            self._write_generated_fixture_files(context, wrapper_text=True)
+            context.write_yaml_file(context.artifacts.split_summary, {"status": "ok"})
+
+            integrity(context)
+
+            self.assertEqual(context.stage_status("integrity"), "complete")
+            with context.artifacts.generated_text_wrapper_report.open("r", encoding="utf-8") as handle:
+                report = json.load(handle)
+            self.assertEqual(report["status"], "warning")
+            self.assertEqual(report["policy"], "warn")
+            self.assertGreater(report["suspicious_wrapper_count"], 0)
+            self.assertTrue(report["examples"])
+
+    def test_generated_text_wrapper_fail_policy_raises_after_writing_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            context = self._make_integrity_context(
+                Path(tmpdir),
+                generator_backend="qwen3",
+                generated_text_wrapper_policy="fail",
+            )
+            self._write_human_fixture_files(context)
+            self._write_generated_fixture_files(context, wrapper_text=True)
+            context.write_yaml_file(context.artifacts.split_summary, {"status": "ok"})
+
+            with self.assertRaisesRegex(ValueError, "wrapper leakage"):
+                integrity(context)
+
+            self.assertIsNone(context.stage_status("integrity"))
+            self.assertTrue(context.artifacts.generated_text_wrapper_report.exists())
+            with context.artifacts.generated_text_wrapper_report.open("r", encoding="utf-8") as handle:
+                report = json.load(handle)
+            self.assertEqual(report["status"], "fail")
+            self.assertEqual(report["policy"], "fail")
+            self.assertGreater(report["suspicious_wrapper_count"], 0)
+
+    def _make_integrity_context(
+        self,
+        tmp: Path,
+        *,
+        generator_backend: str,
+        generated_text_wrapper_policy: str = "warn",
+    ) -> RunContext:
+        run_root = tmp / "runs" / "integrity_wrapper_smoke"
+        human_csv = tmp / "human.csv"
+        split_json = tmp / "splits.json"
+        gen_prompt = tmp / "gen.json"
+        single_prompt = tmp / "single.json"
+        pairwise_prompt = tmp / "pairwise.json"
+        for path in (gen_prompt, single_prompt, pairwise_prompt):
+            path.write_text("{}", encoding="utf-8")
+        config = ResolvedConfig(
+            run_id="integrity_wrapper_smoke",
+            language="english",
+            domain="hotel_reviews",
+            human_dataset=human_csv,
+            split_manifest=split_json,
+            gen_prompt_config=gen_prompt,
+            single_judge_prompt_config=single_prompt,
+            pairwise_judge_prompt_config=pairwise_prompt,
+            generator_backend=generator_backend,
+            judge_backend="mock_judge",
+            single_judge_backend="mock_judge",
+            pairwise_judge_backend="mock_judge",
+            generator_temperature=0.7,
+            generator_top_p=0.95,
+            generator_max_new_tokens=128,
+            judge_temperature=0.0,
+            judge_top_p=1.0,
+            judge_max_new_tokens=128,
+            k_match=3,
+            resume=False,
+            overwrite=False,
+            start_from=None,
+            stop_after=None,
+            skip_detector=False,
+            skip_single_judge=False,
+            skip_pairwise=False,
+            seed=12345,
+            num_workers=1,
+            test_retest_fraction=0.2,
+            out_root=tmp / "runs",
+            run_root=run_root,
+            generated_text_wrapper_policy=generated_text_wrapper_policy,
+        )
+        context = RunContext(config=config, logger=configure_logging())
+        context.write_bootstrap_files("python smoke")
+        return context
 
     def _generated_row(self, review_id: str, text: str, split: str) -> GeneratedReviewRow:
         return GeneratedReviewRow(
@@ -244,11 +356,16 @@ class IntegrityMilestoneTests(unittest.TestCase):
             ),
         )
 
-    def _write_generated_fixture_files(self, context: RunContext) -> None:
+    def _write_generated_fixture_files(self, context: RunContext, *, wrapper_text: bool = False) -> None:
+        first_train_text = (
+            '{"Review": "A wrapped clean field.", "Review_Score": 10}'
+            if wrapper_text
+            else "दोहोरो पाठ"
+        )
         write_generated_csv(
             context.artifacts.generated_train_clean,
             (
-                self._generated_row("g1", "दोहोरो पाठ", "train"),
+                self._generated_row("g1", first_train_text, "train"),
                 self._generated_row("g2", "दोहोरो पाठ", "train"),
                 self._generated_row("g3", "नमुना पाठ", "train"),
                 self._generated_row("g4", "प्रशिक्षण चुहावट", "train"),

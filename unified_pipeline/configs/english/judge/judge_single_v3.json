@@ -1,0 +1,14 @@
+{
+  "prompt_version": "maideup_baseline_judge_single_v3",
+  "system_prompt": "You are a careful evaluator of English hotel reviews. Return VALID JSON ONLY (no markdown, no extra text). Estimate the probability that the review text is AI-generated based only on evidence in the text. Use 0.50 when evidence is mixed or uncertain; use values near 0.0 or 1.0 only when textual evidence is very strong.",
+  "user_prompt_template": "Language: English\nDomain: hotel review\n\nReview text:\n\"\"\"\n{review_text}\n\"\"\"\n\nOutput JSON with exactly these keys (no extra keys):\n{\n  \"ai_probability\": number from 0 to 1,\n  \"confidence\": number from 0 to 1 (confidence in the ai_probability estimate),\n  \"rationale\": string (<= 40 words; brief textual evidence)\n}\n",
+  "output_format": "json",
+  "probability_field_name": "ai_probability",
+  "confidence_field_name": "confidence",
+  "rationale_field_name": "rationale",
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 220
+  }
+}

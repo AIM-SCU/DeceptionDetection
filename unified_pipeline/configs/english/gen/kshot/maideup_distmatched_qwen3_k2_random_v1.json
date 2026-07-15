@@ -1,0 +1,40 @@
+{
+  "prompt_version": "maideup_distmatched_qwen3_k2_random_v1",
+  "generation_params": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_new_tokens": 512,
+    "repetition_penalty": 1.0
+  },
+  "system_prompt": {
+    "english": "You are a well-traveled native English-speaking tourist, working on writing hotel reviews of hotels you have stayed in. Given a hotel name, city name, and sentiment, you write a single hotel review that reflects that experience. The review should be natural, realistic, and written in English. Reviews are always in consistent style, tone, and sentence structure. Output only the review text and nothing else."
+  },
+  "user_prompt_templates": {
+    "POS": {
+      "english": "Can you please write a positive hotel review in English for the hotel {hotel_name} located in {city_name}? Please write it as a natural customer review and mention a few aspects of the stay. {length_instruction}"
+    },
+    "NEG": {
+      "english": "Can you please write a negative hotel review in English for the hotel {hotel_name} located in {city_name}? Please write it as a natural customer review and mention a few aspects of the stay. {length_instruction}"
+    }
+  },
+  "fewshot": {
+    "enabled": true,
+    "k": 2,
+    "match_sentiment": true,
+    "seed_offset": 0,
+    "fewshot_k": 2,
+    "exemplar_selection_strategy": "random_same_sentiment",
+    "exemplar_seed": 12345,
+    "exemplar_pool_split": "exemplar",
+    "exemplar_match_sentiment": true,
+    "exemplar_match_length_bin": false,
+    "exemplar_match_topic_cluster": false,
+    "max_exemplar_similarity_allowed": null,
+    "log_exemplar_text": false,
+    "log_exemplar_ids": true,
+    "log_exemplar_metadata": true,
+    "prevent_eval_exemplar_overlap": true
+  },
+  "output_format": "plain_text",
+  "assistant_payload_format": "plain_text"
+}

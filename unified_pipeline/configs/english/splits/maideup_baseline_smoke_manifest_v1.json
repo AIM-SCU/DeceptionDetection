@@ -1,0 +1,52 @@
+{
+  "exemplar": [
+    "maideup_en_review_0001",
+    "maideup_en_review_0007",
+    "maideup_en_review_0012",
+    "maideup_en_review_0015",
+    "maideup_en_review_0024",
+    "maideup_en_review_0028",
+    "maideup_en_review_0029",
+    "maideup_en_review_0037",
+    "maideup_en_review_0038",
+    "maideup_en_review_0040",
+    "maideup_en_review_0041",
+    "maideup_en_review_0043",
+    "maideup_en_review_0046",
+    "maideup_en_review_0070",
+    "maideup_en_review_0074",
+    "maideup_en_review_0079",
+    "maideup_en_review_0083",
+    "maideup_en_review_0094",
+    "maideup_en_review_0095",
+    "maideup_en_review_0097"
+  ],
+  "train": [
+    "maideup_en_review_0002",
+    "maideup_en_review_0003",
+    "maideup_en_review_0005",
+    "maideup_en_review_0006",
+    "maideup_en_review_0008",
+    "maideup_en_review_0009",
+    "maideup_en_review_0010",
+    "maideup_en_review_0011",
+    "maideup_en_review_0013",
+    "maideup_en_review_0014",
+    "maideup_en_review_0016",
+    "maideup_en_review_0017"
+  ],
+  "test": [
+    "maideup_en_review_0004",
+    "maideup_en_review_0023",
+    "maideup_en_review_0035",
+    "maideup_en_review_0039",
+    "maideup_en_review_0042",
+    "maideup_en_review_0048",
+    "maideup_en_review_0057",
+    "maideup_en_review_0059",
+    "maideup_en_review_0065",
+    "maideup_en_review_0066",
+    "maideup_en_review_0067",
+    "maideup_en_review_0073"
+  ]
+}

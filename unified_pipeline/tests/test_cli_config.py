@@ -15,6 +15,7 @@ from unified_baseline.config import (
     DEFAULT_DETECTOR_BACKEND,
     DEFAULT_DETECTOR_FRACTION_SEEDS,
     DEFAULT_DETECTOR_TRAIN_FRACTIONS,
+    DEFAULT_GENERATED_TEXT_WRAPPER_POLICY,
     DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
     DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
     DEFAULT_LENGTH_MATCH_ENFORCEMENT,
@@ -75,6 +76,9 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.detector_backend, "xlmr")
         self.assertEqual(config.detector_train_fractions, ())
         self.assertEqual(config.detector_fraction_seeds, ())
+        self.assertEqual(config.generated_text_wrapper_policy, DEFAULT_GENERATED_TEXT_WRAPPER_POLICY)
+        self.assertEqual(config.generated_text_wrapper_policy, "warn")
+        self.assertIsNone(config.generator_adapter_path)
         self.assertEqual(config.tfidf_analyzer, DEFAULT_TFIDF_ANALYZER)
         self.assertEqual(config.tfidf_ngram_min, DEFAULT_TFIDF_NGRAM_MIN)
         self.assertEqual(config.tfidf_ngram_max, DEFAULT_TFIDF_NGRAM_MAX)
@@ -135,6 +139,43 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertFalse(config.length_match_accept_best_on_failure)
         self.assertEqual(config.length_match_best_attempt_metric, "absolute_distance_to_range")
 
+    def test_empirical_distribution_match_options_parse(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            parser = build_parser()
+            args = parser.parse_args(
+                self._base_args(Path(tmpdir))
+                + [
+                    "--length_match_mode",
+                    "empirical_distribution",
+                    "--length_match_enforcement",
+                    "resample",
+                    "--length_match_max_attempts",
+                    "5",
+                    "--distribution_match_word_abs_tolerance",
+                    "6",
+                    "--distribution_match_word_rel_tolerance",
+                    "0.3",
+                    "--distribution_match_char_abs_tolerance",
+                    "40",
+                    "--distribution_match_char_rel_tolerance",
+                    "0.35",
+                    "--distribution_match_sentence_tolerance",
+                    "2",
+                    "--no_distribution_match_require_section_presence",
+                ]
+            )
+            config = ResolvedConfig.from_namespace(args)
+
+        self.assertEqual(config.length_match_mode, "empirical_distribution")
+        self.assertEqual(config.length_match_enforcement, "resample")
+        self.assertEqual(config.length_match_max_attempts, 5)
+        self.assertEqual(config.distribution_match_word_abs_tolerance, 6)
+        self.assertEqual(config.distribution_match_word_rel_tolerance, 0.3)
+        self.assertEqual(config.distribution_match_char_abs_tolerance, 40)
+        self.assertEqual(config.distribution_match_char_rel_tolerance, 0.35)
+        self.assertEqual(config.distribution_match_sentence_tolerance, 2)
+        self.assertFalse(config.distribution_match_require_section_presence)
+
     def test_detector_backend_choices_parse(self) -> None:
         for backend in ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all"):
             with self.subTest(backend=backend):
@@ -179,6 +220,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
                             "0.1,0.5,1.0",
                             "--detector_fraction_seeds",
                             "101,202",
+                            "--generated_text_wrapper_policy",
+                            "fail",
                         ]
                     )
                     config = ResolvedConfig.from_namespace(args)
@@ -202,6 +245,17 @@ class CliConfigPhase2ATests(unittest.TestCase):
                 self.assertEqual(config.tfidf_lr_class_weight, "balanced")
                 self.assertEqual(config.detector_train_fractions, (0.1, 0.5, 1.0))
                 self.assertEqual(config.detector_fraction_seeds, (101, 202))
+                self.assertEqual(config.generated_text_wrapper_policy, "fail")
+
+    def test_generator_adapter_path_parses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            adapter = tmp / "adapter"
+            parser = build_parser()
+            args = parser.parse_args(self._base_args(tmp) + ["--generator_adapter_path", str(adapter)])
+            config = ResolvedConfig.from_namespace(args)
+
+        self.assertEqual(config.generator_adapter_path, adapter)
 
     def test_invalid_choices_fail_clearly(self) -> None:
         invalid_cases = (
@@ -212,6 +266,7 @@ class CliConfigPhase2ATests(unittest.TestCase):
             ("--detector_backend", "svm"),
             ("--tfidf_analyzer", "byte"),
             ("--tfidf_lr_class_weight", "auto"),
+            ("--generated_text_wrapper_policy", "skip"),
         )
         for flag, value in invalid_cases:
             with self.subTest(flag=flag, value=value):
@@ -245,6 +300,10 @@ class CliConfigPhase2ATests(unittest.TestCase):
                     "0.25,1.0",
                     "--detector_fraction_seeds",
                     "42",
+                    "--generated_text_wrapper_policy",
+                    "fail",
+                    "--generator_adapter_path",
+                    str(Path(tmpdir) / "adapter"),
                 ]
             )
             reparsed = parser.parse_args(namespace_to_argv(args))
@@ -261,6 +320,8 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertEqual(config.tfidf_char_ngram_min, 4)
         self.assertEqual(config.detector_train_fractions, (0.25, 1.0))
         self.assertEqual(config.detector_fraction_seeds, (42,))
+        self.assertEqual(config.generated_text_wrapper_policy, "fail")
+        self.assertEqual(config.generator_adapter_path, Path(tmpdir) / "adapter")
 
     def test_serialization_includes_new_fields(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -277,11 +338,13 @@ class CliConfigPhase2ATests(unittest.TestCase):
         self.assertTrue(payload["length_match_accept_best_on_failure"])
         self.assertEqual(payload["length_match_best_attempt_metric"], "absolute_distance_to_range")
         self.assertEqual(payload["detector_backend"], "both")
+        self.assertEqual(payload["generated_text_wrapper_policy"], "warn")
         self.assertEqual(payload["length_match_seed"], payload["seed"])
         self.assertIn("tfidf_analyzer", payload)
         self.assertIn("tfidf_sublinear_tf", payload)
         self.assertIn("tfidf_char_ngram_min", payload)
         self.assertIn("detector_train_fractions", payload)
+        self.assertIn("generator_adapter_path", payload)
 
     def test_detector_train_fraction_defaults_seed_when_omitted(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

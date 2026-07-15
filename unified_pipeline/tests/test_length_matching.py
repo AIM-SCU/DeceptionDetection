@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import sys
 import unittest
@@ -12,9 +13,14 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from unified_baseline.generation.length_matching import (
+    EMPIRICAL_DISTRIBUTION_MODE,
     GLOBAL_PROFILE_KEY,
+    DistributionMatchTolerances,
+    DistributionTargetProfile,
     LengthTarget,
+    assign_distribution_target_profile,
     assign_target_length,
+    build_distribution_prompt_values,
     build_length_profile,
     build_length_prompt_values,
     compute_length_bucket,
@@ -22,6 +28,7 @@ from unified_baseline.generation.length_matching import (
     count_chars,
     count_sentences,
     count_words,
+    evaluate_distribution_gate,
 )
 
 
@@ -162,8 +169,114 @@ class LengthMatchingUtilityTests(unittest.TestCase):
         self.assertEqual(values["target_word_count_max"], 50)
         self.assertEqual(values["target_char_count"], 200)
         self.assertEqual(values["target_length_bucket"], "medium")
-        self.assertIn("between 30 and 50 words", values["length_instruction"])
+        self.assertIn("30-50 words", values["length_instruction"])
         self.assertEqual(values["row_generation_seed"], 123456)
+
+    def test_build_length_profile_records_distribution_profile_fields(self) -> None:
+        row = self._row(
+            "booking_1",
+            "Great room. Slow wifi.",
+            "english",
+            "positive",
+            metadata_json=json.dumps(
+                {
+                    "review_score": "8",
+                    "upside_raw": "Great room.",
+                    "downside_raw": "Slow wifi.",
+                }
+            ),
+        )
+
+        profile = build_length_profile((row,))
+        observation = profile["groups"][GLOBAL_PROFILE_KEY]["observations"][0]
+
+        self.assertEqual(observation["target_real_id"], "booking_1")
+        self.assertEqual(observation["target_language"], "english")
+        self.assertEqual(observation["target_sentiment"], "positive")
+        self.assertEqual(observation["target_review_score"], 8.0)
+        self.assertEqual(observation["target_score_bucket"], "positive")
+        self.assertTrue(observation["target_upside_present"])
+        self.assertTrue(observation["target_downside_present"])
+        self.assertEqual(observation["target_upside_word_count"], 2)
+        self.assertEqual(observation["target_downside_word_count"], 2)
+
+    def test_assign_distribution_target_profile_is_deterministic(self) -> None:
+        profile = build_length_profile(self._many_rows("english", "positive", count=8))
+        target_row = self._row("target_1", "target text", "english", "positive")
+
+        first = assign_distribution_target_profile(target_row, profile, seed=123, split_name="test")
+        second = assign_distribution_target_profile(target_row, profile, seed=123, split_name="test")
+
+        self.assertEqual(first, second)
+        self.assertIsInstance(first, DistributionTargetProfile)
+        self.assertEqual(first.distribution_match_mode, EMPIRICAL_DISTRIBUTION_MODE)
+        self.assertEqual(first.length_match_profile_key, "language=english|sentiment=positive")
+        self.assertIsNotNone(first.distribution_profile_id)
+
+    def test_build_distribution_prompt_values_adds_natural_guidance(self) -> None:
+        target = self._distribution_target(target_word_count=40, target_char_count=180, target_sentence_count=3)
+
+        values = build_distribution_prompt_values(target)
+
+        self.assertEqual(values["target_word_count"], 40)
+        self.assertEqual(values["target_word_count_min"], 30)
+        self.assertEqual(values["target_word_count_max"], 50)
+        self.assertEqual(values["target_char_count"], 180)
+        self.assertEqual(values["distribution_profile_id"], "real_1")
+        self.assertIn("roughly 30-50 words", values["length_instruction"])
+        self.assertIn("about 3 sentence", values["distribution_instruction"])
+
+    def test_distribution_gate_passes_for_close_output(self) -> None:
+        target = self._distribution_target(target_word_count=8, target_char_count=46, target_sentence_count=2)
+
+        result = evaluate_distribution_gate(
+            target,
+            generated_text="one two three four. five six seven eight.",
+            generated_sentiment="positive",
+        )
+
+        self.assertTrue(result.passed)
+        self.assertEqual(result.reason, "pass")
+        self.assertTrue(result.metadata["distribution_gate_pass"])
+        self.assertEqual(result.metadata["generated_word_count"], 8)
+        self.assertEqual(result.metadata["generated_sentence_count"], 2)
+
+    def test_distribution_gate_fails_for_mismatched_length(self) -> None:
+        target = self._distribution_target(target_word_count=40, target_char_count=220, target_sentence_count=4)
+
+        result = evaluate_distribution_gate(target, generated_text="tiny", generated_sentiment="positive")
+
+        self.assertFalse(result.passed)
+        self.assertIn("word_count", result.reason)
+        self.assertIn("char_count", result.reason)
+        self.assertGreater(result.distance, 0)
+
+    def test_distribution_gate_enforces_section_presence_when_generated_schema_has_sections(self) -> None:
+        target = self._distribution_target(
+            target_word_count=4,
+            target_char_count=22,
+            target_sentence_count=1,
+            target_upside_present=True,
+            target_downside_present=True,
+        )
+
+        passed = evaluate_distribution_gate(
+            target,
+            generated_text="good view bad wifi",
+            generated_sentiment="positive",
+            generated_payload={"upside_raw": "good view", "downside_raw": "bad wifi"},
+        )
+        failed = evaluate_distribution_gate(
+            target,
+            generated_text="good view bad wifi",
+            generated_sentiment="positive",
+            generated_payload={"upside_raw": "good view", "downside_raw": ""},
+        )
+
+        self.assertTrue(passed.passed)
+        self.assertTrue(passed.metadata["distribution_gate_section_presence_checked"])
+        self.assertFalse(failed.passed)
+        self.assertIn("downside_presence", failed.reason)
 
     def _many_rows(
         self,
@@ -196,6 +309,7 @@ class LengthMatchingUtilityTests(unittest.TestCase):
         text: str,
         language: str,
         sentiment: str,
+        metadata_json: str | None = None,
     ) -> SimpleNamespace:
         return SimpleNamespace(
             review_id=review_id,
@@ -204,6 +318,40 @@ class LengthMatchingUtilityTests(unittest.TestCase):
             sentiment=sentiment,
             domain="movie_reviews",
             split="train",
+            metadata_json=metadata_json,
+        )
+
+    def _distribution_target(
+        self,
+        *,
+        target_word_count: int,
+        target_char_count: int,
+        target_sentence_count: int,
+        target_upside_present: bool | None = None,
+        target_downside_present: bool | None = None,
+    ) -> DistributionTargetProfile:
+        return DistributionTargetProfile(
+            target_real_id="real_1",
+            target_language="english",
+            target_sentiment="positive",
+            target_char_count=target_char_count,
+            target_word_count=target_word_count,
+            target_sentence_count=target_sentence_count,
+            target_review_score=8.0,
+            target_score_bucket="positive",
+            target_upside_present=target_upside_present,
+            target_downside_present=target_downside_present,
+            target_upside_char_count=None,
+            target_downside_char_count=None,
+            target_upside_word_count=None,
+            target_downside_word_count=None,
+            distribution_match_mode=EMPIRICAL_DISTRIBUTION_MODE,
+            distribution_profile_id="real_1",
+            length_match_reference_split="train",
+            length_match_profile_key="language=english|sentiment=positive",
+            source_distribution_group="exact",
+            row_generation_seed=123456,
+            tolerances=DistributionMatchTolerances(),
         )
 
 

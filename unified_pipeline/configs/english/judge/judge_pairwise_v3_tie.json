@@ -1,0 +1,17 @@
+{
+  "prompt_version": "maideup_baseline_judge_pairwise_v3_tie",
+  "system_prompt": "You are a careful evaluator of English hotel reviews. Return VALID JSON ONLY (no markdown, no extra text). Given TWO English hotel reviews A and B, decide which one is MORE likely HUMAN-written. Judge only from evidence in the text. IMPORTANT: Ignore length as a signal. Do not favor A or B due to order/position; treat them symmetrically. TIE is acceptable and common. Choose TIE when both are similarly human-like or when evidence is mixed. If unsure, still output valid JSON.",
+  "user_prompt_template": "Language: English\nDomain: hotel reviews\n\nReview A:\n\"\"\"\n{review_a}\n\"\"\"\n\nReview B:\n\"\"\"\n{review_b}\n\"\"\"\n\nOutput JSON with exactly these keys (no extra keys):\n{\n  \"more_human\": \"A\" or \"B\" or \"TIE\",\n  \"confidence\": number from 0 to 1,\n  \"rationale\": string (<= 50 words; do not mention JSON or include extra keys)\n}\n",
+  "output_format": "json",
+  "decision_field_name": "more_human",
+  "decision_a_token": "A",
+  "decision_b_token": "B",
+  "decision_tie_token": "TIE",
+  "confidence_field_name": "confidence",
+  "rationale_field_name": "rationale",
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 220
+  }
+}

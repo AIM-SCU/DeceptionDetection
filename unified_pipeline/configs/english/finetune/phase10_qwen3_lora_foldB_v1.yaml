@@ -1,0 +1,37 @@
+phase: 10
+experiment: english_qwen3_lora_crossfit
+fold: B
+backend: qwen3
+base_model: /WAVE/datasets/oignat_lab/QWEN3
+training_file: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/data/phase10_finetune/english_qwen3_foldB_sft_train.jsonl
+forbidden_hash_manifest: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/analysis/advisor_distribution_matched_followup/phase10_finetune_crossfit/10_foldB_eval_manifest.csv
+output_dir: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/models/phase10_lora/english_qwen3_foldB_lora_v1
+metadata_out: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/analysis/advisor_distribution_matched_followup/phase10_finetune_crossfit/english_qwen3_foldB_train_metadata.json
+seed: 20260515
+epochs: 1
+learning_rate: 1.0e-5
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+max_seq_length: 768
+max_steps: -1
+smoke_max_steps: 2
+smoke_max_examples: 8
+torch_dtype: bfloat16
+bf16: true
+fp16: false
+gradient_checkpointing: true
+dry_run_load_model: false
+save_adapter_only: true
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
