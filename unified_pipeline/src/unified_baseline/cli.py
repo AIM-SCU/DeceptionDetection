@@ -17,6 +17,13 @@ from .config import (
     DEFAULT_DETECTOR_WARMUP_RATIO,
     DEFAULT_DETECTOR_WEIGHT_DECAY,
     DEFAULT_DETECTOR_FRACTION_SEEDS,
+    DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE,
+    DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE,
+    DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE,
+    DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE,
+    DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE,
+    DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE,
+    DEFAULT_GENERATED_TEXT_WRAPPER_POLICY,
     DEFAULT_LENGTH_MATCH_GROUP_BY,
     DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE,
     DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC,
@@ -42,6 +49,7 @@ from .config import (
     DEFAULT_TFIDF_NGRAM_MIN,
     DEFAULT_TFIDF_SUBLINEAR_TF,
     DETECTOR_BACKENDS,
+    GENERATED_TEXT_WRAPPER_POLICIES,
     LENGTH_MATCH_BEST_ATTEMPT_METRICS,
     LENGTH_MATCH_ENFORCEMENTS,
     LENGTH_MATCH_MODES,
@@ -98,12 +106,18 @@ def build_parser() -> argparse.ArgumentParser:
     required.add_argument(
         "--generator_backend",
         required=True,
-        help="Backend name for generation. Supported local families: mock_generator, qwen3, qwen35, llama31.",
+        help=(
+            "Backend name for generation. Supported local families: mock_generator, "
+            "qwen3, qwen35, gemma3_12b, llama31."
+        ),
     )
     required.add_argument(
         "--judge_backend",
         required=True,
-        help="Shared fallback backend for judges. Supported local families: mock_judge, qwen3, qwen35, llama31.",
+        help=(
+            "Shared fallback backend for judges. Supported local families: mock_judge, "
+            "qwen3, qwen35, gemma3_12b, llama31."
+        ),
     )
     required.add_argument("--out_root", type=Path, required=True, help="Root directory for run artifacts.")
 
@@ -136,6 +150,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Optional local checkpoint path override for the generation backend.",
+    )
+    optional.add_argument(
+        "--generator_adapter_path",
+        type=Path,
+        default=None,
+        help="Optional PEFT/LoRA adapter path to load on top of the generation backend.",
     )
     optional.add_argument(
         "--single_judge_model_path_override",
@@ -314,6 +334,52 @@ def build_parser() -> argparse.ArgumentParser:
         help="Metric used to choose the best parsed resampling attempt.",
     )
     optional.add_argument(
+        "--distribution_match_word_abs_tolerance",
+        type=int,
+        default=DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE,
+        help="Absolute word-count tolerance for empirical_distribution generation gating.",
+    )
+    optional.add_argument(
+        "--distribution_match_word_rel_tolerance",
+        type=float,
+        default=DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE,
+        help="Relative word-count tolerance for empirical_distribution generation gating.",
+    )
+    optional.add_argument(
+        "--distribution_match_char_abs_tolerance",
+        type=int,
+        default=DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE,
+        help="Absolute character-count tolerance for empirical_distribution generation gating.",
+    )
+    optional.add_argument(
+        "--distribution_match_char_rel_tolerance",
+        type=float,
+        default=DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE,
+        help="Relative character-count tolerance for empirical_distribution generation gating.",
+    )
+    optional.add_argument(
+        "--distribution_match_sentence_tolerance",
+        type=int,
+        default=DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE,
+        help="Allowed sentence-count difference for empirical_distribution generation gating.",
+    )
+    distribution_match_sections = optional.add_mutually_exclusive_group()
+    distribution_match_sections.add_argument(
+        "--distribution_match_require_section_presence",
+        dest="distribution_match_require_section_presence",
+        action="store_true",
+        help="When generated output exposes upside/downside fields, require the target presence pattern to match.",
+    )
+    distribution_match_sections.add_argument(
+        "--no_distribution_match_require_section_presence",
+        dest="distribution_match_require_section_presence",
+        action="store_false",
+        help="Do not enforce upside/downside presence patterns for empirical_distribution generation gating.",
+    )
+    optional.set_defaults(
+        distribution_match_require_section_presence=DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE
+    )
+    optional.add_argument(
         "--detector_backend",
         choices=DETECTOR_BACKENDS,
         default=DEFAULT_DETECTOR_BACKEND,
@@ -377,6 +443,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=DEFAULT_DETECTOR_GRADIENT_ACCUMULATION_STEPS,
         help="Gradient accumulation steps for detector training.",
+    )
+    optional.add_argument(
+        "--generated_text_wrapper_policy",
+        choices=GENERATED_TEXT_WRAPPER_POLICIES,
+        default=DEFAULT_GENERATED_TEXT_WRAPPER_POLICY,
+        help="Policy for generated clean text JSON-wrapper leakage detected during integrity.",
     )
     optional.add_argument(
         "--detector_train_fractions",
@@ -533,6 +605,8 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
         add_value("--pairwise_judge_backend", namespace.pairwise_judge_backend)
     if getattr(namespace, "generator_model_path_override", None) is not None:
         add_value("--generator_model_path_override", namespace.generator_model_path_override)
+    if getattr(namespace, "generator_adapter_path", None) is not None:
+        add_value("--generator_adapter_path", namespace.generator_adapter_path)
     if getattr(namespace, "single_judge_model_path_override", None) is not None:
         add_value("--single_judge_model_path_override", namespace.single_judge_model_path_override)
     if getattr(namespace, "pairwise_judge_model_path_override", None) is not None:
@@ -609,6 +683,56 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
         "--length_match_best_attempt_metric",
         getattr(namespace, "length_match_best_attempt_metric", DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC),
     )
+    add_value(
+        "--distribution_match_word_abs_tolerance",
+        getattr(
+            namespace,
+            "distribution_match_word_abs_tolerance",
+            DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE,
+        ),
+    )
+    add_value(
+        "--distribution_match_word_rel_tolerance",
+        getattr(
+            namespace,
+            "distribution_match_word_rel_tolerance",
+            DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE,
+        ),
+    )
+    add_value(
+        "--distribution_match_char_abs_tolerance",
+        getattr(
+            namespace,
+            "distribution_match_char_abs_tolerance",
+            DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE,
+        ),
+    )
+    add_value(
+        "--distribution_match_char_rel_tolerance",
+        getattr(
+            namespace,
+            "distribution_match_char_rel_tolerance",
+            DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE,
+        ),
+    )
+    add_value(
+        "--distribution_match_sentence_tolerance",
+        getattr(
+            namespace,
+            "distribution_match_sentence_tolerance",
+            DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE,
+        ),
+    )
+    if bool(
+        getattr(
+            namespace,
+            "distribution_match_require_section_presence",
+            DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE,
+        )
+    ):
+        argv.append("--distribution_match_require_section_presence")
+    else:
+        argv.append("--no_distribution_match_require_section_presence")
     add_value("--detector_backend", getattr(namespace, "detector_backend", DEFAULT_DETECTOR_BACKEND))
     add_value(
         "--detector_model_name_or_path",
@@ -641,6 +765,10 @@ def namespace_to_argv(namespace: argparse.Namespace) -> list[str]:
             "detector_gradient_accumulation_steps",
             DEFAULT_DETECTOR_GRADIENT_ACCUMULATION_STEPS,
         ),
+    )
+    add_value(
+        "--generated_text_wrapper_policy",
+        getattr(namespace, "generated_text_wrapper_policy", DEFAULT_GENERATED_TEXT_WRAPPER_POLICY),
     )
     if getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS):
         add_value(

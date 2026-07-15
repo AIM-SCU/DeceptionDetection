@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from typing import Any
+from difflib import SequenceMatcher
+from typing import Any, Mapping
 
 from ..artifacts import ArtifactPaths
 from ..data.schema import (
@@ -19,13 +20,20 @@ from ..runtime.thinking_policy import inspect_thinking_trace, thinking_trace_met
 from .backend_registry import GenerationRequest, get_generation_backend
 from .exemplar_selector import select_exemplars
 from .length_matching import (
+    EMPIRICAL_DISTRIBUTION_MODE,
+    DistributionMatchTolerances,
+    DistributionTargetProfile,
     LengthTarget,
+    assign_distribution_target_profile,
     assign_target_length,
+    build_distribution_prompt_values,
     build_length_profile,
     build_length_prompt_values,
     compute_length_bucket,
     count_chars,
+    count_sentences,
     count_words,
+    evaluate_distribution_gate,
 )
 from .parser import GenerationParseResult, parse_generation_output
 from .prompt_loader import LoadedGenerationPrompt, load_generation_prompt
@@ -98,10 +106,11 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
         config.generator_backend,
         model_path_override=config.generator_model_path_override,
         device_preference=config.backend_device,
+        adapter_path=config.generator_adapter_path,
     )
     length_profile = None
     length_group_by = _parse_length_group_by(config.length_match_group_by)
-    if config.length_match_mode == "word_count":
+    if config.length_match_mode in {"word_count", EMPIRICAL_DISTRIBUTION_MODE}:
         length_reference_rows = _select_length_reference_rows(
             reference_split=config.length_match_reference_split,
             exemplar_rows=exemplar_rows,
@@ -113,12 +122,27 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
             group_by=length_group_by,
             reference_split=config.length_match_reference_split,
         )
+    distribution_tolerances = DistributionMatchTolerances(
+        word_abs_tolerance=config.distribution_match_word_abs_tolerance,
+        word_rel_tolerance=config.distribution_match_word_rel_tolerance,
+        char_abs_tolerance=config.distribution_match_char_abs_tolerance,
+        char_rel_tolerance=config.distribution_match_char_rel_tolerance,
+        sentence_tolerance=config.distribution_match_sentence_tolerance,
+        require_section_presence=config.distribution_match_require_section_presence,
+    )
 
     logger.info(
         "Stage generate: loaded prompt %s (%s) using backend %s",
         prompt.prompt_name,
         prompt.prompt_version,
         backend.name,
+    )
+    logger.info(
+        "Stage generate: effective generation settings temperature=%s top_p=%s max_new_tokens=%s extras=%s",
+        generation_settings.temperature,
+        generation_settings.top_p,
+        generation_settings.max_new_tokens,
+        generation_settings.extra_generation_params,
     )
 
     train_result = _generate_split_rows(
@@ -133,6 +157,7 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
         length_match_seed=config.length_match_seed or config.seed,
         length_group_by=length_group_by,
         length_profile=length_profile,
+        distribution_tolerances=distribution_tolerances,
         length_match_enforcement=config.length_match_enforcement,
         length_match_max_attempts=config.length_match_max_attempts,
         length_match_accept_best_on_failure=config.length_match_accept_best_on_failure,
@@ -140,6 +165,7 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
         generator_backend=config.generator_backend,
         generation_settings=generation_settings,
         thinking_enabled=config.thinking_enabled,
+        run_id=config.run_id,
     )
     test_result = _generate_split_rows(
         artifacts=artifacts,
@@ -153,6 +179,7 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
         length_match_seed=config.length_match_seed or config.seed,
         length_group_by=length_group_by,
         length_profile=length_profile,
+        distribution_tolerances=distribution_tolerances,
         length_match_enforcement=config.length_match_enforcement,
         length_match_max_attempts=config.length_match_max_attempts,
         length_match_accept_best_on_failure=config.length_match_accept_best_on_failure,
@@ -160,6 +187,7 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
         generator_backend=config.generator_backend,
         generation_settings=generation_settings,
         thinking_enabled=config.thinking_enabled,
+        run_id=config.run_id,
     )
 
     write_generated_csv(artifacts.generated_train_raw, train_result.raw_rows)
@@ -168,13 +196,22 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
     write_generated_csv(artifacts.generated_test_clean, test_result.clean_rows)
     attempt_rows = train_result.attempt_rows + test_result.attempt_rows
     if attempt_rows:
-        _write_jsonl(artifacts.generation_attempts_lenmatched, attempt_rows)
+        attempt_log_path = (
+            artifacts.generation_attempts_distmatched
+            if config.length_match_mode == EMPIRICAL_DISTRIBUTION_MODE
+            else artifacts.generation_attempts_lenmatched
+        )
+        _write_jsonl(attempt_log_path, attempt_rows)
+    else:
+        attempt_log_path = None
 
     summary = {
         "generator_backend": config.generator_backend,
+        "generator_adapter_path": config.generator_adapter_path,
         "generation_mode": backend.mode,
         "prompt_name": prompt.prompt_name,
         "prompt_version": prompt.prompt_version,
+        **_condition_metadata_from_prompt(prompt),
         "num_exemplars": prompt.num_exemplars,
         "train_target_count": train_result.target_count,
         "test_target_count": test_result.target_count,
@@ -193,6 +230,8 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
             "test": artifacts.test_split,
         },
         "prompt_config_path": prompt.source_path,
+        "generator_model_path_override": config.generator_model_path_override,
+        "backend_device": config.backend_device,
         "generation_artifacts": {
             "train_raw": artifacts.generated_train_raw,
             "train_clean": artifacts.generated_train_clean,
@@ -200,6 +239,12 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
             "test_clean": artifacts.generated_test_clean,
         },
         "prompt_generation_params": prompt.generation_params,
+        "effective_generation_settings": {
+            "temperature": generation_settings.temperature,
+            "top_p": generation_settings.top_p,
+            "max_new_tokens": generation_settings.max_new_tokens,
+            "extra_generation_params": generation_settings.extra_generation_params,
+        },
     }
     if config.length_match_mode != "none":
         summary["length_matching"] = {
@@ -210,8 +255,10 @@ def run_generation_stage(context: RunContext) -> GenerationRunResult:
             "length_match_max_attempts": config.length_match_max_attempts,
             "length_match_accept_best_on_failure": config.length_match_accept_best_on_failure,
             "length_match_best_attempt_metric": config.length_match_best_attempt_metric,
-            "attempt_log_path": artifacts.generation_attempts_lenmatched if attempt_rows else None,
+            "attempt_log_path": attempt_log_path,
         }
+        if config.length_match_mode == EMPIRICAL_DISTRIBUTION_MODE:
+            summary["length_matching"]["distribution_gate_tolerances"] = distribution_tolerances.to_dict()
     context.write_yaml_file(artifacts.generation_summary, summary)
     logger.info(
         "Stage generate: wrote %d train rows and %d test rows",
@@ -242,6 +289,7 @@ def _generate_split_rows(
     length_match_seed: int,
     length_group_by: tuple[str, ...],
     length_profile: dict[str, Any] | None,
+    distribution_tolerances: DistributionMatchTolerances,
     length_match_enforcement: str,
     length_match_max_attempts: int,
     length_match_accept_best_on_failure: bool,
@@ -249,6 +297,7 @@ def _generate_split_rows(
     generator_backend: str,
     generation_settings: EffectiveGenerationSettings,
     thinking_enabled: bool,
+    run_id: str,
 ) -> SplitGenerationResult:
     raw_rows: list[GeneratedReviewRow] = []
     clean_rows: list[GeneratedReviewRow] = []
@@ -258,6 +307,7 @@ def _generate_split_rows(
 
     for target_row in target_rows:
         length_target = None
+        distribution_target = None
         request_seed = seed
         if length_match_mode == "word_count":
             if length_profile is None:
@@ -271,21 +321,68 @@ def _generate_split_rows(
                 length_match_mode=length_match_mode,
             )
             request_seed = length_target.row_generation_seed
+        elif length_match_mode == EMPIRICAL_DISTRIBUTION_MODE:
+            if length_profile is None:
+                raise ValueError("length_match_mode=empirical_distribution requires a length profile")
+            distribution_target = assign_distribution_target_profile(
+                target_row,
+                length_profile,
+                seed=length_match_seed,
+                split_name=split_name,
+                group_by=length_group_by,
+                tolerances=distribution_tolerances,
+                distribution_match_mode=length_match_mode,
+            )
+            request_seed = distribution_target.row_generation_seed
         selection = select_exemplars(exemplar_rows, target_row, prompt, global_seed=seed)
         selected_exemplar_summary = [
             _build_exemplar_prompt_values(prompt, row)
             for row in selection.exemplar_rows
         ]
         messages = prompt.render_messages(
-            target_values=_build_row_prompt_values(target_row, length_target=length_target),
+            target_values=_build_row_prompt_values(
+                target_row,
+                length_target=length_target,
+                distribution_target=distribution_target,
+            ),
             selected_exemplars=selected_exemplar_summary,
             target_split=split_name,
             target_review_id=target_row.review_id,
             source_human_review_id=target_row.review_id,
         )
         final_length_metadata: dict[str, Any] | None = None
+        final_distribution_metadata: dict[str, Any] | None = None
         final_generation_attempt = 1
-        if length_target is not None and length_match_enforcement == "resample":
+        if distribution_target is not None:
+            attempt_result, row_attempts, final_distribution_metadata = _generate_with_distribution_resampling(
+                prompt=prompt,
+                backend=backend,
+                target_row=target_row,
+                selected_exemplar_ids=selection.exemplar_review_ids,
+                messages=messages,
+                split_name=split_name,
+                run_id=run_id,
+                generator_backend=generator_backend,
+                generation_settings=generation_settings,
+                thinking_enabled=thinking_enabled,
+                distribution_target=distribution_target,
+                max_attempts=length_match_max_attempts if length_match_enforcement == "resample" else 1,
+                accept_best_on_failure=length_match_accept_best_on_failure,
+                best_attempt_metric=length_match_best_attempt_metric,
+            )
+            row_attempts = _augment_attempt_rows_with_exemplar_metadata(
+                row_attempts,
+                prompt=prompt,
+                selected_exemplar_ids=selection.exemplar_review_ids,
+                selected_exemplar_rows=selection.exemplar_rows,
+                exemplar_fallback_notes=selection.fallback_notes,
+            )
+            attempt_rows.extend(row_attempts)
+            raw_output = attempt_result.raw_output
+            parsed = attempt_result.parsed
+            parsed_metadata = attempt_result.parsed_metadata
+            final_generation_attempt = attempt_result.attempt_number
+        elif length_target is not None and length_match_enforcement == "resample":
             attempt_result, row_attempts, final_length_metadata = _generate_with_length_resampling(
                 prompt=prompt,
                 backend=backend,
@@ -293,6 +390,7 @@ def _generate_split_rows(
                 selected_exemplar_ids=selection.exemplar_review_ids,
                 messages=messages,
                 split_name=split_name,
+                run_id=run_id,
                 generator_backend=generator_backend,
                 generation_settings=generation_settings,
                 thinking_enabled=thinking_enabled,
@@ -300,6 +398,13 @@ def _generate_split_rows(
                 max_attempts=length_match_max_attempts,
                 accept_best_on_failure=length_match_accept_best_on_failure,
                 best_attempt_metric=length_match_best_attempt_metric,
+            )
+            row_attempts = _augment_attempt_rows_with_exemplar_metadata(
+                row_attempts,
+                prompt=prompt,
+                selected_exemplar_ids=selection.exemplar_review_ids,
+                selected_exemplar_rows=selection.exemplar_rows,
+                exemplar_fallback_notes=selection.fallback_notes,
             )
             attempt_rows.extend(row_attempts)
             raw_output = attempt_result.raw_output
@@ -325,6 +430,11 @@ def _generate_split_rows(
                 thinking_enabled=thinking_enabled,
             )
             parsed_metadata = json.loads(parsed.metadata_json)
+            parsed_metadata["generation_observability"] = _generation_observability_from_backend(
+                backend=backend,
+                request=request,
+            )
+        generated_text_for_metadata = parsed.text if parsed.parsed_ok else ""
         if parsed.parsed_ok:
             parse_success_count += 1
 
@@ -340,8 +450,13 @@ def _generate_split_rows(
             parsed=parsed,
             parsed_metadata=parsed_metadata,
             selected_exemplar_ids=selection.exemplar_review_ids,
+            selected_exemplar_rows=selection.exemplar_rows,
+            exemplar_fallback_notes=selection.fallback_notes,
+            generated_text_for_metadata=generated_text_for_metadata,
             length_target=length_target,
+            distribution_target=distribution_target,
             length_match_final_metadata=final_length_metadata,
+            distribution_match_final_metadata=final_distribution_metadata,
             generation_attempt=final_generation_attempt,
         )
         raw_rows.append(raw_row)
@@ -373,7 +488,12 @@ def _example_score(prompt: LoadedGenerationPrompt, row) -> int:
     return lo + int(digest[:8], 16) % span
 
 
-def _build_row_prompt_values(row, *, length_target: LengthTarget | None = None) -> dict[str, Any]:
+def _build_row_prompt_values(
+    row,
+    *,
+    length_target: LengthTarget | None = None,
+    distribution_target: DistributionTargetProfile | None = None,
+) -> dict[str, Any]:
     values = {
         "review_id": row.review_id,
         "source_human_review_id": row.review_id,
@@ -389,6 +509,8 @@ def _build_row_prompt_values(row, *, length_target: LengthTarget | None = None) 
     values.update(parse_metadata_json(row.metadata_json, context=f"review_id={row.review_id}"))
     if length_target is not None:
         values.update(build_length_prompt_values(length_target))
+    if distribution_target is not None:
+        values.update(build_distribution_prompt_values(distribution_target))
     return values
 
 
@@ -453,6 +575,8 @@ def _parse_generation_response(
         "prefix_before_json": extracted.prefix_text,
         "json_text_length": len(extracted.json_text),
     }
+    if isinstance(extracted.payload, dict):
+        metadata["parsed_payload"] = dict(extracted.payload)
     if prompt.score_field in extracted.payload:
         metadata["parsed_score"] = extracted.payload[prompt.score_field]
 
@@ -503,6 +627,7 @@ def _generate_with_length_resampling(
     selected_exemplar_ids: tuple[str, ...],
     messages,
     split_name: str,
+    run_id: str,
     generator_backend: str,
     generation_settings: EffectiveGenerationSettings,
     thinking_enabled: bool,
@@ -524,6 +649,7 @@ def _generate_with_length_resampling(
             selected_exemplar_ids=selected_exemplar_ids,
             messages=messages,
             split_name=split_name,
+            run_id=run_id,
             generator_backend=generator_backend,
             generation_settings=generation_settings,
             thinking_enabled=thinking_enabled,
@@ -562,6 +688,76 @@ def _generate_with_length_resampling(
     )
 
 
+def _generate_with_distribution_resampling(
+    *,
+    prompt: LoadedGenerationPrompt,
+    backend,
+    target_row,
+    selected_exemplar_ids: tuple[str, ...],
+    messages,
+    split_name: str,
+    run_id: str,
+    generator_backend: str,
+    generation_settings: EffectiveGenerationSettings,
+    thinking_enabled: bool,
+    distribution_target: DistributionTargetProfile,
+    max_attempts: int,
+    accept_best_on_failure: bool,
+    best_attempt_metric: str,
+) -> tuple[GenerationAttemptResult, tuple[dict[str, Any], ...], dict[str, Any]]:
+    if best_attempt_metric != "absolute_distance_to_range":
+        raise ValueError(f"unsupported length_match_best_attempt_metric: {best_attempt_metric}")
+    attempts: list[GenerationAttemptResult] = []
+    max_attempts = max(1, int(max_attempts))
+    for attempt_number in range(1, max_attempts + 1):
+        attempt_generation_seed = _attempt_generation_seed(distribution_target.row_generation_seed, attempt_number)
+        attempt = _run_distribution_generation_attempt(
+            prompt=prompt,
+            backend=backend,
+            target_row=target_row,
+            selected_exemplar_ids=selected_exemplar_ids,
+            messages=messages,
+            split_name=split_name,
+            run_id=run_id,
+            generator_backend=generator_backend,
+            generation_settings=generation_settings,
+            thinking_enabled=thinking_enabled,
+            distribution_target=distribution_target,
+            attempt_number=attempt_number,
+            attempt_generation_seed=attempt_generation_seed,
+            max_attempts=max_attempts,
+        )
+        attempts.append(attempt)
+        if attempt.parsed.parsed_ok and bool(attempt.length_metadata["distribution_gate_pass"]):
+            return _finalize_distribution_attempt_selection(
+                attempts,
+                selected_attempt=attempt,
+                final_status="accepted_distribution_match",
+                accepted_by_distribution_match=True,
+                accept_best_on_failure=accept_best_on_failure,
+            )
+
+    parsed_attempts = [attempt for attempt in attempts if attempt.parsed.parsed_ok]
+    if parsed_attempts:
+        selected = min(parsed_attempts, key=lambda attempt: (attempt.distance_to_range, attempt.attempt_number))
+        return _finalize_distribution_attempt_selection(
+            attempts,
+            selected_attempt=selected,
+            final_status="accepted_best_distribution_mismatch",
+            accepted_by_distribution_match=False,
+            accept_best_on_failure=accept_best_on_failure,
+        )
+
+    selected = attempts[-1]
+    return _finalize_distribution_attempt_selection(
+        attempts,
+        selected_attempt=selected,
+        final_status="no_parsed_attempt",
+        accepted_by_distribution_match=False,
+        accept_best_on_failure=accept_best_on_failure,
+    )
+
+
 def _run_generation_attempt(
     *,
     prompt: LoadedGenerationPrompt,
@@ -570,6 +766,7 @@ def _run_generation_attempt(
     selected_exemplar_ids: tuple[str, ...],
     messages,
     split_name: str,
+    run_id: str,
     generator_backend: str,
     generation_settings: EffectiveGenerationSettings,
     thinking_enabled: bool,
@@ -589,6 +786,10 @@ def _run_generation_attempt(
         thinking_enabled=thinking_enabled,
     )
     raw_output = backend.generate(request)
+    generation_observability = _generation_observability_from_backend(
+        backend=backend,
+        request=request,
+    )
     parsed = _parse_generation_response(
         raw_output=raw_output,
         prompt=prompt,
@@ -609,8 +810,10 @@ def _run_generation_attempt(
         rejection_reason = "out_of_range"
     attempt_row = {
         "review_id": f"gen_{split_name}_{_safe_identifier(target_row.review_id)}",
+        "run_id": run_id,
         "source_human_review_id": target_row.review_id,
         "split": split_name,
+        "language": target_row.language,
         "attempt_number": attempt_number,
         "row_generation_seed": length_target.row_generation_seed,
         "attempt_generation_seed": attempt_generation_seed,
@@ -627,7 +830,9 @@ def _run_generation_attempt(
         "distance_to_range": distance,
         "prompt_name": prompt.prompt_name,
         "prompt_version": prompt.prompt_version,
+        **_condition_metadata_from_prompt(prompt),
         "generator_backend": generator_backend,
+        **generation_observability,
         "raw_output": raw_output,
     }
     return GenerationAttemptResult(
@@ -638,6 +843,106 @@ def _run_generation_attempt(
         parsed_metadata=parsed_metadata,
         length_metadata=length_metadata,
         distance_to_range=distance,
+        attempt_row=attempt_row,
+    )
+
+
+def _run_distribution_generation_attempt(
+    *,
+    prompt: LoadedGenerationPrompt,
+    backend,
+    target_row,
+    selected_exemplar_ids: tuple[str, ...],
+    messages,
+    split_name: str,
+    run_id: str,
+    generator_backend: str,
+    generation_settings: EffectiveGenerationSettings,
+    thinking_enabled: bool,
+    distribution_target: DistributionTargetProfile,
+    attempt_number: int,
+    attempt_generation_seed: int,
+    max_attempts: int,
+) -> GenerationAttemptResult:
+    request = _build_generation_request(
+        prompt=prompt,
+        target_row=target_row,
+        selected_exemplar_ids=selected_exemplar_ids,
+        messages=messages,
+        generation_attempt=attempt_number,
+        generator_backend=generator_backend,
+        seed=attempt_generation_seed,
+        generation_settings=generation_settings,
+        thinking_enabled=thinking_enabled,
+    )
+    raw_output = backend.generate(request)
+    generation_observability = _generation_observability_from_backend(
+        backend=backend,
+        request=request,
+    )
+    parsed = _parse_generation_response(
+        raw_output=raw_output,
+        prompt=prompt,
+        thinking_enabled=thinking_enabled,
+    )
+    parsed_metadata = json.loads(parsed.metadata_json)
+    generated_text = parsed.text if parsed.parsed_ok else ""
+    generated_payload = parsed_metadata.get("parsed_payload")
+    if not isinstance(generated_payload, dict):
+        generated_payload = {}
+    gate = evaluate_distribution_gate(
+        distribution_target,
+        generated_text=generated_text,
+        generated_sentiment=target_row.sentiment,
+        generated_payload=generated_payload,
+    )
+    distribution_metadata = dict(gate.metadata)
+    actual_length_metadata = count_words_chars_for_generated_review(generated_text)
+    distribution_metadata.update(
+        {
+            "distribution_gate_attempt": attempt_number,
+            "distribution_gate_max_attempts": max_attempts,
+            "row_generation_seed": distribution_target.row_generation_seed,
+            "actual_word_count": actual_length_metadata["actual_word_count"],
+            "actual_char_count": actual_length_metadata["actual_char_count"],
+            "actual_length_bucket": compute_length_bucket(int(actual_length_metadata["actual_word_count"])),
+            "actual_text_source": "parsed_text",
+        }
+    )
+    rejection_reason = None
+    if not parsed.parsed_ok:
+        rejection_reason = "parse_failure"
+    elif not gate.passed:
+        rejection_reason = gate.reason
+    attempt_row = {
+        "review_id": f"gen_{split_name}_{_safe_identifier(target_row.review_id)}",
+        "run_id": run_id,
+        "source_human_review_id": target_row.review_id,
+        "split": split_name,
+        "language": target_row.language,
+        "attempt_number": attempt_number,
+        "row_generation_seed": distribution_target.row_generation_seed,
+        "attempt_generation_seed": attempt_generation_seed,
+        "parsed_ok": parsed.parsed_ok,
+        "accepted_final": False,
+        "rejection_reason": rejection_reason,
+        "distance_to_range": gate.distance,
+        "prompt_name": prompt.prompt_name,
+        "prompt_version": prompt.prompt_version,
+        **_condition_metadata_from_prompt(prompt),
+        "generator_backend": generator_backend,
+        **generation_observability,
+        "raw_output": raw_output,
+        **distribution_metadata,
+    }
+    return GenerationAttemptResult(
+        attempt_number=attempt_number,
+        attempt_generation_seed=attempt_generation_seed,
+        raw_output=raw_output,
+        parsed=parsed,
+        parsed_metadata=parsed_metadata,
+        length_metadata=distribution_metadata,
+        distance_to_range=gate.distance,
         attempt_row=attempt_row,
     )
 
@@ -671,6 +976,35 @@ def _finalize_attempt_selection(
     return selected_attempt, tuple(attempt_rows), final_metadata
 
 
+def _finalize_distribution_attempt_selection(
+    attempts: list[GenerationAttemptResult],
+    *,
+    selected_attempt: GenerationAttemptResult,
+    final_status: str,
+    accepted_by_distribution_match: bool,
+    accept_best_on_failure: bool,
+) -> tuple[GenerationAttemptResult, tuple[dict[str, Any], ...], dict[str, Any]]:
+    attempt_rows: list[dict[str, Any]] = []
+    for attempt in attempts:
+        row = dict(attempt.attempt_row)
+        if attempt.attempt_number == selected_attempt.attempt_number:
+            row["accepted_final"] = True
+            row["rejection_reason"] = None if accepted_by_distribution_match else final_status
+        attempt_rows.append(row)
+    final_metadata = {
+        **selected_attempt.length_metadata,
+        "distribution_match_attempt_count": len(attempts),
+        "accepted_by_distribution_match": accepted_by_distribution_match,
+        "distribution_match_final_status": final_status,
+        "distribution_match_distance": selected_attempt.distance_to_range,
+        "final_attempt_number": selected_attempt.attempt_number,
+        "final_attempt_generation_seed": selected_attempt.attempt_generation_seed,
+        "attempt_generation_seeds": [attempt.attempt_generation_seed for attempt in attempts],
+        "distribution_match_accept_best_on_failure": accept_best_on_failure,
+    }
+    return selected_attempt, tuple(attempt_rows), final_metadata
+
+
 def _build_generated_rows(
     *,
     prompt: LoadedGenerationPrompt,
@@ -681,24 +1015,75 @@ def _build_generated_rows(
     parsed,
     parsed_metadata: dict[str, Any],
     selected_exemplar_ids: tuple[str, ...],
+    selected_exemplar_rows=(),
+    exemplar_fallback_notes: tuple[str, ...] = (),
+    generated_text_for_metadata: str = "",
     length_target: LengthTarget | None = None,
+    distribution_target: DistributionTargetProfile | None = None,
     length_match_final_metadata: dict[str, Any] | None = None,
+    distribution_match_final_metadata: dict[str, Any] | None = None,
     generation_attempt: int = 1,
 ) -> tuple[GeneratedReviewRow, GeneratedReviewRow]:
     metadata = {
         "target_review_id": target_row.review_id,
         "source_human_review_id": target_row.review_id,
         "split": split_name,
-        "selected_exemplar_review_ids": list(selected_exemplar_ids),
+        "fewshot_k": prompt.num_exemplars,
+        "exemplar_selection_strategy": prompt.fewshot.selection_strategy,
+        "exemplar_pool_split": prompt.fewshot.exemplar_pool_split,
+        "exemplar_match_sentiment": prompt.fewshot.match_sentiment,
+        "exemplar_match_length_bin": prompt.fewshot.match_length_bin,
+        "exemplar_match_topic_cluster": prompt.fewshot.match_topic_cluster,
+        "exemplar_seed": prompt.fewshot.exemplar_seed,
         "selected_exemplar_count": len(selected_exemplar_ids),
+        "exemplar_fallback_notes": list(exemplar_fallback_notes),
         "parsed_ok": parsed.parsed_ok,
         "parser_metadata": parsed_metadata,
         "prompt_language": prompt.language,
+        **_condition_metadata_from_prompt(prompt),
+        "actual_word_count": count_words(generated_text_for_metadata),
+        "actual_char_count": count_chars(generated_text_for_metadata),
+        "generation_attempt_index": generation_attempt,
+        "rejection_reason": None if parsed.parsed_ok else "parse_failure",
     }
+    if prompt.fewshot.log_exemplar_ids:
+        metadata["selected_exemplar_review_ids"] = list(selected_exemplar_ids)
+        metadata["exemplar_ids"] = list(selected_exemplar_ids)
+    if prompt.fewshot.log_exemplar_metadata:
+        metadata.update(_build_exemplar_metadata(selected_exemplar_rows))
+    if prompt.fewshot.log_exemplar_text:
+        metadata["exemplar_texts"] = [row.text for row in selected_exemplar_rows]
+    metadata["exemplar_similarity_max"] = _max_exemplar_similarity(
+        generated_text_for_metadata,
+        selected_exemplar_rows,
+    )
+    if prompt.fewshot.max_exemplar_similarity_allowed is not None:
+        metadata["max_exemplar_similarity_allowed"] = prompt.fewshot.max_exemplar_similarity_allowed
+        similarity = metadata["exemplar_similarity_max"]
+        metadata["exemplar_similarity_within_allowed"] = (
+            similarity is None or similarity <= prompt.fewshot.max_exemplar_similarity_allowed
+        )
     if length_target is not None:
         metadata.update(_build_length_metadata(length_target, generated_text=parsed.text if parsed.parsed_ok else ""))
     if length_match_final_metadata is not None:
         metadata.update(length_match_final_metadata)
+    if distribution_target is not None:
+        generated_payload = parsed_metadata.get("parsed_payload")
+        if not isinstance(generated_payload, dict):
+            generated_payload = {}
+        gate_metadata = evaluate_distribution_gate(
+            distribution_target,
+            generated_text=parsed.text if parsed.parsed_ok else "",
+            generated_sentiment=target_row.sentiment,
+            generated_payload=generated_payload,
+        ).metadata
+        metadata.update(gate_metadata)
+    if distribution_match_final_metadata is not None:
+        metadata.update(distribution_match_final_metadata)
+    if length_target is not None or distribution_target is not None:
+        metadata["length_match_success"] = bool(
+            metadata.get("length_within_target_range", metadata.get("distribution_gate_pass", False))
+        )
     review_id = f"gen_{split_name}_{_safe_identifier(target_row.review_id)}"
     base_row = {
         "review_id": review_id,
@@ -726,6 +1111,78 @@ def _build_generated_rows(
         **base_row,
     )
     return raw_row, clean_row
+
+
+def _condition_metadata_from_prompt(prompt: LoadedGenerationPrompt) -> dict[str, Any]:
+    """Return optional diagnostic condition metadata without changing generation behavior."""
+
+    metadata: dict[str, Any] = {}
+    for key in (
+        "phase9_condition_id",
+        "condition_id",
+        "condition_name",
+        "artifact_target",
+        "condition_family",
+        "base_config_path",
+    ):
+        value = prompt.raw_config.get(key)
+        if value not in (None, ""):
+            metadata[key] = value
+    return metadata
+
+
+def _augment_attempt_rows_with_exemplar_metadata(
+    attempt_rows: tuple[dict[str, Any], ...],
+    *,
+    prompt: LoadedGenerationPrompt,
+    selected_exemplar_ids: tuple[str, ...],
+    selected_exemplar_rows=(),
+    exemplar_fallback_notes: tuple[str, ...] = (),
+) -> tuple[dict[str, Any], ...]:
+    metadata = {
+        "fewshot_k": prompt.num_exemplars,
+        "exemplar_selection_strategy": prompt.fewshot.selection_strategy,
+        "exemplar_pool_split": prompt.fewshot.exemplar_pool_split,
+        "exemplar_match_sentiment": prompt.fewshot.match_sentiment,
+        "exemplar_match_length_bin": prompt.fewshot.match_length_bin,
+        "exemplar_match_topic_cluster": prompt.fewshot.match_topic_cluster,
+        "exemplar_seed": prompt.fewshot.exemplar_seed,
+        "selected_exemplar_count": len(selected_exemplar_ids),
+        "exemplar_fallback_notes": list(exemplar_fallback_notes),
+    }
+    if prompt.fewshot.log_exemplar_ids:
+        metadata["selected_exemplar_review_ids"] = list(selected_exemplar_ids)
+        metadata["exemplar_ids"] = list(selected_exemplar_ids)
+    if prompt.fewshot.log_exemplar_metadata:
+        metadata.update(_build_exemplar_metadata(selected_exemplar_rows))
+    if prompt.fewshot.log_exemplar_text:
+        metadata["exemplar_texts"] = [row.text for row in selected_exemplar_rows]
+
+    return tuple({**row, **metadata} for row in attempt_rows)
+
+
+def _build_exemplar_metadata(selected_exemplar_rows) -> dict[str, Any]:
+    rows = tuple(selected_exemplar_rows or ())
+    return {
+        "exemplar_source_split": [row.split for row in rows],
+        "exemplar_sentiments": [row.sentiment for row in rows],
+        "exemplar_word_counts": [count_words(row.text) for row in rows],
+        "exemplar_char_counts": [count_chars(row.text) for row in rows],
+        "exemplar_text_hashes": [_text_hash(row.text) for row in rows],
+    }
+
+
+def _max_exemplar_similarity(generated_text: str, selected_exemplar_rows) -> float | None:
+    rows = tuple(selected_exemplar_rows or ())
+    generated = (generated_text or "").strip()
+    if not generated or not rows:
+        return None
+    return max(SequenceMatcher(None, generated, row.text or "").ratio() for row in rows)
+
+
+def _text_hash(text: str) -> str:
+    normalized = " ".join((text or "").split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def _select_length_reference_rows(
@@ -774,6 +1231,63 @@ def _build_length_metadata(length_target: LengthTarget, *, generated_text: objec
     }
 
 
+def count_words_chars_for_generated_review(record_or_text: object) -> dict[str, Any]:
+    """Return whitespace word count and character count for generated review text.
+
+    This helper intentionally uses whitespace token count for both English and
+    Nepali until a language-specific tokenizer is added. Structured review
+    payloads are combined from upside/downside-style fields only when no direct
+    review text field is present.
+    """
+
+    text, source = _extract_generated_review_text(record_or_text)
+    return {
+        "text": text,
+        "text_source": source,
+        "actual_word_count": count_words(text),
+        "actual_char_count": count_chars(text),
+    }
+
+
+def _extract_generated_review_text(record_or_text: object) -> tuple[str, str]:
+    if isinstance(record_or_text, str):
+        return record_or_text.strip(), "text"
+    if not isinstance(record_or_text, Mapping):
+        text = "" if record_or_text is None else str(record_or_text)
+        return text.strip(), type(record_or_text).__name__
+
+    direct_text_keys = (
+        "text",
+        "generated_text",
+        "accepted_text",
+        "review_text",
+        "output",
+        "decoded_text",
+        "raw_text",
+        "response",
+        "parsed_text",
+        "review",
+        "generated_review",
+        "candidate_text",
+        "final_text",
+        "raw_output",
+    )
+    for key in direct_text_keys:
+        value = record_or_text.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip(), key
+
+    section_parts: list[str] = []
+    for key in ("upside", "upside_raw", "positive", "pros", "downside", "downside_raw", "negative", "cons"):
+        value = record_or_text.get(key)
+        if isinstance(value, str) and value.strip():
+            section_parts.append(value.strip())
+    if section_parts:
+        return "\n".join(section_parts), "structured_sections"
+
+    return "", "missing"
+
+
 def _distance_to_target_range(actual_word_count: int, target_min: int, target_max: int) -> int:
     if actual_word_count < target_min:
         return target_min - actual_word_count
@@ -787,6 +1301,42 @@ def _attempt_generation_seed(row_generation_seed: int, attempt_number: int) -> i
         return int(row_generation_seed)
     payload = f"{row_generation_seed}:length-match-attempt:{attempt_number}".encode("utf-8")
     return int(hashlib.sha256(payload).hexdigest()[:16], 16)
+
+
+def _generation_observability_from_backend(
+    *,
+    backend,
+    request: GenerationRequest,
+) -> dict[str, Any]:
+    metadata = getattr(backend, "last_generation_metadata", None)
+    if not isinstance(metadata, dict):
+        metadata = {}
+    observability = {
+        "effective_max_new_tokens": int(metadata.get("effective_max_new_tokens", request.max_new_tokens)),
+        "max_new_tokens_used": int(metadata.get("max_new_tokens_used", metadata.get("effective_max_new_tokens", request.max_new_tokens))),
+        "input_token_count": metadata.get("input_token_count"),
+        "output_token_count": metadata.get("output_token_count"),
+        "total_sequence_token_count": metadata.get("total_sequence_token_count"),
+        "finish_reason": metadata.get("finish_reason"),
+        "finish_reason_observability": metadata.get("finish_reason_observability"),
+        "hit_token_cap": metadata.get("hit_token_cap", metadata.get("hit_max_new_tokens_inferred")),
+        "hit_max_new_tokens_inferred": metadata.get("hit_max_new_tokens_inferred"),
+    }
+    for optional_key in (
+        "generator_adapter_path",
+        "direct_output_token_count",
+        "output_token_count_from_text",
+        "token_count_warning",
+        "generated_sequence_return_type",
+        "generated_sequence_width",
+        "continuation_sequence_width",
+        "pad_token_id",
+        "eos_token_id",
+        "pad_token_equals_eos_token",
+    ):
+        if optional_key in metadata:
+            observability[optional_key] = metadata.get(optional_key)
+    return observability
 
 
 def _write_jsonl(path, rows: tuple[dict[str, Any], ...]) -> None:

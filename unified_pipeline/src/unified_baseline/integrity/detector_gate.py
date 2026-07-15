@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -226,7 +226,7 @@ def evaluate_detector_gate(
             "min_unique_generated_test_ratio": min_unique_generated_test_ratio,
             "min_unique_generated_test_count": min_unique_generated_test_count,
         },
-        "timestamp": timestamp or datetime.now(UTC).isoformat(),
+        "timestamp": timestamp or datetime.now(timezone.utc).isoformat(),
     }
     return DetectorGateResult(train_statuses=train_statuses, test_statuses=test_statuses, report=report)
 

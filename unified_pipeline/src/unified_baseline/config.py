@@ -38,6 +38,12 @@ DEFAULT_LENGTH_MATCH_ENFORCEMENT = "none"
 DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS = 1
 DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE = True
 DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC = "absolute_distance_to_range"
+DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE = 5
+DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE = 0.25
+DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE = 30
+DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE = 0.25
+DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE = 1
+DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE = True
 DEFAULT_DETECTOR_BACKEND = "xlmr"
 DEFAULT_TFIDF_ANALYZER = "word"
 DEFAULT_TFIDF_NGRAM_MIN = 1
@@ -57,14 +63,16 @@ DEFAULT_TFIDF_LR_MAX_ITER = 1000
 DEFAULT_TFIDF_LR_CLASS_WEIGHT = "none"
 DEFAULT_DETECTOR_TRAIN_FRACTIONS = ""
 DEFAULT_DETECTOR_FRACTION_SEEDS = ""
+DEFAULT_GENERATED_TEXT_WRAPPER_POLICY = "warn"
 
-LENGTH_MATCH_MODES = ("none", "word_count")
+LENGTH_MATCH_MODES = ("none", "word_count", "empirical_distribution")
 LENGTH_MATCH_REFERENCE_SPLITS = ("train", "test", "all_human")
 LENGTH_MATCH_ENFORCEMENTS = ("none", "resample")
 LENGTH_MATCH_BEST_ATTEMPT_METRICS = ("absolute_distance_to_range",)
 DETECTOR_BACKENDS = ("xlmr", "tfidf_lr_word", "tfidf_lr_char", "tfidf_lr", "length_only_lr", "both", "all")
 TFIDF_ANALYZERS = ("word", "char")
 TFIDF_LR_CLASS_WEIGHTS = ("none", "balanced")
+GENERATED_TEXT_WRAPPER_POLICIES = ("warn", "fail")
 
 
 def _serialise(value: Any) -> Any:
@@ -141,6 +149,12 @@ class ResolvedConfig:
     length_match_max_attempts: int = DEFAULT_LENGTH_MATCH_MAX_ATTEMPTS
     length_match_accept_best_on_failure: bool = DEFAULT_LENGTH_MATCH_ACCEPT_BEST_ON_FAILURE
     length_match_best_attempt_metric: str = DEFAULT_LENGTH_MATCH_BEST_ATTEMPT_METRIC
+    distribution_match_word_abs_tolerance: int = DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE
+    distribution_match_word_rel_tolerance: float = DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE
+    distribution_match_char_abs_tolerance: int = DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE
+    distribution_match_char_rel_tolerance: float = DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE
+    distribution_match_sentence_tolerance: int = DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE
+    distribution_match_require_section_presence: bool = DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE
     detector_backend: str = DEFAULT_DETECTOR_BACKEND
     tfidf_analyzer: str = DEFAULT_TFIDF_ANALYZER
     tfidf_ngram_min: int = DEFAULT_TFIDF_NGRAM_MIN
@@ -160,7 +174,9 @@ class ResolvedConfig:
     tfidf_lr_class_weight: str = DEFAULT_TFIDF_LR_CLASS_WEIGHT
     detector_train_fractions: tuple[float, ...] = ()
     detector_fraction_seeds: tuple[int, ...] = ()
+    generated_text_wrapper_policy: str = DEFAULT_GENERATED_TEXT_WRAPPER_POLICY
     generator_model_path_override: Path | None = None
+    generator_adapter_path: Path | None = None
     single_judge_model_path_override: Path | None = None
     pairwise_judge_model_path_override: Path | None = None
     backend_device: str | None = None
@@ -177,6 +193,7 @@ class ResolvedConfig:
         pairwise_judge_backend = str(getattr(namespace, "pairwise_judge_backend") or judge_backend)
         out_root = Path(getattr(namespace, "out_root")).expanduser()
         generator_model_path_override = _optional_path(getattr(namespace, "generator_model_path_override", None))
+        generator_adapter_path = _optional_path(getattr(namespace, "generator_adapter_path", None))
         single_judge_model_path_override = _optional_path(getattr(namespace, "single_judge_model_path_override", None))
         pairwise_judge_model_path_override = _optional_path(
             getattr(namespace, "pairwise_judge_model_path_override", None)
@@ -216,6 +233,9 @@ class ResolvedConfig:
         tfidf_lr_class_weight = str(
             getattr(namespace, "tfidf_lr_class_weight", DEFAULT_TFIDF_LR_CLASS_WEIGHT)
         )
+        generated_text_wrapper_policy = str(
+            getattr(namespace, "generated_text_wrapper_policy", DEFAULT_GENERATED_TEXT_WRAPPER_POLICY)
+        )
         detector_train_fractions = _parse_float_list(
             getattr(namespace, "detector_train_fractions", DEFAULT_DETECTOR_TRAIN_FRACTIONS),
             field_name="detector_train_fractions",
@@ -239,6 +259,11 @@ class ResolvedConfig:
         _validate_choice("detector_backend", detector_backend, DETECTOR_BACKENDS)
         _validate_choice("tfidf_analyzer", tfidf_analyzer, TFIDF_ANALYZERS)
         _validate_choice("tfidf_lr_class_weight", tfidf_lr_class_weight, TFIDF_LR_CLASS_WEIGHTS)
+        _validate_choice(
+            "generated_text_wrapper_policy",
+            generated_text_wrapper_policy,
+            GENERATED_TEXT_WRAPPER_POLICIES,
+        )
         if length_match_min_words is not None and length_match_min_words <= 0:
             raise ValueError("--length_match_min_words must be positive when provided")
         if length_match_max_words is not None and length_match_max_words <= 0:
@@ -254,6 +279,51 @@ class ResolvedConfig:
         )
         if length_match_max_attempts <= 0:
             raise ValueError("--length_match_max_attempts must be positive")
+        distribution_match_word_abs_tolerance = int(
+            getattr(
+                namespace,
+                "distribution_match_word_abs_tolerance",
+                DEFAULT_DISTRIBUTION_MATCH_WORD_ABS_TOLERANCE,
+            )
+        )
+        distribution_match_word_rel_tolerance = float(
+            getattr(
+                namespace,
+                "distribution_match_word_rel_tolerance",
+                DEFAULT_DISTRIBUTION_MATCH_WORD_REL_TOLERANCE,
+            )
+        )
+        distribution_match_char_abs_tolerance = int(
+            getattr(
+                namespace,
+                "distribution_match_char_abs_tolerance",
+                DEFAULT_DISTRIBUTION_MATCH_CHAR_ABS_TOLERANCE,
+            )
+        )
+        distribution_match_char_rel_tolerance = float(
+            getattr(
+                namespace,
+                "distribution_match_char_rel_tolerance",
+                DEFAULT_DISTRIBUTION_MATCH_CHAR_REL_TOLERANCE,
+            )
+        )
+        distribution_match_sentence_tolerance = int(
+            getattr(
+                namespace,
+                "distribution_match_sentence_tolerance",
+                DEFAULT_DISTRIBUTION_MATCH_SENTENCE_TOLERANCE,
+            )
+        )
+        if distribution_match_word_abs_tolerance < 0:
+            raise ValueError("--distribution_match_word_abs_tolerance must be non-negative")
+        if distribution_match_word_rel_tolerance < 0:
+            raise ValueError("--distribution_match_word_rel_tolerance must be non-negative")
+        if distribution_match_char_abs_tolerance < 0:
+            raise ValueError("--distribution_match_char_abs_tolerance must be non-negative")
+        if distribution_match_char_rel_tolerance < 0:
+            raise ValueError("--distribution_match_char_rel_tolerance must be non-negative")
+        if distribution_match_sentence_tolerance < 0:
+            raise ValueError("--distribution_match_sentence_tolerance must be non-negative")
         tfidf_ngram_min = int(getattr(namespace, "tfidf_ngram_min", DEFAULT_TFIDF_NGRAM_MIN))
         tfidf_ngram_max = int(getattr(namespace, "tfidf_ngram_max", DEFAULT_TFIDF_NGRAM_MAX))
         if tfidf_ngram_min <= 0:
@@ -297,6 +367,7 @@ class ResolvedConfig:
             str(getattr(namespace, "generator_backend")),
             model_path_override=generator_model_path_override,
             device_preference=backend_device,
+            adapter_path=generator_adapter_path,
         )
         single_judge_identity = None
         if not bool(getattr(namespace, "skip_single_judge")):
@@ -406,6 +477,18 @@ class ResolvedConfig:
                 )
             ),
             length_match_best_attempt_metric=length_match_best_attempt_metric,
+            distribution_match_word_abs_tolerance=distribution_match_word_abs_tolerance,
+            distribution_match_word_rel_tolerance=distribution_match_word_rel_tolerance,
+            distribution_match_char_abs_tolerance=distribution_match_char_abs_tolerance,
+            distribution_match_char_rel_tolerance=distribution_match_char_rel_tolerance,
+            distribution_match_sentence_tolerance=distribution_match_sentence_tolerance,
+            distribution_match_require_section_presence=bool(
+                getattr(
+                    namespace,
+                    "distribution_match_require_section_presence",
+                    DEFAULT_DISTRIBUTION_MATCH_REQUIRE_SECTION_PRESENCE,
+                )
+            ),
             detector_backend=detector_backend,
             tfidf_analyzer=tfidf_analyzer,
             tfidf_ngram_min=tfidf_ngram_min,
@@ -425,7 +508,9 @@ class ResolvedConfig:
             tfidf_lr_class_weight=tfidf_lr_class_weight,
             detector_train_fractions=detector_train_fractions,
             detector_fraction_seeds=detector_fraction_seeds,
+            generated_text_wrapper_policy=generated_text_wrapper_policy,
             generator_model_path_override=generator_model_path_override,
+            generator_adapter_path=generator_adapter_path,
             single_judge_model_path_override=single_judge_model_path_override,
             pairwise_judge_model_path_override=pairwise_judge_model_path_override,
             backend_device=backend_device,

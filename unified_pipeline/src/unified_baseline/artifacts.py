@@ -108,6 +108,10 @@ class ArtifactPaths:
         return self.generation_dir / "generation_attempts_lenmatched.jsonl"
 
     @property
+    def generation_attempts_distmatched(self) -> Path:
+        return self.generation_dir / "generation_attempts_distmatched.jsonl"
+
+    @property
     def generated_train_flags(self) -> Path:
         return self.integrity_dir / "generated_train_flags.csv"
 
@@ -122,6 +126,10 @@ class ArtifactPaths:
     @property
     def detector_leakage_report(self) -> Path:
         return self.integrity_dir / "detector_leakage_report.json"
+
+    @property
+    def generated_text_wrapper_report(self) -> Path:
+        return self.integrity_dir / "generated_text_wrapper_report.json"
 
     @property
     def sanity_summary_json(self) -> Path:
@@ -293,10 +301,12 @@ class ArtifactPaths:
             self.generated_test_clean,
             self.generation_summary,
             self.generation_attempts_lenmatched,
+            self.generation_attempts_distmatched,
             self.generated_train_flags,
             self.generated_test_flags,
             self.integrity_summary,
             self.detector_leakage_report,
+            self.generated_text_wrapper_report,
             self.sanity_summary_json,
             self.sanity_summary_md,
             self.sanity_word_count_summary,

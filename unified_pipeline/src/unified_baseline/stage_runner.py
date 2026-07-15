@@ -360,6 +360,7 @@ def _stage_runtime_identity(context: RunContext, stage_name: str) -> LocalRuntim
             config.generator_backend,
             model_path_override=config.generator_model_path_override,
             device_preference=config.backend_device,
+            adapter_path=config.generator_adapter_path,
         )
     if stage_name == "single_judge":
         return resolve_local_runtime_identity(
