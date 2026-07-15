@@ -1,0 +1,271 @@
+{
+  "collision_groups": [
+    {
+      "group_id": "train_duplicate_001",
+      "members": [
+        "gen_train_maideup_en_review_0224",
+        "gen_train_maideup_en_review_0425"
+      ],
+      "normalized_text_sha256": "7585efede66b0ce51f2c23a3c9d5ddd0f9b9115b84885db3376b212efeffe60a",
+      "preserved_review_id": "gen_train_maideup_en_review_0224",
+      "selected_review_ids": [
+        "gen_train_maideup_en_review_0425"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    },
+    {
+      "group_id": "train_duplicate_002",
+      "members": [
+        "gen_train_maideup_en_review_0011",
+        "gen_train_maideup_en_review_0254"
+      ],
+      "normalized_text_sha256": "f61bfd770bee689ee021f810ac6f5ffda3364aaa258426d2ada5c67e6d2bb08e",
+      "preserved_review_id": "gen_train_maideup_en_review_0011",
+      "selected_review_ids": [
+        "gen_train_maideup_en_review_0254"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    },
+    {
+      "group_id": "train_duplicate_003",
+      "members": [
+        "gen_train_maideup_en_review_0211",
+        "gen_train_maideup_en_review_0553"
+      ],
+      "normalized_text_sha256": "1af4c0d802bc0d40deb592d9b465c9ad3ae0313f6b11f057260ec09bcbd437bb",
+      "preserved_review_id": "gen_train_maideup_en_review_0211",
+      "selected_review_ids": [
+        "gen_train_maideup_en_review_0553"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    },
+    {
+      "group_id": "train_duplicate_004",
+      "members": [
+        "gen_train_maideup_en_review_0162",
+        "gen_train_maideup_en_review_0923"
+      ],
+      "normalized_text_sha256": "64ffab0b367be86bf0e004daab24a0df4fa2421df4b1ff868d11bea714ba3f72",
+      "preserved_review_id": "gen_train_maideup_en_review_0162",
+      "selected_review_ids": [
+        "gen_train_maideup_en_review_0923"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    },
+    {
+      "group_id": "train_duplicate_005",
+      "members": [
+        "gen_train_maideup_en_review_0138",
+        "gen_train_maideup_en_review_0166"
+      ],
+      "normalized_text_sha256": "78bd74a5017a227f578537006cd95196cdd32a7d274b4dc8dabe92eb57f622d3",
+      "preserved_review_id": "gen_train_maideup_en_review_0138",
+      "selected_review_ids": [
+        "gen_train_maideup_en_review_0166"
+      ],
+      "split": "train",
+      "type": "within_split_generated_duplicate"
+    }
+  ],
+  "creation_command": "python unified_pipeline/scripts/build_interim_f1_repair_manifest.py --matrix unified_pipeline/configs/interim_f1/full_matrix_v2.json --output-dir unified_pipeline/configs/interim_f1/repair_v1 --repair-version repair_v1 --future-output-root unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "digests": {
+    "complete_parent_population_digest": "72fd0466c4655c6608b8510ab9a7039e53013f7a9518d7989d40832e6f5c6cfb",
+    "target_entry_digest": "465d9badf1b519161d75a460eaa7714a48af819b9b3404dbdfb09f71dab6929b",
+    "targeted_parent_rows_digest": "f5261148159f577e628b43c17c79dea0b0a2d7aeac638bea3a2968bfb8f5bd01",
+    "untouched_test_rows_digest": "56e0b1329f7c77f9c9dde7ef7b99e643e93ef7338b5db7c7581ef5d1b71467b7",
+    "untouched_train_rows_digest": "e99c86066f1a6ff7cfe36b3c2eedfc7f9e6c9d8e7ed24a8f002c2b0cc73c159d"
+  },
+  "future_output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "generator": {
+    "backend": "qwen35",
+    "decoding": {
+      "generator_max_new_tokens": 512,
+      "generator_temperature": 0.7,
+      "generator_top_p": 0.95,
+      "thinking_enabled": false
+    },
+    "model_identity": {
+      "backend_key": "qwen35",
+      "loader_kind": "image_text_to_text"
+    },
+    "prompt_config": "unified_pipeline/configs/english/gen/maideup_lenmatched_prompt_family_v1.json",
+    "prompt_name": "maideup_lenmatched_prompt_family_v1",
+    "prompt_version": "maideup_lenmatched_prompt_family_v1"
+  },
+  "manifest_sha256": "0e2b164980481d237acc4a5ba52d3e40cd255cfad76bc722e1f4f1fa66daf1be",
+  "matrix_cell_id": "english_qwen35",
+  "overlapping_reason_entry_count": 5,
+  "parent_commit_sha": "9910b9751dd9d25ccbaffb1ff41c8f1af1469c66",
+  "parent_generation_hashes": {
+    "generated_test_clean": "b0594d8757b430a5d91f54631d4c422ea0871196976fd1a4197a577d2b3cac2f",
+    "generated_train_clean": "a6fd1d4855ec79a414c413f8c572a74bae98b079b8afb812dade732337264a2b",
+    "generation_attempts_lenmatched": "0e57b02e20664a7f784c9a2b0f75b29dfc305816b5185029dc3a810f48e1aaa7"
+  },
+  "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+  "parent_matrix_id": "interim_f1_full_matrix_v2",
+  "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+  "parent_population_counts": {
+    "generated_test": 160,
+    "generated_total": 800,
+    "generated_train": 640
+  },
+  "parent_provenance_sha256": "d0fa3126ac69de86e468f229c97eb0c9857c0647effdcca284d62aa4faa8f317",
+  "parent_run_id": "interim_f1_english_qwen35_v2",
+  "reason_counts": {
+    "detector_excluded": 5,
+    "within_split_generated_duplicate_later_member": 5
+  },
+  "repair_entries": [
+    {
+      "canonical_order_key": "0:000108:gen_train_maideup_en_review_0166",
+      "collision_group_ids": [
+        "train_duplicate_005"
+      ],
+      "current_actual_target_ratio": 0.2,
+      "current_actual_word_count": 1,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen35",
+      "matrix_cell_id": "english_qwen35",
+      "original_generated_text_sha256": "facff6c3ace333ace7a726dfaf3e20dba9f4b119699421d4092c683df503c03e",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "d75adcd46405f6f5b60c0d653454857b4f8ba77702ee3775411083734ffa4c4c",
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "within_split_generated_duplicate_later_member"
+      ],
+      "repair_version": "repair_v1",
+      "review_id": "gen_train_maideup_en_review_0166",
+      "source_human_review_id": "maideup_en_review_0166",
+      "split": "train",
+      "target_word_count": 5
+    },
+    {
+      "canonical_order_key": "0:000164:gen_train_maideup_en_review_0254",
+      "collision_group_ids": [
+        "train_duplicate_002"
+      ],
+      "current_actual_target_ratio": 0.833333333333,
+      "current_actual_word_count": 5,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen35",
+      "matrix_cell_id": "english_qwen35",
+      "original_generated_text_sha256": "9ec6c3e5cc322e1347749ef63c5146ea092f5944378988a88b37a53e1fcc3823",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "2bbb46bd3a75f0d62f306bf2d82d245b02023c10f5165f56749a379b7957d248",
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "within_split_generated_duplicate_later_member"
+      ],
+      "repair_version": "repair_v1",
+      "review_id": "gen_train_maideup_en_review_0254",
+      "source_human_review_id": "maideup_en_review_0254",
+      "split": "train",
+      "target_word_count": 6
+    },
+    {
+      "canonical_order_key": "0:000272:gen_train_maideup_en_review_0425",
+      "collision_group_ids": [
+        "train_duplicate_001"
+      ],
+      "current_actual_target_ratio": 1.125,
+      "current_actual_word_count": 9,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen35",
+      "matrix_cell_id": "english_qwen35",
+      "original_generated_text_sha256": "d782cca46cc746c9eed5fc264be67a44ade7eb264cb3d55fdafd86aaa553fe9a",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "54611a25a04f333d329de1277c626a003849876b1ed7d5aca9fca32a7d0c674b",
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "within_split_generated_duplicate_later_member"
+      ],
+      "repair_version": "repair_v1",
+      "review_id": "gen_train_maideup_en_review_0425",
+      "source_human_review_id": "maideup_en_review_0425",
+      "split": "train",
+      "target_word_count": 8
+    },
+    {
+      "canonical_order_key": "0:000352:gen_train_maideup_en_review_0553",
+      "collision_group_ids": [
+        "train_duplicate_003"
+      ],
+      "current_actual_target_ratio": 0.555555555556,
+      "current_actual_word_count": 5,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen35",
+      "matrix_cell_id": "english_qwen35",
+      "original_generated_text_sha256": "e23ff46bfc7b4860eb53227cc8b3730e31d9d099d9e0a17498a49bd7d3730da3",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "9d427b5c84f07d207601c851886f30ef8f3b4c32fa141ff379a19a91afd2f47c",
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "within_split_generated_duplicate_later_member"
+      ],
+      "repair_version": "repair_v1",
+      "review_id": "gen_train_maideup_en_review_0553",
+      "source_human_review_id": "maideup_en_review_0553",
+      "split": "train",
+      "target_word_count": 9
+    },
+    {
+      "canonical_order_key": "0:000589:gen_train_maideup_en_review_0923",
+      "collision_group_ids": [
+        "train_duplicate_004"
+      ],
+      "current_actual_target_ratio": 1.2,
+      "current_actual_word_count": 6,
+      "current_length_match_final_status": "accepted_in_range",
+      "generator_backend": "qwen35",
+      "matrix_cell_id": "english_qwen35",
+      "original_generated_text_sha256": "3f51194fc0ac6bad8745314926852ac2d43f590ce113b7e3c79fffeefa0f8232",
+      "parent_row_artifact": "generation/generated_train_clean.csv",
+      "parent_row_sha256": "fa47f3b5639f5f59e2d4fb7fad1e90d06c2dc3e641220967c9b0e23915387a59",
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "repair_reasons": [
+        "detector_excluded",
+        "within_split_generated_duplicate_later_member"
+      ],
+      "repair_version": "repair_v1",
+      "review_id": "gen_train_maideup_en_review_0923",
+      "source_human_review_id": "maideup_en_review_0923",
+      "split": "train",
+      "target_word_count": 5
+    }
+  ],
+  "repair_seed_namespace": {
+    "algorithm": "sha256_first_16_hex_mod_2^63",
+    "base_experiment_seed": 12345,
+    "fields": [
+      "interim_f1_repair_seed_v1",
+      "base_experiment_seed",
+      "matrix_cell_id",
+      "split",
+      "review_id",
+      "repair_version",
+      "repair_round",
+      "repair_attempt_number"
+    ]
+  },
+  "repair_version": "repair_v1",
+  "schema_version": 1,
+  "source_split_hashes": {
+    "exemplar": "abead147a165189b9b8431ab4728028ac909fdffe01daa22728df06407ea602a",
+    "test": "e3a8560bb23d7eaf8f11e934feadd4db017dbca1c8522418a46df29a9c93e744",
+    "train": "3040bc49f140dfd196b4f97a3c24ed3c420e189d2af0fcaeb32d3a8cb1356e9a"
+  },
+  "target_counts": {
+    "test": 0,
+    "total": 5,
+    "train": 5
+  },
+  "target_selection_rule": "integrity_only"
+}

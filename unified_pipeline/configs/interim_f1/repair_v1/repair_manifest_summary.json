@@ -1,0 +1,211 @@
+{
+  "cells": [
+    {
+      "complete_parent_population_digest": "97479c5860a46f2aa68edcb0ec7ac02191207b7faed8f48fda50661d98fdfea6",
+      "manifest_sha256": "57f37c51ac6a04523fe97dea042c3c4e16661b3afa470af7fbbc5ed50783ce0f",
+      "matrix_cell_id": "english_qwen3",
+      "overlapping_reason_entry_count": 5,
+      "parent_generation_hashes": {
+        "generated_test_clean": "6abc94cef5605496b97690849535e37701685eb01aafa92f9b76a86d3a8dca8b",
+        "generated_train_clean": "f05dac5c89982bda09df70ba30803d2e934ed589c7c4e1fe03342f1b053595f2",
+        "generation_attempts_lenmatched": "f58dad19f7fd75c26b113b0645c05fe68e82c152b59fabf68bfcb1d880c7f418"
+      },
+      "parent_run_id": "interim_f1_english_qwen3_v2",
+      "reason_counts": {
+        "detector_excluded": 5,
+        "generated_train_test_overlap": 3,
+        "outside_individual_length_ratio_band_0.90_1.10": 520,
+        "within_split_generated_duplicate_later_member": 3
+      },
+      "target_entry_digest": "af6d31e8867c08652a11ecb175608e0525bc034054e86544e21e8f984ef1a5f4",
+      "target_selection_rule": "integrity_plus_ratio_band_0.90_1.10",
+      "test_targets": 100,
+      "total_targets": 520,
+      "train_targets": 420,
+      "untouched_test_rows_digest": "64752e44fb511ace86c6f114193db8f5b05f159fbf2f996a57ab0a74a771a33d",
+      "untouched_train_rows_digest": "32d64102b6aef09b60495992d1dd798e513985acafd769243efb5dc1cad22edd"
+    },
+    {
+      "complete_parent_population_digest": "72fd0466c4655c6608b8510ab9a7039e53013f7a9518d7989d40832e6f5c6cfb",
+      "manifest_sha256": "0e2b164980481d237acc4a5ba52d3e40cd255cfad76bc722e1f4f1fa66daf1be",
+      "matrix_cell_id": "english_qwen35",
+      "overlapping_reason_entry_count": 5,
+      "parent_generation_hashes": {
+        "generated_test_clean": "b0594d8757b430a5d91f54631d4c422ea0871196976fd1a4197a577d2b3cac2f",
+        "generated_train_clean": "a6fd1d4855ec79a414c413f8c572a74bae98b079b8afb812dade732337264a2b",
+        "generation_attempts_lenmatched": "0e57b02e20664a7f784c9a2b0f75b29dfc305816b5185029dc3a810f48e1aaa7"
+      },
+      "parent_run_id": "interim_f1_english_qwen35_v2",
+      "reason_counts": {
+        "detector_excluded": 5,
+        "within_split_generated_duplicate_later_member": 5
+      },
+      "target_entry_digest": "465d9badf1b519161d75a460eaa7714a48af819b9b3404dbdfb09f71dab6929b",
+      "target_selection_rule": "integrity_only",
+      "test_targets": 0,
+      "total_targets": 5,
+      "train_targets": 5,
+      "untouched_test_rows_digest": "56e0b1329f7c77f9c9dde7ef7b99e643e93ef7338b5db7c7581ef5d1b71467b7",
+      "untouched_train_rows_digest": "e99c86066f1a6ff7cfe36b3c2eedfc7f9e6c9d8e7ed24a8f002c2b0cc73c159d"
+    },
+    {
+      "complete_parent_population_digest": "d79b6433103c47d8ca374f1e47083a9abac512cd528af51df8f0a3762df5b37c",
+      "manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+      "matrix_cell_id": "nepali_fs2_llama31",
+      "overlapping_reason_entry_count": 5,
+      "parent_generation_hashes": {
+        "generated_test_clean": "33713ec6171690966a374e29f0665835b1a079f551a0df2592425ba4f902e411",
+        "generated_train_clean": "e01a2e875935e76194b604859335cdc650f6a890dd7d3ce00b4e42ab1d6563cb",
+        "generation_attempts_lenmatched": "7db3845c129a298041b2247f90118944a892e6c19bd2cea6cfee36bb893a314c"
+      },
+      "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+      "reason_counts": {
+        "detector_excluded": 5,
+        "generated_train_test_overlap": 4,
+        "outside_individual_length_ratio_band_0.90_1.10": 432,
+        "within_split_generated_duplicate_later_member": 1
+      },
+      "target_entry_digest": "2995bb79ce14b8c2f3cc6d8665432ce7b828263c27bfd82eef80b2b78afab6b1",
+      "target_selection_rule": "integrity_plus_ratio_band_0.90_1.10",
+      "test_targets": 107,
+      "total_targets": 433,
+      "train_targets": 326,
+      "untouched_test_rows_digest": "c8e81fa8839d6e351451ccbd9f080f823feb2acb91b9a277d1a99a0413e5a302",
+      "untouched_train_rows_digest": "58fd16ea22110a852692e80f46fc81fa4504e7eea66b35d9d8c7ebef0f47eaf2"
+    },
+    {
+      "complete_parent_population_digest": "56c268d6156fec5643e1698636bb5052274f22816c16b953a783f58603a38889",
+      "manifest_sha256": "c4aba2b20d98f16184b4541ed94c63f0ac46049205d0a71b2a71a5f786a4f5c5",
+      "matrix_cell_id": "nepali_fs2_qwen3",
+      "overlapping_reason_entry_count": 2,
+      "parent_generation_hashes": {
+        "generated_test_clean": "d0447be5e1fa8af10c3d590a97bf29d2aa9eb3e15559039a185392c4814a7b4b",
+        "generated_train_clean": "2f08b8de6624d617a1f644b819b06e18834e97462ab7be4310059e96da725ecf",
+        "generation_attempts_lenmatched": "a62a02df8d299e25c212c1f29bd3cfb36de8763bc256694834b126f690a33210"
+      },
+      "parent_run_id": "interim_f1_nepali_fs2_qwen3_v2",
+      "reason_counts": {
+        "detector_excluded": 2,
+        "generated_train_test_overlap": 2,
+        "outside_individual_length_ratio_band_0.90_1.10": 341
+      },
+      "target_entry_digest": "a49400a76816732a54a6de48822d3a0c2d7926fb9a56c0f05474868989d0c3cf",
+      "target_selection_rule": "integrity_plus_ratio_band_0.90_1.10",
+      "test_targets": 82,
+      "total_targets": 341,
+      "train_targets": 259,
+      "untouched_test_rows_digest": "6a1e028f9728270be471c566e79c907206a8403d2058e326cd1df6c8d6da8845",
+      "untouched_train_rows_digest": "99476c6ad330d1c7473360ca2e24102bc6dd345184be98952586c68768fb2827"
+    },
+    {
+      "complete_parent_population_digest": "c31fb50e4464bbe2b608644998a797265471304f97c101799706e080fe47eb80",
+      "manifest_sha256": "d97a536e139dd62bc018aac636d2c2b887d1e824afc7076686f50af97960624a",
+      "matrix_cell_id": "nepali_fs2_qwen35",
+      "overlapping_reason_entry_count": 5,
+      "parent_generation_hashes": {
+        "generated_test_clean": "fad04bfae7b91d516608fbf44b3afa774d1079011e3364676910089ea2208186",
+        "generated_train_clean": "79591da85b306e73a6c0075a1d59ad5b5015c6dc394ee0a2ecd6893223faf747",
+        "generation_attempts_lenmatched": "aab8b049f6f3e75c85042514bb0a41a9645c4ee7a0828912d4e969fba2aedced"
+      },
+      "parent_run_id": "interim_f1_nepali_fs2_qwen35_v2",
+      "reason_counts": {
+        "detector_excluded": 5,
+        "generated_train_test_overlap": 4,
+        "within_split_generated_duplicate_later_member": 1
+      },
+      "target_entry_digest": "95cdf3358bb38395bed9906cd12f3d27b5e2a0aafb5740cf5a75cd991436bb84",
+      "target_selection_rule": "integrity_only",
+      "test_targets": 2,
+      "total_targets": 5,
+      "train_targets": 3,
+      "untouched_test_rows_digest": "596f5dea0bcf4a1d7ee4d66381df91af1562013ef2faba49476914da8c24d2eb",
+      "untouched_train_rows_digest": "2a1c80cf9d70e87be410fddd1369e2f2101a4c2269a770a1a3b26931a2117c09"
+    },
+    {
+      "complete_parent_population_digest": "d8363ba9b198232918582994c036f2581fab4f561f9b4067ae4deeb1a8644762",
+      "manifest_sha256": "c29ff73a28e52644f8d5f12da83ad6bf78eb6293cc0ce875da8c43e48e5d3e18",
+      "matrix_cell_id": "nepali_zs_llama31",
+      "overlapping_reason_entry_count": 7,
+      "parent_generation_hashes": {
+        "generated_test_clean": "def4443bdc27b1ecc5aa435a1d79af507490eafdc43204386f00ab5a4a5626fd",
+        "generated_train_clean": "7fec2122130bb658d6e8364afe55a673a3cb67392ad9e75d78839657cda79e21",
+        "generation_attempts_lenmatched": "d331713f747a3400989a61a47ce501fdb322838a04825f969e192cb8a8c0a3db"
+      },
+      "parent_run_id": "interim_f1_nepali_zs_llama31_v2",
+      "reason_counts": {
+        "blank_output": 4,
+        "closest_valid_out_of_range": 117,
+        "detector_excluded": 7,
+        "generated_train_test_overlap": 2,
+        "unparsed_output": 4,
+        "within_split_generated_duplicate_later_member": 1,
+        "wrong_language": 4
+      },
+      "target_entry_digest": "98ee575dc1b772f43ed7ceda83cf24a17598a6071e3f6d4c6994ff5f7343c178",
+      "target_selection_rule": "integrity_plus_closest_valid",
+      "test_targets": 28,
+      "total_targets": 122,
+      "train_targets": 94,
+      "untouched_test_rows_digest": "c953486879520cb8a3555ca0067484673b5d37d7d227163b0d1c96ae5f0cb299",
+      "untouched_train_rows_digest": "62d0c16391aa470278e1efd005b6d148180c0abbd126a73c28d744ff23be49bd"
+    },
+    {
+      "complete_parent_population_digest": "df27e633711981df3ab3901c49914926fdeb01ad5ae9b7d65bfec63c944193a7",
+      "manifest_sha256": "0390190761911986e5d0a4b8169ad5e0bb758c1d4084f7b62b9b3bdefe2ef72e",
+      "matrix_cell_id": "nepali_zs_qwen3",
+      "overlapping_reason_entry_count": 0,
+      "parent_generation_hashes": {
+        "generated_test_clean": "547343997d3138bf81ab66fe7c308464049a62fd7b3b6c27700e307a7e098e20",
+        "generated_train_clean": "9ce51a017d9a6c1e1054739d524a6bbdd88b30ede2706bb63b348ba547490b83",
+        "generation_attempts_lenmatched": "90f858dbcee418d89cec6ac152efa999052252ee3c4a75882550d681dff4e93d"
+      },
+      "parent_run_id": "interim_f1_nepali_zs_qwen3_v2",
+      "reason_counts": {
+        "outside_individual_length_ratio_band_0.90_1.10": 382
+      },
+      "target_entry_digest": "b24023f618857b170cf1aa5b5cf219e5d21d0e3b3c23bdf60672d4f8a0de9c50",
+      "target_selection_rule": "integrity_plus_ratio_band_0.90_1.10",
+      "test_targets": 96,
+      "total_targets": 382,
+      "train_targets": 286,
+      "untouched_test_rows_digest": "21260eea0fe3bd6cbed606f126b6084fb1d2103b78d26aad15e42d15450cf16f",
+      "untouched_train_rows_digest": "61619eb0b3cd14d63ff2a62bc1fdad837084ed4d1b29852e06507cae964a0f0a"
+    },
+    {
+      "complete_parent_population_digest": "049c57eb5a000c4510d75694f07f5a9c825f675ff54c141d4e65582a2b09bf39",
+      "manifest_sha256": "9a3375e3a8bdc24f053decac7a1bb06f21a5172b40338dbc233f6d7f9b88f445",
+      "matrix_cell_id": "nepali_zs_qwen35",
+      "overlapping_reason_entry_count": 1,
+      "parent_generation_hashes": {
+        "generated_test_clean": "3c54471e3c4dc6778b2a250ffded0157dedbcb59f6ca206743dd922bd46b8f33",
+        "generated_train_clean": "de252bfee5a40d62e30ff89597038164fef16ad25586758b9eed913dc814aa80",
+        "generation_attempts_lenmatched": "931ec6dff679503263e2e9c20350824c3e63fa683e5fd4515e931d16b2d614c2"
+      },
+      "parent_run_id": "interim_f1_nepali_zs_qwen35_v2",
+      "reason_counts": {
+        "detector_excluded": 1,
+        "within_split_generated_duplicate_later_member": 1
+      },
+      "target_entry_digest": "0f1f76b1b7217b2409d1050a27fab9fc92c7dcb20cab9b5a1ed13679ac56f764",
+      "target_selection_rule": "integrity_only",
+      "test_targets": 0,
+      "total_targets": 1,
+      "train_targets": 1,
+      "untouched_test_rows_digest": "1e5518fc66a2a91f8ef7af7c57b2cf6d9bc49a8321cf7171b814a44c5792ae06",
+      "untouched_train_rows_digest": "1909b9d8e27a7b537f99cb3fd7e933d28bc6358774b279d3825a4172d650d717"
+    }
+  ],
+  "expected_grand_total_targets": 1809,
+  "frozen_excluded_cells": [
+    "english_llama31"
+  ],
+  "future_output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "grand_total_targets": 1809,
+  "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+  "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+  "parent_output_root": "unified_pipeline/runs/interim_f1_full_matrix_v2",
+  "repair_version": "repair_v1",
+  "schema_version": 1,
+  "summary_digest": "29548c496f1acbb657cbd2ac94054b1f5a0ab9b575504d4a5f492e2cd0f2dfa5",
+  "target_entry_digest": "efcda15f545325026bd4b4796fb4ddb2cb63af24fe835589de4af0f41114c785"
+}
