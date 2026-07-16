@@ -408,7 +408,7 @@ class InterimF1PreparationTests(unittest.TestCase):
         self.assertIn("--skip_pairwise", completed.stdout)
         self.assertIn("final_matrix_v1.json", completed.stdout)
 
-    def test_final_single_judge_full_validate_only_starts_at_single_judge_without_pairwise(self) -> None:
+    def test_final_single_judge_full_validate_only_expands_versioned_judge_plan(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             final_root = tmp / "final"
@@ -457,6 +457,8 @@ class InterimF1PreparationTests(unittest.TestCase):
                     str(final_root),
                     "--cell-id",
                     "synthetic",
+                    "--judge-backend",
+                    "llama31",
                     "--expected-mapping-hash",
                     "b" * 64,
                 ],
@@ -467,11 +469,11 @@ class InterimF1PreparationTests(unittest.TestCase):
             )
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertIn("--start_from single_judge", completed.stdout)
-        self.assertIn("--stop_after aggregate", completed.stdout)
-        self.assertIn("--single_judge_backend qwen35", completed.stdout)
-        self.assertIn("--skip_pairwise", completed.stdout)
-        self.assertNotIn("--skip_single_judge", completed.stdout)
+        self.assertIn("single-judge full:", completed.stdout)
+        self.assertIn("cell_id=synthetic", completed.stdout)
+        self.assertIn("judge_backend=llama31", completed.stdout)
+        self.assertIn("run_id=interim_f1_synthetic_llama31_single_judge_full_v2", completed.stdout)
+        self.assertIn("is_self_judge=false", completed.stdout)
 
     def test_final_single_judge_smoke_validate_only_is_limited_to_representative_cells(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -526,6 +528,8 @@ class InterimF1PreparationTests(unittest.TestCase):
                     str(final_root),
                     "--cell-id",
                     "english_qwen3",
+                    "--judge-backend",
+                    "qwen3",
                     "--expected-mapping-hash",
                     "c" * 64,
                 ],
@@ -538,7 +542,30 @@ class InterimF1PreparationTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertIn("single-judge smoke:", completed.stdout)
         self.assertIn("cell_id=english_qwen3", completed.stdout)
+        self.assertIn("judge_backend=qwen3", completed.stdout)
         self.assertIn("per_label=2", completed.stdout)
+        self.assertIn("/WAVE/datasets/oignat_lab/QWEN3", completed.stdout)
+
+    def test_final_single_judge_v2_authorizes_three_judges_and_expected_mappings(self) -> None:
+        smoke_script = (REPO_ROOT / "unified_pipeline/scripts/slurm/interim_f1_final_single_judge_smoke_v2_array.sbatch").read_text(encoding="utf-8")
+        full_script = (REPO_ROOT / "unified_pipeline/scripts/slurm/interim_f1_final_single_judge_full_v2_array.sbatch").read_text(encoding="utf-8")
+
+        self.assertIn("#SBATCH --array=0-5%3", smoke_script)
+        self.assertIn("#SBATCH --array=0-26%3", full_script)
+        for judge in ("qwen35", "qwen3", "llama31"):
+            self.assertEqual(smoke_script.count(f"JUDGE_BACKEND={judge};"), 2)
+            self.assertEqual(full_script.count(f"JUDGE_BACKEND={judge};"), 9)
+        self.assertIn("CELL_ID=english_qwen3", smoke_script)
+        self.assertIn("CELL_ID=nepali_fs2_qwen3", smoke_script)
+        self.assertIn("interim_f1_final_single_judge_smoke_v2", smoke_script)
+        self.assertIn("interim_f1_final_single_judge_full_v2", full_script)
+
+    def test_final_single_judge_v1_launchers_are_marked_superseded(self) -> None:
+        smoke_v1 = (REPO_ROOT / "unified_pipeline/scripts/slurm/interim_f1_final_single_judge_smoke_v1_array.sbatch").read_text(encoding="utf-8")
+        full_v1 = (REPO_ROOT / "unified_pipeline/scripts/slurm/interim_f1_final_single_judge_full_v1_array.sbatch").read_text(encoding="utf-8")
+
+        self.assertIn("Superseded by interim_f1_final_single_judge_smoke_v2_array.sbatch", smoke_v1)
+        self.assertIn("Superseded by interim_f1_final_single_judge_full_v2_array.sbatch", full_v1)
 
     def test_bootstrap_provenance_preserves_matrix_contract_from_environment(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

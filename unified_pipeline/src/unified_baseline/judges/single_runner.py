@@ -42,7 +42,9 @@ SINGLE_JUDGE_PREDICTION_COLUMNS: tuple[str, ...] = (
     "generator_backend",
     "generation_prompt_name",
     "generation_prompt_version",
+    "attempt_count",
 )
+SINGLE_JUDGE_MAX_ATTEMPTS = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,6 +90,7 @@ class SingleJudgePredictionRow:
     generator_backend: str | None
     generation_prompt_name: str | None
     generation_prompt_version: str | None
+    attempt_count: int
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -116,6 +119,7 @@ class SingleJudgePredictionRow:
             "generator_backend": self.generator_backend,
             "generation_prompt_name": self.generation_prompt_name,
             "generation_prompt_version": self.generation_prompt_version,
+            "attempt_count": self.attempt_count,
         }
 
 
@@ -201,43 +205,58 @@ def run_single_judge_stage(context: RunContext) -> SingleJudgeRunResult:
         if row.review_id in completed_ids:
             continue
         messages = _build_prompt_messages(prompt, row)
-        request = SingleJudgeRequest(
-            prompt=prompt,
-            messages=messages,
-            row=row,
-            judge_backend=context.config.single_judge_backend,
-            seed=context.config.seed,
-            temperature=generation_settings.temperature,
-            top_p=generation_settings.top_p,
-            max_new_tokens=generation_settings.max_new_tokens,
-            thinking_enabled=context.config.thinking_enabled,
-            structured_output=prompt.output_format == "json",
-            extra_generation_params=dict(generation_settings.extra_generation_params),
-        )
-        raw_output = backend.judge(request)
-        raw_contains_think = "<think>" in raw_output
-        if not raw_output_sample_logged:
-            raw_output_sample_logged = True
-            raw_think_logged = raw_contains_think
-            context.logger.info(
-                "[single_judge_thinking_debug] review_id=%s raw_contains_think=%s raw_output_preview=%r",
-                row.review_id,
-                raw_contains_think,
-                _preview_text(raw_output),
+        raw_output = ""
+        parsed: ParsedJudgeOutput | None = None
+        attempt_count = 0
+        for attempt_count in range(1, SINGLE_JUDGE_MAX_ATTEMPTS + 1):
+            request = SingleJudgeRequest(
+                prompt=prompt,
+                messages=messages,
+                row=row,
+                judge_backend=context.config.single_judge_backend,
+                seed=context.config.seed + attempt_count - 1,
+                temperature=generation_settings.temperature,
+                top_p=generation_settings.top_p,
+                max_new_tokens=generation_settings.max_new_tokens,
+                thinking_enabled=context.config.thinking_enabled,
+                structured_output=prompt.output_format == "json",
+                extra_generation_params=dict(generation_settings.extra_generation_params),
             )
-        elif raw_contains_think and not raw_think_logged:
-            raw_think_logged = True
-            context.logger.info(
-                "[single_judge_thinking_debug] review_id=%s raw_contains_think=%s raw_output_preview=%r",
-                row.review_id,
-                raw_contains_think,
-                _preview_text(raw_output),
+            raw_output = backend.judge(request)
+            raw_contains_think = "<think>" in raw_output
+            if not raw_output_sample_logged:
+                raw_output_sample_logged = True
+                raw_think_logged = raw_contains_think
+                context.logger.info(
+                    "[single_judge_thinking_debug] review_id=%s raw_contains_think=%s raw_output_preview=%r",
+                    row.review_id,
+                    raw_contains_think,
+                    _preview_text(raw_output),
+                )
+            elif raw_contains_think and not raw_think_logged:
+                raw_think_logged = True
+                context.logger.info(
+                    "[single_judge_thinking_debug] review_id=%s raw_contains_think=%s raw_output_preview=%r",
+                    row.review_id,
+                    raw_contains_think,
+                    _preview_text(raw_output),
+                )
+            parsed = parse_single_judge_output(
+                raw_output,
+                prompt=prompt,
+                thinking_enabled=context.config.thinking_enabled,
             )
-        parsed = parse_single_judge_output(
-            raw_output,
-            prompt=prompt,
-            thinking_enabled=context.config.thinking_enabled,
-        )
+            if parsed.parse_success:
+                break
+            context.logger.warning(
+                "Stage single_judge: parse failed for review_id=%s attempt=%d/%d: %s",
+                row.review_id,
+                attempt_count,
+                SINGLE_JUDGE_MAX_ATTEMPTS,
+                parsed.parse_error,
+            )
+        if parsed is None:
+            raise RuntimeError(f"single_judge produced no attempts for review_id={row.review_id}")
         if parsed.thinking_trace_stripped:
             thinking_trace_stripped_count += 1
         if parsed.unexpected_thinking_trace:
@@ -249,6 +268,7 @@ def run_single_judge_stage(context: RunContext) -> SingleJudgeRunResult:
                 raw_output=raw_output,
                 judge_backend=backend.name,
                 prompt=prompt,
+                attempt_count=attempt_count,
             )
         )
         _write_predictions_csv(artifacts.single_judge_predictions, predictions)
@@ -414,6 +434,7 @@ def _build_prediction_row(
     raw_output: str,
     judge_backend: str,
     prompt: LoadedSingleJudgePrompt,
+    attempt_count: int = 1,
 ) -> SingleJudgePredictionRow:
     label_id = _label_to_id(row.label)
     return SingleJudgePredictionRow(
@@ -442,6 +463,7 @@ def _build_prediction_row(
         generator_backend=row.generator_backend,
         generation_prompt_name=row.prompt_name,
         generation_prompt_version=row.prompt_version,
+        attempt_count=attempt_count,
     )
 
 
@@ -519,6 +541,7 @@ def _load_existing_predictions(path: Path) -> list[SingleJudgePredictionRow]:
                 generator_backend=_csv_optional_string(row.get("generator_backend")),
                 generation_prompt_name=_csv_optional_string(row.get("generation_prompt_name")),
                 generation_prompt_version=_csv_optional_string(row.get("generation_prompt_version")),
+                attempt_count=int(row.get("attempt_count") or 1),
             )
         )
     return predictions
@@ -543,6 +566,7 @@ def _write_single_judge_checkpoint(
         "judge_prompt_name": prompt.prompt_name,
         "judge_prompt_version": prompt.prompt_version,
         "threshold": prompt.default_threshold,
+        "max_attempts_per_row": SINGLE_JUDGE_MAX_ATTEMPTS,
         "input_count": len(input_ids),
         "prediction_count": len(predicted_ids),
         "missing_count": len(set(input_ids) - set(predicted_ids)),

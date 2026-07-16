@@ -275,6 +275,7 @@ class SingleJudgeMilestoneTests(unittest.TestCase):
 
             self.assertEqual([row["review_id"] for row in rows], ["test_human", "test_generated"])
             self.assertTrue(all(row["parse_success"] == "true" for row in rows))
+            self.assertTrue(all(row["attempt_count"] == "1" for row in rows))
             for row in rows:
                 probability = float(row["prob_generated"])
                 self.assertGreaterEqual(probability, 0.0)

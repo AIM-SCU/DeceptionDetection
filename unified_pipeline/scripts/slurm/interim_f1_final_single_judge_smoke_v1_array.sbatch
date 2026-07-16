@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Superseded by interim_f1_final_single_judge_smoke_v2_array.sbatch, which
+# evaluates all three intended judge backends. Retained for provenance.
 #SBATCH --job-name=if1_single_judge_smoke_v1
 #SBATCH --output=/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1/unified_pipeline/slurm_logs/interim_f1_final_single_judge_smoke_v1/%x_%A_%a.out
 #SBATCH --error=/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1/unified_pipeline/slurm_logs/interim_f1_final_single_judge_smoke_v1/%x_%A_%a.err
