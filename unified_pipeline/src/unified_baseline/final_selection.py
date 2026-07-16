@@ -7,7 +7,7 @@ import math
 import shutil
 import subprocess
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -108,6 +108,7 @@ class CellInventory:
     parent_by_key: dict[tuple[str, str], GeneratedReviewRow]
     target_ids: set[tuple[str, str]]
     candidates: dict[tuple[str, str], list[Candidate]]
+    authorized_change_ids: set[tuple[str, str]] = field(default_factory=set)
 
 
 @dataclass(frozen=True, slots=True)
@@ -193,6 +194,7 @@ def compute_final_selection(
             repair_root=repair_root,
             final_root=final_root,
             manifest_dir=manifest_dir,
+            augmentation_spec_dir=augmentation_spec_dir,
         )
         for cell_id in FINAL_CELL_ORDER
     }
@@ -236,6 +238,7 @@ def build_cell_inventory(
     repair_root: Path,
     final_root: Path,
     manifest_dir: Path,
+    augmentation_spec_dir: Path,
 ) -> CellInventory:
     parent_root = parent_output_root / parent_run_id(cell_id)
     repair_run_root = repair_root / repair_run_id(cell_id)
@@ -249,6 +252,14 @@ def build_cell_inventory(
     if manifest_path.exists():
         manifest = load_json(manifest_path)
         target_ids = {(str(entry["split"]), str(entry["review_id"])) for entry in manifest.get("repair_entries", [])}
+    augmentation_ids: set[tuple[str, str]] = set()
+    augmentation_path = augmentation_spec_dir / f"{cell_id}.augmentation_manifest.json"
+    if augmentation_path.exists():
+        augmentation = load_json(augmentation_path)
+        augmentation_ids = {
+            (str(entry["split"]), str(entry["review_id"]))
+            for entry in augmentation.get("augmentation_entries", [])
+        }
     candidates: dict[tuple[str, str], list[Candidate]] = defaultdict(list)
     load_repair_candidates(cell_id, repair_run_root, parent_by_key, candidates)
     for key, items in list(candidates.items()):
@@ -263,6 +274,7 @@ def build_cell_inventory(
         parent_rows=parent_rows,
         parent_by_key=parent_by_key,
         target_ids=target_ids,
+        authorized_change_ids=target_ids | augmentation_ids,
         candidates=dict(candidates),
     )
 
@@ -771,8 +783,9 @@ def unauthorized_change_count(
     selected: Mapping[tuple[str, str], Candidate],
 ) -> int:
     count = 0
+    authorized_change_ids = inventory.authorized_change_ids or inventory.target_ids
     for key, candidate in selected.items():
-        if key in inventory.target_ids:
+        if key in authorized_change_ids:
             continue
         if candidate.row.to_dict() != inventory.parent_by_key[key].to_dict():
             count += 1
