@@ -1,0 +1,72 @@
+{
+  "accepted_round1_count": 422,
+  "accepted_round1_ids_digest": "84beb1fb78b495321862f543eab9cd84b0f44214b15e44111d4c5306c6f2977f",
+  "additional_attempts": 5,
+  "derivation_command": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/bin/python <inline round2 spec derivation>",
+  "derivation_source": "repair_completion.json unresolved list and repair_checkpoint.json completed state only",
+  "lineage": {
+    "parent_generation_hashes": {
+      "generated_test_clean": "33713ec6171690966a374e29f0665835b1a079f551a0df2592425ba4f902e411",
+      "generated_train_clean": "e01a2e875935e76194b604859335cdc650f6a890dd7d3ce00b4e42ab1d6563cb",
+      "generation_attempts_lenmatched": "7db3845c129a298041b2247f90118944a892e6c19bd2cea6cfee36bb893a314c"
+    },
+    "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+    "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+    "parent_run_id": "interim_f1_nepali_fs2_llama31_v2",
+    "repair_config_round1_sha256": "865fb8128f5f276f6b4250fd4e51e35cc5045ab3ee23bc1f3fdb58866965938a",
+    "repair_config_round2_sha256": "05a9b02aad15c6c3d2418ec99e78546750f37b2f3597c8f17e9e3e82cc3de342"
+  },
+  "matrix_cell_id": "nepali_fs2_llama31",
+  "maximum_cumulative_attempts_per_unresolved_target": 10,
+  "parent_full_manifest": "unified_pipeline/configs/interim_f1/repair_v1/nepali_fs2_llama31.repair_manifest.json",
+  "parent_full_manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+  "repair_round": 2,
+  "repair_version": "repair_v1",
+  "round1_attempt_log": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_nepali_fs2_llama31_repair_v1/generation/repair_attempts_lenmatched.jsonl",
+  "round1_attempt_log_sha256": "3aae0474878363491ec33857859b8ad0de70879376c68834a0d8cee7907fb642",
+  "round1_checkpoint": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_nepali_fs2_llama31_repair_v1/generation/repair_checkpoint.json",
+  "round1_checkpoint_sha256": "5e7a86799e2e1ff7a8bd01f960fbfb672f0d541e92d8d22340a1389e7a2fde2e",
+  "round1_completion": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_nepali_fs2_llama31_repair_v1/generation/repair_completion.json",
+  "round1_completion_sha256": "63c65fcf0ca928cc9fddcd6d4f57d2188e6f0e3003af2d9b4a5c3a33f78071b2",
+  "round1_repair_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "round1_run_id": "interim_f1_nepali_fs2_llama31_repair_v1",
+  "round2_array_index": 1,
+  "round2_seed_namespace": {
+    "base": "interim_f1_repair_seed_v1",
+    "cumulative_attempt_numbers": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repair_round": 2,
+    "round_local_attempt_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "schema_version": 1,
+  "spec_sha256": "92a4ff6785cfc0d3e891b6d32cb3176dd87888e30461e37efe430cb73ea9d4f3",
+  "unresolved_count": 11,
+  "unresolved_counts_by_split": {
+    "test": 4,
+    "train": 7
+  },
+  "unresolved_ids": [
+    "train:gen_train_201",
+    "train:gen_train_244",
+    "train:gen_train_301",
+    "train:gen_train_346",
+    "train:gen_train_450",
+    "train:gen_train_472",
+    "train:gen_train_485",
+    "test:gen_test_321",
+    "test:gen_test_460",
+    "test:gen_test_468",
+    "test:gen_test_567"
+  ]
+}

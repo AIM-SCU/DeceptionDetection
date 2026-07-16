@@ -1,0 +1,93 @@
+{
+  "additional_attempts": 5,
+  "cell_count": 5,
+  "cells": [
+    {
+      "accepted_round1_count": 512,
+      "accepted_round1_ids_digest": "e210c05986e58ee83d5c40faceff3692a69a766a5aab8e946ce0b08d89c4fe30",
+      "matrix_cell_id": "english_qwen3",
+      "parent_full_manifest_sha256": "57f37c51ac6a04523fe97dea042c3c4e16661b3afa470af7fbbc5ed50783ce0f",
+      "round1_checkpoint_sha256": "9362d59abdb9c64ca1afccf672d20b7eadf7be11319479d8251a55c911647648",
+      "round2_array_index": 0,
+      "spec_path": "unified_pipeline/configs/interim_f1/repair_v1_round2/english_qwen3.round2_unresolved.json",
+      "spec_sha256": "7e58f87b757d3a796a811a8ecb9c30814e6fb92d2b63828b400c246803707d16",
+      "unresolved_count": 8,
+      "unresolved_counts_by_split": {
+        "test": 1,
+        "train": 7
+      }
+    },
+    {
+      "accepted_round1_count": 422,
+      "accepted_round1_ids_digest": "84beb1fb78b495321862f543eab9cd84b0f44214b15e44111d4c5306c6f2977f",
+      "matrix_cell_id": "nepali_fs2_llama31",
+      "parent_full_manifest_sha256": "4aa560af22baa9e215993a3c59ed23dcc18381303c2c0a69d9149ec75a903ca4",
+      "round1_checkpoint_sha256": "5e7a86799e2e1ff7a8bd01f960fbfb672f0d541e92d8d22340a1389e7a2fde2e",
+      "round2_array_index": 1,
+      "spec_path": "unified_pipeline/configs/interim_f1/repair_v1_round2/nepali_fs2_llama31.round2_unresolved.json",
+      "spec_sha256": "92a4ff6785cfc0d3e891b6d32cb3176dd87888e30461e37efe430cb73ea9d4f3",
+      "unresolved_count": 11,
+      "unresolved_counts_by_split": {
+        "test": 4,
+        "train": 7
+      }
+    },
+    {
+      "accepted_round1_count": 328,
+      "accepted_round1_ids_digest": "f13a031ad58c443738d7d752c752e6b1f3bc0ba1387720f2c085ac5f8bbeb133",
+      "matrix_cell_id": "nepali_fs2_qwen3",
+      "parent_full_manifest_sha256": "c4aba2b20d98f16184b4541ed94c63f0ac46049205d0a71b2a71a5f786a4f5c5",
+      "round1_checkpoint_sha256": "87c2067e552ef1f75a7ebca238692eb83a4d05b064520f2bebaa6e9c893e93c5",
+      "round2_array_index": 2,
+      "spec_path": "unified_pipeline/configs/interim_f1/repair_v1_round2/nepali_fs2_qwen3.round2_unresolved.json",
+      "spec_sha256": "ed167a4ed3785d7e8c302854c164277df43dd5228a801c22915818c722774970",
+      "unresolved_count": 13,
+      "unresolved_counts_by_split": {
+        "test": 3,
+        "train": 10
+      }
+    },
+    {
+      "accepted_round1_count": 119,
+      "accepted_round1_ids_digest": "f7e1a10b22984eb16ba6b7e73940409806379bc23c7f89527fd4931ec00a6381",
+      "matrix_cell_id": "nepali_zs_llama31",
+      "parent_full_manifest_sha256": "c29ff73a28e52644f8d5f12da83ad6bf78eb6293cc0ce875da8c43e48e5d3e18",
+      "round1_checkpoint_sha256": "f702a2d36de74c570cf7bfda1134b8772531cd769e2bb53b75278b22ea5944a5",
+      "round2_array_index": 3,
+      "spec_path": "unified_pipeline/configs/interim_f1/repair_v1_round2/nepali_zs_llama31.round2_unresolved.json",
+      "spec_sha256": "4b383918bcfcb0dd34811634d38fab910b05b1ad3b971c5f79d4fd1df7e70f3d",
+      "unresolved_count": 3,
+      "unresolved_counts_by_split": {
+        "test": 1,
+        "train": 2
+      }
+    },
+    {
+      "accepted_round1_count": 370,
+      "accepted_round1_ids_digest": "5f2aa0cddcc92e42cb003dcbcb4e2703d727aa11fd592f2198d027066d77bdbb",
+      "matrix_cell_id": "nepali_zs_qwen3",
+      "parent_full_manifest_sha256": "0390190761911986e5d0a4b8169ad5e0bb758c1d4084f7b62b9b3bdefe2ef72e",
+      "round1_checkpoint_sha256": "ce2ffbb7e0953b494c43a3d322bf4db1dfb475a621ba4a6225c5a4304882ce0e",
+      "round2_array_index": 4,
+      "spec_path": "unified_pipeline/configs/interim_f1/repair_v1_round2/nepali_zs_qwen3.round2_unresolved.json",
+      "spec_sha256": "c37c3901cb7b0d18c31134c516db2753080e220be5de5b694f00145f63f41700",
+      "unresolved_count": 12,
+      "unresolved_counts_by_split": {
+        "test": 3,
+        "train": 9
+      }
+    }
+  ],
+  "derivation_source": "round-1 QC repair completion and checkpoint state only",
+  "full_repair_job": "1552658",
+  "maximum_cumulative_attempts_per_unresolved_target": 10,
+  "repair_round": 2,
+  "repair_version": "repair_v1",
+  "round1_repair_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "round2_config": "unified_pipeline/configs/interim_f1/repair_v1_round2/repair_generation_config_round2.json",
+  "round2_config_sha256": "05a9b02aad15c6c3d2418ec99e78546750f37b2f3597c8f17e9e3e82cc3de342",
+  "schema_version": 1,
+  "summary_sha256": "4cc9f1d955fc43bc2c6d1f6dbc02643ae3a4eb4b091e1cae04ccbf85a0527614",
+  "total_accepted_round1_in_failed_cells": 1751,
+  "total_unresolved": 47
+}

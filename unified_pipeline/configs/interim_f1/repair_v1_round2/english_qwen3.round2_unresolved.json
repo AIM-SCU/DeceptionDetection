@@ -1,0 +1,69 @@
+{
+  "accepted_round1_count": 512,
+  "accepted_round1_ids_digest": "e210c05986e58ee83d5c40faceff3692a69a766a5aab8e946ce0b08d89c4fe30",
+  "additional_attempts": 5,
+  "derivation_command": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/bin/python <inline round2 spec derivation>",
+  "derivation_source": "repair_completion.json unresolved list and repair_checkpoint.json completed state only",
+  "lineage": {
+    "parent_generation_hashes": {
+      "generated_test_clean": "6abc94cef5605496b97690849535e37701685eb01aafa92f9b76a86d3a8dca8b",
+      "generated_train_clean": "f05dac5c89982bda09df70ba30803d2e934ed589c7c4e1fe03342f1b053595f2",
+      "generation_attempts_lenmatched": "f58dad19f7fd75c26b113b0645c05fe68e82c152b59fabf68bfcb1d880c7f418"
+    },
+    "parent_matrix": "unified_pipeline/configs/interim_f1/full_matrix_v2.json",
+    "parent_matrix_sha256": "53acacec14822f36fe05fd7364edffe686538a61674671531b9827c075d2301d",
+    "parent_run_id": "interim_f1_english_qwen3_v2",
+    "repair_config_round1_sha256": "865fb8128f5f276f6b4250fd4e51e35cc5045ab3ee23bc1f3fdb58866965938a",
+    "repair_config_round2_sha256": "05a9b02aad15c6c3d2418ec99e78546750f37b2f3597c8f17e9e3e82cc3de342"
+  },
+  "matrix_cell_id": "english_qwen3",
+  "maximum_cumulative_attempts_per_unresolved_target": 10,
+  "parent_full_manifest": "unified_pipeline/configs/interim_f1/repair_v1/english_qwen3.repair_manifest.json",
+  "parent_full_manifest_sha256": "57f37c51ac6a04523fe97dea042c3c4e16661b3afa470af7fbbc5ed50783ce0f",
+  "repair_round": 2,
+  "repair_version": "repair_v1",
+  "round1_attempt_log": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_english_qwen3_repair_v1/generation/repair_attempts_lenmatched.jsonl",
+  "round1_attempt_log_sha256": "88c4b7ae1cf7d64a63ece9fe21d138870b075fdb8712251bd49160fc84f4b9ec",
+  "round1_checkpoint": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_english_qwen3_repair_v1/generation/repair_checkpoint.json",
+  "round1_checkpoint_sha256": "9362d59abdb9c64ca1afccf672d20b7eadf7be11319479d8251a55c911647648",
+  "round1_completion": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1/interim_f1_english_qwen3_repair_v1/generation/repair_completion.json",
+  "round1_completion_sha256": "738a22fb5100f8ee65f344f0fef89e64f06b456c46fdfdb73cf5dd80a43e8b22",
+  "round1_repair_root": "unified_pipeline/runs/interim_f1_full_matrix_v2_repair_v1",
+  "round1_run_id": "interim_f1_english_qwen3_repair_v1",
+  "round2_array_index": 0,
+  "round2_seed_namespace": {
+    "base": "interim_f1_repair_seed_v1",
+    "cumulative_attempt_numbers": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "repair_round": 2,
+    "round_local_attempt_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "schema_version": 1,
+  "spec_sha256": "7e58f87b757d3a796a811a8ecb9c30814e6fb92d2b63828b400c246803707d16",
+  "unresolved_count": 8,
+  "unresolved_counts_by_split": {
+    "test": 1,
+    "train": 7
+  },
+  "unresolved_ids": [
+    "train:gen_train_maideup_en_review_0019",
+    "train:gen_train_maideup_en_review_0191",
+    "train:gen_train_maideup_en_review_0316",
+    "train:gen_train_maideup_en_review_0362",
+    "train:gen_train_maideup_en_review_0684",
+    "train:gen_train_maideup_en_review_0729",
+    "train:gen_train_maideup_en_review_0797",
+    "test:gen_test_maideup_en_review_0096"
+  ]
+}

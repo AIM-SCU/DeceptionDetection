@@ -569,6 +569,92 @@ class RepairGenerationTests(unittest.TestCase):
             attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
             self.assertEqual(attempts[1]["retry_feedback_template_language"], "nepali")
 
+    def test_round2_continues_only_unresolved_and_preserves_round1_replacements(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="two_targets")
+            first_text = self._ten_words("first")
+            round1 = rg.run_repair_generation(
+                **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=5)),
+                generator=self._sequence_generator([first_text, "short", "short", "short", "short", "short"]),
+            )
+            self.assertEqual(round1.outcome, "failed")
+            self.assertEqual(round1.unresolved, ("train:gen_train_h3",))
+            round1_checkpoint = json.loads((fx.repair_run / "generation" / rg.CHECKPOINT_NAME).read_text())
+            round1_completed = list(round1_checkpoint["completed"])
+            calls = []
+
+            def generate(entry, seed, attempt_number, retry_context=None):
+                calls.append((entry["review_id"], seed, attempt_number, dict(retry_context or {})))
+                return self._ten_words("second")
+
+            round2_config = rg.RepairGenerationConfig(repair_round=2, attempt_budget=5)
+            dry = rg.dry_run_repair_generation(**fx.dry_kwargs(config=round2_config))
+            self.assertEqual(dry.active_round_target_count, 1)
+            self.assertEqual(dry.round_unresolved_counts, {"train": 1})
+            result = rg.run_repair_generation(
+                **fx.run_kwargs(config=round2_config),
+                generator=generate,
+            )
+
+            self.assertEqual(result.outcome, "success")
+            self.assertEqual([call[0] for call in calls], ["gen_train_h3"])
+            self.assertEqual(calls[0][2], 6)
+            self.assertEqual(calls[0][3]["previous_attempt_number"], 5)
+            expected_seed = rm.repair_seed(
+                base_seed=123,
+                matrix_cell_id="cell",
+                split="train",
+                review_id="gen_train_h3",
+                repair_version="repair_v1",
+                repair_round=2,
+                repair_attempt_number=1,
+            )
+            self.assertEqual(calls[0][1], expected_seed)
+            attempts = self._read_jsonl(result.output_path / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual([row["attempt_number"] for row in attempts[-2:]], [5, 6])
+            self.assertEqual(attempts[-1]["repair_round"], 2)
+            self.assertEqual(attempts[-1]["round_local_attempt_number"], 1)
+            self.assertEqual(attempts[-1]["cumulative_attempt_number"], 6)
+            checkpoint = json.loads((fx.repair_run / "generation" / rg.CHECKPOINT_NAME).read_text())
+            self.assertEqual(checkpoint["completed"][0]["replacement_text"], round1_completed[0]["replacement_text"])
+            self.assertEqual(checkpoint["completed"][0]["replacement_text_sha256"], round1_completed[0]["replacement_text_sha256"])
+
+    def test_round2_rejects_config_drift_successful_cells_and_resumes_materialization(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="two_targets")
+            rg.run_repair_generation(
+                **fx.run_kwargs(config=rg.RepairGenerationConfig(attempt_budget=5)),
+                generator=self._sequence_generator([self._ten_words("first"), "short", "short", "short", "short", "short"]),
+            )
+            bad_config = rg.RepairGenerationConfig(repair_round=2, attempt_budget=5, output_format="json")
+            with self.assertRaises(rg.RepairGenerationError):
+                rg.dry_run_repair_generation(**fx.dry_kwargs(config=bad_config))
+
+            round2_config = rg.RepairGenerationConfig(repair_round=2, attempt_budget=5)
+            with self.assertRaises(rg.RepairGenerationError):
+                rg.run_repair_generation(
+                    **fx.run_kwargs(config=round2_config),
+                    generator=self._sequence_generator([self._ten_words("second")]),
+                    stop_after_accepts=1,
+                )
+            attempts_after_interrupt = self._read_jsonl(fx.repair_run / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            resumed = rg.run_repair_generation(
+                **fx.run_kwargs(config=round2_config),
+                generator=self._sequence_generator(["should not be generated"]),
+            )
+            self.assertEqual(resumed.outcome, "success")
+            attempts_after_resume = self._read_jsonl(fx.repair_run / "generation" / rg.REPAIR_ATTEMPT_LOG)
+            self.assertEqual(attempts_after_resume, attempts_after_interrupt)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="integrity")
+            rg.run_repair_generation(
+                **fx.run_kwargs(),
+                generator=self._sequence_generator([self._ten_words("done")]),
+            )
+            with self.assertRaises(rg.RepairGenerationError):
+                rg.dry_run_repair_generation(**fx.dry_kwargs(config=rg.RepairGenerationConfig(repair_round=2)))
+
     def test_cli_dry_run_default_and_execute_flag_are_loader_safe(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             fx = self._fixture(Path(tmpdir), rule="ratio", backend="llama31", cell_id="nepali_fs2_llama31")

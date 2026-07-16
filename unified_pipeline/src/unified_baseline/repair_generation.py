@@ -134,6 +134,8 @@ class RepairDryRun:
     acceptance_rules: dict[str, int]
     manifest_sha256: str
     config_sha256: str
+    round_unresolved_counts: dict[str, int] | None = None
+    active_round_target_count: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -404,6 +406,14 @@ def dry_run_repair_generation(
     manifest = context["manifest"]
     generated = context["generated"]
     target_ids = context["target_ids"]
+    round_unresolved_counts: dict[str, int] | None = None
+    active_round_target_count: int | None = None
+    if context["config"].repair_round > DEFAULT_REPAIR_ROUND:
+        checkpoint = _load_checkpoint(ArtifactPaths(context["new_run_root"]).generation_dir / CHECKPOINT_NAME)
+        _validate_checkpoint_identity(checkpoint, context)
+        round_targets = _round_continuation_target_keys(checkpoint, context)
+        active_round_target_count = len(round_targets)
+        round_unresolved_counts = dict(Counter(split for split, _review_id in round_targets))
     untouched_counts = {
         split: len([row for row in rows if (split, row.review_id) not in target_ids])
         for split, rows in generated.items()
@@ -418,6 +428,8 @@ def dry_run_repair_generation(
         acceptance_rules=_acceptance_rule_counts(manifest["repair_entries"]),
         manifest_sha256=manifest["manifest_sha256"],
         config_sha256=context["config"].sha256,
+        round_unresolved_counts=round_unresolved_counts,
+        active_round_target_count=active_round_target_count,
     )
 
 
@@ -505,13 +517,13 @@ def run_repair_generation(
     entries = manifest["repair_entries"]
     new_run_root: Path = context["new_run_root"]
     artifacts = ArtifactPaths(new_run_root)
-    _ensure_compatible_output_root(new_run_root, context["parent_run_root"], context["repair_output_root"])
-    _copy_upstream_lineage_artifacts(context["parent_run_root"], new_run_root)
-    _write_pending_stage_statuses(artifacts)
-
     checkpoint_path = artifacts.generation_dir / CHECKPOINT_NAME
     checkpoint = _load_checkpoint(checkpoint_path)
     _validate_checkpoint_identity(checkpoint, context)
+    active_round_keys = _round_continuation_target_keys(checkpoint, context)
+    _ensure_compatible_output_root(new_run_root, context["parent_run_root"], context["repair_output_root"])
+    _copy_upstream_lineage_artifacts(context["parent_run_root"], new_run_root)
+    _write_pending_stage_statuses(artifacts)
     completed = _completed_from_checkpoint(checkpoint)
     in_progress = _in_progress_from_checkpoint(checkpoint)
     replacement_rows: dict[tuple[str, str], GeneratedReviewRow] = {}
@@ -535,11 +547,18 @@ def run_repair_generation(
             key = (entry["split"], entry["review_id"])
             if key in replacement_rows:
                 continue
+            if active_round_keys is not None and key not in active_round_keys:
+                continue
             parent_row = context["parent_by_key"][key]
             item_accepted = False
             prior_attempt = in_progress.get(f"{key[0]}:{key[1]}")
             start_attempt = int(prior_attempt["attempt_number"]) + 1 if prior_attempt else 1
-            for attempt_number in range(start_attempt, config.attempt_budget + 1):
+            max_cumulative_attempt = config.repair_round * config.attempt_budget
+            if start_attempt > max_cumulative_attempt:
+                unresolved.append(f"{entry['split']}:{entry['review_id']}")
+                continue
+            for attempt_number in range(start_attempt, max_cumulative_attempt + 1):
+                round_local_attempt_number = attempt_number - ((config.repair_round - 1) * config.attempt_budget)
                 seed = repair_seed(
                     base_seed=context["base_seed"],
                     matrix_cell_id=cell_id,
@@ -547,7 +566,7 @@ def run_repair_generation(
                     review_id=entry["review_id"],
                     repair_version=config.repair_version,
                     repair_round=config.repair_round,
-                    repair_attempt_number=attempt_number,
+                    repair_attempt_number=round_local_attempt_number,
                 )
                 retry_context = _retry_context_from_attempt(prior_attempt)
                 raw_output = _call_generator(generator, entry, seed, attempt_number, retry_context)
@@ -564,6 +583,7 @@ def run_repair_generation(
                     forbidden=forbidden,
                     token_budget=token_budget,
                     retry_feedback=retry_feedback,
+                    round_local_attempt_number=round_local_attempt_number,
                 )
                 selected = not attempt["rejection_reasons"]
                 attempt["selected_as_canonical_replacement"] = selected
@@ -590,6 +610,9 @@ def run_repair_generation(
                         "replacement_row_sha256": _sha256_text(_canonical_json(row.to_dict())),
                         "attempt_log_position": attempt_log_position,
                         "attempt_number": attempt_number,
+                        "cumulative_attempt_number": attempt_number,
+                        "round_local_attempt_number": round_local_attempt_number,
+                        "repair_round": config.repair_round,
                         "seed": seed,
                         "manifest_sha256": manifest["manifest_sha256"],
                         "parent_generation_hashes": manifest["parent_generation_hashes"],
@@ -800,9 +823,9 @@ def _prepare_context(
     new_run_root = repair_output_root / new_run_id
     if dry_run and repair_output_root.exists():
         # Dry-run may inspect an existing unrelated root only if the cell run does not exist.
-        if new_run_root.exists():
+        if new_run_root.exists() and config.repair_round <= DEFAULT_REPAIR_ROUND:
             raise RepairGenerationError(f"repair run already exists during dry-run: {new_run_root}")
-    if not dry_run and new_run_root.exists():
+    if not dry_run and new_run_root.exists() and config.repair_round <= DEFAULT_REPAIR_ROUND:
         _validate_existing_repair_run(new_run_root, manifest, config)
     return {
         "repo_root": repo_root,
@@ -840,6 +863,7 @@ def _evaluate_attempt(
     forbidden: Mapping[str, str],
     token_budget: Mapping[str, Any] | None = None,
     retry_feedback: Mapping[str, Any] | None = None,
+    round_local_attempt_number: int | None = None,
 ) -> dict[str, Any]:
     parsed = parse_generation_output(raw_output, output_format=config.output_format, review_field=config.review_field)
     text = parsed.text if parsed.parsed_ok else ""
@@ -878,6 +902,8 @@ def _evaluate_attempt(
         "split": entry["split"],
         "review_id": entry["review_id"],
         "attempt_number": attempt_number,
+        "cumulative_attempt_number": attempt_number,
+        "round_local_attempt_number": round_local_attempt_number if round_local_attempt_number is not None else attempt_number,
         "seed": seed,
         "raw_output": raw_output,
         "parsed_ok": parsed.parsed_ok,
@@ -1062,6 +1088,8 @@ def _checkpoint_attempt_state(attempt: Mapping[str, Any]) -> dict[str, Any]:
         "split",
         "review_id",
         "attempt_number",
+        "cumulative_attempt_number",
+        "round_local_attempt_number",
         "parsed_text",
         "parsed_ok",
         "language_check_pass",
@@ -1088,7 +1116,9 @@ def _make_replacement_row(
         {
             "repair_version": config.repair_version,
             "repair_round": config.repair_round,
-            "repair_attempt_number": attempt["attempt_number"],
+            "repair_attempt_number": attempt["round_local_attempt_number"],
+            "repair_round_local_attempt_number": attempt["round_local_attempt_number"],
+            "repair_cumulative_attempt_number": attempt["cumulative_attempt_number"],
             "repair_seed": attempt["seed"],
             "repair_reasons": entry["repair_reasons"],
             "actual_word_count": attempt["actual_word_count"],
@@ -1115,7 +1145,7 @@ def _make_replacement_row(
         generator_backend=parent_row.generator_backend,
         prompt_name=parent_row.prompt_name,
         prompt_version=parent_row.prompt_version,
-        generation_attempt=int(parent_row.generation_attempt) + int(attempt["attempt_number"]),
+        generation_attempt=int(parent_row.generation_attempt) + int(attempt["cumulative_attempt_number"]),
         raw_output=attempt["raw_output"],
         parsed_ok=True,
         metadata_json=json.dumps(metadata, ensure_ascii=False, sort_keys=True),
@@ -1315,6 +1345,15 @@ def _write_repair_provenance(
                 "no_closest_valid_fallback": True,
                 "final_gates_unchanged": ["integrity", "length", "sanity"],
             },
+            "repair_round_continuation": {
+                "repair_round": context["config"].repair_round,
+                "round_local_attempt_budget": context["config"].attempt_budget,
+                "maximum_cumulative_attempts_per_target": context["config"].repair_round * context["config"].attempt_budget,
+                "accepted_prior_replacements_preserved": True,
+                "unresolved_only_after_round_1": context["config"].repair_round > DEFAULT_REPAIR_ROUND,
+                "seed_namespace_uses_round_local_attempt_number": True,
+                "attempt_logs_are_append_only": True,
+            },
             "code": _git_identity(context["repo_root"]),
             "runtime": {"python": sys.version, "cuda_used": False, "model_loaded": False},
             "execution_command": context["command"],
@@ -1354,11 +1393,73 @@ def _load_checkpoint(path: Path) -> dict[str, Any] | None:
 
 def _validate_checkpoint_identity(checkpoint: dict[str, Any] | None, context: dict[str, Any]) -> None:
     if checkpoint is None:
+        if context["config"].repair_round > DEFAULT_REPAIR_ROUND:
+            raise RepairGenerationError("round continuation requires an existing repair checkpoint")
         return
     expected = _identity_payload(context)
+    if all(checkpoint.get(key) == value for key, value in expected.items()):
+        return
+    if _checkpoint_matches_previous_round(checkpoint, context):
+        return
     for key, value in expected.items():
         if checkpoint.get(key) != value:
             raise RepairGenerationError(f"checkpoint identity mismatch for {key}")
+
+
+def _checkpoint_matches_previous_round(checkpoint: dict[str, Any], context: dict[str, Any]) -> bool:
+    config = context["config"]
+    if config.repair_round <= DEFAULT_REPAIR_ROUND:
+        return False
+    previous_round = config.repair_round - 1
+    if int(checkpoint.get("repair_round") or 0) != previous_round:
+        return False
+    previous_config = dict(checkpoint.get("repair_config") or {})
+    expected_previous_config = dict(config.to_dict())
+    expected_previous_config["repair_round"] = previous_round
+    if previous_config != expected_previous_config:
+        raise RepairGenerationError("checkpoint repair config differs from the authorized round continuation")
+    expected = _identity_payload(context)
+    comparable_keys = set(expected) - {"repair_round", "repair_config", "repair_config_sha256"}
+    for key in comparable_keys:
+        if checkpoint.get(key) != expected[key]:
+            raise RepairGenerationError(f"checkpoint identity mismatch for {key}")
+    return True
+
+
+def _round_continuation_target_keys(
+    checkpoint: dict[str, Any] | None,
+    context: dict[str, Any],
+) -> set[tuple[str, str]] | None:
+    config = context["config"]
+    if config.repair_round <= DEFAULT_REPAIR_ROUND:
+        return None
+    if checkpoint is None:
+        raise RepairGenerationError("round continuation requires an existing repair checkpoint")
+    unresolved = [str(item) for item in checkpoint.get("unresolved") or ()]
+    completed = {
+        (str(item["split"]), str(item["review_id"]))
+        for item in checkpoint.get("completed") or ()
+        if isinstance(item, Mapping)
+    }
+    target_ids = context["target_ids"]
+    if not unresolved:
+        if int(checkpoint.get("repair_round") or 0) == config.repair_round and completed >= target_ids:
+            return set()
+        raise RepairGenerationError("round continuation requires unresolved targets from the prior round")
+    out: set[tuple[str, str]] = set()
+    for value in unresolved:
+        if ":" not in value:
+            raise RepairGenerationError(f"invalid unresolved checkpoint key: {value}")
+        split, review_id = value.split(":", 1)
+        key = (split, review_id)
+        if key not in target_ids:
+            raise RepairGenerationError(f"unresolved checkpoint key is not in the repair manifest: {value}")
+        if key in completed:
+            raise RepairGenerationError(f"checkpoint target is both completed and unresolved: {value}")
+        out.add(key)
+    if not out:
+        raise RepairGenerationError("round continuation has no unresolved targets")
+    return out
 
 
 def _completed_from_checkpoint(checkpoint: dict[str, Any] | None) -> list[dict[str, Any]]:
@@ -1387,12 +1488,17 @@ def _replacement_row_from_checkpoint(
     text = str(item["replacement_text"])
     if _sha256_text(text) != item["replacement_text_sha256"]:
         raise RepairGenerationError(f"checkpoint replacement hash mismatch: {item['split']}:{item['review_id']}")
+    repair_round = int(item.get("repair_round", DEFAULT_REPAIR_ROUND))
+    cumulative_attempt = int(item.get("cumulative_attempt_number", item["attempt_number"]))
+    round_local_attempt = int(item.get("round_local_attempt_number", item["attempt_number"]))
     metadata = parent_row.metadata_dict()
     metadata.update(
         {
             "repair_version": entry["repair_version"],
-            "repair_round": DEFAULT_REPAIR_ROUND,
-            "repair_attempt_number": item["attempt_number"],
+            "repair_round": repair_round,
+            "repair_attempt_number": round_local_attempt,
+            "repair_round_local_attempt_number": round_local_attempt,
+            "repair_cumulative_attempt_number": cumulative_attempt,
             "repair_seed": item["seed"],
             "repair_reasons": entry["repair_reasons"],
             "length_match_final_status": "repair_in_range",
@@ -1419,7 +1525,7 @@ def _replacement_row_from_checkpoint(
         generator_backend=parent_row.generator_backend,
         prompt_name=parent_row.prompt_name,
         prompt_version=parent_row.prompt_version,
-        generation_attempt=int(parent_row.generation_attempt) + int(item["attempt_number"]),
+        generation_attempt=int(parent_row.generation_attempt) + cumulative_attempt,
         raw_output=text,
         parsed_ok=True,
         metadata_json=json.dumps(metadata, ensure_ascii=False, sort_keys=True),
