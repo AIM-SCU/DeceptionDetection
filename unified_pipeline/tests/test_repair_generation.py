@@ -671,6 +671,175 @@ class RepairGenerationTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 rg.main([*argv, "--dry-run", "--execute"])
 
+    def test_candidate_augmentation_dry_run_is_loader_safe_and_writes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="integrity")
+            repair = rg.run_repair_generation(
+                **fx.run_kwargs(),
+                generator=self._sequence_generator([self._ten_words("repair")]),
+            )
+            spec_path = self._write_augmentation_spec(
+                fx,
+                [
+                    self._augmentation_entry(
+                        review_id="gen_train_h2",
+                        target=10,
+                        minimum=5,
+                        maximum=15,
+                        direction="expand",
+                        augmentation_min=12,
+                    )
+                ],
+            )
+            generated_before = (repair.output_path / "generation" / "generated_train_clean.csv").read_bytes()
+            attempt_log = repair.output_path / "generation" / rg.AUGMENTATION_ATTEMPT_LOG
+            with patch.object(rg, "get_generation_backend") as loader:
+                dry = rg.dry_run_candidate_augmentation(
+                    repo_root=fx.tmp,
+                    parent_matrix=fx.matrix_path,
+                    manifest_path=fx.manifest_path,
+                    augmentation_spec_path=spec_path,
+                    cell_id="cell",
+                    parent_output_root=fx.parent_output_root,
+                    repair_output_root=fx.repair_output_root,
+                )
+                loader.assert_not_called()
+            self.assertEqual(dry.target_counts, {"train": 1})
+            self.assertFalse(attempt_log.exists())
+            self.assertEqual((repair.output_path / "generation" / "generated_train_clean.csv").read_bytes(), generated_before)
+
+    def test_candidate_augmentation_enforces_directional_constraints_and_no_canonical_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="integrity")
+            repair = rg.run_repair_generation(
+                **fx.run_kwargs(),
+                generator=self._sequence_generator([self._ten_words("repair")]),
+            )
+            spec_path = self._write_augmentation_spec(
+                fx,
+                [
+                    self._augmentation_entry(
+                        review_id="gen_train_h2",
+                        target=10,
+                        minimum=5,
+                        maximum=15,
+                        direction="expand",
+                        augmentation_min=12,
+                    )
+                ],
+            )
+            generated_before = (repair.output_path / "generation" / "generated_train_clean.csv").read_bytes()
+            calls: list[dict] = []
+
+            def generator(entry, seed, attempt, retry_context=None):
+                calls.append({"entry": entry, "seed": seed, "attempt": attempt, "retry_context": retry_context})
+                if attempt == 1:
+                    return " ".join(f"short{index}" for index in range(11))
+                return " ".join(f"enough{index}" for index in range(12))
+
+            result = rg.run_candidate_augmentation(
+                repo_root=fx.tmp,
+                parent_matrix=fx.matrix_path,
+                manifest_path=fx.manifest_path,
+                augmentation_spec_path=spec_path,
+                cell_id="cell",
+                parent_output_root=fx.parent_output_root,
+                repair_output_root=fx.repair_output_root,
+                config=rg.AugmentationGenerationConfig(attempt_budget=5),
+                generator=generator,
+            )
+            self.assertEqual(result.outcome, "success")
+            self.assertEqual(result.accepted_count, 1)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0]["retry_context"]["direction"], "expand")
+            self.assertIsNone(calls[0]["retry_context"]["previous_word_count"])
+            self.assertEqual(calls[1]["retry_context"]["direction"], "expand")
+            self.assertEqual(calls[1]["retry_context"]["previous_word_count"], 11)
+            attempts = self._read_jsonl(repair.output_path / "generation" / rg.AUGMENTATION_ATTEMPT_LOG)
+            self.assertIn("below_augmentation_min_word_count", attempts[0]["rejection_reasons"])
+            self.assertTrue(attempts[1]["selected_as_augmentation_candidate"])
+            self.assertEqual((repair.output_path / "generation" / "generated_train_clean.csv").read_bytes(), generated_before)
+
+    def test_candidate_augmentation_distinct_collision_restart_and_failure_continue(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="two_targets")
+            repair = rg.run_repair_generation(
+                **fx.run_kwargs(),
+                generator=self._sequence_generator([self._ten_words("repair2"), self._ten_words("repair3")]),
+            )
+            spec_path = self._write_augmentation_spec(
+                fx,
+                [
+                    self._augmentation_entry(
+                        review_id="gen_train_h2",
+                        target=10,
+                        minimum=5,
+                        maximum=15,
+                        direction="distinct",
+                    ),
+                    self._augmentation_entry(
+                        review_id="gen_train_h3",
+                        target=10,
+                        minimum=5,
+                        maximum=15,
+                        direction="shorten",
+                        augmentation_max=14,
+                    ),
+                ],
+                total=2,
+            )
+            outputs = [self._ten_words("repair2")] * 5 + [" ".join(f"ok{index}" for index in range(14))]
+            result = rg.run_candidate_augmentation(
+                repo_root=fx.tmp,
+                parent_matrix=fx.matrix_path,
+                manifest_path=fx.manifest_path,
+                augmentation_spec_path=spec_path,
+                cell_id="cell",
+                parent_output_root=fx.parent_output_root,
+                repair_output_root=fx.repair_output_root,
+                config=rg.AugmentationGenerationConfig(attempt_budget=5),
+                generator=self._sequence_generator(outputs),
+            )
+            self.assertEqual(result.outcome, "failed")
+            self.assertEqual(result.unresolved, ("train:gen_train_h2",))
+            checkpoint = json.loads((repair.output_path / "generation" / rg.AUGMENTATION_CHECKPOINT_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(checkpoint["completed"][0]["review_id"], "gen_train_h3")
+            self.assertIn("candidate_text", checkpoint["completed"][0])
+            attempts = self._read_jsonl(repair.output_path / "generation" / rg.AUGMENTATION_ATTEMPT_LOG)
+            self.assertTrue(all("text_collision:" in ",".join(attempts[index]["rejection_reasons"]) for index in range(5)))
+            self.assertTrue(attempts[-1]["selected_as_augmentation_candidate"])
+
+    def test_candidate_augmentation_rejects_impossible_interval_before_generation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fx = self._fixture(Path(tmpdir), rule="integrity")
+            rg.run_repair_generation(
+                **fx.run_kwargs(),
+                generator=self._sequence_generator([self._ten_words("repair")]),
+            )
+            spec_path = self._write_augmentation_spec(
+                fx,
+                [
+                    self._augmentation_entry(
+                        review_id="gen_train_h2",
+                        target=10,
+                        minimum=5,
+                        maximum=15,
+                        direction="expand",
+                        augmentation_min=16,
+                    )
+                ],
+            )
+            with self.assertRaises(rg.RepairGenerationError):
+                rg.dry_run_candidate_augmentation(
+                    repo_root=fx.tmp,
+                    parent_matrix=fx.matrix_path,
+                    manifest_path=fx.manifest_path,
+                    augmentation_spec_path=spec_path,
+                    cell_id="cell",
+                    parent_output_root=fx.parent_output_root,
+                    repair_output_root=fx.repair_output_root,
+                )
+
     def _fixture(
         self,
         tmp: Path,
@@ -905,6 +1074,60 @@ class RepairGenerationTests(unittest.TestCase):
 
     def _ten_words(self, prefix: str) -> str:
         return " ".join(f"{prefix}{index}" for index in range(10))
+
+    def _augmentation_entry(
+        self,
+        *,
+        review_id: str,
+        target: int,
+        minimum: int,
+        maximum: int,
+        direction: str,
+        augmentation_min: int | None = None,
+        augmentation_max: int | None = None,
+    ) -> dict:
+        return {
+            "split": "train",
+            "review_id": review_id,
+            "cell_id": "cell",
+            "designation": "primary",
+            "augmentation_reason": f"test_{direction}",
+            "direction": direction,
+            "target_word_count": target,
+            "allowed_word_count_min": minimum,
+            "allowed_word_count_max": maximum,
+            "augmentation_min_word_count": augmentation_min,
+            "augmentation_max_word_count": augmentation_max,
+            "effective_word_count_min": max(minimum, augmentation_min or minimum),
+            "effective_word_count_max": min(maximum, augmentation_max or maximum),
+            "existing_selected_candidate_sha256": "fixture",
+            "existing_candidate_sha256s": [],
+            "existing_candidate_normalized_sha256s": [],
+        }
+
+    def _write_augmentation_spec(self, fx: "_Fixture", entries: list[dict], *, total: int = 1) -> Path:
+        repair_artifacts = ArtifactPaths(fx.repair_output_root / "cell_repair_v1")
+        manifest = json.loads(fx.manifest_path.read_text(encoding="utf-8"))
+        spec = {
+            "schema_version": 1,
+            "augmentation_id": rg.DEFAULT_AUGMENTATION_ID,
+            "augmentation_round": 1,
+            "repair_version": rg.REPAIR_VERSION,
+            "cell_id": "cell",
+            "parent_run_id": "run_cell",
+            "full_repair_manifest_sha256": manifest["manifest_sha256"],
+            "repair_checkpoint_sha256": rg._sha256_file(repair_artifacts.generation_dir / rg.CHECKPOINT_NAME),
+            "repair_attempt_log_sha256": rg._sha256_file(repair_artifacts.generation_dir / rg.REPAIR_ATTEMPT_LOG),
+            "target_counts": {"total": total, "train": total},
+            "minimum_success_requirements": {"train": {"primary_required": total, "total_available": total}},
+            "seed_namespace": {"fields": ["augmentation_round"]},
+            "final_authorized_generation_cycle": True,
+            "augmentation_entries": entries,
+        }
+        spec["augmentation_spec_sha256"] = rg._digest_json({key: value for key, value in spec.items() if key != "augmentation_spec_sha256"})
+        spec_path = fx.tmp / "augmentation_manifest.json"
+        spec_path.write_text(json.dumps(spec, indent=2, sort_keys=True), encoding="utf-8")
+        return spec_path
 
     def _write_csv(self, path: Path, fieldnames, rows: list[dict[str, str]]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

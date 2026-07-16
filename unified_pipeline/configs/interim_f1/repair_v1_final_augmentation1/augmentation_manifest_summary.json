@@ -1,0 +1,76 @@
+{
+  "attempt_log": "final_augmentation1_attempts.jsonl",
+  "augmentation_id": "repair_v1_final_augmentation1",
+  "augmentation_round": 1,
+  "backup_policy": "Deterministic canonical-order backups are included so the minimum median-moving successes can be met despite partial augmentation failures.",
+  "creation_command": "unified_pipeline/scripts/build_interim_f1_repair_augmentation1.py --write",
+  "final_authorized_generation_cycle": true,
+  "minimum_success_requirements": {
+    "english_qwen3": {
+      "train": {
+        "direction": "distinct",
+        "primary_required": 1,
+        "total_available": 1
+      }
+    },
+    "nepali_fs2_llama31": {
+      "test": {
+        "direction": "expand",
+        "primary_required": 12,
+        "total_available": 32
+      },
+      "train": {
+        "direction": "expand",
+        "primary_required": 24,
+        "total_available": 44
+      }
+    },
+    "nepali_fs2_qwen35": {
+      "train": {
+        "direction": "distinct",
+        "primary_required": 1,
+        "total_available": 1
+      }
+    },
+    "nepali_zs_qwen3": {
+      "train": {
+        "direction": "shorten",
+        "primary_required": 4,
+        "total_available": 24
+      }
+    }
+  },
+  "repair_version": "repair_v1",
+  "schema_version": 1,
+  "spec_hashes": {
+    "english_qwen3": "ba47127baa1058964121e984e1210a9bf3497001500e7efba606d5d5906f5882",
+    "nepali_fs2_llama31": "230c8ce62227f970a7dd198bedbc8109d8512eb475264207b177ea1556597f91",
+    "nepali_fs2_qwen35": "78067613359e257a46a2e724d79028e88a0f6ab54e0c191629214e01fa496750",
+    "nepali_zs_qwen3": "8a76496a3a6dd3596262df604bf7cdd9cf3875ad7610b9487cdbf90501d1d81b"
+  },
+  "summary_sha256": "5bc16a00bc88238eb3d7035219eebe441f5eb80e02e205319c32f4a0e0161529",
+  "target_counts": {
+    "by_cell": {
+      "english_qwen3": 1,
+      "nepali_fs2_llama31": 76,
+      "nepali_fs2_qwen35": 1,
+      "nepali_zs_qwen3": 24
+    },
+    "by_cell_split": {
+      "english_qwen3": {
+        "train": 1
+      },
+      "nepali_fs2_llama31": {
+        "test": 32,
+        "train": 44
+      },
+      "nepali_fs2_qwen35": {
+        "train": 1
+      },
+      "nepali_zs_qwen3": {
+        "train": 24
+      }
+    },
+    "total": 102
+  }
+}

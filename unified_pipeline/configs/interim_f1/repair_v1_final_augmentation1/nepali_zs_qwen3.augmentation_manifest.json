@@ -1,0 +1,883 @@
+{
+  "augmentation_attempt_log": "final_augmentation1_attempts.jsonl",
+  "augmentation_entries": [
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "primary",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "2294314ec1657525f09cbcc6b6a4ee8e6884109611c158707465333183f3b2ea"
+      ],
+      "existing_candidate_sha256s": [
+        "1f2c59386bb2ce5546277af1d2e4ce504b39e47450b86b61bf0bfd0b37f1f788"
+      ],
+      "existing_selected_candidate_sha256": "1f2c59386bb2ce5546277af1d2e4ce504b39e47450b86b61bf0bfd0b37f1f788",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_96",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 14,
+      "allowed_word_count_min": 4,
+      "augmentation_max_word_count": null,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "primary",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 4,
+      "existing_candidate_normalized_sha256s": [
+        "568b72894839f19ab9bd1a4d3a3422a37a41599f306e25b1d31fe3494f88210a",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad",
+        "de2fbf0d4a811265731396c278aedf6a750fc68057c974ccda30f95ec8945aad"
+      ],
+      "existing_candidate_sha256s": [
+        "99e65efc74d34e0cb5ee0d624b8a3bde6164e3a07d9c1652a385d5f777d9752b",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66",
+        "fb58c6ec375007dfc92a0e70c2beac84b55eedc7ae92c834ff263b641c307c66"
+      ],
+      "existing_selected_candidate_sha256": null,
+      "is_authoritative_unresolved": true,
+      "review_id": "gen_train_98",
+      "split": "train",
+      "target_word_count": 9
+    },
+    {
+      "allowed_word_count_max": 20,
+      "allowed_word_count_min": 10,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "primary",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 10,
+      "existing_candidate_normalized_sha256s": [
+        "09953a8d689cf50dbc64ddbe239f2fce61c4104a5e4ee454e64a629bdf7588e0"
+      ],
+      "existing_candidate_sha256s": [
+        "b008375f0686e424a2f6e7a2272e8e4b887357a0421dd65ee9555af7e2234870"
+      ],
+      "existing_selected_candidate_sha256": "b008375f0686e424a2f6e7a2272e8e4b887357a0421dd65ee9555af7e2234870",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_100",
+      "split": "train",
+      "target_word_count": 15
+    },
+    {
+      "allowed_word_count_max": 19,
+      "allowed_word_count_min": 9,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "primary",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 9,
+      "existing_candidate_normalized_sha256s": [
+        "3e9f736dbb540ccb7244ab114d8009ebd67d88ffe7ff2910a7346557d0a137b3"
+      ],
+      "existing_candidate_sha256s": [
+        "131180ae7b099d97a7ca3fe0930fede7071c9d0ad399d6fb7f7fb50fee5c228d"
+      ],
+      "existing_selected_candidate_sha256": "131180ae7b099d97a7ca3fe0930fede7071c9d0ad399d6fb7f7fb50fee5c228d",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_103",
+      "split": "train",
+      "target_word_count": 14
+    },
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "20a46353ae58579d7c1b1a493f374dc0b1f2d613f168a4919d90943c078d2657",
+        "36d7d48994b8f43cd0d586c79ca4d8d8afe34d1576221d09c36e6c84d25c43e3"
+      ],
+      "existing_candidate_sha256s": [
+        "ba71f867b2744a2575c8d4ff120f1117b83ecd61a9cc5b6ae00feac270d528ba",
+        "4226df82fdd7a6b57a7ad4c69e5419b91118c0d6b27e3357de497f1ab95a658f"
+      ],
+      "existing_selected_candidate_sha256": "4226df82fdd7a6b57a7ad4c69e5419b91118c0d6b27e3357de497f1ab95a658f",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_109",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 18,
+      "allowed_word_count_min": 8,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 8,
+      "existing_candidate_normalized_sha256s": [
+        "29df6cbd6acff584bf14c3903c659c57cb8a399ed8be14cfc728aef5f919a61f",
+        "29df6cbd6acff584bf14c3903c659c57cb8a399ed8be14cfc728aef5f919a61f",
+        "29df6cbd6acff584bf14c3903c659c57cb8a399ed8be14cfc728aef5f919a61f",
+        "29df6cbd6acff584bf14c3903c659c57cb8a399ed8be14cfc728aef5f919a61f",
+        "6887e4cb9f6245397dd0afe8a3499c5a4e4b68e08b8807ad613b7ac3c863b8c6"
+      ],
+      "existing_candidate_sha256s": [
+        "32139759ccbf9ebf98bb8436c6325ebd4f25bb99bb652ccd461b54c9dc34cf14",
+        "32139759ccbf9ebf98bb8436c6325ebd4f25bb99bb652ccd461b54c9dc34cf14",
+        "32139759ccbf9ebf98bb8436c6325ebd4f25bb99bb652ccd461b54c9dc34cf14",
+        "32139759ccbf9ebf98bb8436c6325ebd4f25bb99bb652ccd461b54c9dc34cf14",
+        "ce02bfc74c815ebd8b8f05238f2fe500f8649d3693c8840a29f04c30cfb3c7a7"
+      ],
+      "existing_selected_candidate_sha256": "ce02bfc74c815ebd8b8f05238f2fe500f8649d3693c8840a29f04c30cfb3c7a7",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_112",
+      "split": "train",
+      "target_word_count": 13
+    },
+    {
+      "allowed_word_count_max": 20,
+      "allowed_word_count_min": 10,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 10,
+      "existing_candidate_normalized_sha256s": [
+        "2385a72f88f1346c74c5902b478e3099d3472000f30625f5931c519f2d77bd07"
+      ],
+      "existing_candidate_sha256s": [
+        "d2e2088630f9508386bfba6359534fd7471c61a01d946fa976ba8034fa3751d7"
+      ],
+      "existing_selected_candidate_sha256": "d2e2088630f9508386bfba6359534fd7471c61a01d946fa976ba8034fa3751d7",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_114",
+      "split": "train",
+      "target_word_count": 15
+    },
+    {
+      "allowed_word_count_max": 22,
+      "allowed_word_count_min": 12,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 12,
+      "existing_candidate_normalized_sha256s": [
+        "e05a1bedd9846d9132fefc42f0548b71b1c0975868ea0723172f4d905900de3e"
+      ],
+      "existing_candidate_sha256s": [
+        "11e7ba419d0bc7992df35171cd1075b75b74b1af27ac1009e2f36bb646b99873"
+      ],
+      "existing_selected_candidate_sha256": "11e7ba419d0bc7992df35171cd1075b75b74b1af27ac1009e2f36bb646b99873",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_120",
+      "split": "train",
+      "target_word_count": 17
+    },
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "8919dcc7fdef0040db2f9b02765640a9c57b9f15062d01e725ff03febc56d89b",
+        "1b032cb43cbea27d3aa33c4e33a7d8e22440e643e6f4cc020c0877f9abf10e7c"
+      ],
+      "existing_candidate_sha256s": [
+        "cb0be973ba4a450f7cc586119719331f681df3478f631a51608c6d9f98428015",
+        "401f7713a3f961766ce3fd945986a703e19b51954a678a58e0bffc572304a4d4"
+      ],
+      "existing_selected_candidate_sha256": "401f7713a3f961766ce3fd945986a703e19b51954a678a58e0bffc572304a4d4",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_122",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 18,
+      "allowed_word_count_min": 8,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 8,
+      "existing_candidate_normalized_sha256s": [
+        "d5c34a95509efd520fc146898beeae13968a71263f35cee88e3ca429ea30fd15"
+      ],
+      "existing_candidate_sha256s": [
+        "256d8a2a70624396899e6f60c4e397cac034ea022c1fb88f915f9c04c2d197c9"
+      ],
+      "existing_selected_candidate_sha256": "256d8a2a70624396899e6f60c4e397cac034ea022c1fb88f915f9c04c2d197c9",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_131",
+      "split": "train",
+      "target_word_count": 13
+    },
+    {
+      "allowed_word_count_max": 20,
+      "allowed_word_count_min": 10,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 10,
+      "existing_candidate_normalized_sha256s": [
+        "3c3b2ed372ed6fb564f8140aabde09ae219dcb278903fcd98e3fdab14f41361d"
+      ],
+      "existing_candidate_sha256s": [
+        "43b3723f23a39ceb6574c4d44db9228ed40fbea5f0122b95445db143099acb60"
+      ],
+      "existing_selected_candidate_sha256": "43b3723f23a39ceb6574c4d44db9228ed40fbea5f0122b95445db143099acb60",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_132",
+      "split": "train",
+      "target_word_count": 15
+    },
+    {
+      "allowed_word_count_max": 22,
+      "allowed_word_count_min": 12,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 12,
+      "existing_candidate_normalized_sha256s": [
+        "5222ff29226a158017826d6135ad49a77d9708fa613862808b1a11de62f672c2",
+        "f9fd465992c11b35f270ad4ace722c9c36eebc9e0b5294ee50d16639790d34f3"
+      ],
+      "existing_candidate_sha256s": [
+        "e3a2748b77ee026e0c0a91806edae793bbdc4995f30a38af1ff68826dac74e77",
+        "9e058229066129f88c5d5edf3d62becf93f758f64b55e5c0be9eb63667c0c366"
+      ],
+      "existing_selected_candidate_sha256": "9e058229066129f88c5d5edf3d62becf93f758f64b55e5c0be9eb63667c0c366",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_148",
+      "split": "train",
+      "target_word_count": 17
+    },
+    {
+      "allowed_word_count_max": 18,
+      "allowed_word_count_min": 8,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 8,
+      "existing_candidate_normalized_sha256s": [
+        "ddba2b89a520c0151bb28ba5c5f70064f5cb00d199c19f7f034e75a683e7af19",
+        "4cc86e6f579649d40a380fd44025fa62eed1e8af64f37b75c4337c05e629c2a3"
+      ],
+      "existing_candidate_sha256s": [
+        "0d1905659f0963dc3a20f9ebc6ccb96c6f907f7ae76f14bad6d648a450222364",
+        "4d8e3a6ddc682a5b52685cc2350f5f623e8073ac1dcdc0654d1896c866f991ce"
+      ],
+      "existing_selected_candidate_sha256": "4d8e3a6ddc682a5b52685cc2350f5f623e8073ac1dcdc0654d1896c866f991ce",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_149",
+      "split": "train",
+      "target_word_count": 13
+    },
+    {
+      "allowed_word_count_max": 16,
+      "allowed_word_count_min": 6,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 6,
+      "existing_candidate_normalized_sha256s": [
+        "8d9c609adceb9d5c052d45e19e7260e3fbe944af02e782b9fb823b56b2882af2"
+      ],
+      "existing_candidate_sha256s": [
+        "88bcae7fe57659bf2eb37775183d2a2854b7348d5e03a064885af338e0afaa80"
+      ],
+      "existing_selected_candidate_sha256": "88bcae7fe57659bf2eb37775183d2a2854b7348d5e03a064885af338e0afaa80",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_151",
+      "split": "train",
+      "target_word_count": 11
+    },
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "c02e4010a8ff730e859f3cb6604ddd34ef1896169c6a6b4d80c4c41674b4bf8d"
+      ],
+      "existing_candidate_sha256s": [
+        "610f780eb7114194ae5ddd297f8170c1b150b41440172b21cf7eddcb396528c2"
+      ],
+      "existing_selected_candidate_sha256": "610f780eb7114194ae5ddd297f8170c1b150b41440172b21cf7eddcb396528c2",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_158",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 23,
+      "allowed_word_count_min": 13,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 13,
+      "existing_candidate_normalized_sha256s": [
+        "9ab088ad684fabbb88f25e1f21491f88b8e9757c5223556255cff0aedfcd4336"
+      ],
+      "existing_candidate_sha256s": [
+        "43c399128ea1a0debc787ee2e662577cfc368f24fd75beaba6cc6e580bdbebf0"
+      ],
+      "existing_selected_candidate_sha256": "43c399128ea1a0debc787ee2e662577cfc368f24fd75beaba6cc6e580bdbebf0",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_161",
+      "split": "train",
+      "target_word_count": 18
+    },
+    {
+      "allowed_word_count_max": 21,
+      "allowed_word_count_min": 11,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 11,
+      "existing_candidate_normalized_sha256s": [
+        "4298e3838ec36a123e58056748e9a268bfd5f9f00d12a352ee0ec9c060e9da3d",
+        "1a9db5995a40d18ef07f10bbabe78804e20f32211aed15fa72ea8c0a782b8bb3"
+      ],
+      "existing_candidate_sha256s": [
+        "548b913494bce591038fbf1e8c52f0cb0bca53a9bf7257900c7374fef84ecad7",
+        "8ab6f6a86399836cbca5fdd9d3fcef73c948e1fadcf60f6767bee91b3362c722"
+      ],
+      "existing_selected_candidate_sha256": "8ab6f6a86399836cbca5fdd9d3fcef73c948e1fadcf60f6767bee91b3362c722",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_166",
+      "split": "train",
+      "target_word_count": 16
+    },
+    {
+      "allowed_word_count_max": 21,
+      "allowed_word_count_min": 11,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 11,
+      "existing_candidate_normalized_sha256s": [
+        "335a1763f93c4edec66a8a9a8f16b502ca47b0e6594fbc91c907364ddf756023"
+      ],
+      "existing_candidate_sha256s": [
+        "bc3ca90f809d2ca04dc8d1832a4277e478b5affeccfffb19ab15b26739902632"
+      ],
+      "existing_selected_candidate_sha256": "bc3ca90f809d2ca04dc8d1832a4277e478b5affeccfffb19ab15b26739902632",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_190",
+      "split": "train",
+      "target_word_count": 16
+    },
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "e9bf94eaafbe5c7348bd34eabaed720a2a9cc2d0e59358e5c6a5dffec7fcb27a",
+        "1be5f52d23909e192052c38480468ea0cb63641cb148c3de8ef95a56191ebeb9"
+      ],
+      "existing_candidate_sha256s": [
+        "a131b834b339ff1a10ba9dd3ee699626f179179c81ef1dadabf2eececed0a490",
+        "e0b9984d9a372f2b6c1e12bacd19837f2de102d21bb678f647efd2813c8c5487"
+      ],
+      "existing_selected_candidate_sha256": "e0b9984d9a372f2b6c1e12bacd19837f2de102d21bb678f647efd2813c8c5487",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_192",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 17,
+      "allowed_word_count_min": 7,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 7,
+      "existing_candidate_normalized_sha256s": [
+        "ff3b5c00b2600b9113fce4370a9cf6c7abc1d39133ca64001152670f4a05965b"
+      ],
+      "existing_candidate_sha256s": [
+        "e12a40ea91916a2535bc4502ed25119b12af64f8943d2582db312cb97cd3a371"
+      ],
+      "existing_selected_candidate_sha256": "e12a40ea91916a2535bc4502ed25119b12af64f8943d2582db312cb97cd3a371",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_197",
+      "split": "train",
+      "target_word_count": 12
+    },
+    {
+      "allowed_word_count_max": 19,
+      "allowed_word_count_min": 9,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 9,
+      "existing_candidate_normalized_sha256s": [
+        "a115872aeb4d79f44e87dc199a9a2731d5f0426782591c0c6ae822796894f5d4",
+        "15bcd6d2e070752a4097766d6d603f88df6f063dd9aa344da25fd32b14f685f4"
+      ],
+      "existing_candidate_sha256s": [
+        "0ac8bc391a68e97f568a64567c074a5cadd4b866a9cbc49c6d09099c94a9465a",
+        "44f4b06da75caa5d0f00cf948e2259cea6469f90847ea23b4e75c9b2adb16772"
+      ],
+      "existing_selected_candidate_sha256": "44f4b06da75caa5d0f00cf948e2259cea6469f90847ea23b4e75c9b2adb16772",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_204",
+      "split": "train",
+      "target_word_count": 14
+    },
+    {
+      "allowed_word_count_max": 19,
+      "allowed_word_count_min": 9,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 9,
+      "existing_candidate_normalized_sha256s": [
+        "ae8ef991d22a84e386e9fc67f0731ee1f6a9cf055f35fc3d1adfceb6d2e0d50f"
+      ],
+      "existing_candidate_sha256s": [
+        "f8c67e2883a8f16008a60ca395d62afa2f8228c56799d8a104ea8929387cad8e"
+      ],
+      "existing_selected_candidate_sha256": "f8c67e2883a8f16008a60ca395d62afa2f8228c56799d8a104ea8929387cad8e",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_205",
+      "split": "train",
+      "target_word_count": 14
+    },
+    {
+      "allowed_word_count_max": 19,
+      "allowed_word_count_min": 9,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 9,
+      "existing_candidate_normalized_sha256s": [
+        "173a94091028ff93d48e297044a5f6032aff17e1a8bcf9e52dea2ebccbed1f20",
+        "6412c6702373727244962f26b4259f5feb20cb6eaa9f01bb4f4bcdf7520d5652"
+      ],
+      "existing_candidate_sha256s": [
+        "e93df0ed8848eb47f3de448a37ecaf89a39f729542a4e2148150be27bfa7a964",
+        "fac6eab8dacf8fdab53ed0f327219f3c91bf3970e6e173da348bf6a94fa98e0b"
+      ],
+      "existing_selected_candidate_sha256": "fac6eab8dacf8fdab53ed0f327219f3c91bf3970e6e173da348bf6a94fa98e0b",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_208",
+      "split": "train",
+      "target_word_count": 14
+    },
+    {
+      "allowed_word_count_max": 19,
+      "allowed_word_count_min": 9,
+      "augmentation_max_word_count": 14,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "pool_median_too_long",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_zs_qwen3",
+      "designation": "backup",
+      "direction": "shorten",
+      "distinct_from_review_ids": [],
+      "effective_word_count_max": 14,
+      "effective_word_count_min": 9,
+      "existing_candidate_normalized_sha256s": [
+        "0ff3e135bb3871131ad4b62845fa1e0261f9e86f269f6c6a7c4bc0fe76903517",
+        "ac996b043311fe09a8f16fcfbff2522340fef64067942e0421c20492dfc85770",
+        "ac996b043311fe09a8f16fcfbff2522340fef64067942e0421c20492dfc85770",
+        "ac996b043311fe09a8f16fcfbff2522340fef64067942e0421c20492dfc85770",
+        "fc4ffb31c9b917eb4f14b43a5c35a5c5260cfe86aaf0822d5b19f92aeed2f242"
+      ],
+      "existing_candidate_sha256s": [
+        "c1c858d6d5dc52c42abb9abef5d4803d5b104a5b62ec5b2553cca64e98f2cf1c",
+        "8cbd1265094eb70712afa5299bf26690f0a2704da19342905aefbfb409a0b3a7",
+        "8cbd1265094eb70712afa5299bf26690f0a2704da19342905aefbfb409a0b3a7",
+        "8cbd1265094eb70712afa5299bf26690f0a2704da19342905aefbfb409a0b3a7",
+        "cb12d6929100f1d3733e3f0a5d8a0cf59f2fe2b0dd1f6a832a727a24c8481cf0"
+      ],
+      "existing_selected_candidate_sha256": "cb12d6929100f1d3733e3f0a5d8a0cf59f2fe2b0dd1f6a832a727a24c8481cf0",
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_209",
+      "split": "train",
+      "target_word_count": 14
+    }
+  ],
+  "augmentation_id": "repair_v1_final_augmentation1",
+  "augmentation_round": 1,
+  "augmentation_spec_sha256": "8a76496a3a6dd3596262df604bf7cdd9cf3875ad7610b9487cdbf90501d1d81b",
+  "cell_id": "nepali_zs_qwen3",
+  "final_authorized_generation_cycle": true,
+  "full_repair_manifest_sha256": "0390190761911986e5d0a4b8169ad5e0bb758c1d4084f7b62b9b3bdefe2ef72e",
+  "minimum_success_requirements": {
+    "train": {
+      "direction": "shorten",
+      "primary_required": 4,
+      "total_available": 24
+    }
+  },
+  "parent_run_id": "interim_f1_nepali_zs_qwen3_v2",
+  "repair_attempt_log_sha256": "5b0d20ffcfcc588e09ab90bc335fa52262c70b30bf98b568e92a65f6d487f66f",
+  "repair_checkpoint_sha256": "3e3ff367a31cee8fb000200dad53e7f0ced7f0d39f8bd6802b75b6cc669eb1be",
+  "repair_version": "repair_v1",
+  "schema_version": 1,
+  "seed_namespace": {
+    "algorithm": "sha256_first_16_hex_mod_2^63",
+    "fields": [
+      "interim_f1_candidate_augmentation_seed_v1",
+      "base_experiment_seed",
+      "matrix_cell_id",
+      "split",
+      "review_id",
+      "repair_version",
+      "augmentation_id",
+      "augmentation_round",
+      "augmentation_attempt_number"
+    ]
+  },
+  "target_counts": {
+    "total": 24,
+    "train": 24
+  }
+}

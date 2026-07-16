@@ -42,6 +42,7 @@ from .runtime.local_generation import (
     unload_all_local_chat_runtimes,
 )
 from .runtime.model_registry import normalize_backend_name
+from .sanity.repetition import normalized_text as final_sanity_normalized_text
 from .repair_manifest import (
     FROZEN_CELL_IDS,
     REPAIR_VERSION,
@@ -57,6 +58,11 @@ RATIO_LOW = 0.90
 RATIO_HIGH = 1.10
 REPAIR_CONFIG_SCHEMA_VERSION = 1
 REPAIR_ATTEMPT_LOG = "repair_attempts_lenmatched.jsonl"
+DEFAULT_AUGMENTATION_ID = "repair_v1_final_augmentation1"
+AUGMENTATION_ATTEMPT_LOG = "final_augmentation1_attempts.jsonl"
+AUGMENTATION_CHECKPOINT_NAME = "final_augmentation1_checkpoint.json"
+AUGMENTATION_COMPLETION_NAME = "final_augmentation1_completion.json"
+AUGMENTATION_PROVENANCE_NAME = "final_augmentation1_provenance.json"
 CHECKPOINT_NAME = "repair_checkpoint.json"
 COMPLETION_NAME = "repair_completion.json"
 PROVENANCE_NAME = "repair_provenance.json"
@@ -124,6 +130,31 @@ class RepairGenerationConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class AugmentationGenerationConfig:
+    repair_version: str = REPAIR_VERSION
+    augmentation_id: str = DEFAULT_AUGMENTATION_ID
+    augmentation_round: int = 1
+    attempt_budget: int = DEFAULT_ATTEMPT_BUDGET
+    output_format: str = "plain_text"
+    review_field: str = "Review"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "schema_version": REPAIR_CONFIG_SCHEMA_VERSION,
+            "repair_version": self.repair_version,
+            "augmentation_id": self.augmentation_id,
+            "augmentation_round": self.augmentation_round,
+            "attempt_budget": self.attempt_budget,
+            "output_format": self.output_format,
+            "review_field": self.review_field,
+        }
+
+    @property
+    def sha256(self) -> str:
+        return _digest_json(self.to_dict())
+
+
+@dataclass(frozen=True, slots=True)
 class RepairDryRun:
     cell_id: str
     parent_run_id: str
@@ -139,6 +170,23 @@ class RepairDryRun:
 
 
 @dataclass(frozen=True, slots=True)
+class AugmentationDryRun:
+    cell_id: str
+    parent_run_id: str
+    repair_run_id: str
+    output_path: str
+    augmentation_id: str
+    augmentation_round: int
+    target_count: int
+    target_counts: dict[str, int]
+    augmentation_spec_sha256: str
+    repair_manifest_sha256: str
+    repair_checkpoint_sha256: str
+    repair_attempt_log_sha256: str
+    config_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
 class RepairResult:
     cell_id: str
     parent_run_id: str
@@ -149,6 +197,18 @@ class RepairResult:
     repaired_population_hashes: dict[str, str]
     untouched_row_digests: dict[str, str]
     replacement_hashes: dict[str, str]
+    outcome: str
+
+
+@dataclass(frozen=True, slots=True)
+class AugmentationResult:
+    cell_id: str
+    parent_run_id: str
+    repair_run_id: str
+    output_path: Path
+    accepted_count: int
+    unresolved: tuple[str, ...]
+    candidate_hashes: dict[str, str]
     outcome: str
 
 
@@ -383,6 +443,20 @@ def load_repair_config(path: Path | None = None) -> RepairGenerationConfig:
     )
 
 
+def load_augmentation_config(path: Path | None = None) -> AugmentationGenerationConfig:
+    if path is None:
+        return AugmentationGenerationConfig()
+    payload = _load_json(path)
+    return AugmentationGenerationConfig(
+        repair_version=str(payload.get("repair_version", REPAIR_VERSION)),
+        augmentation_id=str(payload.get("augmentation_id", DEFAULT_AUGMENTATION_ID)),
+        augmentation_round=int(payload.get("augmentation_round", 1)),
+        attempt_budget=int(payload.get("attempt_budget", DEFAULT_ATTEMPT_BUDGET)),
+        output_format=str(payload.get("output_format", "plain_text")),
+        review_field=str(payload.get("review_field", "Review")),
+    )
+
+
 def dry_run_repair_generation(
     *,
     repo_root: Path,
@@ -433,6 +507,46 @@ def dry_run_repair_generation(
     )
 
 
+def dry_run_candidate_augmentation(
+    *,
+    repo_root: Path,
+    parent_matrix: Path,
+    manifest_path: Path,
+    augmentation_spec_path: Path,
+    cell_id: str,
+    parent_output_root: Path,
+    repair_output_root: Path,
+    config: AugmentationGenerationConfig | None = None,
+) -> AugmentationDryRun:
+    context = _prepare_augmentation_context(
+        repo_root=repo_root,
+        parent_matrix=parent_matrix,
+        manifest_path=manifest_path,
+        augmentation_spec_path=augmentation_spec_path,
+        cell_id=cell_id,
+        parent_output_root=parent_output_root,
+        repair_output_root=repair_output_root,
+        config=config or AugmentationGenerationConfig(),
+        dry_run=True,
+    )
+    counts = Counter(str(entry["split"]) for entry in context["augmentation_entries"])
+    return AugmentationDryRun(
+        cell_id=cell_id,
+        parent_run_id=context["manifest"]["parent_run_id"],
+        repair_run_id=context["new_run_id"],
+        output_path=str(context["new_run_root"]),
+        augmentation_id=context["augmentation_config"].augmentation_id,
+        augmentation_round=context["augmentation_config"].augmentation_round,
+        target_count=len(context["augmentation_entries"]),
+        target_counts=dict(counts),
+        augmentation_spec_sha256=context["augmentation_spec_sha256"],
+        repair_manifest_sha256=context["manifest"]["manifest_sha256"],
+        repair_checkpoint_sha256=context["augmentation_spec"]["repair_checkpoint_sha256"],
+        repair_attempt_log_sha256=context["augmentation_spec"]["repair_attempt_log_sha256"],
+        config_sha256=context["augmentation_config"].sha256,
+    )
+
+
 def build_production_repair_generator(
     *,
     repo_root: Path,
@@ -452,6 +566,61 @@ def build_production_repair_generator(
         parent_output_root=parent_output_root,
         repair_output_root=repair_output_root,
         config=config,
+        dry_run=False,
+    )
+    _validate_production_repair_contract(context)
+    parent_artifacts = ArtifactPaths(context["parent_run_root"])
+    prompt = load_generation_prompt(
+        _resolve(context["repo_root"], Path(context["cell"]["gen_prompt_config"])),
+        language=str(context["cell"]["language"]),
+    )
+    generation_settings = resolve_effective_generation_settings(
+        prompt_generation_params=prompt.generation_params,
+        fallback_temperature=float(context["cell"]["generator_temperature"]),
+        fallback_top_p=float(context["cell"]["generator_top_p"]),
+        fallback_max_new_tokens=int(context["cell"]["generator_max_new_tokens"]),
+    )
+    _validate_prompt_and_decoding(context, prompt, generation_settings)
+    backend = get_generation_backend(
+        str(context["cell"]["generator_backend"]),
+        model_path_override=context["cell"].get("generator_model_path_override"),
+        device_preference=context["cell"].get("backend_device"),
+        adapter_path=context["cell"].get("generator_adapter_path"),
+    )
+    exemplar_rows = load_canonical_rows(parent_artifacts.exemplar_split, expected_split="exemplar")
+    train_rows = load_canonical_rows(parent_artifacts.train_split, expected_split="train", expected_label="human")
+    test_rows = load_canonical_rows(parent_artifacts.test_split, expected_split="test", expected_label="human")
+    return ProductionRepairGenerator(
+        context=context,
+        prompt=prompt,
+        generation_settings=generation_settings,
+        backend=backend,
+        human_by_id={row.review_id: row for row in (*train_rows, *test_rows)},
+        exemplar_by_id={row.review_id: row for row in exemplar_rows},
+    )
+
+
+def build_production_augmentation_generator(
+    *,
+    repo_root: Path,
+    parent_matrix: Path,
+    manifest_path: Path,
+    augmentation_spec_path: Path,
+    cell_id: str,
+    parent_output_root: Path,
+    repair_output_root: Path,
+    config: AugmentationGenerationConfig | None = None,
+) -> ProductionRepairGenerator:
+    aug_config = config or AugmentationGenerationConfig()
+    context = _prepare_augmentation_context(
+        repo_root=repo_root,
+        parent_matrix=parent_matrix,
+        manifest_path=manifest_path,
+        augmentation_spec_path=augmentation_spec_path,
+        cell_id=cell_id,
+        parent_output_root=parent_output_root,
+        repair_output_root=repair_output_root,
+        config=aug_config,
         dry_run=False,
     )
     _validate_production_repair_contract(context)
@@ -676,6 +845,145 @@ def run_repair_generation(
     )
 
 
+def run_candidate_augmentation(
+    *,
+    repo_root: Path,
+    parent_matrix: Path,
+    manifest_path: Path,
+    augmentation_spec_path: Path,
+    cell_id: str,
+    parent_output_root: Path,
+    repair_output_root: Path,
+    generator: FakeOrRealGenerator | None,
+    config: AugmentationGenerationConfig | None = None,
+) -> AugmentationResult:
+    if generator is None:
+        raise RepairGenerationError("candidate augmentation requires an injected generator; CLI dry-run never loads real models")
+    aug_config = config or AugmentationGenerationConfig()
+    context = _prepare_augmentation_context(
+        repo_root=repo_root,
+        parent_matrix=parent_matrix,
+        manifest_path=manifest_path,
+        augmentation_spec_path=augmentation_spec_path,
+        cell_id=cell_id,
+        parent_output_root=parent_output_root,
+        repair_output_root=repair_output_root,
+        config=aug_config,
+        dry_run=False,
+    )
+    artifacts = ArtifactPaths(context["new_run_root"])
+    generation_dir = artifacts.generation_dir
+    checkpoint_path = generation_dir / AUGMENTATION_CHECKPOINT_NAME
+    checkpoint = _load_augmentation_checkpoint(checkpoint_path)
+    _validate_augmentation_checkpoint_identity(checkpoint, context)
+    completed = _augmentation_completed_from_checkpoint(checkpoint)
+    in_progress = _augmentation_in_progress_from_checkpoint(checkpoint)
+    completed_keys = {(str(item["split"]), str(item["review_id"])) for item in completed}
+    candidate_hashes = {f"{item['split']}:{item['review_id']}": str(item["candidate_text_sha256"]) for item in completed}
+    forbidden = _build_augmentation_forbidden_pool(context, completed)
+    unresolved: list[str] = []
+    attempt_log_path = generation_dir / AUGMENTATION_ATTEMPT_LOG
+    attempt_log_path.parent.mkdir(parents=True, exist_ok=True)
+    with attempt_log_path.open("a+", encoding="utf-8") as attempt_log:
+        attempt_log.seek(0, os.SEEK_END)
+        for aug_entry in context["augmentation_entries"]:
+            key = (aug_entry["split"], aug_entry["review_id"])
+            if key in completed_keys:
+                continue
+            parent_row = context["parent_by_key"][key]
+            repair_entry = context["entry_by_key"][key]
+            prior_attempt = in_progress.get(f"{key[0]}:{key[1]}")
+            start_attempt = int(prior_attempt["augmentation_attempt_number"]) + 1 if prior_attempt else 1
+            accepted = False
+            for attempt_number in range(start_attempt, aug_config.attempt_budget + 1):
+                seed = augmentation_seed(
+                    base_seed=context["base_seed"],
+                    matrix_cell_id=cell_id,
+                    split=key[0],
+                    review_id=key[1],
+                    repair_version=aug_config.repair_version,
+                    augmentation_id=aug_config.augmentation_id,
+                    augmentation_round=aug_config.augmentation_round,
+                    augmentation_attempt_number=attempt_number,
+                )
+                retry_context = _augmentation_retry_context(aug_entry, prior_attempt)
+                raw_output = _call_generator(generator, repair_entry, seed, attempt_number, retry_context)
+                token_budget = dict(getattr(generator, "last_token_budget_metadata", None) or {})
+                retry_feedback = dict(getattr(generator, "last_retry_feedback_metadata", None) or {})
+                attempt = _evaluate_augmentation_attempt(
+                    aug_entry=aug_entry,
+                    repair_entry=repair_entry,
+                    parent_row=parent_row,
+                    raw_output=raw_output,
+                    attempt_number=attempt_number,
+                    seed=seed,
+                    config=aug_config,
+                    language=context["language"],
+                    forbidden=forbidden,
+                    token_budget=token_budget,
+                    retry_feedback=retry_feedback,
+                )
+                selected = not attempt["rejection_reasons"]
+                attempt["selected_as_augmentation_candidate"] = selected
+                attempt_log_position = attempt_log.tell()
+                attempt_log.write(json.dumps(attempt, ensure_ascii=False, sort_keys=True) + "\n")
+                attempt_log.flush()
+                os.fsync(attempt_log.fileno())
+                if not selected:
+                    prior_attempt = attempt
+                    in_progress[f"{key[0]}:{key[1]}"] = _augmentation_checkpoint_attempt_state(attempt)
+                    _write_augmentation_checkpoint(checkpoint_path, context, completed, unresolved=[], in_progress=in_progress)
+                    continue
+                text_hash = _sha256_text(str(attempt["parsed_text"]))
+                completed_item = {
+                    "split": key[0],
+                    "review_id": key[1],
+                    "candidate_text": str(attempt["parsed_text"]),
+                    "candidate_text_sha256": text_hash,
+                    "candidate_normalized_text_sha256": _sha256_text(_final_sanity_normalized_text(attempt["parsed_text"])),
+                    "attempt_log_position": attempt_log_position,
+                    "augmentation_attempt_number": attempt_number,
+                    "augmentation_round": aug_config.augmentation_round,
+                    "augmentation_id": aug_config.augmentation_id,
+                    "seed": seed,
+                    "repair_manifest_sha256": context["manifest"]["manifest_sha256"],
+                    "augmentation_spec_sha256": context["augmentation_spec_sha256"],
+                    "augmentation_config_sha256": aug_config.sha256,
+                    "retry_feedback": attempt["retry_feedback"],
+                    "actual_word_count": attempt["actual_word_count"],
+                    "allowed_word_count_min": attempt["allowed_word_count_min"],
+                    "allowed_word_count_max": attempt["allowed_word_count_max"],
+                    "augmentation_min_word_count": aug_entry.get("augmentation_min_word_count"),
+                    "augmentation_max_word_count": aug_entry.get("augmentation_max_word_count"),
+                    "augmentation_reason": aug_entry["augmentation_reason"],
+                    "direction": aug_entry["direction"],
+                }
+                completed.append(completed_item)
+                completed_keys.add(key)
+                candidate_hashes[f"{key[0]}:{key[1]}"] = text_hash
+                _add_forbidden_text(forbidden, str(attempt["parsed_text"]), f"augmentation_candidate:{key[0]}:{key[1]}")
+                in_progress.pop(f"{key[0]}:{key[1]}", None)
+                _write_augmentation_checkpoint(checkpoint_path, context, completed, unresolved=[], in_progress=in_progress)
+                accepted = True
+                break
+            if not accepted:
+                unresolved.append(f"{key[0]}:{key[1]}")
+    outcome = "failed" if unresolved else "success"
+    _write_augmentation_checkpoint(checkpoint_path, context, completed, unresolved=unresolved, in_progress=in_progress)
+    _write_augmentation_completion(generation_dir / AUGMENTATION_COMPLETION_NAME, context, completed, unresolved, outcome=outcome)
+    _write_augmentation_provenance(artifacts.config_dir / AUGMENTATION_PROVENANCE_NAME, context, completed, unresolved, outcome=outcome)
+    return AugmentationResult(
+        cell_id=cell_id,
+        parent_run_id=context["manifest"]["parent_run_id"],
+        repair_run_id=context["new_run_id"],
+        output_path=context["new_run_root"],
+        accepted_count=len(completed),
+        unresolved=tuple(unresolved),
+        candidate_hashes=candidate_hashes,
+        outcome=outcome,
+    )
+
+
 def _validate_production_repair_contract(context: dict[str, Any]) -> None:
     cell = context["cell"]
     manifest = context["manifest"]
@@ -851,6 +1159,140 @@ def _prepare_context(
     }
 
 
+def _prepare_augmentation_context(
+    *,
+    repo_root: Path,
+    parent_matrix: Path,
+    manifest_path: Path,
+    augmentation_spec_path: Path,
+    cell_id: str,
+    parent_output_root: Path,
+    repair_output_root: Path,
+    config: AugmentationGenerationConfig,
+    dry_run: bool,
+) -> dict[str, Any]:
+    repair_context = _prepare_context(
+        repo_root=repo_root,
+        parent_matrix=parent_matrix,
+        manifest_path=manifest_path,
+        cell_id=cell_id,
+        parent_output_root=parent_output_root,
+        repair_output_root=repair_output_root,
+        config=RepairGenerationConfig(repair_version=config.repair_version, repair_round=2),
+        dry_run=False,
+    )
+    del dry_run
+    repo_root = repair_context["repo_root"]
+    augmentation_spec_path = _resolve(repo_root, augmentation_spec_path)
+    spec = _load_json(augmentation_spec_path)
+    if spec.get("cell_id") != cell_id:
+        raise RepairGenerationError(f"augmentation spec/cell mismatch: {spec.get('cell_id')} != {cell_id}")
+    if spec.get("augmentation_id") != config.augmentation_id:
+        raise RepairGenerationError("augmentation config id does not match spec")
+    if spec.get("repair_version") != config.repair_version:
+        raise RepairGenerationError("augmentation config repair version does not match spec")
+    spec_payload = {key: value for key, value in spec.items() if key != "augmentation_spec_sha256"}
+    spec_sha = _digest_json(spec_payload)
+    if spec.get("augmentation_spec_sha256") != spec_sha:
+        raise RepairGenerationError("augmentation spec payload hash mismatch")
+    if spec.get("full_repair_manifest_sha256") != repair_context["manifest"]["manifest_sha256"]:
+        raise RepairGenerationError("augmentation spec manifest hash mismatch")
+    generation_dir = ArtifactPaths(repair_context["new_run_root"]).generation_dir
+    checkpoint_path = generation_dir / CHECKPOINT_NAME
+    attempt_log_path = generation_dir / REPAIR_ATTEMPT_LOG
+    if not checkpoint_path.exists():
+        raise RepairGenerationError("augmentation requires existing repair checkpoint")
+    if not attempt_log_path.exists():
+        raise RepairGenerationError("augmentation requires existing repair attempt log")
+    if _sha256_file(checkpoint_path) != spec["repair_checkpoint_sha256"]:
+        raise RepairGenerationError("augmentation spec checkpoint hash mismatch")
+    if _sha256_file(attempt_log_path) != spec["repair_attempt_log_sha256"]:
+        raise RepairGenerationError("augmentation spec attempt log hash mismatch")
+    checkpoint = _load_checkpoint(checkpoint_path)
+    _validate_checkpoint_can_be_augmented(checkpoint, repair_context)
+    entries = [dict(item) for item in spec.get("augmentation_entries") or ()]
+    if not entries:
+        raise RepairGenerationError("augmentation spec has no entries")
+    seen: set[tuple[str, str]] = set()
+    for entry in entries:
+        key = (str(entry.get("split")), str(entry.get("review_id")))
+        if key in seen:
+            raise RepairGenerationError(f"duplicate augmentation entry: {key[0]}:{key[1]}")
+        seen.add(key)
+        if key not in repair_context["parent_by_key"]:
+            raise RepairGenerationError(f"augmentation target is not in parent generated rows: {key[0]}:{key[1]}")
+        parent_row = repair_context["parent_by_key"][key]
+        if key not in repair_context["entry_by_key"]:
+            repair_context["entry_by_key"][key] = _synthetic_augmentation_repair_entry(repair_context, entry, parent_row)
+        repair_entry = repair_context["entry_by_key"][key]
+        allowed_min, allowed_max = _allowed_word_interval(repair_entry, parent_row)
+        if int(entry["target_word_count"]) != int(repair_entry["target_word_count"]):
+            raise RepairGenerationError(f"augmentation target word count mismatch: {key[0]}:{key[1]}")
+        if int(entry["allowed_word_count_min"]) != allowed_min or int(entry["allowed_word_count_max"]) != allowed_max:
+            raise RepairGenerationError(f"augmentation allowed interval mismatch: {key[0]}:{key[1]}")
+        _validate_augmentation_interval(entry)
+    spec_counts = spec.get("target_counts") if isinstance(spec.get("target_counts"), Mapping) else {}
+    if int(spec_counts.get("total") or 0) != len(entries):
+        raise RepairGenerationError("augmentation spec target count mismatch")
+    repair_context.update(
+        {
+            "augmentation_config": config,
+            "augmentation_spec": spec,
+            "augmentation_spec_path": augmentation_spec_path,
+            "augmentation_spec_sha256": spec_sha,
+            "augmentation_entries": entries,
+            "augmentation_entry_by_key": {(entry["split"], entry["review_id"]): entry for entry in entries},
+        }
+    )
+    return repair_context
+
+
+def _synthetic_augmentation_repair_entry(
+    context: dict[str, Any],
+    aug_entry: Mapping[str, Any],
+    parent_row: GeneratedReviewRow,
+) -> dict[str, Any]:
+    return {
+        "matrix_cell_id": context["cell_id"],
+        "parent_run_id": context["manifest"]["parent_run_id"],
+        "repair_version": context["config"].repair_version,
+        "split": aug_entry["split"],
+        "review_id": aug_entry["review_id"],
+        "source_human_review_id": parent_row.source_human_review_id,
+        "target_word_count": int(aug_entry["target_word_count"]),
+        "repair_reasons": [str(aug_entry.get("augmentation_reason") or "candidate_augmentation")],
+        "original_generated_text_sha256": _sha256_text(parent_row.text),
+    }
+
+
+def _validate_checkpoint_can_be_augmented(checkpoint: dict[str, Any] | None, context: dict[str, Any]) -> None:
+    if checkpoint is None:
+        raise RepairGenerationError("augmentation requires an existing repair checkpoint")
+    if checkpoint.get("cell_id") != context["cell_id"]:
+        raise RepairGenerationError("repair checkpoint cell mismatch")
+    if checkpoint.get("manifest_sha256") != context["manifest"]["manifest_sha256"]:
+        raise RepairGenerationError("repair checkpoint manifest hash mismatch")
+    if checkpoint.get("parent_generation_hashes") != context["manifest"]["parent_generation_hashes"]:
+        raise RepairGenerationError("repair checkpoint parent hash mismatch")
+
+
+def _validate_augmentation_interval(entry: Mapping[str, Any]) -> None:
+    allowed_min = int(entry["allowed_word_count_min"])
+    allowed_max = int(entry["allowed_word_count_max"])
+    aug_min = entry.get("augmentation_min_word_count")
+    aug_max = entry.get("augmentation_max_word_count")
+    if aug_min is not None and int(aug_min) > allowed_max:
+        raise RepairGenerationError(
+            f"impossible augmentation minimum for {entry['split']}:{entry['review_id']}: "
+            f"minimum={aug_min} allowed_max={allowed_max}"
+        )
+    if aug_max is not None and int(aug_max) < allowed_min:
+        raise RepairGenerationError(
+            f"impossible augmentation maximum for {entry['split']}:{entry['review_id']}: "
+            f"maximum={aug_max} allowed_min={allowed_min}"
+        )
+
+
 def _evaluate_attempt(
     *,
     entry: dict[str, Any],
@@ -929,6 +1371,99 @@ def _evaluate_attempt(
     }
 
 
+def _evaluate_augmentation_attempt(
+    *,
+    aug_entry: dict[str, Any],
+    repair_entry: dict[str, Any],
+    parent_row: GeneratedReviewRow,
+    raw_output: str,
+    attempt_number: int,
+    seed: int,
+    config: AugmentationGenerationConfig,
+    language: str,
+    forbidden: Mapping[str, str],
+    token_budget: Mapping[str, Any] | None = None,
+    retry_feedback: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    parsed = parse_generation_output(raw_output, output_format=config.output_format, review_field=config.review_field)
+    text = parsed.text if parsed.parsed_ok else ""
+    actual = count_words(text, language=language)
+    target = int(repair_entry.get("target_word_count") or 0)
+    ratio = actual / target if target > 0 else None
+    allowed_min, allowed_max = _allowed_word_interval(repair_entry, parent_row)
+    row = _attempt_row(parent_row, repair_entry, raw_output, parsed.parsed_ok, text, attempt_number, parsed.metadata_json)
+    language_result = check_language_rows([row], language=language)[0]
+    wrapper = detect_generated_text_wrapper(row)
+    final_normalized = _final_sanity_normalized_text(text)
+    repair_normalized = _normalized_text(text)
+    parent_final_normalized = _final_sanity_normalized_text(parent_row.text)
+    rejection: list[str] = []
+    if not parsed.parsed_ok:
+        rejection.append("parse_failure")
+    if not text.strip():
+        rejection.append("blank_output")
+    if language_result.language_check_pass is False:
+        rejection.append("wrong_language")
+    if wrapper is not None:
+        rejection.append("wrapper_invalid")
+    if target <= 0:
+        rejection.append("invalid_target_length")
+    elif actual < allowed_min or actual > allowed_max:
+        rejection.append("outside_original_allowed_word_interval")
+    aug_min = aug_entry.get("augmentation_min_word_count")
+    aug_max = aug_entry.get("augmentation_max_word_count")
+    if aug_min is not None and actual < int(aug_min):
+        rejection.append("below_augmentation_min_word_count")
+    if aug_max is not None and actual > int(aug_max):
+        rejection.append("above_augmentation_max_word_count")
+    if final_normalized and final_normalized == parent_final_normalized:
+        rejection.append("reproduces_own_existing_text")
+    collisions: list[str] = []
+    for key in (f"final:{final_normalized}", f"repair:{repair_normalized}"):
+        if key in forbidden:
+            collisions.append(str(forbidden[key]))
+    if collisions:
+        rejection.extend("text_collision:" + item for item in sorted(set(collisions)))
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "repair_version": config.repair_version,
+        "augmentation_id": config.augmentation_id,
+        "augmentation_round": config.augmentation_round,
+        "matrix_cell_id": repair_entry["matrix_cell_id"],
+        "parent_run_id": repair_entry["parent_run_id"],
+        "split": aug_entry["split"],
+        "review_id": aug_entry["review_id"],
+        "augmentation_attempt_number": attempt_number,
+        "seed": seed,
+        "raw_output": raw_output,
+        "parsed_ok": parsed.parsed_ok,
+        "parsed_text": text if parsed.parsed_ok else "",
+        "parsed_metadata_json": parsed.metadata_json,
+        "language_check_pass": language_result.language_check_pass,
+        "wrapper_pass": wrapper is None,
+        "wrapper_reasons": list(wrapper.reasons) if wrapper else [],
+        "actual_word_count": actual,
+        "target_word_count": target,
+        "allowed_word_count_min": allowed_min,
+        "allowed_word_count_max": allowed_max,
+        "augmentation_min_word_count": aug_min,
+        "augmentation_max_word_count": aug_max,
+        "augmentation_reason": aug_entry["augmentation_reason"],
+        "augmentation_direction": aug_entry["direction"],
+        "actual_target_ratio": ratio,
+        "length_rule": _length_rule_for_entry(repair_entry),
+        "replacement_acceptance_rule": "candidate_augmentation_original_interval_plus_pool_constraint",
+        "token_budget": dict(token_budget or {}),
+        **_flatten_token_budget_for_log(token_budget or {}),
+        "retry_feedback": dict(retry_feedback or {}),
+        **_flatten_retry_feedback_for_log(retry_feedback or {}),
+        "final_sanity_normalized_text_sha256": _sha256_text(final_normalized),
+        "repair_normalized_text_sha256": _sha256_text(repair_normalized),
+        "collision_pass": not any(reason.startswith("text_collision:") for reason in rejection),
+        "rejection_reasons": rejection,
+    }
+
+
 def _call_generator(
     generator: FakeOrRealGenerator,
     entry: dict[str, Any],
@@ -989,6 +1524,45 @@ def _retry_context_from_attempt(attempt: Mapping[str, Any] | None) -> dict[str, 
     return None
 
 
+def _augmentation_retry_context(
+    aug_entry: Mapping[str, Any],
+    prior_attempt: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    context: dict[str, Any] = {
+        "retry_kind": "augmentation_constraint",
+        "direction": aug_entry["direction"],
+        "target_word_count": aug_entry["target_word_count"],
+        "allowed_word_count_min": aug_entry["allowed_word_count_min"],
+        "allowed_word_count_max": aug_entry["allowed_word_count_max"],
+        "augmentation_min_word_count": aug_entry.get("augmentation_min_word_count"),
+        "augmentation_max_word_count": aug_entry.get("augmentation_max_word_count"),
+        "augmentation_reason": aug_entry["augmentation_reason"],
+        "distinct_from_review_ids": aug_entry.get("distinct_from_review_ids") or [],
+        "previous_attempt_number": None,
+        "previous_word_count": None,
+        "previous_parsed_text": "",
+    }
+    if not prior_attempt:
+        return context
+    context.update(
+        {
+            "retry_kind": "augmentation_retry",
+            "previous_attempt_number": prior_attempt.get("augmentation_attempt_number"),
+            "previous_word_count": prior_attempt.get("actual_word_count"),
+            "previous_parsed_text": prior_attempt.get("parsed_text") or "",
+            "previous_rejection_reasons": list(prior_attempt.get("rejection_reasons") or ()),
+        }
+    )
+    reasons = [str(reason) for reason in prior_attempt.get("rejection_reasons") or ()]
+    if any(reason.startswith("text_collision:") for reason in reasons) or "reproduces_own_existing_text" in reasons:
+        context["direction"] = "distinct"
+    elif "above_augmentation_max_word_count" in reasons or "outside_original_allowed_word_interval" in reasons and int(prior_attempt.get("actual_word_count") or 0) > int(aug_entry["allowed_word_count_max"]):
+        context["direction"] = "shorten"
+    elif "below_augmentation_min_word_count" in reasons or "outside_original_allowed_word_interval" in reasons:
+        context["direction"] = "expand"
+    return context
+
+
 def _render_retry_feedback(
     *,
     retry_context: Mapping[str, Any] | None,
@@ -1013,6 +1587,9 @@ def _render_retry_feedback(
         "target_word_count": retry_context.get("target_word_count"),
         "allowed_word_count_min": retry_context.get("allowed_word_count_min"),
         "allowed_word_count_max": retry_context.get("allowed_word_count_max"),
+        "augmentation_min_word_count": retry_context.get("augmentation_min_word_count"),
+        "augmentation_max_word_count": retry_context.get("augmentation_max_word_count"),
+        "augmentation_reason": retry_context.get("augmentation_reason"),
     }
     return {"rendered_feedback": rendered, "metadata": metadata}
 
@@ -1028,6 +1605,9 @@ def _render_english_retry_feedback(retry_context: Mapping[str, Any], output_form
     distinct = ""
     if retry_context.get("retry_kind") == "collision":
         distinct = "\nAlso make the review substantively distinct from prior generated or source reviews; do not reuse the same wording."
+    augmentation = _english_augmentation_constraint(retry_context)
+    if augmentation:
+        distinct = f"{distinct}\n{augmentation}"
     return (
         "Length-control retry.\n"
         f"The previous valid draft was {previous} words, which was {relation}.\n"
@@ -1053,6 +1633,9 @@ def _render_nepali_retry_feedback(retry_context: Mapping[str, Any], output_forma
     distinct = ""
     if retry_context.get("retry_kind") == "collision":
         distinct = "\nसमीक्षा पहिलेका generated वा source समीक्षाभन्दा स्पष्ट रूपमा फरक बनाउनुहोस्; उही शब्दावली नदोहोर्याउनुहोस्।"
+    augmentation = _nepali_augmentation_constraint(retry_context)
+    if augmentation:
+        distinct = f"{distinct}\n{augmentation}"
     return (
         "लम्बाइ-नियन्त्रण retry।\n"
         f"अघिल्लो मान्य draft {previous} शब्दको थियो, जुन {relation} भयो।\n"
@@ -1065,6 +1648,40 @@ def _render_nepali_retry_feedback(retry_context: Mapping[str, Any], output_forma
         f"{retry_context.get('previous_parsed_text', '')}\n"
         "</previous_draft>"
     )
+
+
+def _english_augmentation_constraint(retry_context: Mapping[str, Any]) -> str:
+    if retry_context.get("augmentation_reason") is None:
+        return ""
+    allowed_min = retry_context["allowed_word_count_min"]
+    allowed_max = retry_context["allowed_word_count_max"]
+    minimum = retry_context.get("augmentation_min_word_count")
+    maximum = retry_context.get("augmentation_max_word_count")
+    parts = [f"Candidate augmentation constraint: rewrite within {allowed_min}-{allowed_max} words"]
+    if minimum is not None:
+        parts.append(f"and use at least {minimum} words")
+    if maximum is not None:
+        parts.append(f"and use at most {maximum} words")
+    if str(retry_context.get("direction")) == "distinct":
+        parts.append("and make the normalized wording distinct from the existing generated population")
+    return " ".join(parts) + "."
+
+
+def _nepali_augmentation_constraint(retry_context: Mapping[str, Any]) -> str:
+    if retry_context.get("augmentation_reason") is None:
+        return ""
+    allowed_min = retry_context["allowed_word_count_min"]
+    allowed_max = retry_context["allowed_word_count_max"]
+    minimum = retry_context.get("augmentation_min_word_count")
+    maximum = retry_context.get("augmentation_max_word_count")
+    parts = [f"Candidate augmentation constraint: {allowed_min}-{allowed_max} शब्दभित्र rewrite गर्नुहोस्"]
+    if minimum is not None:
+        parts.append(f"र कम्तीमा {minimum} शब्द प्रयोग गर्नुहोस्")
+    if maximum is not None:
+        parts.append(f"र बढीमा {maximum} शब्द प्रयोग गर्नुहोस्")
+    if str(retry_context.get("direction")) == "distinct":
+        parts.append("र existing generated population भन्दा normalized wording फरक बनाउनुहोस्")
+    return " ".join(parts) + "।"
 
 
 def _flatten_retry_feedback_for_log(retry_feedback: Mapping[str, Any]) -> dict[str, Any]:
@@ -1080,6 +1697,9 @@ def _flatten_retry_feedback_for_log(retry_feedback: Mapping[str, Any]) -> dict[s
         "retry_feedback_target_word_count": retry_feedback.get("target_word_count"),
         "retry_feedback_allowed_word_count_min": retry_feedback.get("allowed_word_count_min"),
         "retry_feedback_allowed_word_count_max": retry_feedback.get("allowed_word_count_max"),
+        "retry_feedback_augmentation_min_word_count": retry_feedback.get("augmentation_min_word_count"),
+        "retry_feedback_augmentation_max_word_count": retry_feedback.get("augmentation_max_word_count"),
+        "retry_feedback_augmentation_reason": retry_feedback.get("augmentation_reason"),
     }
 
 
@@ -1103,6 +1723,139 @@ def _checkpoint_attempt_state(attempt: Mapping[str, Any]) -> dict[str, Any]:
         "retry_feedback",
     )
     return {key: attempt.get(key) for key in keys}
+
+
+def _augmentation_checkpoint_attempt_state(attempt: Mapping[str, Any]) -> dict[str, Any]:
+    keys = (
+        "split",
+        "review_id",
+        "augmentation_attempt_number",
+        "parsed_text",
+        "parsed_ok",
+        "language_check_pass",
+        "wrapper_pass",
+        "collision_pass",
+        "actual_word_count",
+        "target_word_count",
+        "allowed_word_count_min",
+        "allowed_word_count_max",
+        "augmentation_min_word_count",
+        "augmentation_max_word_count",
+        "augmentation_reason",
+        "augmentation_direction",
+        "rejection_reasons",
+        "retry_feedback",
+    )
+    return {key: attempt.get(key) for key in keys}
+
+
+def _load_augmentation_checkpoint(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    return _load_json(path)
+
+
+def _validate_augmentation_checkpoint_identity(checkpoint: dict[str, Any] | None, context: dict[str, Any]) -> None:
+    if checkpoint is None:
+        return
+    expected = _augmentation_identity_payload(context)
+    for key, value in expected.items():
+        if checkpoint.get(key) != value:
+            raise RepairGenerationError(f"augmentation checkpoint identity mismatch for {key}")
+
+
+def _augmentation_completed_from_checkpoint(checkpoint: dict[str, Any] | None) -> list[dict[str, Any]]:
+    if checkpoint is None:
+        return []
+    completed = checkpoint.get("completed", [])
+    if not isinstance(completed, list):
+        raise RepairGenerationError("augmentation checkpoint completed payload must be a list")
+    return [dict(item) for item in completed]
+
+
+def _augmentation_in_progress_from_checkpoint(checkpoint: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    if checkpoint is None:
+        return {}
+    in_progress = checkpoint.get("in_progress", {})
+    if not isinstance(in_progress, dict):
+        raise RepairGenerationError("augmentation checkpoint in_progress payload must be a mapping")
+    return {str(key): dict(value) for key, value in in_progress.items() if isinstance(value, Mapping)}
+
+
+def _write_augmentation_checkpoint(
+    path: Path,
+    context: dict[str, Any],
+    completed: list[dict[str, Any]],
+    *,
+    unresolved: list[str],
+    in_progress: Mapping[str, Any] | None = None,
+) -> None:
+    payload = _augmentation_identity_payload(context)
+    payload.update(
+        {
+            "completed": completed,
+            "completed_count": len(completed),
+            "unresolved": unresolved,
+            "unresolved_count": len(unresolved),
+            "in_progress": dict(in_progress or {}),
+            "updated_at": _now(),
+        }
+    )
+    _atomic_write_json(path, payload)
+
+
+def _write_augmentation_completion(
+    path: Path,
+    context: dict[str, Any],
+    completed: list[dict[str, Any]],
+    unresolved: list[str],
+    *,
+    outcome: str,
+) -> None:
+    payload = _augmentation_identity_payload(context)
+    payload.update(
+        {
+            "outcome": outcome,
+            "completed_count": len(completed),
+            "unresolved_count": len(unresolved),
+            "unresolved": unresolved,
+            "completed": completed,
+            "completed_at": _now(),
+            "canonical_materialization": "not_run_candidate_augmentation_only",
+        }
+    )
+    _atomic_write_json(path, payload)
+
+
+def _write_augmentation_provenance(
+    path: Path,
+    context: dict[str, Any],
+    completed: list[dict[str, Any]],
+    unresolved: list[str],
+    *,
+    outcome: str,
+) -> None:
+    payload = _augmentation_identity_payload(context)
+    payload.update(
+        {
+            "schema_version": SCHEMA_VERSION,
+            "outcome": outcome,
+            "completed_count": len(completed),
+            "unresolved_count": len(unresolved),
+            "canonical_materialization": False,
+            "candidate_only": True,
+            "final_authorized_generation_cycle": True,
+            "uses_detector_or_judge_outcomes": False,
+            "uses_tfidf": False,
+            "attempt_log": AUGMENTATION_ATTEMPT_LOG,
+            "checkpoint": AUGMENTATION_CHECKPOINT_NAME,
+            "completion": AUGMENTATION_COMPLETION_NAME,
+            "code": _git_identity(context["repo_root"]),
+            "runtime": {"python": sys.version, "cuda_used": False, "model_loaded": False},
+            "completed_at": _now(),
+        }
+    )
+    _atomic_write_json(path, payload)
 
 
 def _make_replacement_row(
@@ -1236,6 +1989,71 @@ def _build_forbidden_pool(context: dict[str, Any], *, completed_rows: dict[tuple
         if normalized:
             pool[normalized] = f"replacement:{key[0]}:{key[1]}"
     return pool
+
+
+def _build_augmentation_forbidden_pool(context: dict[str, Any], completed: list[dict[str, Any]]) -> dict[str, str]:
+    pool: dict[str, str] = {}
+    parent_artifacts = ArtifactPaths(context["parent_run_root"])
+    for split_path in (parent_artifacts.train_split, parent_artifacts.test_split, parent_artifacts.exemplar_split):
+        if not split_path.exists():
+            continue
+        for row in _read_csv(split_path):
+            _add_forbidden_text(pool, row.get("text", ""), f"human:{split_path.name}:{row.get('review_id', '')}")
+    for split, rows in context["generated"].items():
+        for row in rows:
+            key = (split, row.review_id)
+            if key in context["target_ids"]:
+                continue
+            _add_forbidden_text(pool, row.text, f"untouched_generated:{split}:{row.review_id}")
+    checkpoint = _load_checkpoint(ArtifactPaths(context["new_run_root"]).generation_dir / CHECKPOINT_NAME)
+    for item in (checkpoint or {}).get("completed") or ():
+        if isinstance(item, Mapping):
+            _add_forbidden_text(pool, str(item.get("replacement_text") or ""), f"replacement:{item.get('split')}:{item.get('review_id')}")
+    for attempt in _load_existing_eligible_attempts(ArtifactPaths(context["new_run_root"]).generation_dir / REPAIR_ATTEMPT_LOG):
+        _add_forbidden_text(pool, str(attempt.get("parsed_text") or ""), f"existing_candidate:{attempt.get('split')}:{attempt.get('review_id')}:{attempt.get('attempt_number')}")
+    for item in completed:
+        if not isinstance(item, Mapping):
+            continue
+        text = str(item.get("candidate_text") or "")
+        if text and _sha256_text(text) != item.get("candidate_text_sha256"):
+            raise RepairGenerationError(f"augmentation checkpoint candidate hash mismatch: {item.get('split')}:{item.get('review_id')}")
+        _add_forbidden_text(pool, text, f"augmentation_candidate:{item.get('split')}:{item.get('review_id')}")
+    return pool
+
+
+def _load_existing_eligible_attempts(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            attempt = json.loads(line)
+            reasons = [str(reason) for reason in attempt.get("rejection_reasons") or ()]
+            if any(reason != "outside_original_allowed_word_interval" for reason in reasons):
+                continue
+            if not attempt.get("parsed_ok"):
+                continue
+            if not str(attempt.get("parsed_text") or "").strip():
+                continue
+            if attempt.get("language_check_pass") is False:
+                continue
+            if not attempt.get("wrapper_pass", False):
+                continue
+            if attempt.get("collision_pass") is False:
+                continue
+            out.append(attempt)
+    return out
+
+
+def _add_forbidden_text(pool: dict[str, str], text: Any, label: str) -> None:
+    final = _final_sanity_normalized_text(text)
+    repair = _normalized_text(text)
+    if final:
+        pool[f"final:{final}"] = label
+    if repair:
+        pool[f"repair:{repair}"] = label
 
 
 def _copy_upstream_lineage_artifacts(parent_run_root: Path, new_run_root: Path) -> None:
@@ -1553,6 +2371,52 @@ def _identity_payload(context: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _augmentation_identity_payload(context: dict[str, Any]) -> dict[str, Any]:
+    manifest = context["manifest"]
+    config: AugmentationGenerationConfig = context["augmentation_config"]
+    return {
+        "repair_schema_version": SCHEMA_VERSION,
+        "repair_version": config.repair_version,
+        "augmentation_id": config.augmentation_id,
+        "augmentation_round": config.augmentation_round,
+        "cell_id": context["cell_id"],
+        "parent_run_id": manifest["parent_run_id"],
+        "new_run_id": context["new_run_id"],
+        "parent_matrix": manifest["parent_matrix"],
+        "parent_matrix_sha256": manifest["parent_matrix_sha256"],
+        "manifest_path": _repo_relative(context["repo_root"], context["manifest_path"]),
+        "manifest_sha256": manifest["manifest_sha256"],
+        "augmentation_spec_path": _repo_relative(context["repo_root"], context["augmentation_spec_path"]),
+        "augmentation_spec_sha256": context["augmentation_spec_sha256"],
+        "parent_generation_hashes": manifest["parent_generation_hashes"],
+        "augmentation_config": config.to_dict(),
+        "augmentation_config_sha256": config.sha256,
+        "seed_namespace": _augmentation_seed_namespace(context),
+    }
+
+
+def _augmentation_seed_namespace(context: dict[str, Any]) -> dict[str, Any]:
+    config: AugmentationGenerationConfig = context["augmentation_config"]
+    return {
+        "algorithm": "sha256_first_16_hex_mod_2^63",
+        "base_experiment_seed": context["base_seed"],
+        "fields": [
+            "interim_f1_candidate_augmentation_seed_v1",
+            "base_experiment_seed",
+            "matrix_cell_id",
+            "split",
+            "review_id",
+            "repair_version",
+            "augmentation_id",
+            "augmentation_round",
+            "augmentation_attempt_number",
+        ],
+        "repair_version": config.repair_version,
+        "augmentation_id": config.augmentation_id,
+        "augmentation_round": config.augmentation_round,
+    }
+
+
 def _verify_parent_hashes(artifacts: ArtifactPaths, manifest: dict[str, Any]) -> None:
     checks = {
         "generated_train_clean": artifacts.generated_train_clean,
@@ -1691,6 +2555,37 @@ def _normalized_text(value: Any) -> str:
     return (normalize_text(value) or "").casefold()
 
 
+def _final_sanity_normalized_text(value: Any) -> str:
+    return final_sanity_normalized_text(value)
+
+
+def augmentation_seed(
+    *,
+    base_seed: int,
+    matrix_cell_id: str,
+    split: str,
+    review_id: str,
+    repair_version: str,
+    augmentation_id: str,
+    augmentation_round: int,
+    augmentation_attempt_number: int,
+) -> int:
+    payload = "|".join(
+        [
+            "interim_f1_candidate_augmentation_seed_v1",
+            str(base_seed),
+            matrix_cell_id,
+            split,
+            review_id,
+            repair_version,
+            augmentation_id,
+            str(augmentation_round),
+            str(augmentation_attempt_number),
+        ]
+    )
+    return int(hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16], 16) % (2**63)
+
+
 def _read_csv(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         return []
@@ -1798,18 +2693,77 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate or run manifest-driven interim F1 repair generation.")
     parser.add_argument("--parent-matrix", required=True)
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--augmentation-spec")
     parser.add_argument("--cell-id", required=True)
     parser.add_argument("--parent-output-root", required=True)
     parser.add_argument("--repair-output-root", required=True)
     parser.add_argument("--repair-config")
+    parser.add_argument("--augmentation-config")
+    parser.add_argument("--candidate-augmentation", action="store_true", help="Generate augmentation candidates only; never materialize canonical CSVs.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Validate inputs without creating output or loading a model.")
     mode.add_argument("--execute", action="store_true", help="Run real repair generation with the production local backend.")
     args = parser.parse_args(argv)
     repo_root = Path.cwd()
-    config = load_repair_config(Path(args.repair_config)) if args.repair_config else RepairGenerationConfig()
     if not args.execute:
         args.dry_run = True
+    if args.candidate_augmentation:
+        if not args.augmentation_spec:
+            raise RepairGenerationError("--candidate-augmentation requires --augmentation-spec")
+        config = load_augmentation_config(Path(args.augmentation_config)) if args.augmentation_config else AugmentationGenerationConfig()
+        if args.execute and config.attempt_budget != DEFAULT_ATTEMPT_BUDGET:
+            raise RepairGenerationError("production augmentation execution must use the frozen five-attempt budget")
+        if args.dry_run:
+            result = dry_run_candidate_augmentation(
+                repo_root=repo_root,
+                parent_matrix=Path(args.parent_matrix),
+                manifest_path=Path(args.manifest),
+                augmentation_spec_path=Path(args.augmentation_spec),
+                cell_id=args.cell_id,
+                parent_output_root=Path(args.parent_output_root),
+                repair_output_root=Path(args.repair_output_root),
+                config=config,
+            )
+            print(json.dumps(asdict(result), indent=2, sort_keys=True))
+            return 0
+        generator: ProductionRepairGenerator | None = None
+        try:
+            generator = build_production_augmentation_generator(
+                repo_root=repo_root,
+                parent_matrix=Path(args.parent_matrix),
+                manifest_path=Path(args.manifest),
+                augmentation_spec_path=Path(args.augmentation_spec),
+                cell_id=args.cell_id,
+                parent_output_root=Path(args.parent_output_root),
+                repair_output_root=Path(args.repair_output_root),
+                config=config,
+            )
+            aug_result = run_candidate_augmentation(
+                repo_root=repo_root,
+                parent_matrix=Path(args.parent_matrix),
+                manifest_path=Path(args.manifest),
+                augmentation_spec_path=Path(args.augmentation_spec),
+                cell_id=args.cell_id,
+                parent_output_root=Path(args.parent_output_root),
+                repair_output_root=Path(args.repair_output_root),
+                generator=generator,
+                config=config,
+            )
+        finally:
+            if generator is not None:
+                generator.close()
+        print(json.dumps({
+            "cell_id": aug_result.cell_id,
+            "outcome": aug_result.outcome,
+            "accepted_count": aug_result.accepted_count,
+            "unresolved": list(aug_result.unresolved),
+            "output_path": str(aug_result.output_path),
+        }, indent=2, sort_keys=True))
+        if aug_result.unresolved or aug_result.outcome != "success":
+            return 1
+        return 0
+
+    config = load_repair_config(Path(args.repair_config)) if args.repair_config else RepairGenerationConfig()
     if args.execute and config.attempt_budget != DEFAULT_ATTEMPT_BUDGET:
         raise RepairGenerationError("production repair execution must use the frozen five-attempt budget")
     if args.dry_run:

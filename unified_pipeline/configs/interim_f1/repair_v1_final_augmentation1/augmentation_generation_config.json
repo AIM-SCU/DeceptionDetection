@@ -1,0 +1,9 @@
+{
+  "attempt_budget": 5,
+  "augmentation_id": "repair_v1_final_augmentation1",
+  "augmentation_round": 1,
+  "output_format": "plain_text",
+  "repair_version": "repair_v1",
+  "review_field": "Review",
+  "schema_version": 1
+}

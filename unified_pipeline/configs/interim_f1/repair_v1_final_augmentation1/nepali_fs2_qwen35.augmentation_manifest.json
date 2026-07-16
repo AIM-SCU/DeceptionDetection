@@ -1,0 +1,72 @@
+{
+  "augmentation_attempt_log": "final_augmentation1_attempts.jsonl",
+  "augmentation_entries": [
+    {
+      "allowed_word_count_max": 12,
+      "allowed_word_count_min": 2,
+      "augmentation_max_word_count": null,
+      "augmentation_min_word_count": null,
+      "augmentation_reason": "completed_cell_normalized_duplicate",
+      "candidate_acceptance_contract": {
+        "canonical_materialization": false,
+        "effective_interval_required": true,
+        "final_sanity_normalized_distinct_required": true,
+        "language_required": true,
+        "original_interval_required": true,
+        "parsed_nonblank_required": true,
+        "wrapper_valid_required": true
+      },
+      "cell_id": "nepali_fs2_qwen35",
+      "designation": "primary",
+      "direction": "distinct",
+      "distinct_from_review_ids": [
+        "train:gen_train_198"
+      ],
+      "effective_word_count_max": 12,
+      "effective_word_count_min": 2,
+      "existing_candidate_normalized_sha256s": [],
+      "existing_candidate_sha256s": [],
+      "existing_selected_candidate_sha256": null,
+      "is_authoritative_unresolved": false,
+      "review_id": "gen_train_473",
+      "split": "train",
+      "target_word_count": 7
+    }
+  ],
+  "augmentation_id": "repair_v1_final_augmentation1",
+  "augmentation_round": 1,
+  "augmentation_spec_sha256": "78067613359e257a46a2e724d79028e88a0f6ab54e0c191629214e01fa496750",
+  "cell_id": "nepali_fs2_qwen35",
+  "final_authorized_generation_cycle": true,
+  "full_repair_manifest_sha256": "d97a536e139dd62bc018aac636d2c2b887d1e824afc7076686f50af97960624a",
+  "minimum_success_requirements": {
+    "train": {
+      "direction": "distinct",
+      "primary_required": 1,
+      "total_available": 1
+    }
+  },
+  "parent_run_id": "interim_f1_nepali_fs2_qwen35_v2",
+  "repair_attempt_log_sha256": "85c16a22d494905c108f2b58c931225dbae2c46aa425a6efcb0f4940418557d2",
+  "repair_checkpoint_sha256": "26f338281dccbc0f6545c25f58e3f951a538b5637143d43d778aa3778280bcdd",
+  "repair_version": "repair_v1",
+  "schema_version": 1,
+  "seed_namespace": {
+    "algorithm": "sha256_first_16_hex_mod_2^63",
+    "fields": [
+      "interim_f1_candidate_augmentation_seed_v1",
+      "base_experiment_seed",
+      "matrix_cell_id",
+      "split",
+      "review_id",
+      "repair_version",
+      "augmentation_id",
+      "augmentation_round",
+      "augmentation_attempt_number"
+    ]
+  },
+  "target_counts": {
+    "total": 1,
+    "train": 1
+  }
+}
