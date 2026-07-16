@@ -499,15 +499,33 @@ def _check_provenance(report: VerificationReport, artifacts: ArtifactPaths, cell
     for key in ("started_at_utc", "completed_at_utc", "final_run_outcome", "final_verifier_outcome"):
         report.add(f"provenance_completion:{key}", key in provenance, actual=provenance.get(key))
     matrix_contract = provenance.get("matrix") if isinstance(provenance.get("matrix"), dict) else {}
+    final_provenance = _load_final_materialization_provenance(artifacts)
     if report.run_mode == "full":
-        report.add(
-            "provenance_matrix_contract",
-            matrix_contract.get("cell_id") == cell.get("cell_id")
-            and isinstance(matrix_contract.get("expected_counts"), dict)
-            and isinstance(matrix_contract.get("retry_policy"), dict),
-            expected_cell_id=cell.get("cell_id"),
-            actual_cell_id=matrix_contract.get("cell_id"),
-        )
+        if final_provenance is not None:
+            cell_report = final_provenance.get("cell_report") if isinstance(final_provenance.get("cell_report"), dict) else {}
+            selected_hash = str(final_provenance.get("selected_mapping_hash") or "")
+            report.add(
+                "provenance_matrix_contract",
+                final_provenance.get("final_matrix_version") == "final_matrix_v1"
+                and cell_report.get("cell_id") == cell.get("cell_id")
+                and cell_report.get("final_run_id") == cell.get("run_id")
+                and len(selected_hash) == 64,
+                expected_cell_id=cell.get("cell_id"),
+                actual_cell_id=cell_report.get("cell_id"),
+                expected_run_id=cell.get("run_id"),
+                actual_run_id=cell_report.get("final_run_id"),
+                selected_mapping_hash=selected_hash,
+                materialized=True,
+            )
+        else:
+            report.add(
+                "provenance_matrix_contract",
+                matrix_contract.get("cell_id") == cell.get("cell_id")
+                and isinstance(matrix_contract.get("expected_counts"), dict)
+                and isinstance(matrix_contract.get("retry_policy"), dict),
+                expected_cell_id=cell.get("cell_id"),
+                actual_cell_id=matrix_contract.get("cell_id"),
+            )
 
 
 def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -622,6 +640,9 @@ def _check_attempt_log(
     *,
     matrix: dict[str, Any],
 ) -> None:
+    if _is_final_materialized_matrix(matrix):
+        _check_final_selected_mapping(report, artifacts)
+        return
     retry = matrix.get("retry_policy") if isinstance(matrix.get("retry_policy"), dict) else {}
     if retry.get("length_match_mode") == "none":
         return
@@ -646,6 +667,57 @@ def _check_attempt_log(
         expected_final_count=expected_final_count,
         accepted_final_missing_selection_reason_count=len(missing_reasons),
     )
+
+
+def _is_final_materialized_matrix(matrix: dict[str, Any]) -> bool:
+    return str(matrix.get("matrix_id") or "") == "interim_f1_final_matrix_v1"
+
+
+def _load_final_materialization_provenance(artifacts: ArtifactPaths) -> dict[str, Any] | None:
+    path = artifacts.config_dir / "final_materialization_provenance.json"
+    if not path.exists():
+        return None
+    return _load_json(path)
+
+
+def _check_final_selected_mapping(report: VerificationReport, artifacts: ArtifactPaths) -> None:
+    mapping_path = artifacts.generation_dir / "final_selected_candidate_mapping.json"
+    provenance = _load_final_materialization_provenance(artifacts)
+    rows = _load_json_list(mapping_path)
+    cell_report = provenance.get("cell_report") if isinstance(provenance, dict) and isinstance(provenance.get("cell_report"), dict) else {}
+    expected_count = int(cell_report.get("target_count") or 0)
+    selected_hash = str(provenance.get("selected_mapping_hash") or "") if isinstance(provenance, dict) else ""
+    malformed = [
+        row
+        for row in rows
+        if not isinstance(row, dict)
+        or not row.get("split")
+        or not row.get("review_id")
+        or len(str(row.get("text_sha256") or "")) != 64
+        or len(str(row.get("normalized_sha256") or "")) != 64
+        or not row.get("lineage")
+    ]
+    report.add(
+        "final_selected_mapping",
+        mapping_path.exists()
+        and provenance is not None
+        and len(rows) == expected_count
+        and not malformed
+        and len(selected_hash) == 64,
+        path=str(mapping_path),
+        mapping_row_count=len(rows),
+        expected_mapping_row_count=expected_count,
+        malformed_row_count=len(malformed),
+        selected_mapping_hash=selected_hash,
+    )
+
+
+def _load_json_list(path: Path) -> list[Any]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    return data if isinstance(data, list) else []
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:

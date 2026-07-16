@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -314,6 +315,98 @@ class InterimF1PreparationTests(unittest.TestCase):
         checks = {check["name"]: check for check in report.checks}
         self.assertFalse(checks["provenance_matrix_contract"]["ok"])
         self.assertIsNone(checks["provenance_matrix_contract"]["actual_cell_id"])
+
+    def test_cell_verifier_accepts_final_materialized_mapping_without_attempt_log(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            artifacts = ArtifactPaths(run_root)
+            artifacts.generation_attempts_lenmatched.unlink()
+            self._write_final_materialization_contract(matrix_path, run_root)
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertTrue(report.ok, report.to_dict())
+        checks = {check["name"]: check for check in report.checks}
+        self.assertTrue(checks["final_selected_mapping"]["ok"])
+        self.assertTrue(checks["provenance_matrix_contract"]["ok"])
+        self.assertNotIn("generation_attempt_log", checks)
+
+    def test_cell_verifier_rejects_original_matrix_for_final_materialized_run_without_attempt_log(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            matrix_path, run_root = self._write_verifier_fixture(tmp, run_mode="full")
+            ArtifactPaths(run_root).generation_attempts_lenmatched.unlink()
+
+            report = verify_cell(run_root=run_root, matrix_spec_path=matrix_path, cell_id="synthetic")
+
+        self.assertFalse(report.ok)
+        failed = {check["name"] for check in report.checks if not check["ok"]}
+        self.assertIn("generation_attempt_log", failed)
+
+    def test_final_downstream_validate_only_expands_production_commands_and_checks_mapping_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            final_root = tmp / "final"
+            run_root = final_root / "interim_f1_synthetic_final_matrix_v1"
+            provenance = run_root / "config" / "final_materialization_provenance.json"
+            provenance.parent.mkdir(parents=True)
+            provenance.write_text(json.dumps({"selected_mapping_hash": "a" * 64}), encoding="utf-8")
+            matrix_path = final_root / "final_matrix_v1.json"
+            matrix_path.write_text(
+                json.dumps(
+                    {
+                        "matrix_id": "interim_f1_final_matrix_v1",
+                        "run_mode": "full",
+                        "common_cli": {"seed": 12345},
+                        "cells": [
+                            {
+                                "cell_id": "synthetic",
+                                "run_id": "interim_f1_synthetic_final_matrix_v1",
+                                "language": "english",
+                                "domain": "hotel_reviews",
+                                "human_dataset": "human.csv",
+                                "split_manifest": "split.json",
+                                "gen_prompt_config": "gen.json",
+                                "single_judge_prompt_config": "single.json",
+                                "pairwise_judge_prompt_config": "pairwise.json",
+                                "generator_backend": "qwen3",
+                                "judge_backend": "qwen35",
+                                "expected_counts": {},
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "unified_pipeline/scripts/run_interim_f1_final_downstream.py"),
+                    "--validate-only",
+                    "--matrix",
+                    str(matrix_path),
+                    "--final-root",
+                    str(final_root),
+                    "--cell-id",
+                    "synthetic",
+                    "--expected-mapping-hash",
+                    "a" * 64,
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("--start_from integrity", completed.stdout)
+        self.assertIn("--stop_after aggregate", completed.stdout)
+        self.assertIn("--detector_backend tfidf_lr_word_char", completed.stdout)
+        self.assertIn("--skip_single_judge", completed.stdout)
+        self.assertIn("--skip_pairwise", completed.stdout)
+        self.assertIn("final_matrix_v1.json", completed.stdout)
 
     def test_bootstrap_provenance_preserves_matrix_contract_from_environment(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -737,6 +830,30 @@ class InterimF1PreparationTests(unittest.TestCase):
         else:
             payload["matrix"]["cell_id"] = value
         path.write_text(json.dumps(payload), encoding="utf-8")
+
+    def _write_final_materialization_contract(self, matrix_path: Path, run_root: Path) -> None:
+        matrix = self._load_json(matrix_path)
+        matrix["matrix_id"] = "interim_f1_final_matrix_v1"
+        matrix_path.write_text(json.dumps(matrix), encoding="utf-8")
+        (run_root / "generation" / "final_selected_candidate_mapping.json").write_text("[]\n", encoding="utf-8")
+        (run_root / "config" / "final_materialization_provenance.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "final_matrix_version": "final_matrix_v1",
+                    "final_run_id": "run",
+                    "selected_mapping_hash": "b" * 64,
+                    "implementation_git_commit": "c" * 40,
+                    "candidate_count": 6,
+                    "cell_report": {
+                        "cell_id": "synthetic",
+                        "final_run_id": "run",
+                        "target_count": 0,
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
 
     def _scientific_artifact_paths(self, run_root: Path) -> list[Path]:
         artifacts = ArtifactPaths(run_root)
