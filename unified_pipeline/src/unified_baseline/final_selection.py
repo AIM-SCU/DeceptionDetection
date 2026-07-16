@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import shutil
+import subprocess
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -1105,6 +1106,18 @@ def selection_summary_payload(result: SelectionResult) -> dict[str, Any]:
 
 
 def git_head(repo_root: Path) -> str:
+    completed = subprocess.run(
+        ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=False,
+    )
+    if completed.returncode == 0:
+        head = completed.stdout.strip()
+        if head:
+            return head
+
     head_path = repo_root / ".git"
     if head_path.is_file():
         text = head_path.read_text(encoding="utf-8").strip()
