@@ -408,6 +408,138 @@ class InterimF1PreparationTests(unittest.TestCase):
         self.assertIn("--skip_pairwise", completed.stdout)
         self.assertIn("final_matrix_v1.json", completed.stdout)
 
+    def test_final_single_judge_full_validate_only_starts_at_single_judge_without_pairwise(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            final_root = tmp / "final"
+            run_root = final_root / "interim_f1_synthetic_final_matrix_v1"
+            provenance = run_root / "config" / "final_materialization_provenance.json"
+            provenance.parent.mkdir(parents=True)
+            provenance.write_text(json.dumps({"selected_mapping_hash": "b" * 64}), encoding="utf-8")
+            matrix_path = final_root / "final_matrix_v1.json"
+            matrix_path.write_text(
+                json.dumps(
+                    {
+                        "matrix_id": "interim_f1_final_matrix_v1",
+                        "run_mode": "full",
+                        "common_cli": {"seed": 12345, "judge_max_new_tokens": 220},
+                        "cells": [
+                            {
+                                "cell_id": "synthetic",
+                                "run_id": "interim_f1_synthetic_final_matrix_v1",
+                                "language": "english",
+                                "domain": "hotel_reviews",
+                                "human_dataset": "human.csv",
+                                "split_manifest": "split.json",
+                                "gen_prompt_config": "gen.json",
+                                "single_judge_prompt_config": "single.json",
+                                "pairwise_judge_prompt_config": "pairwise.json",
+                                "generator_backend": "qwen3",
+                                "judge_backend": "qwen35",
+                                "expected_counts": {},
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "unified_pipeline/scripts/run_interim_f1_final_single_judge.py"),
+                    "--validate-only",
+                    "--scope",
+                    "full",
+                    "--matrix",
+                    str(matrix_path),
+                    "--final-root",
+                    str(final_root),
+                    "--cell-id",
+                    "synthetic",
+                    "--expected-mapping-hash",
+                    "b" * 64,
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("--start_from single_judge", completed.stdout)
+        self.assertIn("--stop_after aggregate", completed.stdout)
+        self.assertIn("--single_judge_backend qwen35", completed.stdout)
+        self.assertIn("--skip_pairwise", completed.stdout)
+        self.assertNotIn("--skip_single_judge", completed.stdout)
+
+    def test_final_single_judge_smoke_validate_only_is_limited_to_representative_cells(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            final_root = tmp / "final"
+            matrix_path = final_root / "final_matrix_v1.json"
+            for cell_id in ("english_qwen3", "nepali_fs2_qwen3"):
+                provenance = final_root / f"interim_f1_{cell_id}_final_matrix_v1" / "config" / "final_materialization_provenance.json"
+                provenance.parent.mkdir(parents=True)
+                provenance.write_text(json.dumps({"selected_mapping_hash": "c" * 64}), encoding="utf-8")
+            matrix_path.write_text(
+                json.dumps(
+                    {
+                        "matrix_id": "interim_f1_final_matrix_v1",
+                        "run_mode": "full",
+                        "common_cli": {"seed": 12345},
+                        "cells": [
+                            {
+                                "cell_id": "english_qwen3",
+                                "run_id": "interim_f1_english_qwen3_final_matrix_v1",
+                                "language": "english",
+                                "domain": "hotel_reviews",
+                                "single_judge_prompt_config": "single.json",
+                                "generator_backend": "qwen3",
+                                "judge_backend": "qwen35",
+                            },
+                            {
+                                "cell_id": "nepali_fs2_qwen3",
+                                "run_id": "interim_f1_nepali_fs2_qwen3_final_matrix_v1",
+                                "language": "nepali",
+                                "domain": "movie_reviews",
+                                "single_judge_prompt_config": "single.json",
+                                "generator_backend": "qwen3",
+                                "judge_backend": "qwen35",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "unified_pipeline/scripts/run_interim_f1_final_single_judge.py"),
+                    "--validate-only",
+                    "--scope",
+                    "smoke",
+                    "--matrix",
+                    str(matrix_path),
+                    "--final-root",
+                    str(final_root),
+                    "--cell-id",
+                    "english_qwen3",
+                    "--expected-mapping-hash",
+                    "c" * 64,
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("single-judge smoke:", completed.stdout)
+        self.assertIn("cell_id=english_qwen3", completed.stdout)
+        self.assertIn("per_label=2", completed.stdout)
+
     def test_bootstrap_provenance_preserves_matrix_contract_from_environment(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)

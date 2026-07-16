@@ -265,6 +265,7 @@ class SingleJudgeMilestoneTests(unittest.TestCase):
 
             self.assertTrue(context.artifacts.single_judge_predictions.exists())
             self.assertTrue(context.artifacts.single_judge_metrics.exists())
+            self.assertTrue((context.artifacts.single_judge_dir / "checkpoint.json").exists())
             self.assertEqual(context.stage_status("single_judge"), "complete")
 
             with context.artifacts.single_judge_predictions.open("r", encoding="utf-8", newline="") as handle:
@@ -288,6 +289,11 @@ class SingleJudgeMilestoneTests(unittest.TestCase):
             self.assertEqual(metrics["thinking_trace_stripped_count"], 0)
             self.assertEqual(metrics["unexpected_thinking_trace_count"], 0)
             self.assertIn("auroc", metrics)
+
+            checkpoint = json.loads((context.artifacts.single_judge_dir / "checkpoint.json").read_text(encoding="utf-8"))
+            self.assertTrue(checkpoint["complete"])
+            self.assertEqual(checkpoint["prediction_count"], 2)
+            self.assertEqual(checkpoint["missing_count"], 0)
             self.assertIn("ece", metrics)
             self.assertIn("brier_score", metrics)
 

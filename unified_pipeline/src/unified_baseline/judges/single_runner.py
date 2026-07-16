@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -162,12 +163,43 @@ def run_single_judge_stage(context: RunContext) -> SingleJudgeRunResult:
         prompt.output_format == "json",
     )
 
-    predictions: list[SingleJudgePredictionRow] = []
+    predictions = _load_existing_predictions(artifacts.single_judge_predictions)
+    completed_ids = {prediction.review_id for prediction in predictions}
+    duplicate_completed_count = len(predictions) - len(completed_ids)
+    if duplicate_completed_count:
+        raise ValueError(f"single_judge checkpoint contains {duplicate_completed_count} duplicate prediction rows")
+    input_ids = {row.review_id for row in rows}
+    stale_ids = sorted(completed_ids - input_ids)
+    if stale_ids:
+        raise ValueError(
+            "single_judge checkpoint contains review IDs not present in the current input: "
+            + ", ".join(stale_ids[:10])
+        )
+    mismatched_lineage = [
+        prediction.review_id
+        for prediction in predictions
+        if prediction.judge_backend != backend.name
+        or prediction.judge_prompt_name != prompt.prompt_name
+        or prediction.judge_prompt_version != prompt.prompt_version
+    ]
+    if mismatched_lineage:
+        raise ValueError(
+            "single_judge checkpoint lineage does not match current backend/prompt for IDs: "
+            + ", ".join(mismatched_lineage[:10])
+        )
+    if completed_ids:
+        context.logger.info(
+            "Stage single_judge: resuming from %d checkpointed predictions; %d rows remain",
+            len(completed_ids),
+            len(rows) - len(completed_ids),
+        )
     thinking_trace_stripped_count = 0
     unexpected_thinking_trace_count = 0
     raw_output_sample_logged = False
     raw_think_logged = False
     for row in rows:
+        if row.review_id in completed_ids:
+            continue
         messages = _build_prompt_messages(prompt, row)
         request = SingleJudgeRequest(
             prompt=prompt,
@@ -219,6 +251,20 @@ def run_single_judge_stage(context: RunContext) -> SingleJudgeRunResult:
                 prompt=prompt,
             )
         )
+        _write_predictions_csv(artifacts.single_judge_predictions, predictions)
+        _write_single_judge_checkpoint(
+            artifacts.single_judge_dir / "checkpoint.json",
+            rows=rows,
+            predictions=predictions,
+            judge_backend=backend.name,
+            prompt=prompt,
+        )
+
+    missing_prediction_ids = [row.review_id for row in rows if row.review_id not in {p.review_id for p in predictions}]
+    if missing_prediction_ids:
+        raise RuntimeError(
+            "single_judge ended with missing predictions: " + ", ".join(missing_prediction_ids[:10])
+        )
 
     metrics = compute_single_judge_metrics(
         [prediction.label_id for prediction in predictions],
@@ -231,6 +277,14 @@ def run_single_judge_stage(context: RunContext) -> SingleJudgeRunResult:
 
     _write_predictions_csv(artifacts.single_judge_predictions, predictions)
     context.write_yaml_file(artifacts.single_judge_metrics, metrics)
+    _write_single_judge_checkpoint(
+        artifacts.single_judge_dir / "checkpoint.json",
+        rows=rows,
+        predictions=predictions,
+        judge_backend=backend.name,
+        prompt=prompt,
+        complete=True,
+    )
     context.logger.info(
         "Stage single_judge: wrote predictions to %s and metrics to %s",
         artifacts.single_judge_predictions,
@@ -429,6 +483,94 @@ def _write_predictions_csv(path: Path, predictions: list[SingleJudgePredictionRo
         writer.writeheader()
         for prediction in predictions:
             writer.writerow(prediction.to_dict())
+
+
+def _load_existing_predictions(path: Path) -> list[SingleJudgePredictionRow]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    predictions: list[SingleJudgePredictionRow] = []
+    for row in rows:
+        predictions.append(
+            SingleJudgePredictionRow(
+                review_id=str(row.get("review_id") or ""),
+                text=str(row.get("text") or ""),
+                label=str(row.get("label") or ""),
+                label_id=int(row.get("label_id") or 0),
+                prob_generated=_csv_optional_float(row.get("prob_generated")),
+                prob_human=_csv_optional_float(row.get("prob_human")),
+                pred_label=_csv_optional_string(row.get("pred_label")),
+                pred_label_id=_csv_optional_int(row.get("pred_label_id")),
+                parse_success=str(row.get("parse_success") or "").casefold() == "true",
+                parse_error=_csv_optional_string(row.get("parse_error")),
+                raw_output=str(row.get("raw_output") or ""),
+                confidence=_csv_optional_float(row.get("confidence")),
+                rationale=_csv_optional_string(row.get("rationale")),
+                judge_backend=str(row.get("judge_backend") or ""),
+                judge_prompt_name=str(row.get("judge_prompt_name") or ""),
+                judge_prompt_version=str(row.get("judge_prompt_version") or ""),
+                split=str(row.get("split") or ""),
+                language=str(row.get("language") or ""),
+                domain=str(row.get("domain") or ""),
+                sentiment=_csv_optional_string(row.get("sentiment")),
+                source=_csv_optional_string(row.get("source")),
+                source_human_review_id=_csv_optional_string(row.get("source_human_review_id")),
+                generator_backend=_csv_optional_string(row.get("generator_backend")),
+                generation_prompt_name=_csv_optional_string(row.get("generation_prompt_name")),
+                generation_prompt_version=_csv_optional_string(row.get("generation_prompt_version")),
+            )
+        )
+    return predictions
+
+
+def _write_single_judge_checkpoint(
+    path: Path,
+    *,
+    rows: tuple[EvalInputReviewRow, ...],
+    predictions: list[SingleJudgePredictionRow],
+    judge_backend: str,
+    prompt: LoadedSingleJudgePrompt,
+    complete: bool = False,
+) -> None:
+    predicted_ids = [prediction.review_id for prediction in predictions]
+    input_ids = [row.review_id for row in rows]
+    payload = {
+        "schema_version": 1,
+        "stage": "single_judge",
+        "complete": complete,
+        "judge_backend": judge_backend,
+        "judge_prompt_name": prompt.prompt_name,
+        "judge_prompt_version": prompt.prompt_version,
+        "threshold": prompt.default_threshold,
+        "input_count": len(input_ids),
+        "prediction_count": len(predicted_ids),
+        "missing_count": len(set(input_ids) - set(predicted_ids)),
+        "completed_review_ids": predicted_ids,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _csv_optional_string(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value)
+    return text if text != "" else None
+
+
+def _csv_optional_float(value: Any) -> float | None:
+    text = _csv_optional_string(value)
+    if text is None:
+        return None
+    return float(text)
+
+
+def _csv_optional_int(value: Any) -> int | None:
+    text = _csv_optional_string(value)
+    if text is None:
+        return None
+    return int(text)
 
 
 def _preview_text(text: str, *, limit: int = 180) -> str:
