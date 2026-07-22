@@ -1,0 +1,90 @@
+{
+  "configuration_path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/runs/english_distmatched_512tok_split2_matrix_v1/english_distmatched_512tok_split2__qwen35__prep/config/resolved_config.yaml",
+  "configuration_provenance": {
+    "analyzer": "run_configuration",
+    "logistic_regression_solver": "production_builder",
+    "positive_label": "production_label_mapping",
+    "random_seed_behavior": "sanity_script",
+    "tfidf_lowercase": "run_configuration",
+    "tfidf_lr_c": "run_configuration",
+    "tfidf_lr_class_weight": "run_configuration",
+    "tfidf_lr_max_iter": "run_configuration",
+    "tfidf_max_df": "run_configuration",
+    "tfidf_max_features": "run_configuration",
+    "tfidf_min_df": "run_configuration",
+    "tfidf_ngram_max": "run_configuration",
+    "tfidf_ngram_min": "run_configuration",
+    "tfidf_sublinear_tf": "run_configuration"
+  },
+  "created_at_utc": "2026-07-21T01:35:33.704483+00:00",
+  "detector_configuration": {
+    "analyzer": "word",
+    "logistic_regression_solver": "liblinear",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "positive_label": "generated",
+    "positive_label_id": 1,
+    "random_seed_behavior": "per-condition seed is passed to LogisticRegression/random generators",
+    "tfidf_lowercase": true,
+    "tfidf_lr_c": 1.0,
+    "tfidf_lr_class_weight": "none",
+    "tfidf_lr_max_iter": 1000,
+    "tfidf_max_df": 0.95,
+    "tfidf_max_features": 50000,
+    "tfidf_min_df": 2,
+    "tfidf_ngram_max": 2,
+    "tfidf_ngram_min": 1,
+    "tfidf_sublinear_tf": true
+  },
+  "git_branch": "F1-diagnostic",
+  "git_commit_sha": "646be1c6ceeb94d0b4445226c49459beeeec889c",
+  "label_mapping": {
+    "generated": 1,
+    "human": 0
+  },
+  "ordered_test_label_sha256": "12f2ff2a6402733623e63b019da0cc6a18c7784bf4c9fef3b4e169967056aead",
+  "ordered_test_review_id_sha256": "21f067d8228f5f11c367c454d7ed64b4ec8fe92355489f589d5390e2ace4bf8d",
+  "output_dir": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_baseline/analysis/tfidf_sanity/english_distmatched_512tok_split2__qwen35__prep",
+  "package_versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "positive_class": "generated",
+  "positive_label_id": 1,
+  "python_version": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+  "repository_root": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection",
+  "requested_conditions": [
+    "random",
+    "shuffled",
+    "small20",
+    "full"
+  ],
+  "schema_version": "tfidf_detector_sanity_v1",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "small_examples_per_class": 10,
+  "source_run_root": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/runs/english_distmatched_512tok_split2_matrix_v1/english_distmatched_512tok_split2__qwen35__prep",
+  "source_test_class_counts": {
+    "generated": 160,
+    "human": 160
+  },
+  "source_test_csv_path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/runs/english_distmatched_512tok_split2_matrix_v1/english_distmatched_512tok_split2__qwen35__prep/eval_inputs/detector_test.csv",
+  "source_test_row_count": 320,
+  "source_train_class_counts": {
+    "generated": 640,
+    "human": 640
+  },
+  "source_train_csv_path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/unified_pipeline/runs/english_distmatched_512tok_split2_matrix_v1/english_distmatched_512tok_split2__qwen35__prep/eval_inputs/detector_train.csv",
+  "source_train_row_count": 1280,
+  "test_csv_sha256": "3dce16951bb79cb452a2450814d53740e09b5da571c3fdab88c5f525acbdced5",
+  "train_csv_sha256": "3edd67cf094113075838f28e428c00d19d10d13426738618989e523cbfd201ee",
+  "working_tree_dirty": true
+}
