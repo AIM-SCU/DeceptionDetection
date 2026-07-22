@@ -1,0 +1,195 @@
+schema_version: 1
+pilot_id: interim_pilot_v1
+status: closed_qualified_pilot
+intended_freeze_tag: interim-pilot-v1-final
+creation_date: "2026-07-21"
+
+git:
+  repository_root: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection
+  worktree: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1
+  branch: interim-f1-matched-eval
+  commit_at_manifest_creation: 1853f4c5f6d2419140a14b82694ebe75d7bc5341
+  working_tree_clean_before_creation: true
+
+scope:
+  languages:
+    - English
+    - Nepali
+  domains:
+    - hotel_reviews
+    - movie_reviews
+  prompting_conditions:
+    - English
+    - Nepali FS2
+    - Nepali ZS
+  generator_families:
+    - Llama 3.1
+    - Qwen 3
+    - Qwen 3.5
+  evaluator_backends:
+    - Qwen 3.5 single judge (certified primary)
+    - Qwen 3 single judge (sensitivity)
+    - Llama 3.1 single judge (sensitivity)
+  evaluation_methods:
+    - word TF-IDF plus logistic regression
+    - single-judge generated-text classification
+    - supplementary TF-IDF random, shuffled-label, small20, and full controls
+  pairwise_status: exploratory and excluded from the certified comparison
+
+certified_artifacts:
+  final_matrix:
+    path: unified_pipeline/runs/interim_f1_final_matrix_v1
+    classification: accepted_final_pilot_evidence
+    scientific_status: certified_nine_population_detector_matrix
+  final_single_judge:
+    path: unified_pipeline/runs/interim_f1_final_single_judge_full_v2
+    classification: accepted_final_pilot_evidence
+    scientific_status: complete_27_cell_single_judge_matrix_with_qwen35_primary_rows
+  certified_comparison:
+    path: unified_pipeline/runs/interim_f1_final_matrix_v1/reports/certified_f1_comparison_v1
+    classification: accepted_final_pilot_evidence
+    scientific_status: certified_primary_comparison
+  compact_files:
+    - path: unified_pipeline/runs/interim_f1_final_matrix_v1/final_matrix_v1.json
+      sha256: 0118260ef7bd5718b52e9829cf7d6ed0095b2aff60386321f2d4571a668cc95c
+    - path: unified_pipeline/runs/interim_f1_final_matrix_v1/final_selection_summary.json
+      sha256: c1f30f41766346fedf6fd6096f9d3cccc8ed41e5ab090bf43bdd75217d726cd8
+    - path: unified_pipeline/runs/interim_f1_final_matrix_v1/reports/certified_tfidf_summary_v1.json
+      sha256: 4fbbddbe2522edd25563b211e599cfe737098208faf57fc4b51c74fc7cc6e3bd
+    - path: unified_pipeline/runs/interim_f1_final_matrix_v1/reports/certified_f1_comparison_v1/matched_primary_comparison_v1.csv
+      sha256: ff3ddf2ae2161fcf1f061a910b19f14f9c57b37ff7cae195677afa32ffb6971d
+
+supplementary_artifacts:
+  tfidf_sanity:
+    path: unified_pipeline/reports/tfidf_sanity/supplementary
+    classification: accepted_final_pilot_evidence
+    scientific_status: supplementary_detector_validation_only
+    qualification: none_of_the_three_frozen_populations_matches_its_certified_counterpart
+    committed_compact_hashes:
+      readme_sha256: d7371c9f8f80a38d1f4b6b00d57b0ea8e87426aff65c9de391c753a56b1af036
+      external_manifest_sha256: 6544239fad2e95afb20a4b57c52f7e3b8dfc6af3b695d7ebecfb9ea6c711165d
+      english_metadata_sha256: 9ce9de57fc1c263621e818b01d037e311de2c6d9d0d2f7a9bb3bafe5ea0f8e18
+      english_summary_sha256: 7a37e55061dbf72d343c18639c9957a7298b5eda96e5da6e596ba7a62a151d75
+      english_per_seed_sha256: 6440c96db4662f44f667cbfe205b21dd9a827760a666f6940e9642591d42bb67
+      nepali_zs_metadata_sha256: cf99e1138ee71be13352458a087bf573d3e00b7ded08649485420839b641d35c
+      nepali_zs_summary_sha256: 760f8d1cfe4a043e64c3658e704764318e2bbe6d6d8deaff35acdaa222aed11c
+      nepali_zs_per_seed_sha256: df0de6f57fab43928dcb3d53002849407751a3b0b6df84641984be11c88b1414
+      nepali_fs2_metadata_sha256: c854947805dba79012ed218f78421e51325878e2fb9bad62903375079e19fdc3
+      nepali_fs2_summary_sha256: 0f3c5468b1f94a0e39052a2ca2c81a98f1aaec8ac05fe9be861f982c47a24368
+      nepali_fs2_per_seed_sha256: aadaf515f964bff64788851a93bd2975eb8912b04c161a372f197763f85cd321
+
+external_artifacts:
+  checksum_manifest:
+    path: docs/interim_pilot_v1_external_artifacts.sha256
+    sha256: 2a3655488df8b733299aa773f4b5119e6ca30e6fcf484d264127826411a9f1c8
+    entry_count: 741
+    verification_status: passed_741_failed_0
+  supplementary_checksum_manifest:
+    path: unified_pipeline/reports/tfidf_sanity/supplementary/external_artifacts.sha256
+    entry_count: 75
+    verification_status: passed_75_failed_0
+  roots:
+    - logical_id: final_matrix_v1
+      physical_path: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1/unified_pipeline/runs/interim_f1_final_matrix_v1
+      repository_relative_path: unified_pipeline/runs/interim_f1_final_matrix_v1
+      classification: accepted_final_pilot_evidence
+      scientific_status: certified_detector_matrix_and_comparison
+      file_count: 633
+      total_byte_size: 91478904
+      bundle_sha256: 0b85d2b3d8b68a479610f9b4fcbe0e3e19b8c33ed5a1b45a1666088ee994cd3c
+      individual_file_hashes_in_external_checksum: true
+      ignored_by_git: true
+      currently_backed_up: false
+      required_future_backup_action: copy to protected storage and verify this bundle fingerprint
+    - logical_id: final_single_judge_full_v2
+      physical_path: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection_interim_f1/unified_pipeline/runs/interim_f1_final_single_judge_full_v2
+      repository_relative_path: unified_pipeline/runs/interim_f1_final_single_judge_full_v2
+      classification: accepted_final_pilot_evidence
+      scientific_status: complete_single_judge_matrix
+      file_count: 108
+      total_byte_size: 6274719
+      bundle_sha256: 8f16532d5f9760f2d3238c0c566f409346630ba1bb817da8ee190150fb23b428
+      individual_file_hashes_in_external_checksum: true
+      ignored_by_git: true
+      currently_backed_up: false
+      required_future_backup_action: copy to protected storage and verify this bundle fingerprint
+
+environments:
+  snapshot_path: unified_pipeline/reports/interim_f1_environment_snapshot.txt
+  operating_system: Rocky Linux 9.8
+  selected_python: "3.10.19"
+  selected_environment: deceptiondetect_qwen35
+  qualification: snapshot_is_not_a_lockfile
+
+models:
+  - logical_key: llama31
+    family: Llama 3.1
+    local_path: /WAVE/datasets/oignat_lab/Meta-Llama-3.1-8B-Instruct
+    role: both
+    exact_revision_documented: false
+    quantization_documented: false
+    checkpoint_checksum_recorded: false
+  - logical_key: qwen3
+    family: Qwen 3
+    local_path: /WAVE/datasets/oignat_lab/QWEN3
+    role: both
+    exact_revision_documented: false
+    quantization_documented: false
+    checkpoint_checksum_recorded: false
+  - logical_key: qwen35
+    family: Qwen 3.5
+    local_path: /WAVE/datasets/oignat_lab/QWEN3.5_9B
+    role: both
+    exact_revision_documented: false
+    quantization_documented: false
+    checkpoint_checksum_recorded: false
+
+datasets:
+  - logical_id: english_hotel_reviews
+    dataset_name: MAiDE-up-derived normalized English human reviews
+    language: English
+    domain: hotel_reviews
+    source_path: /WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/languages/english/datasets/human_reviews_normalized__maideup_baseline_en.csv
+    split_manifest: unified_pipeline/configs/english/splits/maideup_baseline_split_manifest_v1.json
+    provenance_status: source_path_and_split_manifest_recorded
+    unresolved_fields:
+      - exact upstream dataset version
+      - license in retained run artifacts
+  - logical_id: nepali_movie_reviews
+    dataset_name: processed YouTube Nepali movie reviews
+    language: Nepali
+    domain: movie_reviews
+    source_path: languages/nepali/datasets/yt_nepali_movie_reviews/processed/processed_clean.csv
+    split_manifest: unified_pipeline/configs/nepali/splits/yt_nepali_movie_reviews_split_manifest_v1.json
+    provenance_status: source_path_and_split_manifest_recorded
+    unresolved_fields:
+      - exact upstream dataset version
+      - license in retained run artifacts
+
+known_limitations:
+  - English and Nepali use different review domains, so cross-language differences cannot be separated from domain effects in this pilot.
+  - Model checkpoint revisions and checksums were not frozen; checkpoint contents were not hashed.
+  - The environment snapshot is machine-specific and is not a complete lockfile.
+  - Several retained provenance fields use absolute WAVE filesystem paths.
+  - Supplementary sanity metadata records historical dirty-worktree execution on branch F1-diagnostic at commit 646be1c6ceeb94d0b4445226c49459beeeec889c.
+  - Six supplementary historical CSVs preserve CRLF bytes and must not be normalized.
+  - Qwen 3 single-judge sensitivity rows include six degenerate-probability rows; the certified primary Qwen 3.5 rows are not flagged as degenerate.
+  - Pairwise evaluation is exploratory and excluded from the certified comparison.
+
+excluded_artifacts:
+  - artifact_family: final_pairwise_evaluation
+    reason: pairwise stages were skipped in final matrix packages and pairwise is excluded from F1 aggregation
+  - artifact_family: integrity_failed_or_catastrophic_duplication_populations
+    reason: not accepted into the certified nine-population matrix
+  - artifact_family: precursor_repair_smoke_canceled_and_superseded_runs
+    reason: retained only as provenance or excluded development evidence
+  - artifact_family: model_checkpoints
+    reason: external dependencies; contents intentionally not hashed
+
+remaining_freeze_actions:
+  - Review and commit closeout documents.
+  - Back up external artifacts and verify bundle fingerprints.
+  - Configure and push the branch upstream.
+  - Create and push the annotated interim-pilot-v1-final tag.
+  - Create the new experiment branch.
+  - Archive old work on the new branch.
