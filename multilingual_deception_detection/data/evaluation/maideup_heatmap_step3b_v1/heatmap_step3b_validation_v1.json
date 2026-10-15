@@ -1,0 +1,40 @@
+{
+  "comparison_before_validity_filtering": true,
+  "coverage": {
+    "DETECTOR_ANCHORED_CROSS": {
+      "FS_BINARY": 108192,
+      "FS_CONFIDENCE": 108192,
+      "ZS_BINARY": 108192,
+      "ZS_CONFIDENCE": 108192
+    },
+    "DETECTOR_ANCHORED_SEEN": {
+      "FS_BINARY": 15456,
+      "FS_CONFIDENCE": 15456,
+      "ZS_BINARY": 15456,
+      "ZS_CONFIDENCE": 15456
+    },
+    "FS_ANCHORED_LOGO": {
+      "FS_BINARY": 153024,
+      "FS_CONFIDENCE": 153024,
+      "ZS_BINARY": 153024,
+      "ZS_CONFIDENCE": 153024
+    }
+  },
+  "cross_role_transposition_verified": true,
+  "detector_anchor_counts": {
+    "DETECTOR_ANCHORED_CROSS": 108192,
+    "DETECTOR_ANCHORED_SEEN": 15456
+  },
+  "detector_judge_logo_matched_analysis": "NOT_DEFINED",
+  "frozen_step2_hashes_verified": true,
+  "fs_anchored_logo_zs_source_mapping_verified": true,
+  "fs_logo_anchor_count": 153024,
+  "identity_files_sha256_rechecked": true,
+  "native_primary_figures_unchanged": true,
+  "outcome_fields_read": false,
+  "physical_identity_files_class_balanced": true,
+  "physical_identity_files_sorted_unique": true,
+  "schema_version": "maideup_heatmap_step3b_validation_v1",
+  "status": "PASS",
+  "uncovered_or_duplicate_required_source_rows": 0
+}

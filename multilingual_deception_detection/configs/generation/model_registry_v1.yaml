@@ -1,0 +1,93 @@
+schema_version: 1
+backends:
+  - backend_key: qwen35_9b
+    display_name: Qwen3.5-9B
+    local_path: /WAVE/datasets/oignat_lab/QWEN3.5_9B
+    detected_identity: Qwen/Qwen3.5-9B
+    expected_model_type: qwen3_5
+    expected_architecture: Qwen3_5ForConditionalGeneration
+    modality: multimodal
+    instruction_tuned: true
+    loader_family: image_text_to_text
+    tokenizer_required: true
+    processor_required: true
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: gemma3_12b
+    display_name: Gemma3-12B-IT
+    local_path: /WAVE/datasets/oignat_lab/Gemma3
+    detected_identity: google/gemma-3-12b-it
+    expected_model_type: gemma3
+    expected_architecture: Gemma3ForConditionalGeneration
+    modality: multimodal
+    instruction_tuned: true
+    loader_family: image_text_to_text
+    tokenizer_required: true
+    processor_required: true
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: llama31_8b_instruct
+    display_name: Meta-Llama-3.1-8B-Instruct
+    local_path: /WAVE/datasets/oignat_lab/Meta-Llama-3.1-8B-Instruct
+    detected_identity: meta-llama/Meta-Llama-3.1-8B-Instruct
+    expected_model_type: llama
+    expected_architecture: LlamaForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: ministral_8b
+    display_name: Ministral-8B-Instruct-2410
+    local_path: /WAVE/datasets/oignat_lab/Mistral
+    detected_identity: mistralai/Ministral-8B-Instruct-2410
+    expected_model_type: mistral
+    expected_architecture: MistralForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+    tokenizer_kwargs:
+      fix_mistral_regex: true
+
+  - backend_key: aya_expanse_8b
+    display_name: Aya Expanse 8B
+    local_path: /WAVE/datasets/oignat_lab/AyaExpanse
+    detected_identity: CohereLabs/aya-expanse-8B
+    expected_model_type: cohere
+    expected_architecture: CohereForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: command_r7b
+    display_name: Command-R7B 12-2024
+    local_path: /WAVE/datasets/oignat_lab/c4ai-command-r7b-12-2024
+    detected_identity: CohereLabs/c4ai-command-r7b-12-2024
+    expected_model_type: cohere2
+    expected_architecture: Cohere2ForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true

@@ -1,0 +1,47 @@
+{
+  "schema_version": "maideup_single_judge_population_registry_v1",
+  "primary_population": {
+    "population_id": "detector_eligible_all_split_core_9599_v1",
+    "role": "PRIMARY_SINGLE_JUDGE_EVALUATION",
+    "path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_matched_population_v1.jsonl",
+    "file_sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1",
+    "population_sha256": "752feee118d842f5068ae078a03302bd1ec9337514fe2c581d9e9b76b863cbfe",
+    "target_count": 9599,
+    "review_realizations_per_target": 9,
+    "review_realization_count": 86391,
+    "selector": "all rows"
+  },
+  "secondary_detector_comparison_population": {
+    "population_id": "detector_eligible_test_core_966_v1",
+    "role": "SECONDARY_DIRECT_DETECTOR_VS_JUDGE_COMPARISON",
+    "parent_path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_matched_population_v1.jsonl",
+    "parent_file_sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1",
+    "selector": "original_split == test",
+    "population_sha256": "a8332116d0902eaf4dbe28d68f00863cdde75cae882da390ef301ccae7eca494",
+    "target_count": 966,
+    "review_realizations_per_target": 9,
+    "review_realization_count": 8694,
+    "by_language": {
+      "Chinese": 89,
+      "English": 97,
+      "French": 100,
+      "German": 100,
+      "Italian": 97,
+      "Korean": 99,
+      "Romanian": 95,
+      "Russian": 99,
+      "Spanish": 98,
+      "Turkish": 92
+    }
+  },
+  "frozen_parent_manifest": {
+    "path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_population_manifest_v1.json",
+    "sha256": "62644bcdd6eba5c6016c8db99efea03bd32e4fb6ac1d4405264eca37a663f95d"
+  },
+  "label_projection": {
+    "HUMAN": "HUMAN",
+    "GENERATED": "AI GENERATED"
+  },
+  "mutation_permitted": false,
+  "demonstration_exclusions": "Apply only through a new derived scored-population manifest after demonstration selection is frozen."
+}

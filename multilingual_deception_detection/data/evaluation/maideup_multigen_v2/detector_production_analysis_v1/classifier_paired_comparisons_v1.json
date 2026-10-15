@@ -1,0 +1,95 @@
+{
+  "schema_version": "maideup_detector_classifier_paired_comparisons_v1",
+  "status": "COMPLETED",
+  "provenance": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "metric_reconciliation_sha256": "4c7096f5ddbbf9f3478c265d48dc185edb6411796f9a9dd00090973d7e3f1789",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "analysis_contract_sha256": "8441efde6294cfef58a2593d949001ba9075963a064d03c4066987ef00521d5e",
+    "analysis_implementation_sha256": "4f5cd101968cd68bc368cb05f1cb41fcc0bcfae06c5555d1e6b4b2e987629be4",
+    "numpy_version": "2.2.6"
+  },
+  "records": [
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "seen",
+      "metric": "generated_f1",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": 0.0017716265763794148,
+      "ci_lower": 0.00043039298808934817,
+      "ci_upper": 0.0030854151204073943,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "a802a41517b30bc612274c4f35e0c94120ee0d72f4104f79504d9350f70b6c6b"
+    },
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "seen",
+      "metric": "balanced_accuracy",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": 0.001809800048543031,
+      "ci_lower": 0.00048452926669209363,
+      "ci_upper": 0.0031125896621383847,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "be03a2f37707f43453582fd0d8248e681a041239d42d574e56a8c448f4b7d80b"
+    },
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "cross_generator",
+      "metric": "generated_f1",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": -0.005916940266200044,
+      "ci_lower": -0.00761284064121068,
+      "ci_upper": -0.004234506467574834,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "040c82246b2e518be89477be58eb75dfb1f085403705692dbfbd4df4b97c2db3"
+    },
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "cross_generator",
+      "metric": "balanced_accuracy",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": -0.002336307264861448,
+      "ci_lower": -0.0035781959498871916,
+      "ci_upper": -0.0010688042399492929,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "c7b7138767a3394ba2e54670fea8483cdbbd600ad8a4de5b46051b88f8aa100a"
+    },
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "logo",
+      "metric": "generated_f1",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": 0.004364674206356667,
+      "ci_lower": 0.000793693170014151,
+      "ci_upper": 0.007934754637415328,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "796479ccc51d995838e8f3d70e89664d80ecb0f52fedad25d19d1e2ba5776cae"
+    },
+    {
+      "family": "classifier_paired_comparison",
+      "regime": "logo",
+      "metric": "balanced_accuracy",
+      "delta": "linear_svc-minus-logistic_regression",
+      "observed": 0.005597427461929039,
+      "ci_lower": 0.0015586638109778756,
+      "ci_upper": 0.009678986232917616,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "2eb20935778a99c4fafa8f4c3758e0f4acef27e1bc9aa8a3b7078215e8c21daf"
+    }
+  ],
+  "payload_sha256": "ae4686f0077b27d15e2c853b2912250057d50c2d658cce574c6b1cab7b3e583d"
+}

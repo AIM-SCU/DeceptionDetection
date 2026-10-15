@@ -1,0 +1,52 @@
+schema_version: maideup_heatmap_step3b_metric_population_contract_v1
+status: FROZEN
+primary_policy: PROTOCOL_NATIVE
+positive_class: AI GENERATED
+primary_figures:
+  methods: [TRADITIONAL, ZS_BINARY, ZS_CONFIDENCE, FS_BINARY, FS_CONFIDENCE]
+  per_method: {SEEN: 1, LOGO: 1, CROSS_MATRIX: 10}
+  total: 60
+  native_population_source: Step-2 canonical assigned rows for each method and atomic regime
+  forbidden_primary_substitution: secondary matched populations never overwrite the 60 native figures
+cross_matrix:
+  diagonal: native SEEN cell; cell_regime=SEEN
+  off_diagonal: native CROSS cell; cell_regime=CROSS
+  cross_population: off-diagonal only; no synthetic A=A Cross observation
+interpretation:
+  zs_binary_vs_confidence: direct assigned-population comparison
+  fs_binary_vs_confidence: direct assigned-population comparison
+  zs_vs_fs_native: comparison of frozen protocols; scored populations differ, so not a literal prompt-only comparison
+  detector_vs_judge_seen_cross_native: structurally comparable; native scored universes differ
+  detector_vs_judge_logo_native: structural protocol comparison only; no exact observation-matching claim
+secondary_namespace: MATCHED_COMPARISON_SENSITIVITY
+secondary_populations:
+  DETECTOR_ANCHORED_SEEN:
+    identity_file: detector_anchored_seen_population_v1.csv.gz
+    assigned_anchor: exact TRADITIONAL TEST Seen observations
+    judge_selection: same language, evaluated backend, judge backend, target ID, review ID, and truth
+    methods_restricted: [ZS_BINARY, ZS_CONFIDENCE, FS_BINARY, FS_CONFIDENCE]
+    detector_unchanged: true
+  DETECTOR_ANCHORED_CROSS:
+    identity_file: detector_anchored_cross_population_v1.csv.gz
+    assigned_anchor: exact TRADITIONAL TEST off-diagonal Cross observations
+    role_mapping: detector training source B and evaluated generator A maps to judge evaluated generator A and judge B
+    methods_restricted: [ZS_BINARY, ZS_CONFIDENCE, FS_BINARY, FS_CONFIDENCE]
+    detector_unchanged: true
+  FS_ANCHORED_LOGO:
+    identity_file: fs_anchored_logo_population_v1.csv.gz
+    assigned_anchor: exact frozen FS LOGO observation identities and generator assignments
+    comparisons: [ZS_BINARY_vs_FS_BINARY, ZS_CONFIDENCE_vs_FS_CONFIDENCE]
+    zs_human_source: canonical ZS LOGO call for same judge and target
+    zs_generated_source: canonical ZS CROSS call at FS-assigned generator G and judge J
+    canonical_zs_logo_unchanged: true
+detector_judge_logo_matched_analysis: NOT_DEFINED
+detector_judge_logo_matched_reason: detector heldout-generator and judge nonself-allocation roles select different generated reviews; forcing a common set would redefine an experiment
+assigned_vs_valid:
+  matching_stage: ASSIGNED, before validity filtering
+  later_validity_rule: terminal valid parsed prediction only enters F1; terminal invalid remains assigned and in coverage
+  invalid_replacement: forbidden
+  invalid_resampling: forbidden
+  support_reporting: assigned and metric-valid counts separately for every later metric cell
+selection_inputs_allowed: [stable_observation_ids, frozen_regime_roles, detector_TEST_membership, frozen_FS_LOGO_assignment]
+selection_inputs_forbidden: [predictions, confidence_values, correctness, F1, invalidity_status]
+metrics_computed_in_step3b: false

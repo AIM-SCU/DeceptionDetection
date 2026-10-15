@@ -1,0 +1,12 @@
+{
+  "decoding_config_id": "maideup_multigen_shared_sampling_v1",
+  "do_sample": true,
+  "max_new_tokens": 1024,
+  "min_new_tokens": 0,
+  "num_beams": 1,
+  "repetition_penalty": 1.0,
+  "temperature": 0.9,
+  "top_k": 0,
+  "top_p": 0.95,
+  "use_cache": true
+}

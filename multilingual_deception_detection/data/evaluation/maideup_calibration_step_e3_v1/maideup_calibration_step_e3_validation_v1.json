@@ -1,0 +1,105 @@
+{
+  "bin_boundary_tests_pass": true,
+  "count_invariants_pass": true,
+  "historical_cells": 792,
+  "historical_membership_rows": 3839600,
+  "historical_overall_independent_hashes_reproduced": 8,
+  "invalid_binned_rows": 0,
+  "matched_bin_rows": 14400,
+  "matched_cells": 1440,
+  "matched_duplicate_keys": 0,
+  "matched_equal_assigned_hash_pairs": 720,
+  "matched_expected_counts": {
+    "DETECTOR_ANCHORED_CROSS/FS_CONFIDENCE": 108192,
+    "DETECTOR_ANCHORED_CROSS/ZS_CONFIDENCE": 108192,
+    "DETECTOR_ANCHORED_SEEN/FS_CONFIDENCE": 15456,
+    "DETECTOR_ANCHORED_SEEN/ZS_CONFIDENCE": 15456,
+    "FS_ANCHORED_LOGO/FS_CONFIDENCE": 153024,
+    "FS_ANCHORED_LOGO/ZS_CONFIDENCE": 153024
+  },
+  "matched_f1_hashes_reproduced": 1440,
+  "matched_membership_rows": 553344,
+  "matched_missing_keys": 0,
+  "membership_physical_readback_counts": {
+    "historical": {
+      "assigned": 3839600,
+      "invalid": 24,
+      "valid": 3839576
+    },
+    "matched": {
+      "assigned": 553344,
+      "invalid": 2,
+      "valid": 553342
+    },
+    "native": {
+      "assigned": 2759472,
+      "invalid": 7,
+      "valid": 2759465
+    }
+  },
+  "membership_physical_readback_pass": true,
+  "metrics_computed": false,
+  "native_bin_rows": 14400,
+  "native_cells": 1440,
+  "native_f1_hashes_reproduced": 1440,
+  "native_membership_rows": 2759472,
+  "no_outcome_based_assigned_selection": true,
+  "outputs": {
+    "maideup_calibration_step_e3_historical_zs_bin_membership_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_historical_zs_bin_membership_v1.csv.gz",
+      "rows": 3839600,
+      "sha256": "3feb41080bd54ae0ab6b4b58a46bdf1c430f68fb3b07562d15b41db326576c36"
+    },
+    "maideup_calibration_step_e3_historical_zs_population_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_historical_zs_population_v1.csv.gz",
+      "rows": 792,
+      "sha256": "f819c66ae8800264b055d6e2c403da23c26614d1717aed03ef68619f2282404e"
+    },
+    "maideup_calibration_step_e3_matched_bin_membership_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_bin_membership_v1.csv.gz",
+      "rows": 553344,
+      "sha256": "fafc36e84edb2930ad3d729341f34f562c3e39c8c5ef8234cc5e0a809ed8ea2c"
+    },
+    "maideup_calibration_step_e3_matched_cell_bin_counts_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_cell_bin_counts_v1.csv.gz",
+      "rows": 14400,
+      "sha256": "52d3c73fdcb56eada2822d172e55067e82c292e61244ebcf55952ad487b55cf7"
+    },
+    "maideup_calibration_step_e3_matched_cell_inventory_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_cell_inventory_v1.csv.gz",
+      "rows": 1440,
+      "sha256": "dbb32bfa2849ba1931309bfc3f44a660bf6983f850f9259ce651ee39a6121a7d"
+    },
+    "maideup_calibration_step_e3_native_bin_membership_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz",
+      "rows": 2759472,
+      "sha256": "ce3ec93ad705552c2e4359117500e0793d789889c04dd08e64a0d90275ec3631"
+    },
+    "maideup_calibration_step_e3_native_cell_bin_counts_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_cell_bin_counts_v1.csv.gz",
+      "rows": 14400,
+      "sha256": "ae3ba5722383fd8e4c316d3cca3d14db0de8957a2bba5bf0fe57f0504b655b57"
+    },
+    "maideup_calibration_step_e3_native_cell_inventory_v1.csv.gz": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_cell_inventory_v1.csv.gz",
+      "rows": 1440,
+      "sha256": "6dbec82d32e4c54b993d65367eb1d5d0f21ce56df07ba43038cf051a425ff3e2"
+    },
+    "maideup_calibration_step_e3_validity_crosswalk_v1.csv": {
+      "path": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_validity_crosswalk_v1.csv",
+      "rows": 7,
+      "sha256": "4c3b89a0467418b3eac7b7981f9d94664a209d18b54e1b21577d5f342d72085c"
+    }
+  },
+  "population_hash_repeatability_pass": true,
+  "schema_version": "maideup_calibration_step_e3_validation_v1",
+  "status": "PASS",
+  "unique_terminal_invalid_zs_calls": 6,
+  "valid_multiply_binned_rows": 0,
+  "valid_unbinned_rows": 0,
+  "validity_crosswalk_categories": {
+    "A_BOTH_INVALID": 7,
+    "B_CLASSIFICATION_VALID_CALIBRATION_INVALID": 0,
+    "C_OTHER": 0
+  }
+}

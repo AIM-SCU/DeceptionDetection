@@ -1,0 +1,107 @@
+schema_version: maideup_heatmap_contract_v1
+status: STEP_1_PASS_WITH_DOCUMENTED_ZS_LOGO_ANALYSIS_AMENDMENT
+scope: 60 generated_class_F1 heatmaps; no metric or figure computation authorized here
+positive_class: AI GENERATED
+negative_class: HUMAN
+metric: F1 for positive class from valid hard predictions; zero denominator gives 0
+conditions: [TRADITIONAL, ZS_BINARY, ZS_CONFIDENCE, FS_BINARY, FS_CONFIDENCE]
+evaluation_regimes: [SEEN, LOGO, CROSS]
+figure_panels: [SEEN, LOGO, CROSS_MATRIX]
+figure_counts: {seen: 5, logo: 5, cross_matrix: 50, total: 60}
+language_order: [Chinese, English, French, German, Italian, Korean, Romanian, Russian, Spanish, Turkish]
+backend_protocol_order: [qwen35_9b, gemma3_12b, llama31_8b_instruct, ministral_8b, aya_expanse_8b, command_r7b, phi_4, pangea_7b]
+backend_protocol_order_source: configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json#backend_order
+backend_protocol_order_source_sha256: eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f
+backend_existing_few_shot_figure_order: [aya_expanse_8b, command_r7b, gemma3_12b, llama31_8b_instruct, ministral_8b, pangea_7b, phi_4, qwen35_9b]
+unified_figure_backend_order: [qwen35_9b, gemma3_12b, llama31_8b_instruct, ministral_8b, aya_expanse_8b, command_r7b, phi_4, pangea_7b]
+unified_figure_backend_order_authority: Step 1A user decision selects frozen registry over historical downstream figure display order
+detector:
+  classifier: logistic_regression # primary; linear_svc is sensitivity, not a second heatmap method
+  prediction_root: data/evaluation/maideup_multigen_v2/detector_production_predictions_v1
+  prediction_groups: [source_target/*.json, logo/*.json]
+  identity_field: group_identity
+  row_id_field: canonical_test_record_id
+  target_id_field: target_id
+  truth_field: true_label
+  prediction_field: predicted_class
+  probability_field: probability_generated
+  split_field: group_identity.split
+  label_encoding: {0: HUMAN, 1: AI GENERATED}
+  seen: source_generator == target_generator; group_identity.regime == seen
+  cross: source_generator != target_generator; group_identity.regime == cross_generator
+  logo: source_generator == null; heldout_generator == target_generator; group_identity.regime == logo
+  cell_population: TEST target pairs, one HUMAN and one generated realization of target_generator per target
+judge:
+  zero_shot:
+    prediction_root: reports/maideup_llm_judge_zero_shot_production_v1
+    prediction_glob: '{condition}/{backend}/shard_*/attempts.jsonl'
+    index: data/manifests/maideup_llm_judge_zero_shot_production_v1/canonical_review_index_v1.jsonl
+    call_id_field: scientific_call_id
+    index_call_id_field: null # canonical_review_index rows do not contain call_id
+    derived_call_id_field: CallIdentity.call_id
+    call_identity_source: scripts/build_maideup_zero_shot_production_index_v1.py#call_record
+    index_review_id_field: review_record_id
+    truth_field: source_label
+    prediction_field: parsed_response.label
+    confidence_field: parsed_response.confidence
+    validity_field: status
+    evaluated_generator_field: source_generator_backend
+    judge_field: backend
+    population: 9599 targets, one HUMAN plus eight generated reviews each, each independently judged by eight backends per condition
+    seen: evaluated_generator == judge; pair with same-target HUMAN call
+    cross: evaluated_generator != judge; pair with same-target HUMAN call; row is evaluated generator, column is judge
+    logo: deterministic nonself allocation per language and judge selects one generated realization per target plus same-target HUMAN
+    inference_design: all nine review realizations per target judged by every backend in both conditions; regimes create no inference calls
+    logo_analysis_design: canonical deterministic LOGO_NONSELF slice frozen after inference; historical production allocation not recoverable
+    logo_analysis_allocation: docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1.csv
+    logo_analysis_allocation_manifest: docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1_manifest.json
+    logo_analysis_allocation_validation: docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1_validation.json
+    logo_analysis_allocation_sha256: 801e7a08704a9f004493b8c75a1788a59dd8634de888a77a1a05194c7744bb42
+    logo_analysis_allocation_applies_to: [ZS_BINARY, ZS_CONFIDENCE]
+    logo_analysis_target_policy: all 9599 targets in the bound completed universal production index; no additional zero-shot exclusions
+    logo_analysis_availability: both conditions have all 153584 required terminal call keys; one selected ZS_CONFIDENCE call is terminal model_invalid
+    logo_analysis_provenance_limit: required-key availability does not establish historical use
+  few_shot:
+    canonical_manifest: reports/maideup_llm_judge_final_v1/few_shot_final_canonical_v1/merged_canonical_universe_manifest.json
+    prediction_field: parsed_output.label
+    confidence_field: parsed_output.confidence
+    truth_field: true_target_class
+    review_id_field: review_record_id
+    call_id_field: request_id
+    validity_fields: [runtime_status, parser_status]
+    seen: source_generator == judge_backend; target_generator == judge_backend for AI rows
+    cross: source_generator != judge_backend; target_generator == source_generator for AI rows; row is demonstration source generator, column is judge
+    logo: source_generator == null; target_generator != judge_backend for AI rows; column is judge
+    population: 9564 retained targets after 35 primary target exclusions; one HUMAN and one selected generated review per cell and target
+    superseded_request_registry: reports/maideup_llm_judge_final_v1/few_shot_final_canonical_v1/superseded_request_registry.jsonl
+validity: terminal completed_valid and valid parser only; exclude terminal model_invalid from F1 and retain in coverage; infrastructure_failure may retry same scientific call
+aggregation: compute F1 from pooled valid row-level confusion counts within each cell; no macro averaging of F1 across cells
+cross_matrix:
+  panel_id: CROSS_MATRIX
+  meaning: composite Seen/Cross source-target evaluation matrix, one 8x8 panel per language and method
+  diagonal_source: SEEN
+  off_diagonal_source: CROSS
+  cell_regime_field: cell_regime
+  diagonal_cell_regime: SEEN
+  off_diagonal_cell_regime: CROSS
+  row_role_by_method:
+    TRADITIONAL: source/training generator
+    ZS_BINARY: evaluated/generated backend
+    ZS_CONFIDENCE: evaluated/generated backend
+    FS_BINARY: demonstration source generator
+    FS_CONFIDENCE: demonstration source generator
+  column_role_by_method:
+    TRADITIONAL: target/test generator
+    ZS_BINARY: judge backend
+    ZS_CONFIDENCE: judge backend
+    FS_BINARY: judge backend
+    FS_CONFIDENCE: judge backend
+  underlying_cross_population: ordered A!=B only; matrix assembly does not create Cross A=A observations
+  frozen_few_shot_assembly_evidence: scripts/extract_maideup_few_shot_heatmap_sources_v1.py#cross_cell
+  amendment_history:
+    step_1: Cross diagonal figure semantics unresolved
+    step_1a: provisional NA for traditional and zero-shot; proposed NA for few-shot
+    step_1a_conflict: frozen few-shot extractor displayed Seen on diagonal
+    step_1b: all five new matrices display Seen on diagonal and Cross off diagonal
+join_strategy: detector rows.canonical_test_record_id == judge index/attempt review_record_id; bind target_id and language; restrict matched population original_split == test
+unresolved: []

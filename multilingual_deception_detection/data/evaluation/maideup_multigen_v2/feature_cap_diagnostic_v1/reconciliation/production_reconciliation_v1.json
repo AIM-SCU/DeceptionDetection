@@ -1,0 +1,13 @@
+{
+  "completed_valid_cells": 80,
+  "duplicate_identities": [],
+  "expected_cells": 80,
+  "failed_cells": [],
+  "hash_mismatches": [],
+  "malformed_cells": [],
+  "missing_cells": [],
+  "schema_version": "maideup_feature_cap_reconciliation_v1",
+  "status": "PASS",
+  "status_mismatches": [],
+  "unexpected_extra_cells": []
+}

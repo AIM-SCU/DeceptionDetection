@@ -1,0 +1,43 @@
+{
+  "analysis_namespace": "MATCHED_COMPARISON_SENSITIVITY",
+  "frozen_population_hashes": {
+    "DETECTOR_ANCHORED_CROSS": "4d45ed9326c0d6cfa55a049f7a90a501178e877dc77074d8995b4ec1ecaf43fa",
+    "DETECTOR_ANCHORED_SEEN": "59a6628084af1fe968dc3430ecf75e7cccc2412022a07bae13c0325681bdbbad",
+    "FS_ANCHORED_LOGO": "604166c16fb354c9913c54e9c9827ce48c03c9e3e16aa262af342a643984de03"
+  },
+  "governing_inputs": {
+    "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_manifest_v1.json": "3827f13777c65b0c3bdc513398a2e3c13d53a87e336afa2a9b92d86fbdc894db",
+    "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_matched_population_manifest_v1.json": "f8931c05394b72a77ceb0553887683d0af54e80b6dc7cbe33a0fd3c0de3ddf60",
+    "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_metric_population_contract_v1.yaml": "d9b38be0f02f7847765b203ba7c5493c111124d4552cfbd1ceffe9984fb88ea9",
+    "data/evaluation/maideup_heatmap_step3c_v1/heatmap_step3c_manifest_v1.json": "0523b640b4fe9b1a7f081799bf32e7b8a3e582f3ea3adf79f775c718d0431320"
+  },
+  "outputs": {
+    "heatmap_step3d_audit_v1.md": {
+      "bytes": 777,
+      "path": "data/evaluation/maideup_heatmap_step3d_v1/heatmap_step3d_audit_v1.md",
+      "sha256": "8ebd64aee4c93fb87554e20907bd817f4a2de36d0a5fa2b30e41de2db6ec9b8d"
+    },
+    "heatmap_step3d_detector_judge_comparisons_v1.csv": {
+      "bytes": 939951,
+      "path": "data/evaluation/maideup_heatmap_step3d_v1/heatmap_step3d_detector_judge_comparisons_v1.csv",
+      "sha256": "9c0999f26040083286dd11e43c3fac60f7d3324b7f333a3fb5b7325535ab6334"
+    },
+    "heatmap_step3d_matched_primitive_metrics_v1.csv.gz": {
+      "bytes": 571159,
+      "path": "data/evaluation/maideup_heatmap_step3d_v1/heatmap_step3d_matched_primitive_metrics_v1.csv.gz",
+      "sha256": "f0291643ee06897f5ed5ace82e33eaa95261ef009ce265ac42365cdc5d8bc04b"
+    },
+    "heatmap_step3d_prompt_comparisons_v1.csv": {
+      "bytes": 538232,
+      "path": "data/evaluation/maideup_heatmap_step3d_v1/heatmap_step3d_prompt_comparisons_v1.csv",
+      "sha256": "42d0cdfca9123b80d14a33639c7b8f3ef85123ef62846ce23b6b730dee0460db"
+    },
+    "heatmap_step3d_validation_v1.json": {
+      "bytes": 1025,
+      "path": "data/evaluation/maideup_heatmap_step3d_v1/heatmap_step3d_validation_v1.json",
+      "sha256": "9b1769b364d6baa2060875dc31e968db17c032faf403bf0517db5f12f94ff2a4"
+    }
+  },
+  "schema_version": "maideup_heatmap_step3d_manifest_v1",
+  "status": "PASS"
+}

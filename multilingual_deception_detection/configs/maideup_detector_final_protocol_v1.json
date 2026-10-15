@@ -1,0 +1,445 @@
+{
+  "schema_version": "maideup_detector_final_protocol_v1",
+  "status": "FEATURE_CAP_FROZEN_VALIDATION_STAGE1_PREPARED_NOT_EXECUTED",
+  "release": {
+    "manifest_path": "data/releases/maideup_multigen_v2_final_v1/maideup_multigen_v2_final_release_manifest_v1.json",
+    "manifest_sha256": "996fbe72068e03ce7e4d1f925d5f8e035bbae99a99bf5d4bd60e1ee4bb381a9b",
+    "frozen_source_mutation_permitted": false
+  },
+  "population": {
+    "primary": "detector_eligible_eight_backend_matched_target_core",
+    "quality_overlay": "maideup_detector_u_fffd_global_target_exclusion_v1",
+    "eligibility_overlay_path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_eligibility_overlay_v1.jsonl",
+    "eligibility_overlay_sha256": "bc45a39745f3430a1b6b9add3cca1faaf3048e8d603b7f75e055a210ddbfdf13",
+    "matched_population_path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_matched_population_v1.jsonl",
+    "matched_population_sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1",
+    "target_population_sha256": "752feee118d842f5068ae078a03302bd1ec9337514fe2c581d9e9b76b863cbfe",
+    "counts": {
+      "matched_core_before_quality_rule": 9673,
+      "u_fffd_ineligible_targets": 74,
+      "u_fffd_offending_realization_rows": 75,
+      "u_fffd_codepoint_occurrences": 84,
+      "u_fffd_offending_human_rows": 0,
+      "u_fffd_offending_generated_rows": 75,
+      "detector_eligible_targets": 9599,
+      "detector_eligible_human_rows": 9599,
+      "detector_eligible_generated_rows": 76792,
+      "detector_eligible_longform_rows": 86391,
+      "train_targets": 7679,
+      "validation_targets": 954,
+      "test_targets": 966
+    },
+    "u_fffd_rule": "If any human or accepted generated realization contains U+FFFD, exclude the target globally across human, all eight generators, every detector regime, and its preserved split.",
+    "backend_specific_larger_populations_primary": false,
+    "target_split_preserved": true
+  },
+  "representations": {
+    "primary": "unmasked_primary",
+    "unmasked_primary": {
+      "source_field": "rendered_review_text",
+      "unicode_normalization": "NFC",
+      "hotel_city_masking": false
+    },
+    "hotel_city_masked": {
+      "source_field": "rendered_review_text",
+      "unicode_normalization": "NFC",
+      "span_location": "NFC_plus_Unicode_casefold_exact_metadata_matching",
+      "entities": [
+        "hotel_name",
+        "city_name"
+      ],
+      "fuzzy_matching": false,
+      "replacement_tokens": false,
+      "span_action": "remove",
+      "whitespace_cleanup": "collapse_every_Unicode_whitespace_run_to_one_ASCII_space_then_strip",
+      "label_or_classifier_dependent_rules": false
+    }
+  },
+  "vectorizer": {
+    "implementation": "NFCCharTfidfVectorizer_v1",
+    "unicode_normalization": "NFC",
+    "lowercase": true,
+    "lowercase_status": "PROVISIONAL_PENDING_VALIDATION_ONLY_SENSITIVITY",
+    "strip_accents": null,
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 2,
+    "max_df": 1.0,
+    "max_features": 200000,
+    "max_features_status": "FROZEN_VALIDATED_NON_BINDING_GLOBAL_CEILING",
+    "binary": false,
+    "dtype": "float64",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false,
+    "fit_split": "train",
+    "validation_and_test": "transform_only_with_train_fitted_vocabulary_and_idf"
+  },
+  "detector_parameter_status": {
+    "frozen": {
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "unicode_normalization": "NFC",
+      "strip_accents": null,
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 200000,
+      "binary": false,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "sublinear_tf": false
+    },
+    "validation_only_sensitivity_required": {
+      "lowercase": [
+        true,
+        false
+      ],
+      "logistic_regression_C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "linear_svc_C": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    }
+  },
+  "classifiers": {
+    "primary": "logistic_regression",
+    "required_classical_sensitivity": "linear_svc",
+    "shared_train_fitted_tfidf_matrix_required": true,
+    "logistic_regression": {
+      "penalty": "l2",
+      "dual": false,
+      "tol": 0.0001,
+      "C": 1.0,
+      "C_status": "PROVISIONAL_PENDING_VALIDATION_ONLY_SENSITIVITY",
+      "fit_intercept": true,
+      "class_weight": "balanced",
+      "sample_weight": null,
+      "random_state": 12345,
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "verbose": 0,
+      "warm_start": false,
+      "generated_threshold": 0.5,
+      "threshold_tuning": false
+    },
+    "linear_svc": {
+      "C": 1.0,
+      "C_status": "PROVISIONAL_PENDING_VALIDATION_ONLY_SENSITIVITY",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "dual": true,
+      "tol": 0.0001,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "class_weight": "balanced",
+      "sample_weight": null,
+      "max_iter": 20000,
+      "random_state": 12345,
+      "generated_boundary": 0.0,
+      "probability_calibration": false
+    }
+  },
+  "regimes": {
+    "seen": {
+      "models_per_classifier": 80,
+      "train_validation_test_rows_per_target": "one_human_plus_one_source_generator",
+      "underlying_target_ids_identical_across_source_generators": true
+    },
+    "cross_generator": {
+      "evaluation_cells_per_classifier_including_seen_diagonal": 640,
+      "off_diagonal_cells_per_classifier": 560,
+      "source_model_reused": true,
+      "vectorizer_refit": false,
+      "classifier_refit": false,
+      "target_generator_data_enters_source_fit": false
+    },
+    "logo": {
+      "models_per_classifier": 80,
+      "train_validation_human_rows_per_target": 1,
+      "train_validation_generated_rows_per_target": 7,
+      "heldout_generator_absent_from_train_validation": true,
+      "test_rows_per_target": "one_human_plus_one_heldout_generator"
+    }
+  },
+  "validation_only_methodology": {
+    "execute_now": false,
+    "authorization_status": "REQUIRES_SEPARATE_APPROVAL",
+    "data_scope": "train_fit_and_validation_evaluation_only",
+    "logistic_regression_C": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "linear_svc_C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "lowercase": [
+      true,
+      false
+    ],
+    "ngram_search": false,
+    "language_specific_optimization": false,
+    "generator_specific_optimization": false,
+    "test_used_for_selection": false,
+    "preferred_policy": "one_global_lowercase_and_one_global_C_per_classifier",
+    "preferred_principle": "Retain the existing/default candidate unless an alternative satisfies every prospectively frozen replacement criterion.",
+    "selection_aggregation": {
+      "cell_weighting": "unweighted_mean_across_80_language_source_generator_cells",
+      "language_means": "unweighted_mean_across_each_languages_eight_source_generators",
+      "primary_statistic": "f1_generated",
+      "co_main_guardrail": "accuracy",
+      "non_selection_metrics": [
+        "roc_auc",
+        "precision_generated",
+        "recall_generated"
+      ]
+    },
+    "prospective_operational_selection_rule": {
+      "default_retained_unless_all_criteria_pass": true,
+      "minimum_mean_f1_generated_delta": 0.005,
+      "minimum_mean_accuracy_delta": -0.005,
+      "minimum_languages_with_positive_mean_f1_delta": 6,
+      "language_count": 10,
+      "minimum_allowed_language_mean_f1_delta": -0.01,
+      "multiple_qualifiers": {
+        "first": "highest_mean_f1_generated",
+        "f1_tie_if_absolute_difference_less_than": 0.001,
+        "second": "closest_to_default_C_on_log10_scale",
+        "third": "smaller_C"
+      },
+      "thresholds_may_change_after_validation_results": false
+    },
+    "selection_rule_status": "FROZEN_PROSPECTIVE_BEFORE_EXECUTION",
+    "staged_smallest_sufficient_design": {
+      "language_source_populations": 80,
+      "lowercase_conditions": 2,
+      "tfidf_fits": 160,
+      "stage1_lowercase_lr_C_1_fits": 160,
+      "stage2_additional_logistic_regression_fits": 320,
+      "total_unique_logistic_regression_fits": 480,
+      "linear_svc_fits": 240,
+      "total_classifier_fits": 720,
+      "validation_evaluation_cells": 720,
+      "tfidf_cache_key": "language_source_generator_lowercase",
+      "stage_order": [
+        "select_lowercase_with_logistic_regression_C_1",
+        "select_logistic_regression_C_with_selected_lowercase",
+        "select_linear_svc_C_with_selected_lowercase"
+      ],
+      "reuse_contract": "For each cache key, fit TF-IDF once on matched train rows, transform matched validation rows once, persist a content-addressed sparse-matrix bundle, reuse Stage-1 selected-lowercase C=1 LR fits, and reuse the selected-lowercase sparse matrices across the remaining four LR C values and all three LinearSVC C values."
+    },
+    "stage1": {
+      "purpose": "select_or_retain_one_global_lowercase_setting",
+      "classifier": "logistic_regression",
+      "C": 1.0,
+      "default_lowercase": true,
+      "alternative_lowercase": false,
+      "array_cells": 160,
+      "production_namespace": "data/evaluation/maideup_multigen_v2/detector_validation_stage1_v1",
+      "runner": "scripts/run_maideup_detector_validation_stage1_v1.py",
+      "result_contract": "scripts/maideup_detector_validation_contract_v1.py",
+      "slurm_wrapper": "slurm/run_maideup_detector_validation_stage1_v1.sbatch",
+      "input_artifacts": "release_manifest_bound_backend_train_and_validation_split_files_only",
+      "test_split_artifact_opened": false,
+      "cache_bundle_files": [
+        "train_tfidf.npz",
+        "validation_tfidf.npz",
+        "train_labels.npy",
+        "validation_labels.npy",
+        "validation_predictions.npy",
+        "validation_generated_scores.npy",
+        "vocabulary.json",
+        "result.json"
+      ],
+      "stage2_and_stage3_require_reproduced_content_addressed_lowercase_decision": true,
+      "slurm_resources": {
+        "cpus_per_task": 1,
+        "memory_per_task": "8G",
+        "time_per_task": "01:00:00",
+        "array_concurrency": 8,
+        "cpu_only": true,
+        "numerical_threads": 1
+      },
+      "canary": {
+        "preferred_array_index": 141,
+        "identity": "Russian_x_command_r7b_x_lowercase_false",
+        "isolated_output_root_required": true,
+        "isolated_log_paths_required": true,
+        "operational_only_metrics_blinded_from_methodology_changes": true
+      },
+      "submit_now": false
+    },
+    "population_contract": {
+      "population": "detector_eligible_eight_backend_matched_target_core",
+      "total_targets": 9599,
+      "preserve_existing_split_assignments": true,
+      "source_specific_train_rows_per_target": "one_human_plus_one_source_generated_realization",
+      "source_specific_validation_rows_per_target": "one_human_plus_one_source_generated_realization",
+      "identical_underlying_target_sets_across_generators_within_language": true,
+      "backend_specific_enlarged_populations": false
+    },
+    "required_output_identity": [
+      "release_manifest_sha256",
+      "detector_eligibility_overlay_sha256",
+      "detector_matched_population_sha256",
+      "language",
+      "source_generator",
+      "representation",
+      "lowercase",
+      "vectorizer_configuration_sha256",
+      "classifier",
+      "C",
+      "seed",
+      "training_population_sha256",
+      "validation_population_sha256",
+      "vocabulary_sha256",
+      "fit_status",
+      "convergence_state",
+      "validation_metrics",
+      "confusion_matrix_counts",
+      "result_payload_sha256"
+    ],
+    "legacy_language_generator_identity_sufficient": false
+  },
+  "metrics": {
+    "positive_class": "GENERATED",
+    "negative_class": "HUMAN",
+    "label_mapping": {
+      "HUMAN": 0,
+      "GENERATED": 1
+    },
+    "scientific_reporting_metrics_exactly": [
+      "f1_generated",
+      "accuracy",
+      "roc_auc",
+      "precision_generated",
+      "recall_generated"
+    ],
+    "main": [
+      "f1_generated",
+      "accuracy"
+    ],
+    "secondary": [
+      "roc_auc",
+      "precision_generated",
+      "recall_generated"
+    ],
+    "confusion_matrix_counts": [
+      "TP",
+      "FP",
+      "TN",
+      "FN"
+    ],
+    "logistic_regression_ranking_score": "generated_class_probability",
+    "linear_svc_ranking_score": "decision_function",
+    "linear_svc_probability_calibration": false,
+    "balanced_accuracy_in_selection_or_five_metric_contract": false,
+    "additional_values_policy": "Only clearly labeled operational or diagnostic values may be added; they are excluded from scientific metric aggregation and configuration selection."
+  },
+  "statistics": {
+    "cluster_and_resampling_unit": "target_id",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 12345,
+    "carry_human_and_generated_observations_together": true,
+    "paired_lr_vs_linear_svc": true,
+    "execute_now": false
+  },
+  "convergence": {
+    "fail_closed_if_convergence_warning": true,
+    "fail_closed_if_max_n_iter_greater_than_or_equal_to_max_iter": true,
+    "invalid_fit_may_enter_aggregation": false,
+    "required_provenance": [
+      "n_iter_",
+      "warning_class",
+      "warning_text",
+      "solver_or_classifier",
+      "C",
+      "tol",
+      "max_iter",
+      "fit_time",
+      "peak_rss",
+      "model_config_hash",
+      "vectorizer_config_hash",
+      "training_population_hash",
+      "vocabulary_hash",
+      "software_versions",
+      "numerical_thread_configuration"
+    ]
+  },
+  "feature_cap_diagnostic": {
+    "status": "COMPLETED_RECONCILED_PASS",
+    "execute_on_login_node": false,
+    "submit_now": false,
+    "cells": 80,
+    "production_namespace": "data/evaluation/maideup_multigen_v2/feature_cap_diagnostic_v1",
+    "production_reconciliation_path": "data/evaluation/maideup_multigen_v2/feature_cap_diagnostic_v1/reconciliation/production_reconciliation_v1.json",
+    "production_reconciliation_sha256": "6026ad6667393492a95ebb8ca4a3b69dba420245d406f477da9169b35798ff86",
+    "slurm_accounting_overlay_path": "data/evaluation/maideup_multigen_v2/feature_cap_diagnostic_v1/reconciliation/slurm_accounting_2157604_v1.json",
+    "slurm_accounting_overlay_sha256": "fa76d2120377fe8bfbc8eb6162e849e9d67ea56fcde95a1f16da65e056a42978",
+    "feature_cap_decision": {
+      "max_features": 200000,
+      "status": "FROZEN_VALIDATED_NON_BINDING_GLOBAL_CEILING",
+      "interpretation": "A conservative inactive upper bound for the frozen detector training populations, not an empirically optimized value or an active multilingual capacity constraint."
+    },
+    "evidence": {
+      "languages": 10,
+      "source_generators": 8,
+      "valid_cells": 80,
+      "missing_cells": 0,
+      "duplicate_cells": 0,
+      "failed_cells": 0,
+      "malformed_cells": 0,
+      "hash_mismatches": 0,
+      "status_mismatches": 0,
+      "warnings": 0,
+      "candidate_feature_count_min": 20561,
+      "candidate_feature_count_median": 44239,
+      "candidate_feature_count_mean": 44665.875,
+      "candidate_feature_count_max": 77502,
+      "maximum_cell": "Russian_x_command_r7b",
+      "cells_above_cap": 0,
+      "cells_equal_to_cap": 0,
+      "all_retained_fraction": 1.0,
+      "all_truncation_occurred": false,
+      "maximum_cap_utilization_fraction": 0.38751,
+      "zero_feature_train_rows": 0,
+      "zero_feature_validation_rows": 0,
+      "zero_feature_test_rows": 0,
+      "descriptive_rows_nnz_le_5": 0,
+      "all_candidate_vocabularies_below_cap": true
+    },
+    "classifier_fitting": false,
+    "performance_metrics": false,
+    "detector_performance_used_for_decision": false,
+    "test_labels_used": false,
+    "descriptive_coverage_threshold": "row_nnz <= 5",
+    "descriptive_coverage_threshold_role": "This is a descriptive diagnostic threshold only and is not an exclusion, selection, or scientific validity criterion.",
+    "descriptive_coverage_threshold_changes_population_or_configuration": false
+  },
+  "deferred": [
+    "production_detector_training",
+    "test_inference",
+    "methodology_sensitivity_execution",
+    "bootstrap_inference",
+    "neural_detectors_including_XLM_R"
+  ]
+}

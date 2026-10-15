@@ -1,0 +1,54 @@
+{
+  "e4_checksums": {
+    "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_checksums.sha256",
+    "sha256": "b882e19bfead2a5549938ec43b3a83b16a7bfc9a7947b3e1c7dfc897f05401fc"
+  },
+  "e4_manifest": {
+    "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_manifest_v1.json",
+    "sha256": "b4f15c77fb3f9dd9a7102c849bf606141ea5e0f147b9abc219c963e73a90bc71"
+  },
+  "ece_recomputed": false,
+  "figures_created": false,
+  "historical_source_packages": [
+    {
+      "path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/checksums.sha256",
+      "sha256": "c182afbb88594d40c3b97414a224e95c5e6fe44041f6c6f8e67dd63ec8833b08"
+    },
+    {
+      "path": "reports/maideup_llm_judge_zero_shot_canonical_audit_v1/checksums.sha256",
+      "sha256": "d04accfabe0d574044ce884b9592e7e9025ba1845646b9dc0ad89cef85896699"
+    },
+    {
+      "path": "reports/maideup_llm_judge_zero_shot_analysis_extract_v1/checksums.sha256",
+      "sha256": "40bb11c8d44bfe3b9782640e267817ee6333e39388314bcdfa21904688b4070c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_historical_source_inventory_v1.csv",
+      "sha256": "bf34a289a048e2802d8b5885cbf805f7391040402151f5ef7d7abaadee9d12ee"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_reconciliation_v1.csv.gz",
+      "sha256": "efee39fabd0c2791df714601525dfbc5fd9d98218a7fe5cce33dd95d5040be55"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_traces_v1.json",
+      "sha256": "d02171f0467dc58918e8774af5a82a4b9e45cfa59cfbb045a0beae4ed08d96f8"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_validation_v1.json",
+      "sha256": "9c45c525c70f5c3ad1e2b3c9640732d7dea4e987ceca1a8a29816c1726e16b42"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_audit_v1.md",
+      "sha256": "d5e69ed688d08820adec9295cf6b0294979762e23aa69bf5a6266da59ed5e947"
+    }
+  ],
+  "schema_version": "maideup_calibration_step_e5_manifest_v1",
+  "script": {
+    "path": "scripts/reconcile_maideup_calibration_step_e5_v1.py",
+    "sha256": "65616af9ca53f9e81a6a10426a0a9dae42921b15c0197c51f94245258220e776"
+  },
+  "status": "PASS"
+}

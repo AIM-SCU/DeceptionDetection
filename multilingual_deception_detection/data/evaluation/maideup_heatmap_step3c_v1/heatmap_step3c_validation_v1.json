@@ -1,0 +1,50 @@
+{
+  "all_count_invariants_pass": true,
+  "all_cross_matrix_diagonals_from_seen": true,
+  "all_cross_matrix_off_diagonals_from_cross": true,
+  "all_referenced_outputs_hashed": true,
+  "display_counts_by_method_panel": {
+    "FS_BINARY/CROSS_MATRIX": 640,
+    "FS_BINARY/LOGO": 80,
+    "FS_BINARY/SEEN": 80,
+    "FS_CONFIDENCE/CROSS_MATRIX": 640,
+    "FS_CONFIDENCE/LOGO": 80,
+    "FS_CONFIDENCE/SEEN": 80,
+    "TRADITIONAL/CROSS_MATRIX": 640,
+    "TRADITIONAL/LOGO": 80,
+    "TRADITIONAL/SEEN": 80,
+    "ZS_BINARY/CROSS_MATRIX": 640,
+    "ZS_BINARY/LOGO": 80,
+    "ZS_BINARY/SEEN": 80,
+    "ZS_CONFIDENCE/CROSS_MATRIX": 640,
+    "ZS_CONFIDENCE/LOGO": 80,
+    "ZS_CONFIDENCE/SEEN": 80
+  },
+  "display_values": 4000,
+  "expected_exact_match_failure_count": 0,
+  "expected_exact_match_failures": [],
+  "heatmaps_generated": false,
+  "independent_f1_tolerance": 1e-15,
+  "legacy_f1_tolerance": 1e-15,
+  "matched_sensitivity_computed": false,
+  "max_independent_f1_absolute_difference": 2.220446049250313e-16,
+  "max_legacy_f1_absolute_difference": 1.1102230246251565e-16,
+  "methods": [
+    "TRADITIONAL",
+    "ZS_BINARY",
+    "ZS_CONFIDENCE",
+    "FS_BINARY",
+    "FS_CONFIDENCE"
+  ],
+  "physical_primitive_and_display_recheck": true,
+  "positive_class": "AI GENERATED",
+  "primitive_cells": 3600,
+  "reconciliation_classification_counts": {
+    "EXPECTED_EXACT_MATCH": 3440,
+    "NOT_EXPECTED_TO_MATCH": 160
+  },
+  "schema_version": "maideup_heatmap_step3c_validation_v1",
+  "status": "PASS",
+  "step3a_population_counts_and_hashes_match_all_cells": true,
+  "zero_denominator_policy": 0.0
+}

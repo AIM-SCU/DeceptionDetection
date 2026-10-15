@@ -1,0 +1,130 @@
+{
+  "anti_position_instruction": false,
+  "blind_store_fields": [
+    "blind_review_key",
+    "experiment_id",
+    "rendered_review_sha256",
+    "rendered_review_text",
+    "schema_version"
+  ],
+  "bom": false,
+  "contract_id": "maideup_pairwise_primary_prompt_v1",
+  "demonstrations": false,
+  "encoding": "UTF-8",
+  "execution_record_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "decoding_contract_id": {
+        "type": "string"
+      },
+      "decoding_seed": {
+        "type": "integer"
+      },
+      "experiment_id": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "messages_sha256": {
+        "type": "string"
+      },
+      "orientation": {
+        "type": "string"
+      },
+      "pair_id": {
+        "type": "string"
+      },
+      "pass_id": {
+        "type": "string"
+      },
+      "pass_order": {
+        "type": "integer"
+      },
+      "prompt_contract_id": {
+        "type": "string"
+      },
+      "repeat_id": {
+        "type": "string"
+      },
+      "review_A_blind_key": {
+        "type": "string"
+      },
+      "review_A_rendered_review_sha256": {
+        "type": "string"
+      },
+      "review_B_blind_key": {
+        "type": "string"
+      },
+      "review_B_rendered_review_sha256": {
+        "type": "string"
+      },
+      "runtime_contract_id": {
+        "type": "string"
+      },
+      "schema_version": {
+        "type": "string"
+      },
+      "trial_id": {
+        "type": "string"
+      },
+      "user_content_sha256": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decoding_contract_id",
+      "decoding_seed",
+      "experiment_id",
+      "language",
+      "messages_sha256",
+      "orientation",
+      "pair_id",
+      "pass_id",
+      "pass_order",
+      "prompt_contract_id",
+      "repeat_id",
+      "review_A_blind_key",
+      "review_A_rendered_review_sha256",
+      "review_B_blind_key",
+      "review_B_rendered_review_sha256",
+      "runtime_contract_id",
+      "schema_version",
+      "trial_id",
+      "user_content_sha256"
+    ],
+    "type": "object"
+  },
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "line_breaks": "LF",
+  "message_structure": [
+    {
+      "content": "rendered_user_content",
+      "role": "user"
+    }
+  ],
+  "messages_hash_serialization": {
+    "ensure_ascii": false,
+    "key_order": [
+      "role",
+      "content"
+    ],
+    "separators": [
+      ",",
+      ":"
+    ],
+    "trailing_newline": false
+  },
+  "renderer_inputs": [
+    "language",
+    "review_A_text",
+    "review_B_text"
+  ],
+  "schema_version": "maideup_pairwise_primary_prompt_contract_v1",
+  "system_message": false,
+  "template_byte_length": 830,
+  "template_path": "configs/judge/maideup_pairwise_primary_v1/primary_prompt_v1.txt",
+  "template_sha256": "2d0b58b31cb65c7b2bc785b34fa0f70f5aaf947c59f59b3e640961cb87532d6f",
+  "text_transformations": "one simultaneous placeholder substitution; no other transformations",
+  "trailing_newline": false
+}

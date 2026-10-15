@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "cross_diagonal_provenance_pass": true,
+    "cross_off_diagonal_provenance_pass": true,
+    "display_value_source_ece_exact_pass": true,
+    "duplicate_display_keys_zero_pass": true,
+    "e4_e5_input_hash_pass": true,
+    "f1_order_hash_pass": true,
+    "fs_display_count_pass": true,
+    "matched_comparison_mapping_pass": true,
+    "missing_display_keys_zero_pass": true,
+    "native_comparison_mapping_pass": true,
+    "native_display_count_pass": true,
+    "native_primitive_count_pass": true,
+    "package_checksum_pass": true,
+    "physical_readback_pass": true,
+    "reliability_e4_bin_exact_pass": true,
+    "zs_display_count_pass": true
+  },
+  "counts": {
+    "cross_diagonal_from_seen": 160,
+    "cross_off_diagonal_from_cross": 1120,
+    "fs_display": 800,
+    "matched_assigned_population_equal": 720,
+    "matched_comparisons": 720,
+    "matched_valid_population_equal": 718,
+    "native_assigned_population_equal": 0,
+    "native_comparisons": 720,
+    "native_display": 1600,
+    "native_primitives": 1440,
+    "reliability_bin_rows": 14400,
+    "zs_display": 800
+  },
+  "figures_created": false,
+  "no_new_ece_or_pooled_bin_statistics": true,
+  "schema_version": "maideup_calibration_step_e6_validation_v1",
+  "status": "PASS"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "maideup_zero_shot_production_batched_output_contract_v2",
+  "root": "reports/maideup_llm_judge_zero_shot_production_v1",
+  "existing_v1_attempts_are_authoritative_inputs": true,
+  "attempts_path": "{condition}/{backend}/shard_{shard_id_02d}/attempts.jsonl",
+  "attempts_append_only": true,
+  "terminal_deduplication_key": "scientific_call_id",
+  "execution_artifacts": [
+    "executions/{slurm_job_id}/fingerprint_verification.json",
+    "executions/{slurm_job_id}/run_metadata.json",
+    "executions/{slurm_job_id}/termination.json"
+  ],
+  "v2_attempt_provenance_fields": [
+    "execution_layer_version",
+    "execution_id",
+    "configured_batch_size",
+    "actual_batch_size",
+    "batch_ordinal",
+    "batch_member_index",
+    "batch_execution_id",
+    "batch_scientific_call_ids"
+  ],
+  "aggregate_artifacts": [
+    "incremental_reconciliation_batched_v2.json",
+    "final_reconciliation_batched_v2.json",
+    "static_resume_readiness_batched_v2.json"
+  ],
+  "performance_metrics_forbidden": true
+}

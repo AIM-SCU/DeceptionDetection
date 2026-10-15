@@ -1,0 +1,369 @@
+{
+  "schema_version": "maideup_calibration_step_e2_schema_v1",
+  "status": "FROZEN_FOR_EXTRACTION",
+  "format": "UTF-8 CSV with header, gzip compressed with filename empty and mtime=0; null is empty field; booleans True/False",
+  "row_grain": "One assigned review-level judge prediction in one atomic frozen Step-2 analysis view; deliberate HUMAN reuse yields distinct analysis rows",
+  "column_order": [
+    "canonical_key",
+    "condition",
+    "source_artifact",
+    "source_sha256",
+    "source_row_key",
+    "source_line_number",
+    "call_id",
+    "request_id",
+    "source_attempt_id",
+    "assignment_id",
+    "condition_pair_id",
+    "target_id",
+    "review_id",
+    "regime",
+    "language",
+    "truth_label",
+    "positive_class",
+    "evaluated_or_target_backend",
+    "judge_backend",
+    "source_backend",
+    "demonstration_source_backend",
+    "cell_row_backend",
+    "cell_col_backend",
+    "relationship_family",
+    "demo_source_block_id",
+    "demo_source_block_sha256",
+    "predicted_label_raw",
+    "predicted_label_canonical",
+    "raw_confidence",
+    "raw_confidence_representation",
+    "normalized_top_label_confidence",
+    "prediction_correct",
+    "terminal_status",
+    "parser_status",
+    "valid_prediction",
+    "invalid_reason",
+    "raw_response_sha256",
+    "confidence_semantics_version",
+    "calibration_contract_version",
+    "population_allocation_provenance"
+  ],
+  "columns": {
+    "canonical_key": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Compact JSON array of the exact canonical uniqueness key; ZS includes nullable row backend; FS omits it.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "condition": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen confidence condition.",
+      "allowed_values": [
+        "ZS_CONFIDENCE",
+        "FS_CONFIDENCE"
+      ]
+    },
+    "source_artifact": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Repository-relative hash-pinned raw JSONL attempt file.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "source_sha256": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "SHA-256 of entire raw source artifact.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "source_row_key": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Source artifact path and 1-based physical line, joined by colon.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "source_line_number": {
+      "type": "integer",
+      "nullable": false,
+      "semantics": "1-based physical line in raw source artifact.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "call_id": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "ZS scientific_call_id; null for FS.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "request_id": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "FS request_id; null for ZS.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "source_attempt_id": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Raw attempt_id.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "assignment_id": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Frozen assignment ID only if present in the raw attempt; null otherwise.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "condition_pair_id": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Frozen condition pair ID only if present in raw attempt; null otherwise.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "target_id": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen target identity.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "review_id": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Exact human::target or generated::backend::target review identity.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "regime": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Atomic assigned SEEN, CROSS, or LOGO analysis regime.",
+      "allowed_values": [
+        "SEEN",
+        "CROSS",
+        "LOGO"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen review language.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "truth_label": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen source provenance class name.",
+      "allowed_values": [
+        "HUMAN",
+        "AI GENERATED"
+      ]
+    },
+    "positive_class": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "AI GENERATED metadata; top-label ECE does not bin P(AI).",
+      "allowed_values": [
+        "AI GENERATED"
+      ]
+    },
+    "evaluated_or_target_backend": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Generator backend of AI review; null for HUMAN. In LOGO identifies selected generated review backend on AI row.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "judge_backend": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen judge model backend.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "source_backend": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "FS demonstration-source generator in SEEN/CROSS; null for ZS/LOGO.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "demonstration_source_backend": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Same FS demonstration-source generator with explicit role name; null for ZS/LOGO.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "cell_row_backend": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "ZS evaluated/generated backend in SEEN/CROSS; FS demonstration-source generator in SEEN/CROSS; null in LOGO.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "cell_col_backend": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Judge backend in all regimes.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "relationship_family": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "FS source SEEN, CROSS, LOGO_NONSELF relationship; null for ZS.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "demo_source_block_id": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Exact raw demo block ID if present; null otherwise; not inferred from hash.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "demo_source_block_sha256": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "FS raw demo_block_sha256; null for ZS.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "predicted_label_raw": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Exact raw JSON label value if extractable, including on invalid raw responses; not a valid prediction by itself.",
+      "allowed_values": [
+        "HUMAN",
+        "AI GENERATED"
+      ]
+    },
+    "predicted_label_canonical": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Frozen parser returned label for valid response; null if invalid.",
+      "allowed_values": [
+        "HUMAN",
+        "AI GENERATED"
+      ]
+    },
+    "raw_confidence": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Decimal text parsed from raw JSON numeric confidence token, including rejected values when extractable; not used in ECE.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "raw_confidence_representation": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Exact JSON numeric token lexeme from raw response; null if absent/unextractable.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "normalized_top_label_confidence": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Unrounded string of frozen parser float selected-label confidence; valid rows only; distinct from P(AI).",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "prediction_correct": {
+      "type": "integer",
+      "nullable": true,
+      "semantics": "1 iff valid parsed prediction equals frozen truth, else 0; null for invalid.",
+      "allowed_values": [
+        0,
+        1
+      ]
+    },
+    "terminal_status": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Raw ZS status or FS runtime_status; completed_valid or model_invalid.",
+      "allowed_values": [
+        "completed_valid",
+        "model_invalid"
+      ]
+    },
+    "parser_status": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "valid or invalid; ZS derived from terminal parser validity, FS raw parser_status.",
+      "allowed_values": [
+        "valid",
+        "invalid"
+      ]
+    },
+    "valid_prediction": {
+      "type": "boolean",
+      "nullable": false,
+      "semantics": "True iff frozen terminal and parser validity hold.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "invalid_reason": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Frozen Step-2 reason, which equals FS parse_error or model_invalid; null for valid.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "raw_response_sha256": {
+      "type": "string",
+      "nullable": true,
+      "semantics": "Hash of exact raw response text in source attempt.",
+      "allowed_values": "frozen source identity/domain or structurally validated value"
+    },
+    "confidence_semantics_version": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "E1B_TOP_LABEL_SELECTED_CLASS_PROBABILITY_V1.",
+      "allowed_values": [
+        "E1B_TOP_LABEL_SELECTED_CLASS_PROBABILITY_V1"
+      ]
+    },
+    "calibration_contract_version": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "maideup_calibration_step_e1b_contract_v1.",
+      "allowed_values": [
+        "maideup_calibration_step_e1b_contract_v1"
+      ]
+    },
+    "population_allocation_provenance": {
+      "type": "string",
+      "nullable": false,
+      "semantics": "Frozen view/allocation origin; ZS LOGO post-inference amendment is explicit.",
+      "allowed_values": [
+        "FROZEN_ZS_UNIVERSAL_CALL_VIEW",
+        "STEP1D_POST_INFERENCE_CANONICAL_ZS_LOGO",
+        "FROZEN_FS_PROTOCOL_NATIVE"
+      ]
+    }
+  },
+  "canonical_keys": {
+    "ZS_CONFIDENCE": [
+      "condition",
+      "regime",
+      "call_id",
+      "cell_row_backend"
+    ],
+    "FS_CONFIDENCE": [
+      "condition",
+      "regime",
+      "request_id"
+    ]
+  },
+  "source_row_key": "source_artifact plus colon plus 1-based source_line_number",
+  "backend_roles": {
+    "ZS_SEEN_CROSS": "cell_row_backend=evaluated/generated backend; cell_col_backend=judge_backend",
+    "FS_SEEN_CROSS": "cell_row_backend=source_backend=demonstration_source_backend; for AI also evaluated_or_target_backend; cell_col_backend=judge_backend",
+    "LOGO": "cell_row_backend=null; cell_col_backend=judge_backend; AI evaluated_or_target_backend is assigned generator"
+  },
+  "label_semantics": {
+    "truth": [
+      "HUMAN",
+      "AI GENERATED"
+    ],
+    "prediction": [
+      "HUMAN",
+      "AI GENERATED"
+    ],
+    "positive_class": "AI GENERATED",
+    "top_label_ece_uses_positive_class_probability": false
+  },
+  "confidence_transformation": {
+    "raw_confidence": "best-effort raw JSON numeric evidence, may be invalid",
+    "raw_confidence_representation": "exact JSON number lexeme",
+    "normalized_top_label_confidence": "str(float(frozen parsed confidence)) for valid response; no rounding, class complement, or bin assignment",
+    "p_ai_column_created": false
+  },
+  "validity": {
+    "valid": "canonical parsed label/confidence and correctness populated",
+    "invalid": "assigned row retained; canonical label, normalized confidence, and correctness null; raw rejected label/confidence evidence may remain",
+    "coverage": "n_assigned=n_valid+n_invalid"
+  },
+  "governing_contract": "data/evaluation/maideup_calibration_step_e1b_v1/maideup_calibration_step_e1b_contract_v1.json",
+  "metrics_computed": false
+}

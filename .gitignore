@@ -1,0 +1,22 @@
+# Private inputs and runtime artifacts
+.git/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+.cache/
+.venv/
+venv/
+logs/
+*.out
+*.err
+*.log
+*.pdf

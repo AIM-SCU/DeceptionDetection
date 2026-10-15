@@ -1,0 +1,45 @@
+{
+  "schema_version": "maideup_logo_nonself_allocation_contract_v1",
+  "allocation_id": "maideup_logo_nonself_sha256_balanced_v1",
+  "scope": "one allocation per language x judge backend",
+  "condition_independent": true,
+  "conditions_sharing_assignment": [
+    "ZS_BINARY",
+    "ZS_CONFIDENCE",
+    "future FS_BINARY",
+    "future FS_CONFIDENCE"
+  ],
+  "prediction_reuse_across_conditions": false,
+  "inputs": {
+    "eligible_target_ids": "all final scored target IDs for the language",
+    "exclusion_manifest": "optional; applied before quota calculation",
+    "judge_backend": "one of the frozen eight backends"
+  },
+  "algorithm": {
+    "hash": "SHA-256",
+    "encoding": "UTF-8",
+    "field_separator": "NUL byte",
+    "target_order_domain": "maideup_logo_nonself_target_order_v1",
+    "generator_quota_order_domain": "maideup_logo_nonself_generator_quota_order_v1",
+    "slot_order_domain": "maideup_logo_nonself_slot_order_v1",
+    "steps": [
+      "remove excluded target IDs",
+      "sort retained targets by domain-separated target hash then target_id",
+      "remove the judge backend from the eight generators",
+      "sort seven generators by domain-separated generator hash then backend_id",
+      "give each generator floor(N/7) slots and one extra slot to the first N mod 7 generators",
+      "sort slots by domain-separated hash of language, judge, generator, and zero-based slot ordinal",
+      "zip ordered targets to ordered slots",
+      "serialize final assignments by target_id"
+    ]
+  },
+  "invariants": {
+    "all_retained_targets_assigned_once": true,
+    "self_generator_forbidden": true,
+    "maximum_quota_difference": 1,
+    "duplicate_target_forbidden": true,
+    "byte_identical_rebuild_required": true
+  },
+  "production_allocation_created": false,
+  "reason_not_created": "Final demonstration exclusions are not yet frozen."
+}

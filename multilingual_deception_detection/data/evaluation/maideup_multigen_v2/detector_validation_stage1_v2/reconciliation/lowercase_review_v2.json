@@ -1,0 +1,1136 @@
+{
+  "schema_version": "maideup_detector_lowercase_review_v2",
+  "status": "READY_FOR_EXPLICIT_SCIENTIFIC_REVIEW",
+  "protocol_config_sha256": "2df92e34df611bcc2327096053ac3854f8dcdfe70c9666794866f515d3078210",
+  "cell_pairs": 80,
+  "lowercase_true": {
+    "metric_macro_mean": {
+      "f1_generated": 0.9391593413826262,
+      "balanced_accuracy": 0.9401875148244319,
+      "accuracy": 0.9401875148244316,
+      "macro_f1": 0.9401494431818158,
+      "roc_auc": 0.9831042101189343,
+      "average_precision": 0.9834834543063453,
+      "precision_generated": 0.9530927764120813,
+      "recall_generated": 0.9261454467862464,
+      "predicted_generated_rate": 0.4859579319618147
+    },
+    "metric_macro_median": {
+      "f1_generated": 0.9446208702434676,
+      "balanced_accuracy": 0.94562298603652,
+      "accuracy": 0.9456229860365198,
+      "macro_f1": 0.9456047417062026,
+      "roc_auc": 0.9909880991401512,
+      "average_precision": 0.9916123721055659,
+      "precision_generated": 0.9587585034013606,
+      "recall_generated": 0.93,
+      "predicted_generated_rate": 0.4846938775510204
+    },
+    "minimum_cell": {
+      "f1_generated": 0.7958115183246073,
+      "balanced_accuracy": 0.796875
+    },
+    "vocabulary_dimension_mean": 44665.875,
+    "vocabulary_dimension_median": 44239.0,
+    "vocabulary_dimension_min": 20561,
+    "vocabulary_dimension_max": 77502,
+    "confusion_counts_sum": {
+      "TP": 7068,
+      "FP": 349,
+      "TN": 7283,
+      "FN": 564
+    },
+    "by_language_metric_mean": {
+      "Chinese": {
+        "f1_generated": 0.8950352456395508,
+        "balanced_accuracy": 0.8971354166666666,
+        "accuracy": 0.8971354166666666,
+        "macro_f1": 0.897071936987026,
+        "roc_auc": 0.9579535590277778,
+        "average_precision": 0.9587000389355173,
+        "precision_generated": 0.9150254506343045,
+        "recall_generated": 0.8763020833333334,
+        "predicted_generated_rate": 0.47916666666666663
+      },
+      "English": {
+        "f1_generated": 0.9585554815109796,
+        "balanced_accuracy": 0.9583333333333334,
+        "accuracy": 0.9583333333333333,
+        "macro_f1": 0.9583247820290806,
+        "roc_auc": 0.9906277126736112,
+        "average_precision": 0.9884745314261807,
+        "precision_generated": 0.9565533555242711,
+        "recall_generated": 0.9609375,
+        "predicted_generated_rate": 0.5026041666666667
+      },
+      "French": {
+        "f1_generated": 0.9404999449309446,
+        "balanced_accuracy": 0.941875,
+        "accuracy": 0.941875,
+        "macro_f1": 0.9418240951144058,
+        "roc_auc": 0.9823125,
+        "average_precision": 0.9826060043698115,
+        "precision_generated": 0.9583187682904492,
+        "recall_generated": 0.92375,
+        "predicted_generated_rate": 0.48187499999999994
+      },
+      "German": {
+        "f1_generated": 0.9313470418427346,
+        "balanced_accuracy": 0.9336734693877551,
+        "accuracy": 0.9336734693877551,
+        "macro_f1": 0.9335774562865179,
+        "roc_auc": 0.9829367971678467,
+        "average_precision": 0.9838395077778124,
+        "precision_generated": 0.9579068394074872,
+        "recall_generated": 0.9068877551020409,
+        "predicted_generated_rate": 0.4732142857142857
+      },
+      "Italian": {
+        "f1_generated": 0.9428427925738099,
+        "balanced_accuracy": 0.9427631578947369,
+        "accuracy": 0.9427631578947369,
+        "macro_f1": 0.9427350524271823,
+        "roc_auc": 0.9853601108033241,
+        "average_precision": 0.9860543699629393,
+        "precision_generated": 0.9480888924757149,
+        "recall_generated": 0.9381578947368421,
+        "predicted_generated_rate": 0.4953947368421052
+      },
+      "Korean": {
+        "f1_generated": 0.9318755781756687,
+        "balanced_accuracy": 0.9328457446808511,
+        "accuracy": 0.932845744680851,
+        "macro_f1": 0.9328273196332044,
+        "roc_auc": 0.9812415119963784,
+        "average_precision": 0.9821529168365986,
+        "precision_generated": 0.9467863476060054,
+        "recall_generated": 0.9175531914893618,
+        "predicted_generated_rate": 0.48470744680851063
+      },
+      "Romanian": {
+        "f1_generated": 0.9560304830427978,
+        "balanced_accuracy": 0.9566326530612246,
+        "accuracy": 0.9566326530612246,
+        "macro_f1": 0.956622855192724,
+        "roc_auc": 0.990472719700125,
+        "average_precision": 0.9905311201061975,
+        "precision_generated": 0.9672783366566111,
+        "recall_generated": 0.9451530612244898,
+        "predicted_generated_rate": 0.48852040816326525
+      },
+      "Russian": {
+        "f1_generated": 0.9503127723002122,
+        "balanced_accuracy": 0.9514627659574468,
+        "accuracy": 0.9514627659574468,
+        "macro_f1": 0.9514214047316227,
+        "roc_auc": 0.9896587822544138,
+        "average_precision": 0.9907019509223652,
+        "precision_generated": 0.9697688156557597,
+        "recall_generated": 0.9321808510638298,
+        "predicted_generated_rate": 0.480718085106383
+      },
+      "Spanish": {
+        "f1_generated": 0.9553285461666585,
+        "balanced_accuracy": 0.9565217391304348,
+        "accuracy": 0.9565217391304348,
+        "macro_f1": 0.9564819160827454,
+        "roc_auc": 0.9882147920604915,
+        "average_precision": 0.9880881612030183,
+        "precision_generated": 0.9700382375226049,
+        "recall_generated": 0.9415760869565217,
+        "predicted_generated_rate": 0.485054347826087
+      },
+      "Turkish": {
+        "f1_generated": 0.9297655276429062,
+        "balanced_accuracy": 0.9306318681318682,
+        "accuracy": 0.9306318681318682,
+        "macro_f1": 0.9306076133336473,
+        "roc_auc": 0.9822636155053738,
+        "average_precision": 0.9836859415230134,
+        "precision_generated": 0.9411627203476061,
+        "recall_generated": 0.918956043956044,
+        "predicted_generated_rate": 0.48832417582417587
+      }
+    },
+    "by_generator_metric_mean": {
+      "qwen35_9b": {
+        "f1_generated": 0.9646843673990004,
+        "balanced_accuracy": 0.9652838347058929,
+        "accuracy": 0.9652838347058929,
+        "macro_f1": 0.9652669925214102,
+        "roc_auc": 0.9935625290758336,
+        "average_precision": 0.9942773271177876,
+        "precision_generated": 0.979415781155933,
+        "recall_generated": 0.9506735418080838,
+        "predicted_generated_rate": 0.4853897071021909
+      },
+      "gemma3_12b": {
+        "f1_generated": 0.9681216217855475,
+        "balanced_accuracy": 0.9685172937579232,
+        "accuracy": 0.9685172937579232,
+        "macro_f1": 0.9685097067220637,
+        "roc_auc": 0.9960056002015856,
+        "average_precision": 0.9963275686004207,
+        "precision_generated": 0.9796747275481398,
+        "recall_generated": 0.9569994583698269,
+        "predicted_generated_rate": 0.48848216461190386
+      },
+      "llama31_8b_instruct": {
+        "f1_generated": 0.9153842205884801,
+        "balanced_accuracy": 0.9167261231386605,
+        "accuracy": 0.9167261231386608,
+        "macro_f1": 0.9166910685000518,
+        "roc_auc": 0.9742897526812767,
+        "average_precision": 0.9747431798278156,
+        "precision_generated": 0.9254097676676443,
+        "recall_generated": 0.9058557879600547,
+        "predicted_generated_rate": 0.4891296648213942
+      },
+      "ministral_8b": {
+        "f1_generated": 0.9320352649482851,
+        "balanced_accuracy": 0.933402342739352,
+        "accuracy": 0.933402342739352,
+        "macro_f1": 0.9333503452539412,
+        "roc_auc": 0.981113122385991,
+        "average_precision": 0.9827649412525299,
+        "precision_generated": 0.9495556454218169,
+        "recall_generated": 0.91597690219541,
+        "predicted_generated_rate": 0.482574559456058
+      },
+      "aya_expanse_8b": {
+        "f1_generated": 0.9781613804203365,
+        "balanced_accuracy": 0.9785324074362467,
+        "accuracy": 0.9785324074362467,
+        "macro_f1": 0.9785255973889045,
+        "roc_auc": 0.9979700435887686,
+        "average_precision": 0.9980939199384229,
+        "precision_generated": 0.9913617913053212,
+        "recall_generated": 0.9654662725026266,
+        "predicted_generated_rate": 0.4869338650663799
+      },
+      "command_r7b": {
+        "f1_generated": 0.9268153581769665,
+        "balanced_accuracy": 0.9281190289168322,
+        "accuracy": 0.9281190289168322,
+        "macro_f1": 0.9280555710686459,
+        "roc_auc": 0.977022624454029,
+        "average_precision": 0.9787850277443129,
+        "precision_generated": 0.9400609580572092,
+        "recall_generated": 0.9151064289532117,
+        "predicted_generated_rate": 0.48698740003637964
+      },
+      "phi_4": {
+        "f1_generated": 0.9515299983647987,
+        "balanced_accuracy": 0.9523157746185996,
+        "accuracy": 0.9523157746185996,
+        "macro_f1": 0.9522994126023191,
+        "roc_auc": 0.9911094161303098,
+        "average_precision": 0.9919097345499844,
+        "precision_generated": 0.9653034082358939,
+        "recall_generated": 0.9383049738606564,
+        "predicted_generated_rate": 0.48598919924205664
+      },
+      "pangea_7b": {
+        "f1_generated": 0.8765425193775952,
+        "balanced_accuracy": 0.8786033132819469,
+        "accuracy": 0.8786033132819469,
+        "macro_f1": 0.8784968513971887,
+        "roc_auc": 0.9537605924336798,
+        "average_precision": 0.9509659354194888,
+        "precision_generated": 0.8939601319046927,
+        "recall_generated": 0.8607802086401006,
+        "predicted_generated_rate": 0.4821768953581538
+      }
+    }
+  },
+  "lowercase_false": {
+    "metric_macro_mean": {
+      "f1_generated": 0.9404527769263449,
+      "balanced_accuracy": 0.9415059457893967,
+      "accuracy": 0.9415059457893967,
+      "macro_f1": 0.9414652449621034,
+      "roc_auc": 0.9838626546955288,
+      "average_precision": 0.9842955149409128,
+      "precision_generated": 0.9548217950870066,
+      "recall_generated": 0.927074997870941,
+      "predicted_generated_rate": 0.48556905208154433
+    },
+    "metric_macro_median": {
+      "f1_generated": 0.9482645905146796,
+      "balanced_accuracy": 0.9492276887871853,
+      "accuracy": 0.9492276887871853,
+      "macro_f1": 0.9492067000192446,
+      "roc_auc": 0.9921353035840589,
+      "average_precision": 0.9920669123342903,
+      "precision_generated": 0.967032967032967,
+      "recall_generated": 0.937171052631579,
+      "predicted_generated_rate": 0.4868524332810047
+    },
+    "minimum_cell": {
+      "f1_generated": 0.8042328042328042,
+      "balanced_accuracy": 0.8072916666666666
+    },
+    "vocabulary_dimension_mean": 46782.225,
+    "vocabulary_dimension_median": 47061.5,
+    "vocabulary_dimension_min": 20521,
+    "vocabulary_dimension_max": 80132,
+    "confusion_counts_sum": {
+      "TP": 7075,
+      "FP": 336,
+      "TN": 7296,
+      "FN": 557
+    },
+    "by_language_metric_mean": {
+      "Chinese": {
+        "f1_generated": 0.8960600570731451,
+        "balanced_accuracy": 0.8984375,
+        "accuracy": 0.8984375,
+        "macro_f1": 0.8983680880506486,
+        "roc_auc": 0.9580349392361112,
+        "average_precision": 0.9587300785435408,
+        "precision_generated": 0.9170854654956062,
+        "recall_generated": 0.8763020833333334,
+        "predicted_generated_rate": 0.47786458333333337
+      },
+      "English": {
+        "f1_generated": 0.9585028191387435,
+        "balanced_accuracy": 0.9583333333333334,
+        "accuracy": 0.9583333333333333,
+        "macro_f1": 0.9583264441990555,
+        "roc_auc": 0.9916042751736112,
+        "average_precision": 0.989804520444362,
+        "precision_generated": 0.9589290253020952,
+        "recall_generated": 0.9583333333333333,
+        "predicted_generated_rate": 0.5
+      },
+      "French": {
+        "f1_generated": 0.9445777829160131,
+        "balanced_accuracy": 0.9456249999999999,
+        "accuracy": 0.945625,
+        "macro_f1": 0.9456003102157374,
+        "roc_auc": 0.98395,
+        "average_precision": 0.9842074580760555,
+        "precision_generated": 0.9597778601455513,
+        "recall_generated": 0.9299999999999999,
+        "predicted_generated_rate": 0.484375
+      },
+      "German": {
+        "f1_generated": 0.9320505776766922,
+        "balanced_accuracy": 0.9343112244897959,
+        "accuracy": 0.9343112244897959,
+        "macro_f1": 0.9342132325136662,
+        "roc_auc": 0.9843424614743856,
+        "average_precision": 0.9851699740035105,
+        "precision_generated": 0.9582047121711561,
+        "recall_generated": 0.9081632653061225,
+        "predicted_generated_rate": 0.4738520408163265
+      },
+      "Italian": {
+        "f1_generated": 0.9474351891987423,
+        "balanced_accuracy": 0.9473684210526316,
+        "accuracy": 0.9473684210526316,
+        "macro_f1": 0.9473518643724508,
+        "roc_auc": 0.9848753462603879,
+        "average_precision": 0.9859179258234518,
+        "precision_generated": 0.9518032897812554,
+        "recall_generated": 0.9434210526315789,
+        "predicted_generated_rate": 0.4960526315789473
+      },
+      "Korean": {
+        "f1_generated": 0.9305499182081924,
+        "balanced_accuracy": 0.9315159574468086,
+        "accuracy": 0.9315159574468085,
+        "macro_f1": 0.9314946702633933,
+        "roc_auc": 0.9811424852874604,
+        "average_precision": 0.9820536053340475,
+        "precision_generated": 0.945534116003012,
+        "recall_generated": 0.9162234042553192,
+        "predicted_generated_rate": 0.48470744680851063
+      },
+      "Romanian": {
+        "f1_generated": 0.9546283282745491,
+        "balanced_accuracy": 0.9553571428571428,
+        "accuracy": 0.9553571428571428,
+        "macro_f1": 0.9553444212383991,
+        "roc_auc": 0.9911495210329029,
+        "average_precision": 0.9910643694674353,
+        "precision_generated": 0.9684318331647581,
+        "recall_generated": 0.9413265306122449,
+        "predicted_generated_rate": 0.485969387755102
+      },
+      "Russian": {
+        "f1_generated": 0.9498811184427616,
+        "balanced_accuracy": 0.9514627659574468,
+        "accuracy": 0.9514627659574468,
+        "macro_f1": 0.951388183583606,
+        "roc_auc": 0.9906066093254866,
+        "average_precision": 0.9916982567657976,
+        "precision_generated": 0.973618704947934,
+        "recall_generated": 0.9281914893617021,
+        "predicted_generated_rate": 0.4767287234042553
+      },
+      "Spanish": {
+        "f1_generated": 0.9552547514412418,
+        "balanced_accuracy": 0.9565217391304348,
+        "accuracy": 0.9565217391304348,
+        "macro_f1": 0.9564750287760839,
+        "roc_auc": 0.9890270557655955,
+        "average_precision": 0.9890742082831729,
+        "precision_generated": 0.9713359477877954,
+        "recall_generated": 0.9402173913043479,
+        "predicted_generated_rate": 0.4836956521739131
+      },
+      "Turkish": {
+        "f1_generated": 0.9355872268933685,
+        "balanced_accuracy": 0.9361263736263736,
+        "accuracy": 0.9361263736263736,
+        "macro_f1": 0.9360902064079915,
+        "roc_auc": 0.9838938533993479,
+        "average_precision": 0.9852347526677561,
+        "precision_generated": 0.9434969960709034,
+        "recall_generated": 0.9285714285714286,
+        "predicted_generated_rate": 0.49244505494505497
+      }
+    },
+    "by_generator_metric_mean": {
+      "qwen35_9b": {
+        "f1_generated": 0.9647248439469436,
+        "balanced_accuracy": 0.9653747165018018,
+        "accuracy": 0.9653747165018018,
+        "macro_f1": 0.9653583228423426,
+        "roc_auc": 0.993910982493157,
+        "average_precision": 0.994641512929755,
+        "precision_generated": 0.9804689574170782,
+        "recall_generated": 0.9496991698687662,
+        "predicted_generated_rate": 0.4843244533669644
+      },
+      "gemma3_12b": {
+        "f1_generated": 0.9698233148367784,
+        "balanced_accuracy": 0.9701470509614147,
+        "accuracy": 0.9701470509614145,
+        "macro_f1": 0.9701412992569454,
+        "roc_auc": 0.9962602876187839,
+        "average_precision": 0.9965086786311916,
+        "precision_generated": 0.980888615835612,
+        "recall_generated": 0.9591397928393887,
+        "predicted_generated_rate": 0.48899274187797415
+      },
+      "llama31_8b_instruct": {
+        "f1_generated": 0.9153760794046588,
+        "balanced_accuracy": 0.9165676320710491,
+        "accuracy": 0.9165676320710491,
+        "macro_f1": 0.9165356209385924,
+        "roc_auc": 0.9749282726454902,
+        "average_precision": 0.9753260937354294,
+        "precision_generated": 0.9254793020627968,
+        "recall_generated": 0.9057366080226336,
+        "predicted_generated_rate": 0.4891689759515847
+      },
+      "ministral_8b": {
+        "f1_generated": 0.9341490119823126,
+        "balanced_accuracy": 0.9354930021484824,
+        "accuracy": 0.9354930021484824,
+        "macro_f1": 0.9354400340968472,
+        "roc_auc": 0.981853158263083,
+        "average_precision": 0.9833262022157591,
+        "precision_generated": 0.9516248008905155,
+        "recall_generated": 0.9181256510281814,
+        "predicted_generated_rate": 0.4826326488796989
+      },
+      "aya_expanse_8b": {
+        "f1_generated": 0.9781396860098862,
+        "balanced_accuracy": 0.9784713935195437,
+        "accuracy": 0.9784713935195437,
+        "macro_f1": 0.978465838968353,
+        "roc_auc": 0.9981886856733322,
+        "average_precision": 0.998302926229061,
+        "precision_generated": 0.9902389924896754,
+        "recall_generated": 0.9664431457681216,
+        "predicted_generated_rate": 0.4879717522485779
+      },
+      "command_r7b": {
+        "f1_generated": 0.9316593865459412,
+        "balanced_accuracy": 0.9329121425999457,
+        "accuracy": 0.9329121425999457,
+        "macro_f1": 0.9328400176346234,
+        "roc_auc": 0.9793415874583336,
+        "average_precision": 0.9809870440636184,
+        "precision_generated": 0.9467038212855471,
+        "recall_generated": 0.9184705852255549,
+        "predicted_generated_rate": 0.4855584426256093
+      },
+      "phi_4": {
+        "f1_generated": 0.9515683415840577,
+        "balanced_accuracy": 0.9523527196597741,
+        "accuracy": 0.9523527196597741,
+        "macro_f1": 0.9523344106040484,
+        "roc_auc": 0.991158126350889,
+        "average_precision": 0.9919652319093419,
+        "precision_generated": 0.9642823223510554,
+        "recall_generated": 0.9394241537980775,
+        "predicted_generated_rate": 0.48707143413830345
+      },
+      "pangea_7b": {
+        "f1_generated": 0.8781815511001809,
+        "balanced_accuracy": 0.8807289088531629,
+        "accuracy": 0.8807289088531629,
+        "macro_f1": 0.8806064153550736,
+        "roc_auc": 0.9552601370611624,
+        "average_precision": 0.9533064298131473,
+        "precision_generated": 0.8988875483637733,
+        "recall_generated": 0.8595608764168047,
+        "predicted_generated_rate": 0.4788319675636418
+      }
+    }
+  },
+  "false_minus_true": {
+    "mean_f1_generated": 0.0012934355437186865,
+    "median_f1_generated": 0.0,
+    "mean_balanced_accuracy": 0.0013184309649650213,
+    "median_balanced_accuracy": 0.0,
+    "cells_favoring_false_f1": 30,
+    "cells_favoring_true_f1": 21,
+    "cells_tied_f1": 29,
+    "by_language_mean_f1": {
+      "Chinese": 0.0010248114335942027,
+      "English": -5.266237223623682e-05,
+      "French": 0.004077837985068597,
+      "German": 0.0007035358339574638,
+      "Italian": 0.004592396624932549,
+      "Korean": -0.0013256599674761477,
+      "Romanian": -0.0014021547682485647,
+      "Russian": -0.00043165385745057294,
+      "Spanish": -7.379472541661769e-05,
+      "Turkish": 0.005821699250462192
+    },
+    "by_generator_mean_f1": {
+      "qwen35_9b": 4.047654794334665e-05,
+      "gemma3_12b": 0.001701693051230835,
+      "llama31_8b_instruct": -8.141183821241959e-06,
+      "ministral_8b": 0.00211374703402738,
+      "aya_expanse_8b": -2.16944104502792e-05,
+      "command_r7b": 0.004844028368974795,
+      "phi_4": 3.8343219258929476e-05,
+      "pangea_7b": 0.0016390317225857265
+    },
+    "turkish_cells": {
+      "qwen35_9b": 0.016213294901819553,
+      "gemma3_12b": 0.005772811918063336,
+      "llama31_8b_instruct": -0.009629926849594073,
+      "ministral_8b": 0.01786481674749829,
+      "aya_expanse_8b": -0.005463474524248002,
+      "command_r7b": 0.017612183213206234,
+      "phi_4": 0.0,
+      "pangea_7b": 0.004203888596952199
+    },
+    "by_language_mean_balanced_accuracy": {
+      "Chinese": 0.0013020833333333287,
+      "English": -1.3877787807814457e-17,
+      "French": 0.0037499999999999895,
+      "German": 0.0006377551020408101,
+      "Italian": 0.004605263157894737,
+      "Korean": -0.0013297872340425482,
+      "Romanian": -0.001275510204081648,
+      "Russian": 4.163336342344337e-17,
+      "Spanish": -1.3877787807814457e-17,
+      "Turkish": 0.0054945054945055305
+    },
+    "by_generator_mean_balanced_accuracy": {
+      "qwen35_9b": 9.088179590901468e-05,
+      "gemma3_12b": 0.0016297572034914888,
+      "llama31_8b_instruct": -0.00015849106761169906,
+      "ministral_8b": 0.0020906594091306243,
+      "aya_expanse_8b": -6.101391670307876e-05,
+      "command_r7b": 0.004793113683113459,
+      "phi_4": 3.6945041174352156e-05,
+      "pangea_7b": 0.0021255955712160103
+    },
+    "paired_primary_metric_cells": [
+      {
+        "language": "Chinese",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -32
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -100
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -24
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -77
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -25
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.008421285908196907,
+        "balanced_accuracy": 0.01041666666666663,
+        "vocabulary_dimension": -40
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "phi_4",
+        "f1_generated": 0.00483008452647915,
+        "balanced_accuracy": 0.005208333333333259,
+        "vocabulary_dimension": -49
+      },
+      {
+        "language": "Chinese",
+        "source_generator": "qwen35_9b",
+        "f1_generated": -0.005052878965922436,
+        "balanced_accuracy": -0.005208333333333259,
+        "vocabulary_dimension": -13
+      },
+      {
+        "language": "English",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2738
+      },
+      {
+        "language": "English",
+        "source_generator": "command_r7b",
+        "f1_generated": -0.005704118478203957,
+        "balanced_accuracy": -0.005208333333333481,
+        "vocabulary_dimension": 2914
+      },
+      {
+        "language": "English",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2756
+      },
+      {
+        "language": "English",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 3091
+      },
+      {
+        "language": "English",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.004918890633176409,
+        "balanced_accuracy": 0.00520833333333337,
+        "vocabulary_dimension": 2727
+      },
+      {
+        "language": "English",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.0057097541633625015,
+        "balanced_accuracy": 0.005208333333333259,
+        "vocabulary_dimension": 2593
+      },
+      {
+        "language": "English",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2791
+      },
+      {
+        "language": "English",
+        "source_generator": "qwen35_9b",
+        "f1_generated": -0.005345825296224849,
+        "balanced_accuracy": -0.005208333333333259,
+        "vocabulary_dimension": 2914
+      },
+      {
+        "language": "French",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.005127416294929077,
+        "balanced_accuracy": 0.0050000000000000044,
+        "vocabulary_dimension": 1912
+      },
+      {
+        "language": "French",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.004673366834170856,
+        "balanced_accuracy": 0.0050000000000000044,
+        "vocabulary_dimension": 2097
+      },
+      {
+        "language": "French",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 1929
+      },
+      {
+        "language": "French",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.0148140474463897,
+        "balanced_accuracy": 0.014999999999999902,
+        "vocabulary_dimension": 2190
+      },
+      {
+        "language": "French",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.01005025125628134,
+        "balanced_accuracy": 0.009999999999999898,
+        "vocabulary_dimension": 2071
+      },
+      {
+        "language": "French",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.002821486706456877,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2278
+      },
+      {
+        "language": "French",
+        "source_generator": "phi_4",
+        "f1_generated": -0.004863864657679073,
+        "balanced_accuracy": -0.004999999999999893,
+        "vocabulary_dimension": 2132
+      },
+      {
+        "language": "French",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2171
+      },
+      {
+        "language": "German",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 5174
+      },
+      {
+        "language": "German",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.009913999044433797,
+        "balanced_accuracy": 0.010204081632653073,
+        "vocabulary_dimension": 5325
+      },
+      {
+        "language": "German",
+        "source_generator": "gemma3_12b",
+        "f1_generated": -0.004969600845889488,
+        "balanced_accuracy": -0.005102040816326592,
+        "vocabulary_dimension": 5130
+      },
+      {
+        "language": "German",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.005613126079447306,
+        "balanced_accuracy": 0.005102040816326592,
+        "vocabulary_dimension": 5756
+      },
+      {
+        "language": "German",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.011667810569663706,
+        "balanced_accuracy": 0.010204081632652962,
+        "vocabulary_dimension": 5172
+      },
+      {
+        "language": "German",
+        "source_generator": "pangea_7b",
+        "f1_generated": -0.01659704817599561,
+        "balanced_accuracy": -0.015306122448979553,
+        "vocabulary_dimension": 5578
+      },
+      {
+        "language": "German",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 5424
+      },
+      {
+        "language": "German",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 5916
+      },
+      {
+        "language": "Italian",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 1996
+      },
+      {
+        "language": "Italian",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.005070267291264807,
+        "balanced_accuracy": 0.0052631578947368585,
+        "vocabulary_dimension": 2037
+      },
+      {
+        "language": "Italian",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.016330285780001064,
+        "balanced_accuracy": 0.015789473684210464,
+        "vocabulary_dimension": 2133
+      },
+      {
+        "language": "Italian",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": -0.005400936897216879,
+        "balanced_accuracy": -0.0052631578947368585,
+        "vocabulary_dimension": 2559
+      },
+      {
+        "language": "Italian",
+        "source_generator": "ministral_8b",
+        "f1_generated": -0.0050025875452819335,
+        "balanced_accuracy": -0.0052631578947368585,
+        "vocabulary_dimension": 2113
+      },
+      {
+        "language": "Italian",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.014652014652014711,
+        "balanced_accuracy": 0.015789473684210575,
+        "vocabulary_dimension": 2350
+      },
+      {
+        "language": "Italian",
+        "source_generator": "phi_4",
+        "f1_generated": 0.005458089668616051,
+        "balanced_accuracy": 0.0052631578947368585,
+        "vocabulary_dimension": 2307
+      },
+      {
+        "language": "Italian",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.00563204005006257,
+        "balanced_accuracy": 0.0052631578947368585,
+        "vocabulary_dimension": 2442
+      },
+      {
+        "language": "Korean",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -49
+      },
+      {
+        "language": "Korean",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -96
+      },
+      {
+        "language": "Korean",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -68
+      },
+      {
+        "language": "Korean",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": -0.004784419678036778,
+        "balanced_accuracy": -0.005319148936170248,
+        "vocabulary_dimension": -146
+      },
+      {
+        "language": "Korean",
+        "source_generator": "ministral_8b",
+        "f1_generated": -0.005820860061772404,
+        "balanced_accuracy": -0.005319148936170137,
+        "vocabulary_dimension": -60
+      },
+      {
+        "language": "Korean",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -78
+      },
+      {
+        "language": "Korean",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -55
+      },
+      {
+        "language": "Korean",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": -133
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 1671
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2125
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 1813
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2367
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "ministral_8b",
+        "f1_generated": -0.00042078687144953,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2136
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2164
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "phi_4",
+        "f1_generated": -0.005399214659685847,
+        "balanced_accuracy": -0.005102040816326592,
+        "vocabulary_dimension": 2478
+      },
+      {
+        "language": "Romanian",
+        "source_generator": "qwen35_9b",
+        "f1_generated": -0.00539723661485314,
+        "balanced_accuracy": -0.005102040816326592,
+        "vocabulary_dimension": 2229
+      },
+      {
+        "language": "Russian",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": 0.005583273936802136,
+        "balanced_accuracy": 0.005319148936170359,
+        "vocabulary_dimension": 2336
+      },
+      {
+        "language": "Russian",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.005575150756627623,
+        "balanced_accuracy": 0.005319148936170248,
+        "vocabulary_dimension": 2630
+      },
+      {
+        "language": "Russian",
+        "source_generator": "gemma3_12b",
+        "f1_generated": -0.005521650682940971,
+        "balanced_accuracy": -0.005319148936170248,
+        "vocabulary_dimension": 2603
+      },
+      {
+        "language": "Russian",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.004949368528842979,
+        "balanced_accuracy": 0.005319148936170248,
+        "vocabulary_dimension": 3315
+      },
+      {
+        "language": "Russian",
+        "source_generator": "ministral_8b",
+        "f1_generated": -0.023293248745383965,
+        "balanced_accuracy": -0.02127659574468077,
+        "vocabulary_dimension": 2673
+      },
+      {
+        "language": "Russian",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.014898503941895846,
+        "balanced_accuracy": 0.015957446808510634,
+        "vocabulary_dimension": 2922
+      },
+      {
+        "language": "Russian",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2877
+      },
+      {
+        "language": "Russian",
+        "source_generator": "qwen35_9b",
+        "f1_generated": -0.005644628595448231,
+        "balanced_accuracy": -0.005319148936170137,
+        "vocabulary_dimension": 2948
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": -0.005464159811986002,
+        "balanced_accuracy": -0.005434782608695676,
+        "vocabulary_dimension": 1875
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.011299435028248594,
+        "balanced_accuracy": 0.010869565217391353,
+        "vocabulary_dimension": 1892
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.005405084343074407,
+        "balanced_accuracy": 0.005434782608695676,
+        "vocabulary_dimension": 2032
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": -0.005642670468044675,
+        "balanced_accuracy": -0.005434782608695676,
+        "vocabulary_dimension": 2187
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.011173184357541888,
+        "balanced_accuracy": 0.010869565217391353,
+        "vocabulary_dimension": 1968
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "pangea_7b",
+        "f1_generated": -0.017719568567026167,
+        "balanced_accuracy": -0.01630434782608703,
+        "vocabulary_dimension": 2058
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0003583373148590141,
+        "balanced_accuracy": -1.1102230246251565e-16,
+        "vocabulary_dimension": 2181
+      },
+      {
+        "language": "Spanish",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 2244
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "aya_expanse_8b",
+        "f1_generated": -0.005463474524248002,
+        "balanced_accuracy": -0.005494505494505475,
+        "vocabulary_dimension": 1443
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.017612183213206234,
+        "balanced_accuracy": 0.016483516483516536,
+        "vocabulary_dimension": 1577
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "gemma3_12b",
+        "f1_generated": 0.005772811918063336,
+        "balanced_accuracy": 0.005494505494505586,
+        "vocabulary_dimension": 1491
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": -0.009629926849594073,
+        "balanced_accuracy": -0.01098901098901095,
+        "vocabulary_dimension": 1998
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "ministral_8b",
+        "f1_generated": 0.01786481674749829,
+        "balanced_accuracy": 0.016483516483516425,
+        "vocabulary_dimension": 1730
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.004203888596952199,
+        "balanced_accuracy": 0.005494505494505586,
+        "vocabulary_dimension": 2001
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "phi_4",
+        "f1_generated": 0.0,
+        "balanced_accuracy": 0.0,
+        "vocabulary_dimension": 1900
+      },
+      {
+        "language": "Turkish",
+        "source_generator": "qwen35_9b",
+        "f1_generated": 0.016213294901819553,
+        "balanced_accuracy": 0.016483516483516536,
+        "vocabulary_dimension": 1773
+      }
+    ],
+    "vocabulary_dimension": {
+      "mean": 2116.35,
+      "median": 2132.5,
+      "min": -146,
+      "max": 5916
+    },
+    "instability_indicators": {
+      "f1_delta_standard_deviation": 0.007454143417559612,
+      "balanced_accuracy_delta_standard_deviation": 0.007278859167725755,
+      "f1_delta_min": -0.023293248745383965,
+      "f1_delta_max": 0.01786481674749829,
+      "balanced_accuracy_delta_min": -0.02127659574468077,
+      "balanced_accuracy_delta_max": 0.016483516483516536
+    }
+  },
+  "replacement_criteria": {
+    "mean_f1_delta_at_least_0_005": false,
+    "mean_balanced_accuracy_delta_at_least_minus_0_005": true,
+    "positive_language_f1_delta_at_least_6_of_10": false,
+    "no_language_f1_delta_below_minus_0_01": true
+  },
+  "provisional_default_policy_result": "retain_true",
+  "selected_lowercase": null,
+  "explicit_scientific_freeze_required": true,
+  "stage2_or_stage3_authorized": false,
+  "review_payload_sha256": "87b7f568f3236aae907eab6c8a25bfde4841b65a7c8b82afba17c34a291e9621"
+}

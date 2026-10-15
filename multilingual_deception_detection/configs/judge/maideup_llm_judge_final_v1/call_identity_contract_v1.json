@@ -1,0 +1,45 @@
+{
+  "schema_version": "maideup_single_judge_call_identity_contract_v1",
+  "call_id_prefix": "call_",
+  "hash": "SHA-256",
+  "domain": "maideup_single_review_judge_call_v1",
+  "serialization": "domain UTF-8 bytes, NUL byte, then canonical JSON with sorted keys, compact separators, UTF-8, and one trailing LF",
+  "required_identity_fields": [
+    "condition",
+    "review_record_id",
+    "review_text_sha256",
+    "judge_backend",
+    "judge_registry_entry_sha256",
+    "model_fingerprint_sha256",
+    "repository_revision",
+    "prompt_sha256",
+    "demonstration_set_sha256",
+    "demonstration_order_sha256",
+    "tokenizer_config_sha256",
+    "chat_template_sha256",
+    "chat_template_interface",
+    "decoding_sha256",
+    "output_schema_sha256"
+  ],
+  "zero_shot_null_fields": [
+    "demonstration_set_sha256",
+    "demonstration_order_sha256"
+  ],
+  "excluded_from_identity": {
+    "regime": "downstream analysis membership; not a model input",
+    "truth_label": "provenance only; not a model input",
+    "shard_id": "execution topology only",
+    "job_id": "execution topology only",
+    "attempt_number": "attempts attach to one scientific call"
+  },
+  "condition_independence": {
+    "condition_in_call_id": true,
+    "cross_condition_response_reuse": false
+  },
+  "attempt_policy": {
+    "malformed_model_response_retry": false,
+    "infrastructure_retry": "permitted only with byte-identical rendered prompt and unchanged model, tokenizer, template, decoding, and call_id",
+    "raw_response_preserved_for_every_model_response": true,
+    "attempts_append_only": true
+  }
+}

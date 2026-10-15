@@ -1,0 +1,446 @@
+{
+  "schema_version": "maideup_pairwise_primary_experiment_contract_v1",
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "experiment_id_sha256": "7d8271d01322a154bdcf567a04f663a40d0b84796f5064c98e50fc608b2f24ee",
+  "root_seed": 9043916140201550164,
+  "builder_version": "maideup_pairwise_primary_pairs_builder_v1",
+  "pair_schema_version": "maideup_pairwise_primary_pair_row_v1",
+  "checkpoint_scope": "pair_manifest_only; not independently frozen until Checkpoint 3",
+  "expected_targets": 9599,
+  "generators": [
+    "qwen35_9b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "aya_expanse_8b",
+    "command_r7b",
+    "phi_4",
+    "pangea_7b"
+  ],
+  "canonical_metadata": {
+    "strata": [
+      "language",
+      "city_name",
+      "sentiment"
+    ],
+    "sentiment": "source canonical sentiment unchanged",
+    "hotel_name": "provenance only, never an assignment stratum",
+    "original_split": "provenance only; all splits included",
+    "languages": [
+      "Chinese",
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Korean",
+      "Romanian",
+      "Russian",
+      "Spanish",
+      "Turkish"
+    ],
+    "cities": [
+      "Ankara",
+      "Beijing",
+      "Berlin",
+      "Bucharest",
+      "Madrid",
+      "New Delhi",
+      "Paris",
+      "Rome",
+      "Seoul",
+      "Washington"
+    ]
+  },
+  "authoritative_inputs": [
+    {
+      "path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_matched_population_v1.jsonl",
+      "sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1"
+    },
+    {
+      "path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_population_manifest_v1.json",
+      "sha256": "62644bcdd6eba5c6016c8db99efea03bd32e4fb6ac1d4405264eca37a663f95d"
+    },
+    {
+      "path": "data/releases/maideup_multigen_v2_final_v1/maideup_multigen_v2_final_release_manifest_v1.json",
+      "sha256": "996fbe72068e03ce7e4d1f925d5f8e035bbae99a99bf5d4bd60e1ee4bb381a9b"
+    },
+    {
+      "path": "data/releases/maideup_multigen_v2_final_v1/benchmarks/matched_core/matched_8_backend_longform_v1.jsonl",
+      "sha256": "00b88ecdb3eff9cff3addb1f83f2353c0f7e3c43ec79e0f2e202ca80209cdfaf"
+    }
+  ],
+  "hash_contract": {
+    "version": "maideup_pairwise_primary_hash_v1",
+    "payload": "MAIDEUP_PAIRWISE_PRIMARY_V1|9043916140201550164|<namespace>|<part1>|<part2>|...",
+    "encoding": "UTF-8, no trailing LF",
+    "digest": "SHA-256",
+    "derive_u63": "first 8 digest bytes, big-endian, & 0x7fffffffffffffff",
+    "rank": "full digest ascending, literal identity as final tie-breaker",
+    "namespaces": [
+      "GENERATOR_GLOBAL_QUOTA",
+      "GENERATOR_REMAINDER_STRATUM",
+      "GENERATOR_REMAINDER_EDGE",
+      "GENERATOR_REMAINDER_SINK",
+      "GENERATOR_TARGET_ORDER",
+      "GENERATOR_SLOT_ORDER",
+      "ORIENTATION_GLOBAL_QUOTA",
+      "ORIENTATION_ODD_CELL",
+      "ORIENTATION_TARGET_ORDER",
+      "DECODING"
+    ],
+    "delimiter_policy": "reject literal pipe in hash parts; no escaping or normalization"
+  },
+  "compound_keys": "compact UTF-8 JSON arrays, ensure_ascii=false; literal field strings unchanged",
+  "pair_identity": "pairwise_primary_v1::<target_id>",
+  "output_order": "lexicographic target_id",
+  "generator_allocation": {
+    "global": "floor(N/8) each; first N%8 hash-ranked generators under GENERATOR_GLOBAL_QUOTA receive +1",
+    "strata": "floor(N_s/8) each plus exact bipartite max-flow extras",
+    "flow": "source->stratum cap N_s%8; stratum->generator cap 1; generator->sink global remaining demand",
+    "flow_algorithm": "Edmonds-Karp BFS, first discovered augmenting path; require full flow",
+    "edge_order": "strata GENERATOR_REMAINDER_STRATUM; local edges GENERATOR_REMAINDER_EDGE(stratum_key,generator); sink GENERATOR_REMAINDER_SINK",
+    "targets": "rank GENERATOR_TARGET_ORDER(stratum_key,target_id)",
+    "slots": "unique (generator,zero-based ordinal); rank GENERATOR_SLOT_ORDER(stratum_key,generator,str(ordinal)); tuple final tie-breaker; zip targets to slots"
+  },
+  "orientation_allocation": {
+    "cells": [
+      "language",
+      "city_name",
+      "sentiment",
+      "assigned_generator"
+    ],
+    "global": "floor(N/2) each; first N%2 hash-ranked orientations under ORIENTATION_GLOBAL_QUOTA receive +1",
+    "odd_cells": "rank ORIENTATION_ODD_CELL(cell_key); first global_HUMAN_A-sum(floor(cell_size/2)) receive HUMAN_A extra",
+    "targets": "rank ORIENTATION_TARGET_ORDER(cell_key,target_id); first cell HUMAN_A quota get HUMAN_A, remainder AI_A",
+    "O2": "mechanical exact swap of O1 record IDs, source labels, and rendered-text hashes"
+  },
+  "decoding_seeds": {
+    "derive": "derive_u63(DECODING,pair_id,repeat)",
+    "repeats": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "future_mapping_only": {
+      "O1-R1": "seed_R1",
+      "O2-R1": "seed_R1",
+      "O1-R2": "seed_R2",
+      "O1-R3": "seed_R3"
+    },
+    "collision_policy": "STOP/FAIL on any duplicate identity or numeric collision; no resolution"
+  },
+  "source_policy": "exactly one HUMAN plus one accepted final row per frozen generator for every selector target; verify exact rendered text hashes and all metadata; retain no text",
+  "pair_fields": [
+    "schema_version",
+    "experiment_id",
+    "builder_version",
+    "contract_version",
+    "hash_contract_version",
+    "root_seed",
+    "pair_id",
+    "target_id",
+    "language",
+    "city_name",
+    "hotel_name",
+    "sentiment",
+    "original_split",
+    "review_score",
+    "score_derived_sentiment",
+    "sentiment_disagreement",
+    "human_source_file",
+    "human_source_data_row_index",
+    "stratum_key",
+    "human_record_id",
+    "human_rendered_review_sha256",
+    "assigned_generator",
+    "ai_record_id",
+    "ai_rendered_review_sha256",
+    "ai_selection_provenance",
+    "orientation_cell_key",
+    "o1_orientation",
+    "o1_review_A_record_id",
+    "o1_review_A_source",
+    "o1_review_A_rendered_review_sha256",
+    "o1_review_B_record_id",
+    "o1_review_B_source",
+    "o1_review_B_rendered_review_sha256",
+    "o2_review_A_record_id",
+    "o2_review_A_source",
+    "o2_review_A_rendered_review_sha256",
+    "o2_review_B_record_id",
+    "o2_review_B_source",
+    "o2_review_B_rendered_review_sha256",
+    "seed_R1",
+    "seed_R2",
+    "seed_R3"
+  ],
+  "source_labels": [
+    "HUMAN",
+    "AI"
+  ],
+  "source_labels_judge_visible": false,
+  "historical_pairwise_scientific_inputs": [],
+  "overwrite_permitted": false,
+  "runtime_rng_used": false,
+  "inference_permitted": false,
+  "slurm_submission_permitted": false,
+  "report_self_hash": "detached; computed after writing and reported by CLI to avoid circular hashing",
+  "pair_row_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "maideup_pairwise_primary_pair_row_v1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "experiment_id",
+      "builder_version",
+      "contract_version",
+      "hash_contract_version",
+      "root_seed",
+      "pair_id",
+      "target_id",
+      "language",
+      "city_name",
+      "hotel_name",
+      "sentiment",
+      "original_split",
+      "review_score",
+      "score_derived_sentiment",
+      "sentiment_disagreement",
+      "human_source_file",
+      "human_source_data_row_index",
+      "stratum_key",
+      "human_record_id",
+      "human_rendered_review_sha256",
+      "assigned_generator",
+      "ai_record_id",
+      "ai_rendered_review_sha256",
+      "ai_selection_provenance",
+      "orientation_cell_key",
+      "o1_orientation",
+      "o1_review_A_record_id",
+      "o1_review_A_source",
+      "o1_review_A_rendered_review_sha256",
+      "o1_review_B_record_id",
+      "o1_review_B_source",
+      "o1_review_B_rendered_review_sha256",
+      "o2_review_A_record_id",
+      "o2_review_A_source",
+      "o2_review_A_rendered_review_sha256",
+      "o2_review_B_record_id",
+      "o2_review_B_source",
+      "o2_review_B_rendered_review_sha256",
+      "seed_R1",
+      "seed_R2",
+      "seed_R3"
+    ],
+    "properties": {
+      "schema_version": {
+        "type": "string",
+        "const": "maideup_pairwise_primary_pair_row_v1"
+      },
+      "experiment_id": {
+        "type": "string",
+        "const": "MAIDEUP_PAIRWISE_PRIMARY_V1"
+      },
+      "builder_version": {
+        "type": "string"
+      },
+      "contract_version": {
+        "type": "string"
+      },
+      "hash_contract_version": {
+        "type": "string"
+      },
+      "root_seed": {
+        "type": "integer",
+        "const": 9043916140201550164
+      },
+      "pair_id": {
+        "type": "string"
+      },
+      "target_id": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "city_name": {
+        "type": "string"
+      },
+      "hotel_name": {
+        "type": "string"
+      },
+      "sentiment": {
+        "type": "string",
+        "enum": [
+          "NEG",
+          "POS"
+        ]
+      },
+      "original_split": {
+        "type": "string"
+      },
+      "review_score": {
+        "type": "integer"
+      },
+      "score_derived_sentiment": {
+        "type": "string"
+      },
+      "sentiment_disagreement": {
+        "type": "boolean"
+      },
+      "human_source_file": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "human_source_data_row_index": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "stratum_key": {
+        "type": "string"
+      },
+      "human_record_id": {
+        "type": "string"
+      },
+      "human_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "assigned_generator": {
+        "type": "string",
+        "enum": [
+          "qwen35_9b",
+          "gemma3_12b",
+          "llama31_8b_instruct",
+          "ministral_8b",
+          "aya_expanse_8b",
+          "command_r7b",
+          "phi_4",
+          "pangea_7b"
+        ]
+      },
+      "ai_record_id": {
+        "type": "string"
+      },
+      "ai_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "ai_selection_provenance": {
+        "type": "object",
+        "required": [
+          "terminal_generation_status",
+          "selected_attempt_number",
+          "selected_request_id",
+          "selected_seed",
+          "selected_source_artifact",
+          "selected_source_shard",
+          "raw_sha256",
+          "candidate_sha256",
+          "normalization_applied",
+          "generation_provenance_family"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "terminal_generation_status": {},
+          "selected_attempt_number": {},
+          "selected_request_id": {},
+          "selected_seed": {},
+          "selected_source_artifact": {},
+          "selected_source_shard": {},
+          "raw_sha256": {},
+          "candidate_sha256": {},
+          "normalization_applied": {},
+          "generation_provenance_family": {}
+        }
+      },
+      "orientation_cell_key": {
+        "type": "string"
+      },
+      "o1_orientation": {
+        "type": "string",
+        "enum": [
+          "HUMAN_A",
+          "AI_A"
+        ]
+      },
+      "o1_review_A_record_id": {
+        "type": "string"
+      },
+      "o1_review_A_source": {
+        "type": "string",
+        "enum": [
+          "HUMAN",
+          "AI"
+        ]
+      },
+      "o1_review_A_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "o1_review_B_record_id": {
+        "type": "string"
+      },
+      "o1_review_B_source": {
+        "type": "string",
+        "enum": [
+          "HUMAN",
+          "AI"
+        ]
+      },
+      "o1_review_B_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "o2_review_A_record_id": {
+        "type": "string"
+      },
+      "o2_review_A_source": {
+        "type": "string",
+        "enum": [
+          "HUMAN",
+          "AI"
+        ]
+      },
+      "o2_review_A_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "o2_review_B_record_id": {
+        "type": "string"
+      },
+      "o2_review_B_source": {
+        "type": "string",
+        "enum": [
+          "HUMAN",
+          "AI"
+        ]
+      },
+      "o2_review_B_rendered_review_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "seed_R1": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      },
+      "seed_R2": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      },
+      "seed_R3": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9223372036854775807
+      }
+    }
+  }
+}

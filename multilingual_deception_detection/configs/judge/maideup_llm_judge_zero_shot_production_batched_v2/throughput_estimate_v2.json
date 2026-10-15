@@ -1,0 +1,29 @@
+{
+  "schema_version": "maideup_zero_shot_production_batched_throughput_estimate_v2",
+  "estimate_basis": "qualified L40S calls_per_second; batch-1 backends use frozen reference timing",
+  "conservative_upper_runtime_multiplier": 2.5,
+  "remaining_calls": 1368249,
+  "by_backend": {
+    "qwen35_9b": {"batch_size": 1, "ZS_BINARY": {"calls": 86391, "calls_per_second": 1.695603, "gpu_hours": 14.153}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 1.300611, "gpu_hours": 18.451}, "model_load_seconds_per_shard": 6.056, "model_load_gpu_hours_for_16_shards": 0.027},
+    "gemma3_12b": {"batch_size": 1, "ZS_BINARY": {"calls": 86391, "calls_per_second": 1.220458, "gpu_hours": 19.663}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 0.743940, "gpu_hours": 32.257}, "model_load_seconds_per_shard": 14.604, "model_load_gpu_hours_for_16_shards": 0.065},
+    "llama31_8b_instruct": {"batch_size": 8, "ZS_BINARY": {"calls": 86391, "calls_per_second": 10.505414, "gpu_hours": 2.284}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 6.997992, "gpu_hours": 3.429}, "model_load_seconds_per_shard": 5.173, "model_load_gpu_hours_for_16_shards": 0.023},
+    "ministral_8b": {"batch_size": 8, "ZS_BINARY": {"calls": 86391, "calls_per_second": 12.455891, "gpu_hours": 1.927}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 6.409515, "gpu_hours": 3.744}, "model_load_seconds_per_shard": 5.772, "model_load_gpu_hours_for_16_shards": 0.026},
+    "aya_expanse_8b": {"batch_size": 2, "ZS_BINARY": {"calls": 86391, "calls_per_second": 4.935888, "gpu_hours": 4.862}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 3.090129, "gpu_hours": 7.766}, "model_load_seconds_per_shard": 5.607, "model_load_gpu_hours_for_16_shards": 0.025},
+    "command_r7b": {"batch_size": 1, "ZS_BINARY": {"calls": 86391, "calls_per_second": 2.759356, "gpu_hours": 8.697}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 1.723802, "gpu_hours": 13.921}, "model_load_seconds_per_shard": 5.652, "model_load_gpu_hours_for_16_shards": 0.025},
+    "phi_4": {"batch_size": 1, "ZS_BINARY": {"calls": 86391, "calls_per_second": 1.480913, "gpu_hours": 16.205}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 0.956247, "gpu_hours": 25.096}, "model_load_seconds_per_shard": 6.277, "model_load_gpu_hours_for_16_shards": 0.028},
+    "pangea_7b": {"batch_size": 8, "ZS_BINARY": {"calls": 72384, "calls_per_second": 11.914529, "gpu_hours": 1.688}, "ZS_CONFIDENCE": {"calls": 86391, "calls_per_second": 7.711683, "gpu_hours": 3.112}, "model_load_seconds_per_shard": 25.562, "model_load_gpu_hours_for_16_shards": 0.114}
+  },
+  "totals": {
+    "inference_gpu_hours_by_condition": {"ZS_BINARY": 69.477, "ZS_CONFIDENCE": 107.776},
+    "inference_gpu_hours": 177.253,
+    "model_load_gpu_hours": 0.332,
+    "point_total_gpu_hours": 177.585,
+    "conservative_total_gpu_hours": 443.465,
+    "ideal_four_gpu_wall_hours": 44.396,
+    "conservative_four_gpu_wall_hours": 110.866
+  },
+  "maximum_conservative_shard_hours_including_one_model_load": 10.084,
+  "maximum_conservative_shard_backend_condition": "gemma3_12b/ZS_CONFIDENCE",
+  "scheduler_queue_time_included": false,
+  "retry_or_preemption_overhead_included": false
+}

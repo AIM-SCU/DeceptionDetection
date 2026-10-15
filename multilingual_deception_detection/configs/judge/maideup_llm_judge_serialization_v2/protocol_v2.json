@@ -1,0 +1,24 @@
+{
+  "schema_version": "maideup_single_judge_zero_shot_serialization_protocol_v2",
+  "scope_of_change": "DOWNSTREAM_SERIALIZATION_ACCEPTANCE_ONLY",
+  "model_visible_inference_unchanged": true,
+  "prompt_sha256": {
+    "ZS_BINARY": "9ed6de8d5b0566042976cf341411127369f66152fab0ab38b2269fd832fdab06",
+    "ZS_CONFIDENCE": "d53ea67e494e49b5a1e1cfda9313f508cf8bd36cd4d76bb91e8a6906b06e41c0"
+  },
+  "decoding_contract_sha256": "d67533281140254141e208b65bb8db740b38173bb141ee9bd9433e5effa4f415",
+  "judge_registry_sha256": "eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f",
+  "canary_manifest_sha256": "c3e5306d84bac9f66bc18426f4e756b7bea153c9e562978a29c77a21f5ac3690",
+  "preserved_inference_call_ids": true,
+  "classification_schema_and_semantics_unchanged": true,
+  "serialization_contract_path": "configs/judge/maideup_llm_judge_serialization_v2/serialization_contract_v2.json",
+  "parser_contract_path": "configs/judge/maideup_llm_judge_serialization_v2/parser_contract_v2.json",
+  "rationale": [
+    "The qualification canary exposed a serialization compatibility issue.",
+    "No scored-production data were inspected.",
+    "Canary samples were outside the primary scored population.",
+    "No classification-performance metric was used to choose this change.",
+    "The accepted exact outer wrapper is structurally lossless.",
+    "All judges receive the same serialization rules."
+  ]
+}

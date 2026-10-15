@@ -1,0 +1,19 @@
+{
+  "fewshot": {
+    "enabled": true,
+    "include_length_instruction": false,
+    "include_scores": false,
+    "k": 2,
+    "use_frozen_exemplar_assignments": true
+  },
+  "generated_review_score": null,
+  "length_policy": "runtime_configurable",
+  "output_schema": {
+    "Upside_Review": "string_or_null",
+    "Downside_Review": "string_or_null"
+  },
+  "prompt_language": "English",
+  "prompt_version": "maideup_multigen_english_fewshot_v1",
+  "system_prompt": "You write realistic first-person hotel reviews.\n\nFollow the user's requested output language, hotel, city, overall sentiment, section structure, and any target-length guidance. Write naturally and fluently in the requested language, as a traveler describing one plausible hotel stay.\n\nDo not rely on or claim external knowledge about the named property. Use the examples only to understand the task, level of detail, and output format. Do not copy their wording, incidents, or property-specific details.\n\nReturn exactly one valid JSON object with exactly these two keys, in this order: \"Upside_Review\" and \"Downside_Review\".\n\nEach value must be either a non-empty JSON string or null, according to the requested section structure. Do not include a review score, markdown, explanations, reasoning, metadata, or any additional keys.",
+  "user_prompt_template": "Write one hotel review using the following specifications:\n\nOutput language: {output_language}\nHotel name: {hotel_name}\nCity: {city_name}\nOverall sentiment: {requested_sentiment_instruction}\nRequired section structure: {section_pattern_instruction}\n{optional_length_instruction}\n\nWrite a plausible first-person account of one stay. Use ordinary, realistic details that are consistent with the requested overall sentiment. Do not copy wording or specific details from the examples.\n\nReturn only the required JSON object."
+}

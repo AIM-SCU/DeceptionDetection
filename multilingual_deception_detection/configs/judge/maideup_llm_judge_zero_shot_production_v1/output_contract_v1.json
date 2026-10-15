@@ -1,0 +1,13 @@
+{
+  "schema_version": "maideup_zero_shot_production_output_contract_v1",
+  "root": "reports/maideup_llm_judge_zero_shot_production_v1",
+  "layout": "{condition}/{backend}/shard_{shard_id_02d}",
+  "shard_artifacts": ["attempts.jsonl", "progress.json", "shard_summary.json"],
+  "execution_artifacts": ["executions/{slurm_job_id}/fingerprint_verification.json", "executions/{slurm_job_id}/run_metadata.json", "executions/{slurm_job_id}/termination.json"],
+  "aggregate_artifacts": ["incremental_reconciliation_v1.json", "final_reconciliation_v1.json"],
+  "attempts_append_only": true,
+  "checkpoint_every_calls": 25,
+  "raw_response_preserved": true,
+  "overwrite_canary_or_protocol_artifacts": false,
+  "performance_metrics_forbidden": true
+}

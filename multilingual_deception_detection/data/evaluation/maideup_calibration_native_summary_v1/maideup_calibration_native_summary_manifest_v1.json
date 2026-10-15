@@ -1,0 +1,64 @@
+{
+  "checksum_path": "data/evaluation/maideup_calibration_native_summary_v1/maideup_calibration_native_summary_checksums.sha256",
+  "checksum_rule": "Repository-root-relative paths; covers all package files except itself, plus script",
+  "implementation": {
+    "path": "scripts/summarize_maideup_calibration_native_v1.py",
+    "sha256": "d80b49696095f3cf2c68be1afcd99f23106904af6ebf0f243f3771fe8450d743"
+  },
+  "inputs": [
+    {
+      "e8_expected_sha256": "b8377bb7c3b2f658ca434079b181c8c484ff33594d7729c54916f0b0962aa63a",
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_cell_metrics_v1.csv.gz",
+      "sha256": "b8377bb7c3b2f658ca434079b181c8c484ff33594d7729c54916f0b0962aa63a"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_final_freeze_v1/maideup_calibration_final_freeze_v1.json",
+      "sha256": "339b6d02096ed6a8058d7ee04d6b4e4b24b1be9a9578155f905fe7d53c54b78f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_final_freeze_v1/maideup_calibration_final_checksums.sha256",
+      "sha256": "100d03d328d0d106b08b8d998b012bcfe011ee40644739dc0ed8684f4dcee631"
+    }
+  ],
+  "manifest_hash_rule": "Manifest excludes its own hash; the checksums file hashes the manifest",
+  "methodology": {
+    "aggregation": "Unweighted arithmetic mean of primitive cell ECE values; math.fsum / cell count",
+    "analysis_namespace": "PROTOCOL_NATIVE",
+    "confidence_bins_averaged": false,
+    "display_cells_averaged": false,
+    "ece_recomputed": false,
+    "historical_reconciliation_population_used": false,
+    "matched_population_used": false,
+    "overall_cells_per_condition": 720,
+    "overall_regime_weights": {
+      "CROSS": "560/720",
+      "LOGO": "80/720",
+      "SEEN": "80/720"
+    },
+    "pooled_ece": false,
+    "prediction_level_data_used": false,
+    "source": "Frozen E4 primitive cell-level ece_top_label values",
+    "summary_scope_definitions": {
+      "OVERALL_NATIVE_MACRO": "Equal weight per native primitive cell across all 720 cells",
+      "REGIME_NATIVE_MACRO": "Equal weight per native primitive cell within the named regime"
+    },
+    "weighting_by_reviews_n_valid_language_judge_or_other_sizes": false
+  },
+  "outputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_native_summary_v1/maideup_calibration_native_summary_audit_v1.md",
+      "sha256": "67d05e5678d20024349c659427dc1aeb092938970887e53b2972ecd599835460"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_native_summary_v1/maideup_calibration_native_summary_v1.csv",
+      "sha256": "aea7f4a3bc400ad968c70ae7c8bf76889f5e287e896a89345a92f86315f017d0"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_native_summary_v1/maideup_calibration_native_summary_validation_v1.json",
+      "sha256": "e4195df833906b1a2b088ba7ab650a4717542d55feac120e0f033c27ac4f74bd"
+    }
+  ],
+  "package_role": "POST_FREEZE_SUMMARY_ONLY",
+  "schema_version": "maideup_calibration_native_summary_manifest_v1",
+  "status": "PASS"
+}

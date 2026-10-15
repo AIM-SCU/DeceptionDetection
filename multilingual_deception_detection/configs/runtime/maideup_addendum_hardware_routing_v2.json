@@ -1,0 +1,31 @@
+{
+  "phi_4": {
+    "account": "student",
+    "cpus_per_task": 4,
+    "memory_gib": 64,
+    "partition": "hub",
+    "partition_node_set": [
+      "hub01"
+    ],
+    "gres": "gpu:rtx6000:1",
+    "full_gpu_required": true,
+    "mig_allowed": false,
+    "measured_full_device_vram_mib": 97887,
+    "minimum_vram_gate_gib": 75.0,
+    "scheduler_constraint_provenance": {
+      "qos": "hub",
+      "max_tres_per_user": "cpu=4,gres/gpu=1,mem=64G"
+    }
+  },
+  "pangea_7b": {
+    "account": "student",
+    "partition": "oignat_lab",
+    "partition_node_set": [
+      "oignat01"
+    ],
+    "gres": "gpu:ada:1",
+    "expected_accelerator": "NVIDIA L40S",
+    "gpu_count": 1,
+    "minimum_vram_gate_gib": 38.0
+  }
+}

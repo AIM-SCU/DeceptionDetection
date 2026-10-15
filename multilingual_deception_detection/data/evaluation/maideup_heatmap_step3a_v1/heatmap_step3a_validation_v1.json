@@ -1,0 +1,45 @@
+{
+  "artifact_rows": {
+    "comparisons": 3212,
+    "differences": 2253757,
+    "inventory": 3600
+  },
+  "comparison_intersection_arithmetic": true,
+  "difference_manifest_arithmetic_independently_verified": true,
+  "excluded_fs_primary_targets": 35,
+  "excluded_target_rows_seen_by_method_regime": {
+    "FS_BINARY/CROSS": 0,
+    "FS_BINARY/LOGO": 0,
+    "FS_BINARY/SEEN": 0,
+    "FS_CONFIDENCE/CROSS": 0,
+    "FS_CONFIDENCE/LOGO": 0,
+    "FS_CONFIDENCE/SEEN": 0,
+    "TRADITIONAL/CROSS": 0,
+    "TRADITIONAL/LOGO": 0,
+    "TRADITIONAL/SEEN": 0,
+    "ZS_BINARY/CROSS": 3920,
+    "ZS_BINARY/LOGO": 560,
+    "ZS_BINARY/SEEN": 560,
+    "ZS_CONFIDENCE/CROSS": 3920,
+    "ZS_CONFIDENCE/LOGO": 560,
+    "ZS_CONFIDENCE/SEEN": 560
+  },
+  "fs_logo_allocations_match_frozen_post_exclusion_algorithm": true,
+  "no_cross_matrix_cells": true,
+  "no_prediction_fields_read": true,
+  "population_hashes_deterministic_on_second_pass": true,
+  "primitive_cells": 3600,
+  "schema_version": "maideup_heatmap_step3a_validation_v1",
+  "status": "PASS",
+  "step2_rows_accounted": 5658048,
+  "unexplained_zs_fs_difference_records": 0,
+  "zs_fs_difference_decomposition_rows": 6429,
+  "zs_fs_difference_records": 303371,
+  "zs_fs_difference_records_by_cause_and_scope": {
+    "ASSIGNED/frozen_fs_demo_target_exclusion": 10080,
+    "ASSIGNED/frozen_logo_reallocation_after_fs_exclusions": 141572,
+    "VALID/frozen_fs_demo_target_exclusion": 10080,
+    "VALID/frozen_logo_reallocation_after_fs_exclusions": 141570,
+    "VALID/terminal_invalidity": 69
+  }
+}

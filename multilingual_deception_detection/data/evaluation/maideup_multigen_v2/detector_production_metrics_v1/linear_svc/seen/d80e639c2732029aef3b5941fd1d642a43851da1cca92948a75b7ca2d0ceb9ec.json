@@ -1,0 +1,48 @@
+{
+  "metric_schema_version": "maideup_detector_metric_record_v1",
+  "status": "completed_point_metrics_only",
+  "identity": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "metric_implementation_version": "compute_maideup_detector_metrics_v1",
+    "metric_implementation_sha256": "a45ae340c7e90fd12cd83a88cac34dba84e63042b4fec42dc103751a82f6009a",
+    "prediction_artifact_sha256": "ab9ae25f1dc94453ee9f976d5e4b9b8139c2f6a2da8e63e838c8d6dca6d080a2",
+    "prediction_payload_sha256": "3b7081fdabf6195cfd5a9c56f79085dd5e68db48751f39dc355a121d08901811",
+    "prediction_group_identity_sha256": "7060c7cfa71162b0edd851ceecd522913008819981e6849489832d64c2121d0d",
+    "classifier": "linear_svc",
+    "representation": "unmasked_primary",
+    "language": "Korean",
+    "regime": "seen",
+    "source_generator": "phi_4",
+    "target_generator": "phi_4",
+    "heldout_generator": null,
+    "test_population_sha256": "20b315e68e5d7f4e02b5034c751b1476f4cd832bfa13abeea011c9a622b75d6f",
+    "model_artifact_sha256": "cda40776508e3083e73d271654118a6c7abdeebcb7b9e991e8dd5ee211b9b6a9",
+    "vectorizer_artifact_sha256": "6449f54e6e018e10bbfcbd9afe96e5aab172705a711225615bf05fce446f1f53",
+    "classifier_configuration_sha256": "6dec032994544ed50b86e025df958e54d2105fc9fc1461b8f7186a4a309ef9e4",
+    "decision_rule": "GENERATED if decision_function >= 0",
+    "frozen_threshold_or_boundary": 0.0,
+    "n_rows": 198
+  },
+  "metric_identity_sha256": "d80e639c2732029aef3b5941fd1d642a43851da1cca92948a75b7ca2d0ceb9ec",
+  "primary": {
+    "generated_f1": 0.9693877551020408,
+    "balanced_accuracy": 0.9696969696969697
+  },
+  "secondary": {
+    "accuracy": 0.9696969696969697,
+    "macro_f1": 0.9696938775510204,
+    "roc_auc": 0.9969390878481788,
+    "average_precision": 0.9971889811827892,
+    "generated_precision": 0.979381443298969,
+    "generated_recall": 0.9595959595959596,
+    "predicted_generated_rate": 0.4898989898989899,
+    "tn": 97,
+    "fp": 2,
+    "fn": 4,
+    "tp": 95
+  },
+  "metric_payload_sha256": "d22850f99c11f033af59224a458f71ddd69d06d0b12701e56e64aed7c13f6252"
+}

@@ -1,0 +1,639 @@
+{
+  "approved_backend_keys": [
+    "aya_expanse_8b",
+    "command_r7b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "qwen35_9b"
+  ],
+  "models": [
+    {
+      "architectures": [
+        "CohereForCausalLM"
+      ],
+      "backend_fingerprint_sha256": "67fefb94066a6da0d32921a037d81a67f1f4c6c5d7afbfb8955caa9908943ba0",
+      "backend_key": "aya_expanse_8b",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.hidden_size",
+          "value": 4096
+        },
+        "num_hidden_layers": {
+          "source": "config.num_hidden_layers",
+          "value": 32
+        },
+        "quantization_config": null,
+        "torch_dtype": {
+          "source": "config.torch_dtype",
+          "value": "float16"
+        },
+        "vocab_size": {
+          "source": "config.vocab_size",
+          "value": 256000
+        }
+      },
+      "detected_identity": "CohereLabs/aya-expanse-8B",
+      "display_name": "Aya Expanse 8B",
+      "loader_family": "causal_lm",
+      "local_path": "/WAVE/datasets/oignat_lab/AyaExpanse",
+      "metadata_assets": [
+        {
+          "relative_path": "config.json",
+          "sha256": "81b7c1977e7c57052496bcbd50e94837db24e8188a5dc98efa0f9518fda9de7a",
+          "size_bytes": 634
+        },
+        {
+          "relative_path": "generation_config.json",
+          "sha256": "9215e5e7770b06aca2a98906d29f0d947f6ef01f1b3e9d0b33ef4b0969ef7ad9",
+          "size_bytes": 137
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "deaecc92e00b66a2fdd24576148760e930dc39b6c5c0db8c3c3e34ecd8e0da8f",
+          "size_bytes": 20990
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "sha256": "a8a127f35f234ae60b1fcebe12a3c295c04021781a7e1fb97f65f4f89a513fa5",
+          "size_bytes": 439
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "c69a7ea6c0927dfac8c349186ebcf0466a4723c21cbdb2e850cf559f0bee92b8",
+          "size_bytes": 12777433
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "579bbdf6ad451c006373873e3f033e999673b39f909592338f0aa484db16e4ef",
+          "size_bytes": 8641
+        }
+      ],
+      "modality": "text_only",
+      "model_type": "cohere",
+      "unreferenced_weight_files": [],
+      "weight_set": {
+        "actual_total_size_bytes": 16056095672,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 16056066048,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 4,
+        "shards": [
+          {
+            "relative_path": "model-00001-of-00004.safetensors",
+            "sha256": "4caed059a6c25f86bc9c576c852438b220179a410725e8c6e02a02567bb25811",
+            "size_bytes": 4915779640
+          },
+          {
+            "relative_path": "model-00002-of-00004.safetensors",
+            "sha256": "c98d47d38a411c1f71b6ef21d85890f90f8b215df49ee11679b2f21deb411ddd",
+            "size_bytes": 4915824616
+          },
+          {
+            "relative_path": "model-00003-of-00004.safetensors",
+            "sha256": "d879c402bed6398a700784fade48fd3fc9941d86c621caf0973fedc54b2c8400",
+            "size_bytes": 4999719496
+          },
+          {
+            "relative_path": "model-00004-of-00004.safetensors",
+            "sha256": "d0510958ff72c271230ddc0c880c49102bcd8dedc6d00ab290cffb51efe335f3",
+            "size_bytes": 1224771920
+          }
+        ],
+        "tensor_payload_size_bytes": 16056066048
+      }
+    },
+    {
+      "architectures": [
+        "Cohere2ForCausalLM"
+      ],
+      "backend_fingerprint_sha256": "633ed66259d8a21dc4ded83ea255f32bd5377933d6ff313b67147fcfe4f2a2a5",
+      "backend_key": "command_r7b",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.hidden_size",
+          "value": 4096
+        },
+        "num_hidden_layers": {
+          "source": "config.num_hidden_layers",
+          "value": 32
+        },
+        "quantization_config": null,
+        "torch_dtype": {
+          "source": "config.torch_dtype",
+          "value": "bfloat16"
+        },
+        "vocab_size": {
+          "source": "config.vocab_size",
+          "value": 256000
+        }
+      },
+      "detected_identity": "CohereLabs/c4ai-command-r7b-12-2024",
+      "display_name": "Command-R7B 12-2024",
+      "loader_family": "causal_lm",
+      "local_path": "/WAVE/datasets/oignat_lab/c4ai-command-r7b-12-2024",
+      "metadata_assets": [
+        {
+          "relative_path": "config.json",
+          "sha256": "3e312ab977357cfc7ea6bf87c7a4227c70bd187d91383f23200c5033664511ef",
+          "size_bytes": 1021
+        },
+        {
+          "relative_path": "generation_config.json",
+          "sha256": "0d296036be77d3f2b53e46d5268f7f81ee6217d69a5e7df9a780a599dca42c75",
+          "size_bytes": 178
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "deaecc92e00b66a2fdd24576148760e930dc39b6c5c0db8c3c3e34ecd8e0da8f",
+          "size_bytes": 20990
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "sha256": "5d524760d7c982ecfbeff4c2fbd172e2c12e7ef3636e852d111bc1f60bb0a464",
+          "size_bytes": 664
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "953b2730d23ca19e7dca96f75f3e10b497bb679290b06d8981190bff2039fc72",
+          "size_bytes": 20124922
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "fc3ed85cd392befe9f8b808784fafdec473075b890a7360d62a15af5a0293232",
+          "size_bytes": 44971
+        }
+      ],
+      "modality": "text_only",
+      "model_type": "cohere2",
+      "unreferenced_weight_files": [],
+      "weight_set": {
+        "actual_total_size_bytes": 16056095936,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 16056066048,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 4,
+        "shards": [
+          {
+            "relative_path": "model-00001-of-00004.safetensors",
+            "sha256": "d3e0547fbfcb0e010c9640a99e509c05a700302c09278e6e3513cf214d56a953",
+            "size_bytes": 4915779696
+          },
+          {
+            "relative_path": "model-00002-of-00004.safetensors",
+            "sha256": "1b7ae637b33bf833c2b22a3382f7b671c7754c19bead0d2f3f84d2977b834447",
+            "size_bytes": 4915824704
+          },
+          {
+            "relative_path": "model-00003-of-00004.safetensors",
+            "sha256": "b0a437c9e2ca587ffd732f0a442c6c442cca6a4ebd58c3c781d33213204e6d4b",
+            "size_bytes": 4999719592
+          },
+          {
+            "relative_path": "model-00004-of-00004.safetensors",
+            "sha256": "2ba7a9c927fffdbeae21a534706fc3a817daf09a76102da0f434b1a8c73515bf",
+            "size_bytes": 1224771944
+          }
+        ],
+        "tensor_payload_size_bytes": 16056066048
+      }
+    },
+    {
+      "architectures": [
+        "Gemma3ForConditionalGeneration"
+      ],
+      "backend_fingerprint_sha256": "2f5d4548f761f33e3cfebe06fe381c96d297d430cb50df873ddde1a78c604348",
+      "backend_key": "gemma3_12b",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.text_config.hidden_size",
+          "value": 3840
+        },
+        "num_hidden_layers": {
+          "source": "config.text_config.num_hidden_layers",
+          "value": 48
+        },
+        "quantization_config": null,
+        "torch_dtype": {
+          "source": "config.torch_dtype",
+          "value": "bfloat16"
+        },
+        "vocab_size": null
+      },
+      "detected_identity": "google/gemma-3-12b-it",
+      "display_name": "Gemma3-12B-IT",
+      "loader_family": "image_text_to_text",
+      "local_path": "/WAVE/datasets/oignat_lab/Gemma3",
+      "metadata_assets": [
+        {
+          "relative_path": "added_tokens.json",
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+          "size_bytes": 35
+        },
+        {
+          "relative_path": "chat_template.json",
+          "sha256": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9",
+          "size_bytes": 1615
+        },
+        {
+          "relative_path": "config.json",
+          "sha256": "39172c4124d3470341bbbb25f2926fd97edf68f0fe3a9fa4cde6acb9b7ed2cc6",
+          "size_bytes": 916
+        },
+        {
+          "relative_path": "generation_config.json",
+          "sha256": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3",
+          "size_bytes": 215
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "788cc42a1a92835df62d9a3791f47105f63504c7c404637a73288e9b11bc7b82",
+          "size_bytes": 108605
+        },
+        {
+          "relative_path": "preprocessor_config.json",
+          "sha256": "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d",
+          "size_bytes": 570
+        },
+        {
+          "relative_path": "processor_config.json",
+          "sha256": "3ffd5f11778dc73e2b69b3c00535e4121e1badf7018136263cd17b5b34fbaa53",
+          "size_bytes": 70
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+          "size_bytes": 662
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+          "size_bytes": 33384568
+        },
+        {
+          "relative_path": "tokenizer.model",
+          "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+          "size_bytes": 4689074
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1",
+          "size_bytes": 1156999
+        }
+      ],
+      "modality": "multimodal",
+      "model_type": "gemma3",
+      "unreferenced_weight_files": [],
+      "weight_set": {
+        "actual_total_size_bytes": 24374793024,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 24374650080,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 5,
+        "shards": [
+          {
+            "relative_path": "model-00001-of-00005.safetensors",
+            "sha256": "4847447e92599833e8dbaa3067cd201c3bb5c052efa91f11ba891e43234f7832",
+            "size_bytes": 4979902192
+          },
+          {
+            "relative_path": "model-00002-of-00005.safetensors",
+            "sha256": "891bd54eed03cba9ee1e705533a02a8217fcc29f356e4a1f53e5fd0d178883ad",
+            "size_bytes": 4931296592
+          },
+          {
+            "relative_path": "model-00003-of-00005.safetensors",
+            "sha256": "7cee411d9d57324e50ce064a192cc5a858276d508611b12fc599e0c9767112e0",
+            "size_bytes": 4931296656
+          },
+          {
+            "relative_path": "model-00004-of-00005.safetensors",
+            "sha256": "8bc75a29a730c9e743cad013feda3b0991a913fafe787c58a1c6e20afad97723",
+            "size_bytes": 4931296656
+          },
+          {
+            "relative_path": "model-00005-of-00005.safetensors",
+            "sha256": "ed14bd4908c98fed9f61e8cd410167e0846de9abd78e0452ab092072e5d9252d",
+            "size_bytes": 4601000928
+          }
+        ],
+        "tensor_payload_size_bytes": 24374650080
+      }
+    },
+    {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "backend_fingerprint_sha256": "37f1b5b3d8097e5d87a9f4feef2864d79f04271554ef06f85862f5be67644ea8",
+      "backend_key": "llama31_8b_instruct",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.hidden_size",
+          "value": 4096
+        },
+        "num_hidden_layers": {
+          "source": "config.num_hidden_layers",
+          "value": 32
+        },
+        "quantization_config": null,
+        "torch_dtype": {
+          "source": "config.torch_dtype",
+          "value": "bfloat16"
+        },
+        "vocab_size": {
+          "source": "config.vocab_size",
+          "value": 128256
+        }
+      },
+      "detected_identity": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "display_name": "Meta-Llama-3.1-8B-Instruct",
+      "loader_family": "causal_lm",
+      "local_path": "/WAVE/datasets/oignat_lab/Meta-Llama-3.1-8B-Instruct",
+      "metadata_assets": [
+        {
+          "relative_path": "config.json",
+          "sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+          "size_bytes": 855
+        },
+        {
+          "relative_path": "generation_config.json",
+          "sha256": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+          "size_bytes": 184
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+          "size_bytes": 23950
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+          "size_bytes": 296
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+          "size_bytes": 9085657
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+          "size_bytes": 55351
+        }
+      ],
+      "modality": "text_only",
+      "model_type": "llama",
+      "unreferenced_weight_files": [],
+      "weight_set": {
+        "actual_total_size_bytes": 16060556376,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 16060522496,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 4,
+        "shards": [
+          {
+            "relative_path": "model-00001-of-00004.safetensors",
+            "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+            "size_bytes": 4976698672
+          },
+          {
+            "relative_path": "model-00002-of-00004.safetensors",
+            "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+            "size_bytes": 4999802720
+          },
+          {
+            "relative_path": "model-00003-of-00004.safetensors",
+            "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+            "size_bytes": 4915916176
+          },
+          {
+            "relative_path": "model-00004-of-00004.safetensors",
+            "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+            "size_bytes": 1168138808
+          }
+        ],
+        "tensor_payload_size_bytes": 16060522496
+      }
+    },
+    {
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "backend_fingerprint_sha256": "ee54159bcf5cde848010a2c8b5cbd345e9053b5d29046081bb727e3842fe9e48",
+      "backend_key": "ministral_8b",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.hidden_size",
+          "value": 4096
+        },
+        "num_hidden_layers": {
+          "source": "config.num_hidden_layers",
+          "value": 36
+        },
+        "quantization_config": null,
+        "torch_dtype": {
+          "source": "config.torch_dtype",
+          "value": "bfloat16"
+        },
+        "vocab_size": {
+          "source": "config.vocab_size",
+          "value": 131072
+        }
+      },
+      "detected_identity": "mistralai/Ministral-8B-Instruct-2410",
+      "display_name": "Ministral-8B-Instruct-2410",
+      "loader_family": "causal_lm",
+      "local_path": "/WAVE/datasets/oignat_lab/Mistral",
+      "metadata_assets": [
+        {
+          "relative_path": "config.json",
+          "sha256": "c675c1d724fdf951ba97b7241da3b1dab23371ab6af069f20c4001eaa0ce1dd6",
+          "size_bytes": 1412
+        },
+        {
+          "relative_path": "generation_config.json",
+          "sha256": "8a23263756ef95ff6dd37ee2e5320c0074b0b7c8cc59a52ec3a4bf0feb619a11",
+          "size_bytes": 116
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "d08ce79ecc66f5ab39913d06b7803d723c58090a77605954807be64e70d861c7",
+          "size_bytes": 26922
+        },
+        {
+          "relative_path": "special_tokens_map.json",
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+          "size_bytes": 414
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "d7edbeaf20dd7f571b5dd1c54d9ace4f9b6299127cc7ba2afb14a6d51a4a79a4",
+          "size_bytes": 17078136
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "7cf3f858feed324a6890898d95c208796b1a946e9841ee45e035ef84e9dc3699",
+          "size_bytes": 181258
+        }
+      ],
+      "modality": "text_only",
+      "model_type": "mistral",
+      "unreferenced_weight_files": [
+        {
+          "relative_path": "consolidated.safetensors",
+          "size_bytes": 16039651824
+        }
+      ],
+      "weight_set": {
+        "actual_total_size_bytes": 16039654592,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 16039616512,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 4,
+        "shards": [
+          {
+            "relative_path": "model-00001-of-00004.safetensors",
+            "sha256": "7c2954774d8f600560e5d75b4db7f6aa7a148a5c4dea6860148908503f649ecf",
+            "size_bytes": 4983007904
+          },
+          {
+            "relative_path": "model-00002-of-00004.safetensors",
+            "sha256": "888d9728a60744c4ce88984ae86952a6f07f47ee90588aa1faa4a5063951f0c1",
+            "size_bytes": 4999836776
+          },
+          {
+            "relative_path": "model-00003-of-00004.safetensors",
+            "sha256": "a10db8c522602eee5fb8be78980217a51c75b160c0584d110a1c694bfd4f671a",
+            "size_bytes": 4983067960
+          },
+          {
+            "relative_path": "model-00004-of-00004.safetensors",
+            "sha256": "e75c6183282198d40135032c9e757fb70c2455f8c0f4ded7b0895b49b72bbd5f",
+            "size_bytes": 1073741952
+          }
+        ],
+        "tensor_payload_size_bytes": 16039616512
+      }
+    },
+    {
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "backend_fingerprint_sha256": "51dffa494747ba54b2d832a01dda7f167644377b18437c0a5593689267e05d4e",
+      "backend_key": "qwen35_9b",
+      "config_summary": {
+        "hidden_size": {
+          "source": "config.text_config.hidden_size",
+          "value": 4096
+        },
+        "num_hidden_layers": {
+          "source": "config.text_config.num_hidden_layers",
+          "value": 32
+        },
+        "quantization_config": null,
+        "torch_dtype": null,
+        "vocab_size": {
+          "source": "config.text_config.vocab_size",
+          "value": 248320
+        }
+      },
+      "detected_identity": "Qwen/Qwen3.5-9B",
+      "display_name": "Qwen3.5-9B",
+      "loader_family": "image_text_to_text",
+      "local_path": "/WAVE/datasets/oignat_lab/QWEN3.5_9B",
+      "metadata_assets": [
+        {
+          "relative_path": "chat_template.jinja",
+          "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "size_bytes": 7756
+        },
+        {
+          "relative_path": "config.json",
+          "sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+          "size_bytes": 3126
+        },
+        {
+          "relative_path": "merges.txt",
+          "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+          "size_bytes": 3353259
+        },
+        {
+          "relative_path": "model.safetensors.index.json",
+          "sha256": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+          "size_bytes": 79657
+        },
+        {
+          "relative_path": "preprocessor_config.json",
+          "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+          "size_bytes": 390
+        },
+        {
+          "relative_path": "tokenizer.json",
+          "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+          "size_bytes": 12807982
+        },
+        {
+          "relative_path": "tokenizer_config.json",
+          "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+          "size_bytes": 16710
+        },
+        {
+          "relative_path": "video_preprocessor_config.json",
+          "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+          "size_bytes": 385
+        },
+        {
+          "relative_path": "vocab.json",
+          "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+          "size_bytes": 6722759
+        }
+      ],
+      "modality": "multimodal",
+      "model_type": "qwen3_5",
+      "unreferenced_weight_files": [],
+      "weight_set": {
+        "actual_total_size_bytes": 19306310880,
+        "declared_size_basis": "safetensors_tensor_payload",
+        "declared_total_size_bytes": 19306216416,
+        "format": "safetensors_index",
+        "index_asset": "model.safetensors.index.json",
+        "shard_count": 4,
+        "shards": [
+          {
+            "relative_path": "model.safetensors-00001-of-00004.safetensors",
+            "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+            "size_bytes": 5276436216
+          },
+          {
+            "relative_path": "model.safetensors-00002-of-00004.safetensors",
+            "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+            "size_bytes": 5335161512
+          },
+          {
+            "relative_path": "model.safetensors-00003-of-00004.safetensors",
+            "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+            "size_bytes": 5368717440
+          },
+          {
+            "relative_path": "model.safetensors-00004-of-00004.safetensors",
+            "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6",
+            "size_bytes": 3325995712
+          }
+        ],
+        "tensor_payload_size_bytes": 19306216416
+      }
+    }
+  ],
+  "registry": {
+    "relative_path": "configs/generation/model_registry_v1.yaml",
+    "sha256": "44d5a658fda5e8fbdc377ef64d7fc9f6fae03751bec85839cdd48952f24ca0cc",
+    "size_bytes": 2974
+  },
+  "release_fingerprint_sha256": "d3d936b0c005257b1fbd35882000b9dbc27905e5bb5d9dee3ce77c2817cb14a0",
+  "schema_version": "model_fingerprints_v1"
+}

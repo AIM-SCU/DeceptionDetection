@@ -1,0 +1,51 @@
+{
+  "schema_version": "maideup_zero_shot_production_batch_registry_v2",
+  "status": "FROZEN_AFTER_LIVE_L40S_QUALIFICATION",
+  "hardware_class": "NVIDIA L40S",
+  "selection_rule": "EXACT_RAW_EQUIVALENCE_AND_LENGTH_STRESS_SAFETY_WITH_THROUGHPUT_MEMORY_SWEET_SPOT",
+  "partial_final_batch_permitted": true,
+  "configured_batch_size_must_equal_selected": true,
+  "actual_batch_size_must_be_between_one_and_selected": true,
+  "backends": {
+    "qwen35_9b": {
+      "selected_batch_size": 1,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/qwen35_9b/qualification_summary.json",
+      "qualification_summary_sha256": "a3de8c4df751cb860bc8e9dd70c578eb4298b5ecf54fb461463ba6a886f6f110"
+    },
+    "gemma3_12b": {
+      "selected_batch_size": 1,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/gemma3_12b/qualification_summary.json",
+      "qualification_summary_sha256": "24a8380f2d61d38dd66e53c7910840da3e00b3d2303e178fd1892ccc3d724e40"
+    },
+    "llama31_8b_instruct": {
+      "selected_batch_size": 8,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/llama31_8b_instruct/qualification_summary.json",
+      "qualification_summary_sha256": "4fc3ef98bf924bf175494e77e226a2571e757caa62dd3a412e1f4d7098350795"
+    },
+    "ministral_8b": {
+      "selected_batch_size": 8,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/ministral_8b/qualification_summary.json",
+      "qualification_summary_sha256": "a5cc6899d2c953becb8add18cf21d3c412137f1589d4c1ebd189c75e0de7f036"
+    },
+    "aya_expanse_8b": {
+      "selected_batch_size": 2,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/aya_expanse_8b/qualification_summary.json",
+      "qualification_summary_sha256": "d9239f86cb329f9f6e4eba05755fa0a92f6a52ced77338016ffbf58e111b1eed"
+    },
+    "command_r7b": {
+      "selected_batch_size": 1,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/command_r7b/qualification_summary.json",
+      "qualification_summary_sha256": "3cab59b18590900f497aff514bd302ac93b4cbb6f7df521be82c55734baebf1f"
+    },
+    "phi_4": {
+      "selected_batch_size": 1,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/phi_4/qualification_summary.json",
+      "qualification_summary_sha256": "2a3145d51eb890406e4d7084c6ddcf435775d6e948fc892b2086b35b7a23a80f"
+    },
+    "pangea_7b": {
+      "selected_batch_size": 8,
+      "qualification_summary_path": "reports/maideup_llm_judge_batching_qualification_v1/pangea_7b/qualification_summary.json",
+      "qualification_summary_sha256": "c83334803501b9e893f79b7a4001ad0c25a7d62356b125e81e797547f8084d9c"
+    }
+  }
+}

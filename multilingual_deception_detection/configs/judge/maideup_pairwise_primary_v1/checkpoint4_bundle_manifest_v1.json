@@ -1,0 +1,153 @@
+{
+  "artifacts": [
+    {
+      "path": "configs/judge/maideup_pairwise_primary_v1/primary_prompt_v1.txt",
+      "sha256": "2d0b58b31cb65c7b2bc785b34fa0f70f5aaf947c59f59b3e640961cb87532d6f"
+    },
+    {
+      "path": "scripts/maideup_pairwise_primary_v1_protocol.py",
+      "sha256": "0226a8a17c62cf303fae6849e89367d7e1eb5bccf4e881146ff49b0518b0be0f"
+    },
+    {
+      "path": "scripts/build_maideup_pairwise_primary_v1_trials.py",
+      "sha256": "1ae91fe7eb6ee1da4c77e7d5a1a06b1c02eccb0124f837f3399abb46bf362602"
+    },
+    {
+      "path": "tests/test_maideup_pairwise_primary_v1_protocol.py",
+      "sha256": "7ba9238c112575429cb09ac86079f64e77d50b58ec82b4baf3f14532fd49c74f"
+    },
+    {
+      "path": "tests/test_build_maideup_pairwise_primary_v1_trials.py",
+      "sha256": "9b1db45fb82cdea8e67b4f89563f6a264633d3e6a4216a067848b8ebc0a62930"
+    },
+    {
+      "path": "configs/judge/maideup_pairwise_primary_v1/prompt_contract_v1.json",
+      "sha256": "e217ec920c118c14b179073d68a9cdc9e84623978d806e945d72204b6417747c"
+    },
+    {
+      "path": "configs/judge/maideup_pairwise_primary_v1/parser_contract_v1.json",
+      "sha256": "3f35c5070425a18a552c2d0006b76624f887d34a21b9239dca3eaa227b037bd4"
+    },
+    {
+      "path": "configs/judge/maideup_pairwise_primary_v1/decoding_contract_v1.json",
+      "sha256": "2e182c880089738be7255632f0717e965bab490a04686b37377244224e04ffac"
+    },
+    {
+      "path": "configs/judge/maideup_pairwise_primary_v1/judge_runtime_registry_v1.json",
+      "sha256": "6cb1351b426b8cba2f8ecef0674ad695213efb2cd63b95e1c472854797ebba8a"
+    },
+    {
+      "path": "data/manifests/maideup_pairwise_primary_v1/blind_review_store_v1.jsonl",
+      "sha256": "df77c542e6f18b6371add4057cfda5bd3def1bca133c72878de9abe35141591a"
+    },
+    {
+      "path": "data/manifests/maideup_pairwise_primary_v1/scientific_trial_manifest_v1.jsonl",
+      "sha256": "641939b2ddf331e083e6243b35435dd0db7385b988f6b50b8d5ff8d831bb4c53"
+    },
+    {
+      "path": "data/manifests/maideup_pairwise_primary_v1/execution_trial_manifest_v1.jsonl",
+      "sha256": "14db975d674428c50a5e429a1a95246dda229a0a3d23287681b83ad9fe854eaf"
+    },
+    {
+      "path": "data/manifests/maideup_pairwise_primary_v1/trial_manifest_build_report_v1.json",
+      "sha256": "2c998b4a56e3e336eee6224d89a89e023c5ae32d04af32306bc26963a94c4071"
+    }
+  ],
+  "candidate_change_policy": "Do not silently mutate this hashed candidate; version affected contracts if qualification requires scientific changes.",
+  "checkpoint5_started": false,
+  "checkpoint_status": "PASS",
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "frozen_pair_freeze_manifest": {
+    "path": "data/manifests/maideup_pairwise_primary_v1/pair_manifest_freeze_v1.json",
+    "sha256": "e46b25ad99a70d55d6367f636afd30490ec2714f490700e43673bcb1d4aafa59"
+  },
+  "frozen_pair_manifest": {
+    "path": "data/manifests/maideup_pairwise_primary_v1/pair_manifest_v1.jsonl",
+    "sha256": "494bc0e2b5bcb2ee5ed0bc982dd8b7a6f4f8a2d92666e3bf733eed968f9c31f2"
+  },
+  "production_authorized": false,
+  "production_batch_status": "UNQUALIFIED",
+  "reference_batch_size": 1,
+  "rendered_chat_qualification_status": "PENDING_CHECKPOINT_5",
+  "runtime_execution_inputs": [
+    "data/manifests/maideup_pairwise_primary_v1/blind_review_store_v1.jsonl",
+    "data/manifests/maideup_pairwise_primary_v1/execution_trial_manifest_v1.jsonl"
+  ],
+  "schema_version": "maideup_pairwise_primary_checkpoint4_bundle_v1",
+  "scientific_manifest_for_evaluation_only": "data/manifests/maideup_pairwise_primary_v1/scientific_trial_manifest_v1.jsonl",
+  "source_judge_registry": {
+    "path": "configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json",
+    "sha256": "eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f"
+  },
+  "static_runtime_source_bindings": [
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/generation/configuration_utils.py",
+      "sha256": "e32bc3635aeb264d617de841f8f579ea5a6ed62c780811f03cd9785cf34d9a46"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/generation/utils.py",
+      "sha256": "dde2df36821c0d724b5af47cb0ff71c3c4c1990c86d81b821911127ae4dc1254"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/scripts/run_maideup_generation.py",
+      "sha256": "7d9abb443818b31b1ea1fcb03ef6183e41922aa5828ebbb3b8ff89ce21b0a3a5"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/scripts/run_maideup_generation_v2.py",
+      "sha256": "76c36775ac7821a136622efa1a7361508920f4213f20c82c97e64f7b1470eb17"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/scripts/run_maideup_generation_v3.py",
+      "sha256": "ee9a137fd13a40608aafca67fa7d938dcd06adbc83761e492b99c746f39284b7"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/scripts/run_maideup_generation_v4.py",
+      "sha256": "707eaa0cac08bf0b5a93b122e45d30d7db9454140b10eb2549f9bb4c011472b9"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/configs/generation/model_registry_v2.yaml",
+      "sha256": "4bca3566edc16f22a658ab3a2decfc81e6549b8b428e958fea23b5ef96db2502"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/configs/generation/runtime_config_v4.json",
+      "sha256": "8e2d97b77a2a33bb779a59019101b81b1f8f44dbff8be6b0b4b78d1aa6e4b688"
+    },
+    {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/configs/generation/backend_native_chat_v2.json",
+      "sha256": "96375e56a925d9ebce1d6710670e2feb53628f77a491883b4b6f6e8aa634847e"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "sha256": "3e2b6239e4b2c3e512d4f9836a1dba12e975ae652407e84f2d3c2beebf0c9528"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/gemma3/modeling_gemma3.py",
+      "sha256": "1f72f7a2f670abb5edb5c785712637c260ff2895383b3e216a036cec03f902ff"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py",
+      "sha256": "46d313ec0f1116bcc1bb7f2379467ab249c140415c64fb758e2d5915cd8b89a5"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/mistral/modeling_mistral.py",
+      "sha256": "94035ed16e1f206905625840ffdad9b7b094f043b90a4160c3c2d0b0cc33f55b"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/cohere/modeling_cohere.py",
+      "sha256": "4ea38e3b3addd7ef40c2cc1e50e2aeeb9288500ceb0f28e88ccf61f74bb53ce2"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/cohere2/modeling_cohere2.py",
+      "sha256": "bf3ef6c0d6d80545102374bf8cb32efd44665ddaaf3fc9c28be762f78c72f743"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/phi3/modeling_phi3.py",
+      "sha256": "9223359bd722f978f32cc9402da0b5f3c06cd0f7e5d3433c2645d958b3338a64"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/llava_next/modeling_llava_next.py",
+      "sha256": "2ca1cbfc127e8f04ced34593089c4db0e7ccdde5811ef8a5c69b2a54426b6402"
+    }
+  ],
+  "status": "BUILT_NOT_QUALIFIED"
+}

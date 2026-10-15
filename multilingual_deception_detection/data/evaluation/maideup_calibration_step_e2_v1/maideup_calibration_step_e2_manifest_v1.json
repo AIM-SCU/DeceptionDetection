@@ -1,0 +1,725 @@
+{
+  "audit_path": "data/evaluation/maideup_calibration_step_e2_v1/maideup_calibration_step_e2_audit_v1.md",
+  "audit_sha256": "62b67df413e035d8a499ca14c728c0789ef98fcf4c53ab84d5d15e5e9caaee60",
+  "bins_assigned": false,
+  "contract_path": "data/evaluation/maideup_calibration_step_e1b_v1/maideup_calibration_step_e1b_contract_v1.json",
+  "contract_sha256": "6b3f5e488cf72c922cb51ba2d35834215cbd80f874226b9545fd596ad4208d07",
+  "e1_source_inventory_path": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_source_inventory_v1.csv",
+  "e1_source_inventory_sha256": "1a9fcde538a6ccd51d8b4e8354befb002758e3cda18eb1f1e7e3a6fabcb70e6d",
+  "e1b_manifest_path": "data/evaluation/maideup_calibration_step_e1b_v1/maideup_calibration_step_e1b_manifest_v1.json",
+  "e1b_manifest_sha256": "d60f2193334f687eefef0f2d9b46232867ccec89244f7767f8f40794e974cb47",
+  "metrics_computed": false,
+  "outputs": {
+    "FS_CONFIDENCE": {
+      "canonical_key": "[condition,regime,source_record_id]",
+      "input_source_files": [
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "c15b356315a3df51e59c5eb7fc2e1ee0282b7628a911877131ee0bff8d3ce884"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "47416c1da2c82655028b1d2130a818cc5587adda00dc9eea618ad476839a4e40"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0007/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "93c8d53b1ab65e188544a873d671991111c03173637dc7a16355e58c2ef7f5cc"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0008/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "a8630b1c4ab440e939ed5a79cf04b75980a02fdb3d57524521bc94cbfdd70511"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0009/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "27886db9b156a7c3f30c6bb60c4d69b30408b1432a9c68afac946c8cf1b14e29"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0010/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "137e28fc695c9d6f58c86a3fa3c5b0cb2a86f3d9f3dac5d5aaccc022eaad4368"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0011/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "fe00ac57fca8e003a16cc5b93fd89fa172c6562006f0a414396f1479ac297b94"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0012/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "336ad82f17efbffa8167a2b9ac5928b1614daa7dc446e2f7b678f737926742e6"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/LOGO_NONSELF/fsprod_0017/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "abf79286bdb1cfeafdb62277768a95e6e14ec9ee0f20e024dcb75594e2ea01ae"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl",
+          "rows": 30605,
+          "sha256": "cc79b99da7e7858b8ba8fc5501d5f18b151c832fb7fd20ee34fc5a399d32e94d"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0019/attempts.jsonl",
+          "rows": 30605,
+          "sha256": "89bf675b8900f6a75c4715fc1dfcde734df95d77ccc889958cb96bc3f5b668db"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0020/attempts.jsonl",
+          "rows": 30605,
+          "sha256": "bd51da0c884e375759d1d5895acce2757ac7260f5222dc0d426398c9aaef661e"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0021/attempts.jsonl",
+          "rows": 30605,
+          "sha256": "0c737f401a665fa33409785c6e3a8017127b56ffe6f780ecd38ab86926857d22"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0022/attempts.jsonl",
+          "rows": 30604,
+          "sha256": "1b76649acc7badaa076cfcff0a12f185e438b3b9563c9cd507962848c182cb27"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/LOGO_NONSELF/fsprod_0032/attempts.jsonl",
+          "rows": 6376,
+          "sha256": "a7af8ecb70262a12516e80540d7174eeaa71c8d1382e29d399e14cf18ff74613"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/LOGO_NONSELF/fsprod_0033/attempts.jsonl",
+          "rows": 6376,
+          "sha256": "7162a08cee86c9b650b48c376f2135295f3143d6f9c263adad80f490cc333c56"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/LOGO_NONSELF/fsprod_0034/attempts.jsonl",
+          "rows": 6376,
+          "sha256": "96cb136d2e459f7983232a7d0db936cad033c3bbacf0d191e27f42ff0109f4b5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0035/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "cc1644719e7a7dc4da30472b32f9a548a2d4c355c4e447b4a179bdb4e4c20359"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0036/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "db8163243d2fbb7edbc6aef3c7a0cc5f2182cfb5259d3b69c1c40201b04770e7"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0037/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "1b01ce7ccab55d306ed6c653fe6e66776aa1bd1f43e8574aa99273d376bca5be"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0038/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "0c90f6794d8610f1755a9d390a078941d32404fdac22d634ba0b0f1d9cd00b45"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0039/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "b481726a9e14ab3ff89877fe073477cfe1ecc6706ca29544851b896c5ccf0e22"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0040/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "3a2053fc20bde7c46e328f2ec312c5e78ccac87ee2c903b05bc022bb38a715f1"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0041/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "01e1d4de819c00f6ec503f3da5cd219e398c88b4f1ee970bbd0aaa77efa1c6ff"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/gemma3_12b/SEEN_CROSS/fsprod_0042/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "2d0587f8b52a5fdae2870c1bdaed2855b0a9e937217c95bd1b3bcc62529e0d4d"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/LOGO_NONSELF/fsprod_0047/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "22ea2a9c8275a855cd0ea5ffc66b6dc28f848e94e25175833b6bddaf7f8acebf"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0048/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "952f2f4813de8c297c47aabdee197e9a2641045db46efe5458c1937ba2105f18"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0049/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "e28f20c47f28fd3175577cc362c570b3bd5d84df6bedb2b00343f298f835c1bf"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0050/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "4d2580bcf6cb9e4ea7a9fceb6ed0b87417f9479057d80d4b570d41289ec5e9c7"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0051/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "ef57f7574dd4e6192c278352acfc5c5decc7f533de477d85dcf515380ef8c1ae"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0052/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "c15d3921fd52c45ed7368ef42f15cf2f7421f5d02e302fcf38944316e9ec381e"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/llama31_8b_instruct/SEEN_CROSS/fsprod_0053/attempts.jsonl",
+          "rows": 25504,
+          "sha256": "f2e2427b2af6a1988c290001412cec7a2f504a8404147065710aca57616d6102"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/ministral_8b/LOGO_NONSELF/fsprod_0059/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "6fe58c3f3c220a79a9aceb20141fabf5af3ac58d746c7c6b2e99463174b179b8"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/ministral_8b/SEEN_CROSS/fsprod_0060/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "8d2c3424deff49b45b0732b1c1e641c065679edfd2fa6fbc5203342c2f197cb1"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/ministral_8b/SEEN_CROSS/fsprod_0061/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "1755e4a86b6fe3abd033926939bab42185130c032175b6d4655e660058b8a37a"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/ministral_8b/SEEN_CROSS/fsprod_0062/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "28bf9790a571b25e607b138ea7673fe5f1af57d212443d9d5aea5a386d60c613"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/ministral_8b/SEEN_CROSS/fsprod_0063/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "13b426e8ccae7861eac41bb2c61bb86cbb23f2d5ff229b537d367c3818ad7562"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/pangea_7b/LOGO_NONSELF/fsprod_0067/attempts.jsonl",
+          "rows": 19128,
+          "sha256": "87a17ca9f27b393ddffd88981bcb57001583c03ec5990965d527c49b9f4dd653"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/pangea_7b/SEEN_CROSS/fsprod_0068/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "a4273561c9074c442abb084483ab8720f4991237fdb2f68f91f8cddd1a6023e9"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/pangea_7b/SEEN_CROSS/fsprod_0069/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "555e162e51f8a409991044443925dd486c655ef4bfa109fe38646d3e9677e904"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/pangea_7b/SEEN_CROSS/fsprod_0070/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "8d2deb6ed47f66786b2130aaa4c2777b1077b29e167589cd7f6499dd52410dd6"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/pangea_7b/SEEN_CROSS/fsprod_0071/attempts.jsonl",
+          "rows": 38256,
+          "sha256": "00c6585101e1af5c61727a6bb7968c6b1f4f5804771939e578be786817a77a74"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/LOGO_NONSELF/fsprod_0080/attempts.jsonl",
+          "rows": 9564,
+          "sha256": "9dcea0e94c9ca52907fa3375c55c0e1810be968c26a6d0e8ebbfbe430e9df9d1"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/LOGO_NONSELF/fsprod_0081/attempts.jsonl",
+          "rows": 9564,
+          "sha256": "67edb94804015cd286bfa33361434faf2f690aff23a7ff495242625de60f38ac"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0082/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "6b35b8c6d0c4e050e426688fab4b2b73cdfbbf390adbbb5098dd6d557f4af641"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0083/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "36b40f0335672593d8d037a906d0db3a62fe5f879d37ad129d8f4caa26c7c758"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0084/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "f65f7e1e8b659dffc75bf9dc913000301e1bcc29098e11853fbce6807878c0aa"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0085/attempts.jsonl",
+          "rows": 21861,
+          "sha256": "7029d9a0c4e2a47c571f1d9bc2e01bdee13032fd3c4e1580f34b0bb1d63d72c3"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0086/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "0bf8cdc61beace2db33e0eb39388f56a1c3535b2c485e9c8d6e09b06ae66e7ed"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0087/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "09ce3cd1e973d0ea03c53aaaa8149eb8494e9695e9747db5774120af1ab8ace5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/phi_4/SEEN_CROSS/fsprod_0088/attempts.jsonl",
+          "rows": 21860,
+          "sha256": "9c24315efdd858a15ae684fae7a6826ee2bddfd7a3595abae8a39e5e24e02868"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/LOGO_NONSELF/fsprod_0094/attempts.jsonl",
+          "rows": 9564,
+          "sha256": "fe75176b2c5d817aa25b312f8b96b9d7d6a24b28f695bcf05cb4df6d6227a0d4"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/LOGO_NONSELF/fsprod_0095/attempts.jsonl",
+          "rows": 9564,
+          "sha256": "0f0ab800ff671255599306e0e9a6d19513af49880e9408dd334d405be98f9d8e"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0096/attempts.jsonl",
+          "rows": 15303,
+          "sha256": "a19d08326e84313427736583bc1db91ba5b98bcc29c1498e9aa7e7c40fb8c489"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0097/attempts.jsonl",
+          "rows": 15303,
+          "sha256": "76543e43da7d730d7dd829270c1659c84d840c1098d26f3eec16ea2dddf0d6ca"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0098/attempts.jsonl",
+          "rows": 15303,
+          "sha256": "a05388d7fb780deaf4022d0930518391a03b936f5ae06ca136d51c27af68487b"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0099/attempts.jsonl",
+          "rows": 15303,
+          "sha256": "8df7a6fa80efe9d71419540a51ceecee8029850554c8d6285b7c1441cb57185f"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0100/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "6c6bdddab888e69d97a9637e2f4818e4df86dac7119dd454d69221f6e562355f"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0101/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "56865d6a752f2dd63bb2251bcac2cf1fa3b6a9cdc1bfbe7831041f4b6370b167"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0102/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "9632b08ed3861ed017370c3e37437971090f088e869c704dad4aaa61350c8f56"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0103/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "0573e1394c8c9f3e7ac978556ddfaf726357ddba9f8fd0bd6cd638114367820f"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0104/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "3158cfc0356493e86e1c117e2a7cf7a628cb8a7581213d60159a9b08e8351a88"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/qwen35_9b/SEEN_CROSS/fsprod_0105/attempts.jsonl",
+          "rows": 15302,
+          "sha256": "3afab53a124ed79dd44477ae731925e482e73dac7b7cb0fd4cb958d3a7084d1a"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/aya_expanse_8b/attempts.jsonl",
+          "rows": 208,
+          "sha256": "62531914d14a4d91d040d9140c60cdd1ba0a8871cc89d6f7733f943bf8a787fc"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/command_r7b/attempts.jsonl",
+          "rows": 206,
+          "sha256": "244146600039ba997c5a9c2a7a611f0ee2ed1a5106a23bb1f7e5c9f8bdce5b94"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/gemma3_12b/attempts.jsonl",
+          "rows": 206,
+          "sha256": "46099534ac3c4c3ef3b490786987bcab1d2099babf11fa83e3350fc12d66b0bf"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/llama31_8b_instruct/attempts.jsonl",
+          "rows": 208,
+          "sha256": "cef249124d2ec4e298d86f1af4615a96fa3a09b8a07f768e0fc52cf6677b5da4"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/ministral_8b/attempts.jsonl",
+          "rows": 212,
+          "sha256": "eafe4fa0e96d79b5da1c464e639a84b840093aef04bdef9c988c40c122907f35"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/pangea_7b/attempts.jsonl",
+          "rows": 202,
+          "sha256": "43c6e142938cdafa72d6703aa54dbb6dcb34abefed126edd82911561e4431039"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/phi_4/attempts.jsonl",
+          "rows": 198,
+          "sha256": "701e849e81a7d1a113d61a08de330381eb2a0352b2d79c1317d12f109a8ecd05"
+        },
+        {
+          "path": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/self_demo_repair_v1/qwen35_9b/attempts.jsonl",
+          "rows": 206,
+          "sha256": "d6a9cc5e614d5945bf7465c96f7a89236dbc679c4a80be727936fb4da7fc17c9"
+        }
+      ],
+      "input_step2_path": "data/evaluation/maideup_heatmap_step2_v1/fs_confidence.csv.gz",
+      "input_step2_sha256": "19d970f89329db330864d07d156d607c8f913ce8b5e830e71b4b9e02887a3674",
+      "n_assigned": 1377216,
+      "n_invalid": 0,
+      "n_valid": 1377216,
+      "path": "data/evaluation/maideup_calibration_step_e2_v1/fs_confidence_calibration_rows_v1.csv.gz",
+      "rows": 1377216,
+      "sha256": "6d2abd888399716431b0b686f0fc6fedf0e2110512eea0c9b4f3cbb5c4cd971a"
+    },
+    "ZS_CONFIDENCE": {
+      "canonical_key": "[condition,regime,source_record_id,cell_row_backend]",
+      "input_source_files": [
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_00/attempts.jsonl",
+          "rows": 10864,
+          "sha256": "a601597bae0978bee979918cac612f04e8e9d4dd9e7e87a9750d389d6ed74d5d"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_01/attempts.jsonl",
+          "rows": 10689,
+          "sha256": "307d7935520d963f1db09b67ea67cd1f38af4b45bb127b0f1ec1c04307776c36"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_02/attempts.jsonl",
+          "rows": 10805,
+          "sha256": "ba5a6214859c69d9aa9b16638d6f8b116500dcefc278ceebf96305aee3f9ea75"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_03/attempts.jsonl",
+          "rows": 10734,
+          "sha256": "390b7c80f302ddf69e3c555de9b8e4ac1bd7f351fa1543cc9aeaff3e0d0d0173"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_04/attempts.jsonl",
+          "rows": 10787,
+          "sha256": "2f2f844570c8beba8ec5d5f0ae8802ebdebf69743a80d1da70251be1e1168ea7"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_05/attempts.jsonl",
+          "rows": 10875,
+          "sha256": "7ba74bf8ae63009a9f0d0a421ff6dbaa63993ca76eda619ee3deba4b84839036"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_06/attempts.jsonl",
+          "rows": 10758,
+          "sha256": "5847c73a3a91af6e8f90d2d780276fee4addd2ac8d8965affbf20ae546c2ddf0"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/qwen35_9b/shard_07/attempts.jsonl",
+          "rows": 10879,
+          "sha256": "010c42edbc9ba66147d59cb5abdd4867385eb36d8bee9723b389871281c27f78"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_00/attempts.jsonl",
+          "rows": 10811,
+          "sha256": "b1841bb985944754d89100cace709376f9352f630763a3db7e7028c7e79ae221"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_01/attempts.jsonl",
+          "rows": 10725,
+          "sha256": "7ab84462b331472b29b1c4faa4c4be094cdd604497a1a6931846c8f8e3317add"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_02/attempts.jsonl",
+          "rows": 10927,
+          "sha256": "a949d2f05ba26864d678fb27d550ce6aaf8f56dae6243ae9f8e234fe32286ca5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_03/attempts.jsonl",
+          "rows": 10835,
+          "sha256": "4dd115b72ea1cff3148524a9db99442bd349041acde7a45e8ac65a4cf45446f5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_04/attempts.jsonl",
+          "rows": 10717,
+          "sha256": "afa520940d21fede654f8dc9485bca9a159a536da2ab35f4f6dcaf3e23a68e76"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_05/attempts.jsonl",
+          "rows": 10849,
+          "sha256": "5db6a0a48eb376202d7e72e7cbe88090c177a38062a708617f5172e8cae369d0"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_06/attempts.jsonl",
+          "rows": 10740,
+          "sha256": "2f840dde6b0b8351c232b0c03965b3b83549adb346cd4636f248a3bffef6da87"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/gemma3_12b/shard_07/attempts.jsonl",
+          "rows": 10787,
+          "sha256": "ede18f5c2956696bda9b4c7202d74fc3a5ece3a068fd49aeb55a35a1143d4fa2"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl",
+          "rows": 10782,
+          "sha256": "4d424ed3b77018a097b0ab956c5e2ad1d789c7da961e70f4a18092d6fca51741"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_01/attempts.jsonl",
+          "rows": 10807,
+          "sha256": "7ea10187381bc275703fb7562b0534bbb03793b94c8c3cf8fa04b37fb516a1f3"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_02/attempts.jsonl",
+          "rows": 10913,
+          "sha256": "dcc858228af8d06ac80bb717baa1b2c3ed7821f9ccd0bdbdaa9be8bf2a94b853"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_03/attempts.jsonl",
+          "rows": 10882,
+          "sha256": "b3534191fe0814421dc039f1ef47cc88f364add3a13706a1d8ccaff7ea31a9bc"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_04/attempts.jsonl",
+          "rows": 10738,
+          "sha256": "fd6bd2d29c2a3cb2d912e9c7af8b819b7daabf943c11b205b58a69d6f739dda4"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_05/attempts.jsonl",
+          "rows": 10744,
+          "sha256": "e0edeb93fb762edb2737c6b685b3b61f8602a7b14407611ce8c7f58b4c2c19b9"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_06/attempts.jsonl",
+          "rows": 10767,
+          "sha256": "39b5f196ef8ae1f3ca96a982358e357f70a850773b542e8c8320cbcc1a0fa4ac"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_07/attempts.jsonl",
+          "rows": 10758,
+          "sha256": "c699b4940dddd5ccd5a63f0ea7468b41367cafd41a52eb67b28ca5c8dd29adb2"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_00/attempts.jsonl",
+          "rows": 10793,
+          "sha256": "46b00d8cd1e90dfdf522b4aa6efab74d91d811d40a4bc8e6640cb485a126dd33"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_01/attempts.jsonl",
+          "rows": 10830,
+          "sha256": "1141a8e4326676c6d6b79f2e7703de4140c09ac68ebc6c9d85ba5a9de92f9090"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_02/attempts.jsonl",
+          "rows": 10924,
+          "sha256": "908422572705c4147cda180d329bd0171db3281bfc3e31b1d7e53fb315ee2a12"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_03/attempts.jsonl",
+          "rows": 10737,
+          "sha256": "c502cd5acdb0a7ba6054d0570368d68854d1bd04db2e4754329aa097863a79a4"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_04/attempts.jsonl",
+          "rows": 10646,
+          "sha256": "1ea53c1090e9add0af938ef8167951ed6e421e8ac4fac797d77988e42bf15e86"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_05/attempts.jsonl",
+          "rows": 10825,
+          "sha256": "7851ce541b114864b49d1fc834e8c32caa24b87f801fba642eab28d278263502"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_06/attempts.jsonl",
+          "rows": 10737,
+          "sha256": "396ece414060ca46154879414c073ab67f41502144e74c93785e4f6876dada59"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/ministral_8b/shard_07/attempts.jsonl",
+          "rows": 10899,
+          "sha256": "4b931cd37831b94b88a9193248b962f5e3795ab5fe1f980f7140b9b1d8148ea9"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl",
+          "rows": 10983,
+          "sha256": "bbe81ce8aa33c5d57dc23783ace5cf84ac7e790741db3f02cd4e94cb88de0ddd"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_01/attempts.jsonl",
+          "rows": 10797,
+          "sha256": "41fc7c6d42beb92aed0597927f285b52dad96ad29f7957990dbf007030968098"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_02/attempts.jsonl",
+          "rows": 10940,
+          "sha256": "9e2079f05e77e90af75b74ecf83cd6ecb8575622e3e3c61179cc6f4d1f9c398c"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_03/attempts.jsonl",
+          "rows": 10764,
+          "sha256": "18a947f6127c904609248a6075cdf144ff7911812ebeca2874623ee079b62a3d"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_04/attempts.jsonl",
+          "rows": 10708,
+          "sha256": "d68932b90348f955cd6ac7190d060f19bc329a868e22033dbc0a285f0b24e43a"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_05/attempts.jsonl",
+          "rows": 10875,
+          "sha256": "2b7808dca26ef2a54cbe81320580a913f0dd1dc318eb2045872c2229d34e761b"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_06/attempts.jsonl",
+          "rows": 10681,
+          "sha256": "5d4e848ac6c4ed9be57b6a59b827494d2dc5186afed5d43cc2ab24b71c8bd653"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_07/attempts.jsonl",
+          "rows": 10643,
+          "sha256": "b5f1e17328ed3c63c23f5450c3591ff85cf337d0bb7e2d3fa770f0e752c125ec"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl",
+          "rows": 10760,
+          "sha256": "502d4720b211520ce16975e451283a1237f30e25dc2e67ca1e430d0443b618f5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_01/attempts.jsonl",
+          "rows": 10871,
+          "sha256": "b4c8b7bc82f2cd0caaa0e2949cea13717fb89cc50c6fc7192b72bc5a69471999"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_02/attempts.jsonl",
+          "rows": 10848,
+          "sha256": "2137e21f026d69373510024c29fbde0c9eaf097f6bb32242514a83bc0e9380fb"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_03/attempts.jsonl",
+          "rows": 10763,
+          "sha256": "cf9d1a5a2dcd941600d293646a3afaa77c19d0db47eb5297e38d00fd7b1b7c02"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_04/attempts.jsonl",
+          "rows": 10703,
+          "sha256": "59652cb0f439a08be60814a534808fb39cc656e0e924088898b8d2acbc34cc41"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_05/attempts.jsonl",
+          "rows": 10747,
+          "sha256": "aee1afa10e34c2954f1c332c2c8f81b8a55f564c99f98c8f7ad7e7244aee81f7"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_06/attempts.jsonl",
+          "rows": 10744,
+          "sha256": "c56b5d1f1f1f524c0b86ddbb8395010e07835f7eb7def59e160879db398bb5af"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_07/attempts.jsonl",
+          "rows": 10955,
+          "sha256": "95502055bb718dff18996dd1fcb509c129f7085e54f152013f31a58f1827644e"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_00/attempts.jsonl",
+          "rows": 10848,
+          "sha256": "4031b5aabefff7eb9ec3479e5d03da67f106b08a8af273467244fa18ca5e2e22"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_01/attempts.jsonl",
+          "rows": 10713,
+          "sha256": "ae3ba4df4d6b64a3a9d54e4a7374743ec483d9bb87220243ccf98209885f6472"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_02/attempts.jsonl",
+          "rows": 10749,
+          "sha256": "49eb4440a7485581105231e1f33f08d2c50c9de6a901e8ad0522de97ca9492cb"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_03/attempts.jsonl",
+          "rows": 10796,
+          "sha256": "23f6155d029f814bec716f11425475b9910a98bebe17f3c7a49543a597bf1843"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_04/attempts.jsonl",
+          "rows": 10858,
+          "sha256": "a376776973ea4560579a97288dc27c400cf1be8823531545ab51645934700dd5"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_05/attempts.jsonl",
+          "rows": 10675,
+          "sha256": "4d48c30880a05c4b6f86dc28742220acb89450e6c3855649f795176307e06a2f"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_06/attempts.jsonl",
+          "rows": 10821,
+          "sha256": "9fe413a2ae74a1f49746c2f88402535cc26dbe2a17f3851707e7f8025fa58fe4"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/phi_4/shard_07/attempts.jsonl",
+          "rows": 10931,
+          "sha256": "9807a42965e0311911dc1984a7cba2931cb3671e6ee241129982c4d34a769efd"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_00/attempts.jsonl",
+          "rows": 10662,
+          "sha256": "69095484ccdf5b89a55f8d02be67379b63f7747195d56882127541a0d04c7740"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_01/attempts.jsonl",
+          "rows": 10860,
+          "sha256": "7042e85d38e8c154291e7e87dc7b3baf0d6090359079ed1f6e7b41b8eed47532"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_02/attempts.jsonl",
+          "rows": 10822,
+          "sha256": "daedb9b0581a3d29491f0efa1d8fbe01747618c94cb43a1c23cc27a9173dd673"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_03/attempts.jsonl",
+          "rows": 10772,
+          "sha256": "c58223c3ff1c65c86d97193590d8eb784be51702852ab3c70e6ada5fa8a46d3d"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_04/attempts.jsonl",
+          "rows": 10900,
+          "sha256": "cd9b0c81f91ebb52739c80fde9d8f0cd3932b1fc0319ebeb1e6143a06ad06517"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_05/attempts.jsonl",
+          "rows": 10815,
+          "sha256": "c2041620e9f16aa5287ef12976bf874ef29d07d81fcce0e8c55667bb20ac66e7"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_06/attempts.jsonl",
+          "rows": 10803,
+          "sha256": "d767f91f85b3ecf3f1b6b92c6b1cb608c0d6b7ee8850257c9f213f60c4c1bf25"
+        },
+        {
+          "path": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/pangea_7b/shard_07/attempts.jsonl",
+          "rows": 10757,
+          "sha256": "42f71f0bbbe669fb5f8dde1a33f735765ab90d77ceba162526ae953cf87f0df2"
+        }
+      ],
+      "input_step2_path": "data/evaluation/maideup_heatmap_step2_v1/zs_confidence.csv.gz",
+      "input_step2_sha256": "031b69395e45988520c70803c2164d06e18508d46e10ad07a3db14e67f82fd17",
+      "n_assigned": 1382256,
+      "n_invalid": 7,
+      "n_valid": 1382249,
+      "path": "data/evaluation/maideup_calibration_step_e2_v1/zs_confidence_calibration_rows_v1.csv.gz",
+      "rows": 1382256,
+      "sha256": "e56d8c10a530b1d2076cc754b533550e6669abac5de19c963070489bdf57b5da"
+    }
+  },
+  "schema_path": "data/evaluation/maideup_calibration_step_e2_v1/maideup_calibration_step_e2_schema_v1.json",
+  "schema_sha256": "aa7711903e7e1d0e595c12c743714dd7bc938fcaa91543daae216b3f3130aafd",
+  "schema_version": "maideup_calibration_step_e2_manifest_v1",
+  "script_path": "scripts/build_maideup_calibration_step_e2_v1.py",
+  "script_sha256": "d1ce718c450f5e0c0d578aecd279280f3ec8cc696084ad44ab0cafee7f4b5f5a",
+  "status": "PASS",
+  "step2_manifest_path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_manifest_v1.json",
+  "step2_manifest_sha256": "3827f13777c65b0c3bdc513398a2e3c13d53a87e336afa2a9b92d86fbdc894db",
+  "validation_path": "data/evaluation/maideup_calibration_step_e2_v1/maideup_calibration_step_e2_validation_v1.json",
+  "validation_sha256": "ec2b3ec97db16ff2b5d39c43bdb0342c1cb4ddf787f6ab92f56159250b17d62b"
+}

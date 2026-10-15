@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "accuracy_range_pass": true,
+    "bin_count_sum_pass": true,
+    "bin_row_count_pass": true,
+    "confidence_range_pass": true,
+    "correct_count_sum_pass": true,
+    "ece_decomposition_pass": true,
+    "ece_range_pass": true,
+    "historical_group_count_pass": true,
+    "independent_recompute_pass": true,
+    "input_hash_pass": true,
+    "invalid_exclusion_pass": true,
+    "matched_cell_count_pass": true,
+    "native_cell_count_pass": true,
+    "package_checksum_pass": true,
+    "physical_readback_pass": true,
+    "traceback_pass": true,
+    "unit_tests_pass": true,
+    "weight_sum_pass": true
+  },
+  "counts": {
+    "bin_rows": 36720,
+    "bins_per_namespace": {
+      "historical_zs": 7920,
+      "matched": 14400,
+      "native": 14400
+    },
+    "cell_rows": 3672,
+    "cells_per_namespace": {
+      "historical_zs": 792,
+      "matched": 1440,
+      "native": 1440
+    },
+    "empty_bins": 28333,
+    "membership_rows_by_namespace": {
+      "historical_zs": 3839600,
+      "matched": 553344,
+      "native": 2759472
+    },
+    "traceback_cases": 11,
+    "unit_tests": 10
+  },
+  "max_abs_difference_independent_recompute": 0.0,
+  "numeric_method": "Exact Decimal sum of persisted decimal confidence strings per frozen bin; binary64 ratios and weighted gaps; math.fsum of ten ordered gaps; no preaggregation or output rounding.",
+  "schema_version": "maideup_calibration_step_e4_validation_v1",
+  "status": "PASS",
+  "strict_absolute_tolerance": 1e-12
+}

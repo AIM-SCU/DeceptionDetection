@@ -1,0 +1,48 @@
+{
+  "schema_version": "maideup_heatmap_step2_canonical_schema_v1",
+  "format": "UTF-8 CSV with a header, gzip compressed with mtime=0; empty field means null; valid_prediction is True or False",
+  "one_row_meaning": "One source prediction in one genuine SEEN, CROSS, or LOGO analysis view. Deliberate HUMAN reuse across zero-shot generated-backend views creates separate analysis rows from one source call.",
+  "fields": [
+    "method", "condition", "analysis_regime", "language", "judge_backend", "source_backend", "target_backend",
+    "review_id", "target_id", "true_label", "pred_label", "valid_prediction", "invalid_reason", "confidence",
+    "probability_generated", "cell_row_backend", "cell_col_backend", "cell_regime", "source_artifact",
+    "source_line_number", "source_record_id", "source_attempt_id", "source_group_id", "source_relationship_family"
+  ],
+  "labels": {"positive": "AI GENERATED", "negative": "HUMAN", "invalid_prediction": "pred_label is null; valid_prediction=False"},
+  "confidence": "Only selected-label confidence from valid ZS_CONFIDENCE or FS_CONFIDENCE responses; null elsewhere. Detector P(GENERATED) is preserved separately as probability_generated.",
+  "source_line_number": "1-based physical JSONL line for ZS/FS; 0-based index into the detector JSON rows array for TRADITIONAL",
+  "source_record_id": "Detector canonical_test_record_id, zero-shot scientific_call_id, or few-shot request_id. source_attempt_id preserves attempt identity where present.",
+  "canonical_keys": {
+    "TRADITIONAL": ["method", "analysis_regime", "source_group_id", "review_id"],
+    "ZS_BINARY": ["method", "analysis_regime", "source_record_id", "cell_row_backend"],
+    "ZS_CONFIDENCE": ["method", "analysis_regime", "source_record_id", "cell_row_backend"],
+    "FS_BINARY": ["method", "analysis_regime", "source_record_id"],
+    "FS_CONFIDENCE": ["method", "analysis_regime", "source_record_id"]
+  },
+  "roles": {
+    "TRADITIONAL": {
+      "judge_backend": null,
+      "source_backend": "training generator in SEEN/CROSS; null in LOGO",
+      "target_backend": "evaluated test generator, including the paired HUMAN row's group context",
+      "cell_row_backend": "training generator in SEEN/CROSS; null in LOGO",
+      "cell_col_backend": "evaluated test generator"
+    },
+    "ZS_BINARY_and_ZS_CONFIDENCE": {
+      "judge_backend": "judge model",
+      "source_backend": null,
+      "target_backend": "generator of this review for AI rows; null for HUMAN rows",
+      "cell_row_backend": "evaluated/generated backend in SEEN/CROSS; null in LOGO",
+      "cell_col_backend": "judge backend"
+    },
+    "FS_BINARY_and_FS_CONFIDENCE": {
+      "judge_backend": "judge model",
+      "source_backend": "demonstration source generator in SEEN/CROSS; null in LOGO",
+      "target_backend": "generator of this review for AI rows; null for HUMAN rows",
+      "cell_row_backend": "demonstration source generator in SEEN/CROSS; null in LOGO",
+      "cell_col_backend": "judge backend"
+    }
+  },
+  "regime_rule": "analysis_regime and cell_regime are identical atomic source regimes. CROSS has A!=B only. CROSS_MATRIX is not represented here; later metric/figure assembly may place SEEN on its diagonal.",
+  "zero_shot_logo": "Uses only the frozen Step-1D canonical allocation, shared across two independent conditions; HUMAN and assigned nonself generated review are paired by target and judge.",
+  "few_shot_supersession": "Original request IDs in superseded_request_registry.jsonl are excluded; exact repaired requests from the canonical source manifest replace them."
+}

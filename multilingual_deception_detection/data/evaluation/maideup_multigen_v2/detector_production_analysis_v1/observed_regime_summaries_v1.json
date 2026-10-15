@@ -1,0 +1,557 @@
+{
+  "schema_version": "maideup_detector_observed_regime_summaries_v1",
+  "status": "COMPLETED",
+  "provenance": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "metric_reconciliation_sha256": "4c7096f5ddbbf9f3478c265d48dc185edb6411796f9a9dd00090973d7e3f1789",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "analysis_contract_sha256": "8441efde6294cfef58a2593d949001ba9075963a064d03c4066987ef00521d5e",
+    "analysis_implementation_sha256": "4f5cd101968cd68bc368cb05f1cb41fcc0bcfae06c5555d1e6b4b2e987629be4",
+    "numpy_version": "2.2.6"
+  },
+  "records": [
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "generated_f1",
+      "value": 0.9564463189623502,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "ecc4bec0e6b1baa70b85f37982143b849322abb4b3ca05b4de6a41a81d6cb8c7"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "generated_f1",
+      "value": 0.6683846067062476,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "04d3dd2a5bbd97662f1c0507e6685f2fa00c8a3b9622947fe591ad629f7216b8"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "generated_f1",
+      "value": 0.8746157979241789,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "f8b4fc54caf68b500fd0a2eb43614a3100e809d644b17f03cff58efa75be21f0"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "generated_f1",
+      "value": 0.9582179455387296,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "c7c868704490f864906f4999daa3948f5240f9cbcbb561d8b242fb2959a955c7"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "generated_f1",
+      "value": 0.6624676664400475,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "963a47a7579bad0fee213c55c2eb6c763e0b32dc859455af27064f3a1a2b2a97"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "generated_f1",
+      "value": 0.8789804721305355,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "9e9f0c42c457552a16f7ffbfc592e7a009f159a3c62fc7db37b78bc0d90f105a"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "balanced_accuracy",
+      "value": 0.9570015094407888,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "2edeb4e4de0062159e81ff6532976c939a5308e146d5951dd802703fbe5aa66d"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "balanced_accuracy",
+      "value": 0.761465416108426,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "427743e2e55f9dbcdc67f0a2398800f402de4321646bb825087dd059cefb575f"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "balanced_accuracy",
+      "value": 0.869695870016634,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "2dc4481cabb0e431341680411f336ca3fb38649a45897c7fd0ed8a2f004d2af5"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "balanced_accuracy",
+      "value": 0.9588113094893318,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "8ae56d75d100e130cacf8d096fd8f8450b6f07c5582baa523deafc8b1bf9920b"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "balanced_accuracy",
+      "value": 0.7591291088435645,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "eaea4ffd459fe0023cb996347c29d06ec7a4adf9a61471967fac908a85f0f639"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "balanced_accuracy",
+      "value": 0.875293297478563,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "b7f0253503d499e29aa36d8ac09e32ae65266a2eaaa4f1030cf98070a270d3b9"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "accuracy",
+      "value": 0.9570015094407888,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "b384f12ee4cdddcce3f3d55b10cd978f5782a6d41ce6d67787846edf66d41130"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "accuracy",
+      "value": 0.761465416108426,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "a1c7c05466780419b3a10cc61b5473ba6f6f18c77e3ab3ccc615511630c11574"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "accuracy",
+      "value": 0.869695870016634,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "72075aac75c92f7af47f2e1f0619f8b4c19455ab772a13047d9c65f7e4598c52"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "accuracy",
+      "value": 0.9588113094893318,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "8e8dc85a4341c4da87c485250d1d595a683f386d292fd5b26f2d8029b95acabf"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "accuracy",
+      "value": 0.7591291088435645,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "3a91466944dd81f566e74d04ac7d3f9405810eb087fee2ff7f534c4e60012a09"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "accuracy",
+      "value": 0.875293297478563,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "66dde3e38c56a3b25c5324e8cc34826aa76247e816d7476cd7387749989a3a47"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "macro_f1",
+      "value": 0.9569776441925348,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "e284565c5710c6c48e2c573c58041abb7cb1b21d8f5b73613c5cda0924c738d2"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "macro_f1",
+      "value": 0.7388493006771785,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "11da06062d4ddbc505d7b9ce721449a93cb0add019d18b2f44168331826cdf90"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "macro_f1",
+      "value": 0.8683119260137936,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "dd3011c8452b8a2c679d11e10c5f0193f3936f6d8b18b3a30a76849cf7917f0f"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "macro_f1",
+      "value": 0.958786516434832,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "6399375b904eedc428055e3057fe2e3e1e50a1a78da04b8553032fcdc8ede3e8"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "macro_f1",
+      "value": 0.7353724331380903,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "00725fa86320e1aace4ea955cccfe8aae7f5ffa9af6333cc21974ae9b48084a1"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "macro_f1",
+      "value": 0.8739934784990956,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "b0f59aa63bbb555cceace49519ae1907d3eb28851ca8b2818e8c42a8f3af13f9"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "roc_auc",
+      "value": 0.9889556766949393,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "08dde358b761c785bd11612e6804ec6e22f551dee58a575f96609e5aba56d441"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "roc_auc",
+      "value": 0.8947794816717867,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "bc38890957215724439434541098db7513431233c7e034f44ba36f9698805cbe"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "roc_auc",
+      "value": 0.9524108153737532,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "1c9c4678f08144b53f5e3e8603cfb94dc11e9a8c0b931963c79e9e0b4228257a"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "roc_auc",
+      "value": 0.9898089314334829,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "66409f3eecdaadc8d4e5d65ad869d437f4f2024157812442ede71b682e0ca49e"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "roc_auc",
+      "value": 0.897730131038708,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "988be92680a5b39358b3cbecb491f9f6fb804c2c9b8eb50feb3cf87aa0211bdc"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "roc_auc",
+      "value": 0.9540959707299269,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "2bec77588b99dce309f29f39bdc235cfb26a7fc500c914fcc110cfdf4b6b5a85"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "average_precision",
+      "value": 0.9898584698038639,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "de165b6da5646104113563cd084e97e1426827051a813ea318c6d8b547ddb62f"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "average_precision",
+      "value": 0.8977552401712394,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "587470211af3c5ec0b7660e236d9b22baed4164034d11e92e7553909d562e89f"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "average_precision",
+      "value": 0.9535920286246155,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "1cd6eaf5e6ae2a35166ce819d4356421f9a47cb3d3d969107247002fc33a88cd"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "average_precision",
+      "value": 0.9905921704497054,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "e309094c8836801db37dbd4f3a5c7621b45f3cc1e29a537e154872df57d01c79"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "average_precision",
+      "value": 0.9004275644035022,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "f0f8151092f0e1fba2f631b460b41e29f62321a3f9a0a2693cef86474f378d4d"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "average_precision",
+      "value": 0.9554381817928903,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "ae56b8a1dac0c2a7bb35a019d875b707f826515634cdbe51bb3b0ece0bde3478"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "generated_precision",
+      "value": 0.9650361019633245,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "79dd562640f3002b858dcd0b12f9a9b02418dddd066fc79960a8f8d7e8a4a2a1"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "generated_precision",
+      "value": 0.9337880238158782,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "61bd722b599ad86deae825843b28fc597244063c31776354d649aae4aef9dd19"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "generated_precision",
+      "value": 0.8390603041961567,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "6fc56cc092af9b667003a9dd944a0dffedc84e5ccfc6ca1b735fea176becaa69"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "generated_precision",
+      "value": 0.9675473720929604,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "ca26351c45cbab2b48d4005a2ef25d9e62d39f8633811827647d499b430eb168"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "generated_precision",
+      "value": 0.9375446724780312,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "d5d611e5ec4a71e5c5f0fb357b551c5ad9943e975ae1180a8afdc099332d31b9"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "generated_precision",
+      "value": 0.8468143229884578,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "9f5a1c058a15eb0b7e8c551d03ff691396cdd3090732706846ece51538e5083e"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "generated_recall",
+      "value": 0.9484972388565514,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "12158c2ec1160a81e30be8614ac6a49beeda49a5282cdd4ab941523f0c956108"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "generated_recall",
+      "value": 0.5574250521918256,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "23a69a52f7821bf9c00af274ca63ad99b5f7557cd3fd36bd00563760bb3eca7c"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "generated_recall",
+      "value": 0.9219865455562847,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "390a6026c3a96b7bcf79aed485b602f7db447938c8756794398029179bedd0c2"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "generated_recall",
+      "value": 0.9495317943814948,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "900276b88167ed2060d50a634effc1c2c1850ec2ac681a967f56802d5cf26a76"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "generated_recall",
+      "value": 0.55016739308996,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "f566cc819af9c0955749db7b4b1b9bd1422bbba3a4cabc5def457752c75e4e9c"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "generated_recall",
+      "value": 0.9225995189397125,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "8984775c02f3004c512ce36d3fba6789a767df59e79b6a726fc97a4853cb40c2"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "metric": "predicted_generated_rate",
+      "value": 0.4914957294157625,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "24779e5494f4ca83b81d1c03b0bc54eb1bbc9080472d416a6238023b6ef8c380"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "metric": "predicted_generated_rate",
+      "value": 0.29595963608339965,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "50fb951809757610e824f22a89607cce4c08b4689c488e7a49720da62b92c142"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "metric": "predicted_generated_rate",
+      "value": 0.5522906755396508,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "5e4f0afef763ea4788fb63e3ab0e8b205c468f5a9c92be2c0c32f1be836c3975"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "metric": "predicted_generated_rate",
+      "value": 0.4907204848921629,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "6349e852fe0ae318cf450002b2e6da97545cb636b8cbf8c8929dd1cada2daa42"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "metric": "predicted_generated_rate",
+      "value": 0.29103828424639544,
+      "cell_count": 560,
+      "language_count": 10,
+      "identity_sha256": "c1924343ed72122842d64678c18de49a0249e77cead4f4b8691f49e669e0504d"
+    },
+    {
+      "family": "observed_regime_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "metric": "predicted_generated_rate",
+      "value": 0.5473062214611497,
+      "cell_count": 80,
+      "language_count": 10,
+      "identity_sha256": "2bb3a0aee816f9017c4054723fab9cf652563a506a5b4329f19686fee13507d3"
+    }
+  ],
+  "payload_sha256": "aa3ea65fad2de8761bf0f713d94afd60d23a4fd0155004e6513497bfb284d814"
+}

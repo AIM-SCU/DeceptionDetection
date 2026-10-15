@@ -1,0 +1,141 @@
+{
+  "schema_version": "maideup_detector_final_methodology_freeze_v1",
+  "status": "FINAL_DETECTOR_METHODOLOGY_FROZEN",
+  "scientific_scope": "canonical_primary_unmasked_classical_detector",
+  "prior_freezes": {
+    "lowercase": {
+      "path": "data/evaluation/maideup_multigen_v2/detector_validation_stage1_v2/reconciliation/lowercase_freeze_v2.json",
+      "file_sha256": "7bc28549f235af851da3f58f681fd3182fb4feec2f7ce40580deb9d7dbe9ca00",
+      "payload_sha256": "d5c5495bdd1e80fa3633105a2e56b84ac3619727086e70ff6c7d89c1e952a3f6"
+    },
+    "logistic_regression_C": {
+      "path": "data/evaluation/maideup_multigen_v2/detector_validation_stage2_lr_c_v2/reconciliation/lr_c_freeze_v2.json",
+      "file_sha256": "b2d5be5180023e8f4fb3dc239a25c6e7d81f321df4a34a376d19289e0a83efc0",
+      "payload_sha256": "db483a56f0a004d45defe5c33cf3507bf022338030a9dbac0752b2210884c1e0"
+    },
+    "linear_svc_C": {
+      "path": "data/evaluation/maideup_multigen_v2/detector_validation_stage3_linearsvc_c_v2/reconciliation/linearsvc_c_freeze_v2.json",
+      "file_sha256": "0ae695954af039ae001dca9896ea6cf22accaf05fb1f70e8b04b718fb790bf38",
+      "payload_sha256": "162841e731117ac44883408b9d1b748448e99e80eaa2f74874568bb6220755c8"
+    },
+    "feature_cap": {
+      "max_features": 200000,
+      "status": "FROZEN_VALIDATED_NON_BINDING_GLOBAL_CEILING",
+      "reconciliation_path": "data/evaluation/maideup_multigen_v2/feature_cap_diagnostic_v1/reconciliation/production_reconciliation_v1.json",
+      "reconciliation_sha256": "6026ad6667393492a95ebb8ca4a3b69dba420245d406f477da9169b35798ff86"
+    }
+  },
+  "text": {
+    "input": "canonical rendered review text",
+    "representation": "unmasked_primary",
+    "unicode_normalization": "NFC",
+    "NFKC": false,
+    "language_specific_preprocessing": false
+  },
+  "vectorizer": {
+    "implementation": "NFCCharTfidfVectorizer_v1",
+    "input_field": "rendered_review_text",
+    "unicode_normalization": "NFC",
+    "compatibility_normalization": null,
+    "language_specific_preprocessing": false,
+    "lowercase": true,
+    "strip_accents": null,
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 2,
+    "max_df": 1.0,
+    "max_features": 200000,
+    "max_features_status": "FROZEN_VALIDATED_NON_BINDING_GLOBAL_CEILING",
+    "binary": false,
+    "dtype": "float64",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false
+  },
+  "classifiers": {
+    "primary": {
+      "classifier": "logistic_regression",
+      "role": "PRIMARY",
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "dual": false,
+      "tol": 0.0001,
+      "C": 100.0,
+      "fit_intercept": true,
+      "class_weight": "balanced",
+      "random_state": 12345,
+      "max_iter": 2000,
+      "verbose": 0,
+      "warm_start": false,
+      "sample_weight": null,
+      "decision_rule": "GENERATED if P(GENERATED) >= 0.5",
+      "threshold": 0.5
+    },
+    "sensitivity": {
+      "classifier": "linear_svc",
+      "role": "SENSITIVITY",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "dual": true,
+      "tol": 0.0001,
+      "C": 1.0,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "class_weight": "balanced",
+      "max_iter": 20000,
+      "random_state": 12345,
+      "sample_weight": null,
+      "decision_rule": "GENERATED if decision_function >= 0",
+      "decision_boundary": 0.0,
+      "probability_calibration": false
+    }
+  },
+  "population": {
+    "detector_eligible_matched_targets": 9599,
+    "train_targets": 7679,
+    "validation_targets": 954,
+    "test_targets": 966,
+    "target_split_preserved": true
+  },
+  "training_policy": {
+    "fit_split": "train",
+    "validation_role": "methodology_selection_only",
+    "train_plus_validation_refit": false,
+    "post_selection_refit": false,
+    "test_enters_fitting": false
+  },
+  "production_topology": {
+    "source_vectorizer_fits": 80,
+    "logo_vectorizer_fits": 80,
+    "total_vectorizer_fits": 160,
+    "source_lr_fits": 80,
+    "logo_lr_fits": 80,
+    "total_lr_fits": 160,
+    "source_svc_fits": 80,
+    "logo_svc_fits": 80,
+    "total_svc_fits": 160,
+    "total_classifier_fits": 320,
+    "source_target_prediction_groups_per_classifier": 640,
+    "logo_prediction_groups_per_classifier": 80,
+    "prediction_groups_per_classifier": 720,
+    "total_prediction_groups": 1440,
+    "shared_vectorizer_between_classifiers": true,
+    "refit_during_prediction": false
+  },
+  "prediction_only_boundary": {
+    "row_level_outputs_only": true,
+    "true_label_role": "provenance_only",
+    "prediction_label_comparison": false,
+    "performance_calculation": false,
+    "future_analysis_requires_separate_authorization": true
+  },
+  "further_detector_hyperparameter_selection_permitted": false,
+  "test_data_used_for_freeze": false,
+  "decision_timestamp_utc": "2026-09-08T16:11:59Z",
+  "scientific_approver": "user_explicit_scientific_decision_2026-09-08",
+  "freeze_payload_sha256": "54eb1ad55733831520c3ca47b1a20f4483d1683a65d7075032dd94218a9a1582"
+}

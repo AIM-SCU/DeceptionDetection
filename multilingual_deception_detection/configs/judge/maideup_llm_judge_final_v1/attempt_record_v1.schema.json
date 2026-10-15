@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maideup_single_judge_attempt_record_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "attempt_id",
+    "call_id",
+    "attempt_number",
+    "attempt_kind",
+    "status",
+    "raw_response",
+    "raw_response_sha256",
+    "parsed_response",
+    "error"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "maideup_single_judge_attempt_record_v1"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "call_id": {
+      "type": "string",
+      "pattern": "^call_[0-9a-f]{64}$"
+    },
+    "attempt_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "attempt_kind": {
+      "enum": [
+        "ORIGINAL",
+        "IDENTICAL_INFRASTRUCTURE_RETRY"
+      ]
+    },
+    "status": {
+      "enum": [
+        "VALID_RESPONSE",
+        "MALFORMED_MODEL_RESPONSE",
+        "INFRASTRUCTURE_FAILURE"
+      ]
+    },
+    "raw_response": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_response_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parsed_response": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

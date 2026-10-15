@@ -1,0 +1,22 @@
+{
+  "backend_native_chat_config_id": "maideup_backend_native_chat_v1",
+  "gemma3_12b": {
+    "model_native_eos_token_ids": [
+      1,
+      106
+    ],
+    "model_native_pad_token_id": 0,
+    "template_interface": "processor.apply_chat_template",
+    "text_only": true
+  },
+  "other_backends": {
+    "unchanged_from_runtime_v2": true
+  },
+  "qwen35_9b": {
+    "chat_template_mode": "direct_response",
+    "enable_thinking": false,
+    "semantic_messages_unchanged": true,
+    "template_interface": "tokenizer.apply_chat_template",
+    "text_only": true
+  }
+}

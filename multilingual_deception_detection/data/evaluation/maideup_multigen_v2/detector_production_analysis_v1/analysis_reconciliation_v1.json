@@ -1,0 +1,64 @@
+{
+  "schema_version": "maideup_detector_stage_m2_reconciliation_v1",
+  "status": "PASS",
+  "artifacts": [
+    {
+      "path": "bootstrap_provenance_v1.json",
+      "sha256": "a33998e938afc5e1f1c2562be4edfeaaff8e04d590d791580f46ac81afed6082"
+    },
+    {
+      "path": "bootstrap_replicates_v1.npz",
+      "sha256": "99d42be9d01639e7f31fe4b552c6ff6f98184f6d29c8dbe9ca6a2888ef849890",
+      "statistics": 26,
+      "replicates": 10000
+    },
+    {
+      "path": "classifier_paired_comparisons_v1.json",
+      "sha256": "9c75c1551941bcac08c6bfa77580c94dc1366e555f283caa28d8b90e97669c6e",
+      "records": 6
+    },
+    {
+      "path": "cross_seen_paired_comparisons_v1.json",
+      "sha256": "d76c99126cc79a6d2a175bb8ab1c3fb37c20b10cef46fb122448d18f1f81d158",
+      "records": 4
+    },
+    {
+      "path": "generator_summaries_v1.json",
+      "sha256": "269d3ad9facf18637cba832f285fcdf42f35b7ed9641fcff665ea48dbdb0e3e8",
+      "records": 1584
+    },
+    {
+      "path": "language_summaries_v1.json",
+      "sha256": "4d7f1ffc67374e0ac1072752e532dc3982b853af73641db86b4fa6d1509170e6",
+      "records": 540
+    },
+    {
+      "path": "logo_seen_paired_comparisons_v1.json",
+      "sha256": "cf5590e28ac462858cdd86e71cad8a23c742442f0eea6da3fd3765d964a99697",
+      "records": 4
+    },
+    {
+      "path": "observed_regime_summaries_v1.json",
+      "sha256": "10d1a3771882bd42d9324b5504d2691e7c13aa3e66898fbe2bebc4f2796c94f0",
+      "records": 54
+    },
+    {
+      "path": "primary_regime_bootstrap_cis_v1.json",
+      "sha256": "834d491ed5a38fb88736be0d4a3c69111f213a35c09f717808516d247bb64ede",
+      "records": 12
+    }
+  ],
+  "observed_regime_summary_records": 54,
+  "language_summary_records": 540,
+  "generator_summary_records": 1584,
+  "primary_regime_ci_records": 12,
+  "classifier_paired_records": 6,
+  "logo_seen_paired_records": 4,
+  "cross_seen_paired_records": 4,
+  "bootstrap_statistics": 26,
+  "bootstrap_replicates": 10000,
+  "missing_artifacts": [],
+  "invalid_artifacts": [],
+  "duplicate_identities": [],
+  "performance_interpreted": false
+}

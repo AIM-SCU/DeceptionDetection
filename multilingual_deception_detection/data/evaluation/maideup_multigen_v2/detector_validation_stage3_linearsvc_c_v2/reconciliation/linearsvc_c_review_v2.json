@@ -1,0 +1,442 @@
+{
+  "schema_version": "maideup_detector_validation_stage3_linearsvc_c_review_v2",
+  "status": "READY_FOR_EXPLICIT_SVC_C_REVIEW",
+  "classifier": "linear_svc",
+  "role": "SENSITIVITY",
+  "protocol_config_sha256": "2df92e34df611bcc2327096053ac3854f8dcdfe70c9666794866f515d3078210",
+  "lowercase_freeze_sha256": "d5c5495bdd1e80fa3633105a2e56b84ac3619727086e70ff6c7d89c1e952a3f6",
+  "lr_c_freeze_sha256": "db483a56f0a004d45defe5c33cf3507bf022338030a9dbac0752b2210884c1e0",
+  "result_count": 240,
+  "per_C": {
+    "0.1": {
+      "mean_f1_generated": 0.9402728118078711,
+      "median_f1_generated": 0.9461369164832618,
+      "mean_balanced_accuracy": 0.9413798859766846,
+      "median_balanced_accuracy": 0.948404255319149,
+      "mean_macro_f1": 0.9413392832216637,
+      "f1_generated_standard_deviation": 0.04091771534169466,
+      "balanced_accuracy_standard_deviation": 0.03988673764391923,
+      "f1_generated_iqr": 0.0571059783198139,
+      "balanced_accuracy_iqr": 0.056050775465668945,
+      "minimum_f1_generated": 0.7936507936507936,
+      "maximum_f1_generated": 1.0,
+      "minimum_balanced_accuracy": 0.796875,
+      "maximum_balanced_accuracy": 1.0,
+      "secondary_metric_means": {
+        "accuracy": 0.9413798859766846,
+        "roc_auc": 0.9838393389654823,
+        "average_precision": 0.9841478878230987,
+        "precision_generated": 0.954961444910073,
+        "recall_generated": 0.9265625934179246,
+        "predicted_generated_rate": 0.48518270744124
+      },
+      "worst_f1_cell": {
+        "language": "Chinese",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.7936507936507936,
+        "balanced_accuracy": 0.796875,
+        "identity_sha256": "5ac2f450971b3953055bed77ee65bfd99e7c70091a5b66c16fd3c30045f9638f"
+      },
+      "by_language_primary_metrics": {
+        "Chinese": {
+          "f1_generated": 0.8946970759186402,
+          "balanced_accuracy": 0.8971354166666667
+        },
+        "English": {
+          "f1_generated": 0.9591446207120377,
+          "balanced_accuracy": 0.958984375
+        },
+        "French": {
+          "f1_generated": 0.9403849844795273,
+          "balanced_accuracy": 0.941875
+        },
+        "German": {
+          "f1_generated": 0.9307214840204727,
+          "balanced_accuracy": 0.9330357142857143
+        },
+        "Italian": {
+          "f1_generated": 0.9472762025159078,
+          "balanced_accuracy": 0.9473684210526316
+        },
+        "Korean": {
+          "f1_generated": 0.9325009016188289,
+          "balanced_accuracy": 0.9335106382978724
+        },
+        "Romanian": {
+          "f1_generated": 0.9578178589970843,
+          "balanced_accuracy": 0.9585459183673469
+        },
+        "Russian": {
+          "f1_generated": 0.9523159506574151,
+          "balanced_accuracy": 0.9534574468085106
+        },
+        "Spanish": {
+          "f1_generated": 0.9564450604036623,
+          "balanced_accuracy": 0.9578804347826086
+        },
+        "Turkish": {
+          "f1_generated": 0.9314239787551346,
+          "balanced_accuracy": 0.9320054945054945
+        }
+      },
+      "by_generator_primary_metrics": {
+        "qwen35_9b": {
+          "f1_generated": 0.9651863220308805,
+          "balanced_accuracy": 0.9657732054541922
+        },
+        "gemma3_12b": {
+          "f1_generated": 0.9718880445655376,
+          "balanced_accuracy": 0.972240069045554
+        },
+        "llama31_8b_instruct": {
+          "f1_generated": 0.91698469998895,
+          "balanced_accuracy": 0.9183739849545717
+        },
+        "ministral_8b": {
+          "f1_generated": 0.9318962120061093,
+          "balanced_accuracy": 0.9334116127054328
+        },
+        "aya_expanse_8b": {
+          "f1_generated": 0.9781613804203365,
+          "balanced_accuracy": 0.9785324074362467
+        },
+        "command_r7b": {
+          "f1_generated": 0.9274169558989339,
+          "balanced_accuracy": 0.9287123828972202
+        },
+        "phi_4": {
+          "f1_generated": 0.9531505432665777,
+          "balanced_accuracy": 0.9538787269271827
+        },
+        "pangea_7b": {
+          "f1_generated": 0.8774983362856436,
+          "balanced_accuracy": 0.8801166983930765
+        }
+      }
+    },
+    "1.0": {
+      "mean_f1_generated": 0.9539317225455376,
+      "median_f1_generated": 0.9604625243800502,
+      "mean_balanced_accuracy": 0.9542297762812642,
+      "median_balanced_accuracy": 0.9603610675039246,
+      "mean_macro_f1": 0.9542123150427482,
+      "f1_generated_standard_deviation": 0.03585054152354002,
+      "balanced_accuracy_standard_deviation": 0.03571465076541611,
+      "f1_generated_iqr": 0.04678966605984758,
+      "balanced_accuracy_iqr": 0.04558592053842814,
+      "minimum_f1_generated": 0.8341708542713567,
+      "maximum_f1_generated": 1.0,
+      "minimum_balanced_accuracy": 0.828125,
+      "maximum_balanced_accuracy": 1.0,
+      "secondary_metric_means": {
+        "accuracy": 0.9542297762812642,
+        "roc_auc": 0.9878198519903328,
+        "average_precision": 0.9881653845886802,
+        "precision_generated": 0.9595968519000518,
+        "recall_generated": 0.9487313701232394,
+        "predicted_generated_rate": 0.49450159384197523
+      },
+      "worst_f1_cell": {
+        "language": "Chinese",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.8341708542713567,
+        "balanced_accuracy": 0.828125,
+        "identity_sha256": "393b220f1a5db253352c564e9d4d7861c97bc077fcd2e3985db05f21527c7a21"
+      },
+      "by_language_primary_metrics": {
+        "Chinese": {
+          "f1_generated": 0.9132706089379125,
+          "balanced_accuracy": 0.9140625
+        },
+        "English": {
+          "f1_generated": 0.9755185886824741,
+          "balanced_accuracy": 0.9752604166666667
+        },
+        "French": {
+          "f1_generated": 0.9458538018905273,
+          "balanced_accuracy": 0.94625
+        },
+        "German": {
+          "f1_generated": 0.9453868999064744,
+          "balanced_accuracy": 0.9464285714285714
+        },
+        "Italian": {
+          "f1_generated": 0.9601021301390116,
+          "balanced_accuracy": 0.9598684210526316
+        },
+        "Korean": {
+          "f1_generated": 0.9534843427536914,
+          "balanced_accuracy": 0.9534574468085106
+        },
+        "Romanian": {
+          "f1_generated": 0.9723485216383337,
+          "balanced_accuracy": 0.9725765306122449
+        },
+        "Russian": {
+          "f1_generated": 0.9663300461320032,
+          "balanced_accuracy": 0.9667553191489362
+        },
+        "Spanish": {
+          "f1_generated": 0.9667298080361938,
+          "balanced_accuracy": 0.9673913043478262
+        },
+        "Turkish": {
+          "f1_generated": 0.9402924773387541,
+          "balanced_accuracy": 0.9402472527472527
+        }
+      },
+      "by_generator_primary_metrics": {
+        "qwen35_9b": {
+          "f1_generated": 0.9751470965050743,
+          "balanced_accuracy": 0.9752791337889841
+        },
+        "gemma3_12b": {
+          "f1_generated": 0.9800211733614523,
+          "balanced_accuracy": 0.9801267822789379
+        },
+        "llama31_8b_instruct": {
+          "f1_generated": 0.9393062114970849,
+          "balanced_accuracy": 0.9402601039766111
+        },
+        "ministral_8b": {
+          "f1_generated": 0.9432863316406361,
+          "balanced_accuracy": 0.9438584895153836
+        },
+        "aya_expanse_8b": {
+          "f1_generated": 0.9867730710213112,
+          "balanced_accuracy": 0.9869158476035776
+        },
+        "command_r7b": {
+          "f1_generated": 0.9421763778551104,
+          "balanced_accuracy": 0.9424124803799507
+        },
+        "phi_4": {
+          "f1_generated": 0.9655986438675439,
+          "balanced_accuracy": 0.9659268637467122
+        },
+        "pangea_7b": {
+          "f1_generated": 0.8991448746160874,
+          "balanced_accuracy": 0.8990585089599552
+        }
+      }
+    },
+    "10.0": {
+      "mean_f1_generated": 0.9511461917741226,
+      "median_f1_generated": 0.9631487074339863,
+      "mean_balanced_accuracy": 0.9513251181580735,
+      "median_balanced_accuracy": 0.9631538120567377,
+      "mean_macro_f1": 0.9513105932564094,
+      "f1_generated_standard_deviation": 0.040034816382570976,
+      "balanced_accuracy_standard_deviation": 0.040107458770336994,
+      "f1_generated_iqr": 0.049687719090432014,
+      "balanced_accuracy_iqr": 0.04972792408637461,
+      "minimum_f1_generated": 0.7959183673469388,
+      "maximum_f1_generated": 1.0,
+      "minimum_balanced_accuracy": 0.7916666666666667,
+      "maximum_balanced_accuracy": 1.0,
+      "secondary_metric_means": {
+        "accuracy": 0.9513251181580735,
+        "roc_auc": 0.986464884773655,
+        "average_precision": 0.9868093542073734,
+        "precision_generated": 0.9550201202134978,
+        "recall_generated": 0.9476719516591791,
+        "predicted_generated_rate": 0.49634683350110553
+      },
+      "worst_f1_cell": {
+        "language": "Chinese",
+        "source_generator": "pangea_7b",
+        "f1_generated": 0.7959183673469388,
+        "balanced_accuracy": 0.7916666666666667,
+        "identity_sha256": "aaffa1face882697522661dffbd9faba9f9055f18ecbc71a476b5449c81121a4"
+      },
+      "by_language_primary_metrics": {
+        "Chinese": {
+          "f1_generated": 0.9068548079121723,
+          "balanced_accuracy": 0.9075520833333334
+        },
+        "English": {
+          "f1_generated": 0.9723011233222415,
+          "balanced_accuracy": 0.9720052083333333
+        },
+        "French": {
+          "f1_generated": 0.9438733803158575,
+          "balanced_accuracy": 0.94375
+        },
+        "German": {
+          "f1_generated": 0.9456052716080011,
+          "balanced_accuracy": 0.9464285714285714
+        },
+        "Italian": {
+          "f1_generated": 0.9574517891952102,
+          "balanced_accuracy": 0.9572368421052632
+        },
+        "Korean": {
+          "f1_generated": 0.9518004982367418,
+          "balanced_accuracy": 0.9514627659574468
+        },
+        "Romanian": {
+          "f1_generated": 0.9728971535586064,
+          "balanced_accuracy": 0.9732142857142857
+        },
+        "Russian": {
+          "f1_generated": 0.9602718321755066,
+          "balanced_accuracy": 0.9607712765957448
+        },
+        "Spanish": {
+          "f1_generated": 0.9614131438552898,
+          "balanced_accuracy": 0.9619565217391304
+        },
+        "Turkish": {
+          "f1_generated": 0.9389929175615976,
+          "balanced_accuracy": 0.9388736263736264
+        }
+      },
+      "by_generator_primary_metrics": {
+        "qwen35_9b": {
+          "f1_generated": 0.9751643669489563,
+          "balanced_accuracy": 0.9752467937252989
+        },
+        "gemma3_12b": {
+          "f1_generated": 0.9821731076587481,
+          "balanced_accuracy": 0.9821725721161251
+        },
+        "llama31_8b_instruct": {
+          "f1_generated": 0.9415860380061287,
+          "balanced_accuracy": 0.9422999510236032
+        },
+        "ministral_8b": {
+          "f1_generated": 0.940888745589582,
+          "balanced_accuracy": 0.9412710896484306
+        },
+        "aya_expanse_8b": {
+          "f1_generated": 0.987348825542921,
+          "balanced_accuracy": 0.9874542165927445
+        },
+        "command_r7b": {
+          "f1_generated": 0.9351438714354383,
+          "balanced_accuracy": 0.9355582365349973
+        },
+        "phi_4": {
+          "f1_generated": 0.9608335205137909,
+          "balanced_accuracy": 0.961175690255541
+        },
+        "pangea_7b": {
+          "f1_generated": 0.8860310584974144,
+          "balanced_accuracy": 0.8854223953678482
+        }
+      }
+    }
+  },
+  "paired_vs_C_1": {
+    "0.1": {
+      "mean_delta_f1_generated": -0.013658910737666499,
+      "median_delta_f1_generated": -0.01133356485078535,
+      "mean_delta_balanced_accuracy": -0.012849890304579465,
+      "median_delta_balanced_accuracy": -0.010753931544865925,
+      "cells_improved_f1": 5,
+      "cells_degraded_f1": 68,
+      "cells_tied_f1": 7,
+      "languages_with_positive_mean_f1_delta": 0,
+      "generators_with_positive_mean_f1_delta": 0,
+      "by_language_mean_f1_delta": {
+        "Chinese": -0.018573533019272254,
+        "English": -0.016373967970436443,
+        "French": -0.005468817410999943,
+        "German": -0.014665415886001662,
+        "Italian": -0.012825927623103625,
+        "Korean": -0.020983441134862627,
+        "Romanian": -0.014530662641249484,
+        "Russian": -0.014014095474587984,
+        "Spanish": -0.010284747632531455,
+        "Turkish": -0.008868498583619516
+      },
+      "by_generator_mean_f1_delta": {
+        "qwen35_9b": -0.009960774474193957,
+        "gemma3_12b": -0.008133128795914768,
+        "llama31_8b_instruct": -0.02232151150813493,
+        "ministral_8b": -0.011390119634526907,
+        "aya_expanse_8b": -0.008611690600974664,
+        "command_r7b": -0.014759421956176666,
+        "phi_4": -0.012448100600966305,
+        "pangea_7b": -0.021646538330443797
+      },
+      "largest_positive_cell_delta": {
+        "language": "French",
+        "source_generator": "command_r7b",
+        "f1_generated": 0.009207920792079216,
+        "balanced_accuracy": 0.010000000000000009
+      },
+      "largest_negative_cell_delta": {
+        "language": "German",
+        "source_generator": "command_r7b",
+        "f1_generated": -0.05049459397285483,
+        "balanced_accuracy": -0.04591836734693877
+      }
+    },
+    "10.0": {
+      "mean_delta_f1_generated": -0.002785530771415111,
+      "median_delta_f1_generated": 0.0,
+      "mean_delta_balanced_accuracy": -0.0029046581231905013,
+      "median_delta_balanced_accuracy": 0.0,
+      "cells_improved_f1": 23,
+      "cells_degraded_f1": 39,
+      "cells_tied_f1": 18,
+      "languages_with_positive_mean_f1_delta": 2,
+      "generators_with_positive_mean_f1_delta": 4,
+      "by_language_mean_f1_delta": {
+        "Chinese": -0.0064158010257402,
+        "English": -0.0032174653602325687,
+        "French": -0.0019804215746697246,
+        "German": 0.00021837170152660956,
+        "Italian": -0.0026503409438012743,
+        "Korean": -0.0016838445169496397,
+        "Romanian": 0.0005486319202726991,
+        "Russian": -0.006058213956496514,
+        "Spanish": -0.005316664180904068,
+        "Turkish": -0.0012995597771564282
+      },
+      "by_generator_mean_f1_delta": {
+        "qwen35_9b": 1.7270443881989283e-05,
+        "gemma3_12b": 0.0021519342972957213,
+        "llama31_8b_instruct": 0.002279826509043914,
+        "ministral_8b": -0.002397586051054235,
+        "aya_expanse_8b": 0.0005757545216098503,
+        "command_r7b": -0.007032506419672113,
+        "phi_4": -0.004765123353753076,
+        "pangea_7b": -0.013113816118672938
+      },
+      "largest_positive_cell_delta": {
+        "language": "Chinese",
+        "source_generator": "llama31_8b_instruct",
+        "f1_generated": 0.012256106373753406,
+        "balanced_accuracy": 0.01041666666666674
+      },
+      "largest_negative_cell_delta": {
+        "language": "Chinese",
+        "source_generator": "pangea_7b",
+        "f1_generated": -0.03825248692441796,
+        "balanced_accuracy": -0.03645833333333326
+      }
+    }
+  },
+  "replacement_criteria": {
+    "0.1": {
+      "mean_f1_delta_at_least_0_005": false,
+      "mean_balanced_accuracy_delta_at_least_0_005": false,
+      "positive_language_f1_delta_at_least_6_of_10": false,
+      "no_language_mean_f1_delta_below_minus_0_01": false
+    },
+    "10.0": {
+      "mean_f1_delta_at_least_0_005": false,
+      "mean_balanced_accuracy_delta_at_least_0_005": false,
+      "positive_language_f1_delta_at_least_6_of_10": false,
+      "no_language_mean_f1_delta_below_minus_0_01": true
+    }
+  },
+  "recommended_C": 1.0,
+  "selected_C": null,
+  "explicit_scientific_freeze_required": true,
+  "primary_classifier_remains_logistic_regression": true,
+  "test_data_used": false,
+  "comparison_payload_sha256": "db5acaf97a4ef2a36a10f630f448a9e3894aa12fde22347347055e003528ea1d"
+}

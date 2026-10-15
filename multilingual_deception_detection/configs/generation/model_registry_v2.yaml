@@ -1,0 +1,159 @@
+schema_version: 2
+registry_id: maideup_generation_model_registry_v2
+backends:
+  - backend_key: qwen35_9b
+    display_name: Qwen3.5-9B
+    local_path: /WAVE/datasets/oignat_lab/QWEN3.5_9B
+    detected_identity: Qwen/Qwen3.5-9B
+    expected_model_type: qwen3_5
+    expected_architecture: Qwen3_5ForConditionalGeneration
+    modality: multimodal
+    instruction_tuned: true
+    loader_family: image_text_to_text
+    tokenizer_required: true
+    processor_required: true
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: gemma3_12b
+    display_name: Gemma3-12B-IT
+    local_path: /WAVE/datasets/oignat_lab/Gemma3
+    detected_identity: google/gemma-3-12b-it
+    expected_model_type: gemma3
+    expected_architecture: Gemma3ForConditionalGeneration
+    modality: multimodal
+    instruction_tuned: true
+    loader_family: image_text_to_text
+    tokenizer_required: true
+    processor_required: true
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: llama31_8b_instruct
+    display_name: Meta-Llama-3.1-8B-Instruct
+    local_path: /WAVE/datasets/oignat_lab/Meta-Llama-3.1-8B-Instruct
+    detected_identity: meta-llama/Meta-Llama-3.1-8B-Instruct
+    expected_model_type: llama
+    expected_architecture: LlamaForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: ministral_8b
+    display_name: Ministral-8B-Instruct-2410
+    local_path: /WAVE/datasets/oignat_lab/Mistral
+    detected_identity: mistralai/Ministral-8B-Instruct-2410
+    expected_model_type: mistral
+    expected_architecture: MistralForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+    tokenizer_kwargs:
+      fix_mistral_regex: true
+
+  - backend_key: aya_expanse_8b
+    display_name: Aya Expanse 8B
+    local_path: /WAVE/datasets/oignat_lab/AyaExpanse
+    detected_identity: CohereLabs/aya-expanse-8B
+    expected_model_type: cohere
+    expected_architecture: CohereForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: command_r7b
+    display_name: Command-R7B 12-2024
+    local_path: /WAVE/datasets/oignat_lab/c4ai-command-r7b-12-2024
+    detected_identity: CohereLabs/c4ai-command-r7b-12-2024
+    expected_model_type: cohere2
+    expected_architecture: Cohere2ForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: phi_4
+    display_name: Phi-4
+    local_path: /WAVE/datasets/oignat_lab/Phi
+    local_snapshot_fingerprint_sha256: cdc50b56290723830e140ebfc6bded29dc0b56697f22876d553dee18c93957ab
+    snapshot_status: authorized_local_snapshot
+    detected_identity: microsoft/phi-4
+    remote_repository: microsoft/phi-4
+    checkpoint_revision: 187ef0342fff0eb3333be9f00389385e95ef0b61
+    runtime_stopping_policy_provenance:
+      repository: microsoft/phi-4
+      revision: 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+      effective_eos_token_ids: [100257, 100265]
+    checkpoint_generation_eos_token_ids: [100265]
+    checkpoint_transformers_version: 4.47.0
+    expected_model_type: phi3
+    expected_architecture: Phi3ForCausalLM
+    modality: text_only
+    instruction_tuned: true
+    loader_family: causal_lm
+    model_class: AutoModelForCausalLM
+    handler_family: tokenizer_direct
+    expected_tokenizer_class: GPT2Tokenizer
+    expected_processor_class: null
+    tokenizer_required: true
+    processor_required: false
+    chat_template_required: true
+    runtime_dtype: bfloat16
+    context_limit: 16384
+    model_native_eos_token_ids: [100257, 100265]
+    model_native_pad_token_id: 100349
+    trust_remote_code: false
+    enabled: true
+
+  - backend_key: pangea_7b
+    display_name: Pangea-7B-HF
+    local_path: /WAVE/datasets/oignat_lab/Pangea-7B-hf
+    local_snapshot_fingerprint_sha256: fc41f443217b57a51b767bcc1e9321a929df44ecfb052dc41fd216efe8151625
+    snapshot_status: authorized_local_snapshot
+    detected_identity: neulab/Pangea-7B-hf
+    remote_repository: neulab/Pangea-7B-hf
+    checkpoint_revision: b53e887e55c8ed18e233c598510248272f0ba39e
+    checkpoint_transformers_version: 4.45.2
+    expected_model_type: llava_next
+    expected_architecture: LlavaNextForConditionalGeneration
+    expected_text_model_type: qwen2
+    expected_text_architecture: Qwen2ForCausalLM
+    modality: multimodal_text_only_execution
+    instruction_tuned: true
+    loader_family: llava_next_full_wrapper
+    model_class: LlavaNextForConditionalGeneration
+    handler_family: processor_text_only
+    expected_tokenizer_class: Qwen2Tokenizer
+    expected_processor_class: LlavaNextProcessor
+    tokenizer_required: true
+    processor_required: true
+    chat_template_required: true
+    runtime_dtype: float16
+    context_limit: 32768
+    model_native_eos_token_ids: [151645]
+    model_native_pad_token_id: 151643
+    image_token_id: 151646
+    resize_token_embeddings: true
+    trust_remote_code: false
+    enabled: true

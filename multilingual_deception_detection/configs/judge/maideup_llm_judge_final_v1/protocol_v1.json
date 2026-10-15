@@ -1,0 +1,57 @@
+{
+  "schema_version": "maideup_single_judge_zero_shot_protocol_v1",
+  "status": "ZERO_SHOT_PROTOCOL_IMPLEMENTED_PENDING_QUALIFICATION_CANARY",
+  "conditions": [
+    "ZS_BINARY",
+    "ZS_CONFIDENCE"
+  ],
+  "conditions_are_independent_inference_universes": true,
+  "cross_condition_prediction_reuse": false,
+  "population": {
+    "primary_reference_targets": 9599,
+    "primary_reference_review_realizations": 86391,
+    "judges": 8,
+    "reference_calls_per_condition_before_demonstration_exclusions": 691128,
+    "reference_calls_for_two_zero_shot_conditions_before_demonstration_exclusions": 1382256,
+    "secondary_test_reference_targets": 966,
+    "secondary_test_reference_calls_per_condition": 69552,
+    "final_scored_population_status": "PENDING_MANUAL_DEMONSTRATION_SELECTION_AND_EXCLUSION_FREEZE",
+    "production_call_universe_materialized": false
+  },
+  "call_universe": {
+    "per_condition": "each retained target's one HUMAN plus eight generated realizations, each independently judged by all eight judges",
+    "seen": "generator A realization judged by A; HUMAN target prediction by A",
+    "cross": "generator A realization judged by B for ordered A != B; HUMAN target prediction by B",
+    "logo_nonself": "judge B uses HUMAN plus one balanced assigned realization per target from the seven generators other than B",
+    "regimes_create_inference_calls": false,
+    "eligible_zero_shot_predictions_may_be_referenced_by_multiple_analysis_regimes": true
+  },
+  "labels": [
+    "HUMAN",
+    "AI GENERATED"
+  ],
+  "release_label_projection": {
+    "HUMAN": "HUMAN",
+    "GENERATED": "AI GENERATED"
+  },
+  "strict_parsing": {
+    "repair": false,
+    "salvage": false,
+    "malformed_response_retry": false,
+    "infrastructure_retry_identical_call_only": true,
+    "raw_response_preservation_required": true
+  },
+  "few_shot_status": {
+    "inference_permitted": false,
+    "candidate_lists_created": true,
+    "final_examples_selected": false,
+    "exclusion_manifest_frozen": false,
+    "final_logo_allocation_created": false
+  },
+  "forbidden_in_this_protocol_stage": [
+    "model weight loading",
+    "LLM inference",
+    "SLURM submission",
+    "full production call manifest materialization"
+  ]
+}

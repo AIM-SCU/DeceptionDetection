@@ -1,0 +1,15 @@
+{
+  "schema_version": "maideup_detector_validation_stage3_reconciliation_v2",
+  "status": "PASS",
+  "expected_results": 240,
+  "completed_valid_results": 240,
+  "missing_cells": [],
+  "malformed_cells": [],
+  "scientific_hash_mismatches": [],
+  "implementation_hash_mismatches": [],
+  "cache_hash_mismatches": [],
+  "invalid_convergence_cells": [],
+  "unexpected_entries": [],
+  "failure_artifacts": [],
+  "duplicate_identities": []
+}

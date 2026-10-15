@@ -1,0 +1,36 @@
+{
+  "schema_version": "maideup_single_judge_serialization_contract_v2",
+  "serialization_forms": ["bare_json", "json_fence"],
+  "bare_json": {
+    "grammar": "The complete UTF-8 decoded model response is one JSON object; JSON whitespace is governed by the existing strict parser."
+  },
+  "json_fence": {
+    "byte_grammar": "b'```json\\n' + INNER_JSON_UTF8 + b'\\n```'",
+    "prefix_utf8": "```json\n",
+    "suffix_utf8": "\n```",
+    "language_tag": "json",
+    "language_tag_case_sensitive": true,
+    "newline": "LF",
+    "outer_whitespace_permitted": false,
+    "inner_fence_marker_permitted": false,
+    "inner_requirement": "After exact lossless outer removal, the complete inner text must pass the unchanged v1 strict condition schema parser."
+  },
+  "forbidden": [
+    "prose_before_or_after_json",
+    "embedded_object_search_or_regex_salvage",
+    "python_dictionary_syntax",
+    "single_quote_conversion",
+    "key_insertion_deletion_or_duplicate_repair",
+    "label_normalization",
+    "confidence_coercion_or_numeric_string_conversion",
+    "NaN_or_Infinity",
+    "multiple_JSON_objects",
+    "unlabeled_or_other_language_fences",
+    "nested_fences",
+    "CRLF_fence_delimiters",
+    "partial_or_truncated_JSON_or_fence"
+  ],
+  "raw_response_mutation_permitted": false,
+  "semantic_repair_permitted": false,
+  "applies_identically_to_all_judge_backends": true
+}

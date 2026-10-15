@@ -1,0 +1,140 @@
+{
+  "artifacts": {
+    "eligibility_overlay": {
+      "bytes": 3697231,
+      "path": "detector_eligibility_overlay_v1.jsonl",
+      "rows": 9673,
+      "sha256": "bc45a39745f3430a1b6b9add3cca1faaf3048e8d603b7f75e055a210ddbfdf13"
+    },
+    "matched_population": {
+      "bytes": 6980338,
+      "path": "detector_matched_population_v1.jsonl",
+      "rows": 9599,
+      "sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1"
+    }
+  },
+  "counts": {
+    "by_language": {
+      "Chinese": {
+        "before": 949,
+        "eligible": 947,
+        "excluded": 2
+      },
+      "English": {
+        "before": 983,
+        "eligible": 983,
+        "excluded": 0
+      },
+      "French": {
+        "before": 979,
+        "eligible": 979,
+        "excluded": 0
+      },
+      "German": {
+        "before": 974,
+        "eligible": 974,
+        "excluded": 0
+      },
+      "Italian": {
+        "before": 978,
+        "eligible": 977,
+        "excluded": 1
+      },
+      "Korean": {
+        "before": 953,
+        "eligible": 946,
+        "excluded": 7
+      },
+      "Romanian": {
+        "before": 972,
+        "eligible": 960,
+        "excluded": 12
+      },
+      "Russian": {
+        "before": 969,
+        "eligible": 958,
+        "excluded": 11
+      },
+      "Spanish": {
+        "before": 962,
+        "eligible": 962,
+        "excluded": 0
+      },
+      "Turkish": {
+        "before": 954,
+        "eligible": 913,
+        "excluded": 41
+      }
+    },
+    "by_split": {
+      "test": {
+        "before": 973,
+        "eligible": 966,
+        "excluded": 7
+      },
+      "train": {
+        "before": 7736,
+        "eligible": 7679,
+        "excluded": 57
+      },
+      "validation": {
+        "before": 964,
+        "eligible": 954,
+        "excluded": 10
+      }
+    },
+    "detector_eligible_generated_rows": 76792,
+    "detector_eligible_human_rows": 9599,
+    "detector_eligible_longform_rows": 86391,
+    "detector_eligible_targets": 9599,
+    "logo_models_per_classifier": 80,
+    "matched_core_targets_before_detector_quality_rule": 9673,
+    "per_seen_source_models": 80,
+    "source_target_evaluation_cells_per_classifier": 640,
+    "u_fffd_codepoint_occurrences": 84,
+    "u_fffd_ineligible_targets": 74,
+    "u_fffd_offending_generated_rows": 75,
+    "u_fffd_offending_human_rows": 0,
+    "u_fffd_offending_realization_rows": 75,
+    "u_fffd_offending_rows_by_backend": {
+      "aya_expanse_8b": 1,
+      "command_r7b": 59,
+      "gemma3_12b": 0,
+      "llama31_8b_instruct": 11,
+      "ministral_8b": 3,
+      "pangea_7b": 0,
+      "phi_4": 0,
+      "qwen35_9b": 1
+    }
+  },
+  "frozen_inputs": {
+    "matched_longform": {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/data/releases/maideup_multigen_v2_final_v1/benchmarks/matched_core/matched_8_backend_longform_v1.jsonl",
+      "sha256": "00b88ecdb3eff9cff3addb1f83f2353c0f7e3c43ec79e0f2e202ca80209cdfaf"
+    },
+    "matched_targets": {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/data/releases/maideup_multigen_v2_final_v1/benchmarks/matched_core/matched_8_backend_targets_v1.jsonl",
+      "sha256": "91b75d1ec3b08eee2a133468b87e2a97865a12f4e87172ea3a292c7bc6671b7a"
+    },
+    "release_manifest": {
+      "path": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection/multilingual_deception_detection/data/releases/maideup_multigen_v2_final_v1/maideup_multigen_v2_final_release_manifest_v1.json",
+      "sha256": "996fbe72068e03ce7e4d1f925d5f8e035bbae99a99bf5d4bd60e1ee4bb381a9b"
+    }
+  },
+  "integrity": {
+    "complete_eight_backend_coverage_for_every_eligible_target": true,
+    "generated_rows_per_eligible_target": 8,
+    "human_rows_per_eligible_target": 1,
+    "source_release_rows_modified": 0,
+    "target_split_changes": 0
+  },
+  "policy": {
+    "repair_permitted": false,
+    "rule": "exclude target globally if any HUMAN or accepted GENERATED rendered realization contains U+FFFD",
+    "scope": "human plus all eight generators; all detector regimes; frozen original split"
+  },
+  "policy_version": "maideup_detector_u_fffd_global_target_exclusion_v1",
+  "population_hash": "752feee118d842f5068ae078a03302bd1ec9337514fe2c581d9e9b76b863cbfe",
+  "schema_version": "maideup_detector_population_manifest_v1",
+  "verdict": "PASS"
+}

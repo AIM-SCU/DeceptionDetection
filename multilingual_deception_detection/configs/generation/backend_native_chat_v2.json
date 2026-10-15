@@ -1,0 +1,50 @@
+{
+  "backend_native_chat_config_id": "maideup_backend_native_chat_v2",
+  "gemma3_12b": {
+    "model_native_eos_token_ids": [
+      1,
+      106
+    ],
+    "model_native_pad_token_id": 0,
+    "template_interface": "processor.apply_chat_template",
+    "text_only": true
+  },
+  "other_backends": {
+    "unchanged_from_runtime_v2": true
+  },
+  "pangea_7b": {
+    "embedding_resize_required": true,
+    "forbid_dummy_image": true,
+    "image_token_id": 151646,
+    "model_class": "LlavaNextForConditionalGeneration",
+    "model_native_eos_token_ids": [
+      151645
+    ],
+    "model_native_pad_token_id": 151643,
+    "no_image_inputs_required": true,
+    "processor_call": "processor(text=rendered,images=None,return_tensors=pt)",
+    "runtime_dtype": "float16",
+    "semantic_messages_unchanged": true,
+    "template_interface": "processor.tokenizer.apply_chat_template",
+    "text_only": true
+  },
+  "phi_4": {
+    "add_generation_prompt": true,
+    "model_native_eos_token_ids": [
+      100257,
+      100265
+    ],
+    "model_native_pad_token_id": 100349,
+    "native_direct_tokenization": true,
+    "semantic_messages_unchanged": true,
+    "template_interface": "tokenizer.apply_chat_template",
+    "text_only": true
+  },
+  "qwen35_9b": {
+    "chat_template_mode": "direct_response",
+    "enable_thinking": false,
+    "semantic_messages_unchanged": true,
+    "template_interface": "tokenizer.apply_chat_template",
+    "text_only": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "metric_schema_version": "maideup_detector_metric_record_v1",
+  "status": "completed_point_metrics_only",
+  "identity": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "metric_implementation_version": "compute_maideup_detector_metrics_v1",
+    "metric_implementation_sha256": "a45ae340c7e90fd12cd83a88cac34dba84e63042b4fec42dc103751a82f6009a",
+    "prediction_artifact_sha256": "1919230821b231cb53be60bc2737986efd2c379540a0bcf51ddaf6dc7948332f",
+    "prediction_payload_sha256": "982fd9b19792871a0d71550c4748aa08b820abb18f8e0db44c6cd867f6587f4a",
+    "prediction_group_identity_sha256": "6dad60bb32a22ea918813b16919dd30ab2ea07411e10220228c7804864351763",
+    "classifier": "linear_svc",
+    "representation": "unmasked_primary",
+    "language": "German",
+    "regime": "logo",
+    "source_generator": null,
+    "target_generator": "ministral_8b",
+    "heldout_generator": "ministral_8b",
+    "test_population_sha256": "877fec6e021a0bfbce842cf33b5a36c96c7954e32b189108ef3302f29ff5c318",
+    "model_artifact_sha256": "1b9ed659135f533e290720174a03025b515782bddffe7dd06b026d8fce0ed0b2",
+    "vectorizer_artifact_sha256": "56085fdd22346f22a0d471670080a6c6ddff4a3b34f7ad3fb8dd6efb79ec28e3",
+    "classifier_configuration_sha256": "6dec032994544ed50b86e025df958e54d2105fc9fc1461b8f7186a4a309ef9e4",
+    "decision_rule": "GENERATED if decision_function >= 0",
+    "frozen_threshold_or_boundary": 0.0,
+    "n_rows": 200
+  },
+  "metric_identity_sha256": "f862111af76705d2fe95422f0cbe3367428ab1efed7a3b2bc93919d168a1039d",
+  "primary": {
+    "generated_f1": 0.9295774647887324,
+    "balanced_accuracy": 0.925
+  },
+  "secondary": {
+    "accuracy": 0.925,
+    "macro_f1": 0.9246817805227084,
+    "roc_auc": 0.988,
+    "average_precision": 0.9896590187746921,
+    "generated_precision": 0.8761061946902655,
+    "generated_recall": 0.99,
+    "predicted_generated_rate": 0.565,
+    "tn": 86,
+    "fp": 14,
+    "fn": 1,
+    "tp": 99
+  },
+  "metric_payload_sha256": "1b6a5fa10d6c6e77e075b07ca328eab4b2444cca639973a8b2c87d99a4eb2eb5"
+}

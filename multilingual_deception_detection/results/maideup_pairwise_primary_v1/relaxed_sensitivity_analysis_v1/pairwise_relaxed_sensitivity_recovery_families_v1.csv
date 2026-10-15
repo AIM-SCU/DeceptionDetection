@@ -1,0 +1,65 @@
+analysis_label,judge_id,recovery_family,recovered_calls,rule_incidence_calls,performance_by_pathway
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,Markdown fence,2921,2922,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,surrounding prose,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,key normalization,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,label normalization,7,8,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,single quotes,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,trailing comma,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,plain-text assignment,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::aya_expanse_8b,permitted combined pathway,1,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,Markdown fence,2425,2438,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,surrounding prose,371,374,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,key normalization,94,577,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,label normalization,4,6,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,single quotes,21,22,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,trailing comma,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,plain-text assignment,9,477,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::command_r7b,permitted combined pathway,484,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,Markdown fence,38396,38396,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,surrounding prose,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,key normalization,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,label normalization,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,single quotes,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,trailing comma,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,plain-text assignment,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::gemma3_12b,permitted combined pathway,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,Markdown fence,360,363,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,surrounding prose,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,key normalization,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,label normalization,209,212,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,single quotes,3,3,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,trailing comma,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,plain-text assignment,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::llama31_8b_instruct,permitted combined pathway,3,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,Markdown fence,9277,9298,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,surrounding prose,27,27,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,key normalization,29,98,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,label normalization,38,49,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,single quotes,10,10,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,trailing comma,3,3,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,plain-text assignment,1,58,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::ministral_8b,permitted combined pathway,78,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,Markdown fence,82,82,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,surrounding prose,2,2,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,key normalization,125,127,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,label normalization,163,165,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,single quotes,5,5,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,trailing comma,12,12,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,plain-text assignment,1,1,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::pangea_7b,permitted combined pathway,2,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,Markdown fence,38384,38394,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,surrounding prose,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,key normalization,0,1,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,label normalization,0,9,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,single quotes,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,trailing comma,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,plain-text assignment,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::phi_4,permitted combined pathway,10,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,Markdown fence,24,25,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,surrounding prose,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,key normalization,6,6,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,label normalization,32,34,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,single quotes,11,12,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,trailing comma,1,1,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,plain-text assignment,0,0,NOT CALCULATED
+RELAXED_POSTHOC_SENSITIVITY,pairwise_primary_v1::qwen35_9b,permitted combined pathway,2,0,NOT CALCULATED

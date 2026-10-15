@@ -1,0 +1,73 @@
+{
+  "schema_version": "maideup_detector_linearsvc_c_freeze_v2",
+  "status": "FROZEN_AFTER_STAGE3_VALIDATION",
+  "classifier": "linear_svc",
+  "role": "SENSITIVITY",
+  "selected_C": 1.0,
+  "default_C": 1.0,
+  "evaluated_C_values": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "rejected_C_values": [
+    0.1,
+    10.0
+  ],
+  "default_retained": true,
+  "frozen_classifier_configuration": {
+    "classifier": "linear_svc",
+    "role": "SENSITIVITY",
+    "penalty": "l2",
+    "loss": "squared_hinge",
+    "dual": true,
+    "tol": 0.0001,
+    "C": 1.0,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "class_weight": "balanced",
+    "max_iter": 20000,
+    "random_state": 12345,
+    "sample_weight": null,
+    "decision_rule": "GENERATED if decision_function >= 0",
+    "decision_boundary": 0.0,
+    "probability_calibration": false
+  },
+  "protocol_config_path": "configs/maideup_detector_validation_protocol_v2.json",
+  "protocol_config_sha256": "2df92e34df611bcc2327096053ac3854f8dcdfe70c9666794866f515d3078210",
+  "lowercase_freeze_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage1_v2/reconciliation/lowercase_freeze_v2.json",
+  "lowercase_freeze_file_sha256": "7bc28549f235af851da3f58f681fd3182fb4feec2f7ce40580deb9d7dbe9ca00",
+  "lowercase_freeze_payload_sha256": "d5c5495bdd1e80fa3633105a2e56b84ac3619727086e70ff6c7d89c1e952a3f6",
+  "lr_c_freeze_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage2_lr_c_v2/reconciliation/lr_c_freeze_v2.json",
+  "lr_c_freeze_file_sha256": "b2d5be5180023e8f4fb3dc239a25c6e7d81f321df4a34a376d19289e0a83efc0",
+  "lr_c_freeze_payload_sha256": "db483a56f0a004d45defe5c33cf3507bf022338030a9dbac0752b2210884c1e0",
+  "stage3_reconciliation_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage3_linearsvc_c_v2/reconciliation/stage3_reconciliation_v2.json",
+  "stage3_reconciliation_sha256": "8ce175eef4b1ca31a39f8aa2219cd2836a20312c399bb292c9b21bff9bcc1fa8",
+  "stage3_comparison_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage3_linearsvc_c_v2/reconciliation/linearsvc_c_review_v2.json",
+  "stage3_comparison_file_sha256": "5a40e4f36fb349b0d4f2b117e9139c9c73fa4ae40c9a95bf634323cd0b5292a0",
+  "stage3_comparison_payload_sha256": "db5acaf97a4ef2a36a10f630f448a9e3894aa12fde22347347055e003528ea1d",
+  "replacement_criteria_results": {
+    "0.1": {
+      "mean_f1_delta_at_least_0_005": false,
+      "mean_balanced_accuracy_delta_at_least_0_005": false,
+      "positive_language_f1_delta_at_least_6_of_10": false,
+      "no_language_mean_f1_delta_below_minus_0_01": false
+    },
+    "10.0": {
+      "mean_f1_delta_at_least_0_005": false,
+      "mean_balanced_accuracy_delta_at_least_0_005": false,
+      "positive_language_f1_delta_at_least_6_of_10": false,
+      "no_language_mean_f1_delta_below_minus_0_01": true
+    }
+  },
+  "decision_statement": "Retain default LinearSVC C=1; neither C=0.1 nor C=10 satisfied the prospective replacement rule.",
+  "per_language_C_allowed": false,
+  "per_generator_C_allowed": false,
+  "probability_calibration_allowed": false,
+  "test_data_used": false,
+  "stage3_results_rewritten": false,
+  "further_svc_hyperparameter_exploration_authorized": false,
+  "decision_timestamp_utc": "2026-09-08T16:11:59Z",
+  "scientific_approver": "user_explicit_scientific_decision_2026-09-08",
+  "freeze_payload_sha256": "162841e731117ac44883408b9d1b748448e99e80eaa2f74874568bb6220755c8"
+}

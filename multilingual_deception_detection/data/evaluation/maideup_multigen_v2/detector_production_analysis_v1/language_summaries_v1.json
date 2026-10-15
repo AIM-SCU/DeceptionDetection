@@ -1,0 +1,5417 @@
+{
+  "schema_version": "maideup_detector_language_summaries_v1",
+  "status": "COMPLETED",
+  "provenance": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "metric_reconciliation_sha256": "4c7096f5ddbbf9f3478c265d48dc185edb6411796f9a9dd00090973d7e3f1789",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "analysis_contract_sha256": "8441efde6294cfef58a2593d949001ba9075963a064d03c4066987ef00521d5e",
+    "analysis_implementation_sha256": "4f5cd101968cd68bc368cb05f1cb41fcc0bcfae06c5555d1e6b4b2e987629be4",
+    "numpy_version": "2.2.6"
+  },
+  "records": [
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.9165559635119382,
+      "cell_count": 8,
+      "identity_sha256": "648d1336de73c0515da7d4f5d5a02b4a5a62628d04b7a213555f877e5ad18382"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.9669066089183543,
+      "cell_count": 8,
+      "identity_sha256": "fbaa24b9cd6f9973d284cf3f2c0249cb0384f15ec7d0cd8bf026c3e8cdc256d1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.9647016805058346,
+      "cell_count": 8,
+      "identity_sha256": "c6dfa058452d65537088f4c6fbdef05db9ecca23df9ef2de15c30809b9d089ba"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.9623332577986554,
+      "cell_count": 8,
+      "identity_sha256": "b225a5e50ca28c595a910f0fb96bb669ae385e61d2d1bc505b542501fdac6dff"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.9553153302755715,
+      "cell_count": 8,
+      "identity_sha256": "019c7cc87de0b46d71f0f3a43e7c25285fa82713744c791665aa345d436e3bc4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.9544033874566719,
+      "cell_count": 8,
+      "identity_sha256": "7780f82e4152579c4ab95e95d8eeca3218b5ec4a22da48dc952ad06c409784bc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.9651304967127434,
+      "cell_count": 8,
+      "identity_sha256": "386e164552d7fe88915940cf9b73a02fa29a8bc1092e3f88b19a74cf4902a124"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.9530011049815023,
+      "cell_count": 8,
+      "identity_sha256": "1b065ec0a8cd1e5fa4d426ff17a54c257c8271b71ad9656e58fd9bfeab43ae07"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.9704442829601015,
+      "cell_count": 8,
+      "identity_sha256": "c334265505cf1381a1a612d92b0bf015e3b324520cf5a5709ef8e937aa7cb76c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.9556710765021292,
+      "cell_count": 8,
+      "identity_sha256": "0cf51803569d0254f56a04bb72e88e22b9ffa6cdf5400679daac8e3cfd31eb18"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.5447767231580827,
+      "cell_count": 56,
+      "identity_sha256": "f70932bc22b212ff4040d7ad78448a73ad7de6c578d911e50b7f32013901c055"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.7651549817764699,
+      "cell_count": 56,
+      "identity_sha256": "a48fca3c684967b81824aa0edbef29f01f1374b713a54aeb23676049aa305253"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.7425653707891345,
+      "cell_count": 56,
+      "identity_sha256": "9e7e8ceb44d17e29e02bf8c5536ba3fd07d18751a0801c2f4f07c5b66ae5868b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.7312198081015769,
+      "cell_count": 56,
+      "identity_sha256": "aac87d5924204e477a1372a624ed970021ee89411a5fde51074868efae6577c9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.7215077041166499,
+      "cell_count": 56,
+      "identity_sha256": "74e6e2da595c9cf98d526ce241e55028139b239b9c30b871499b31ea32c60541"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.6250212910620736,
+      "cell_count": 56,
+      "identity_sha256": "8ac473e95ba02d0e260bdf52f60c7f43f640085bd1a52070fa92495864895c8a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.6310933010089779,
+      "cell_count": 56,
+      "identity_sha256": "62fb8c072bb77e8e1624b6a0f6ed5b078be80b4cbf65acfe79b798b8ca5731c6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.5989832781484894,
+      "cell_count": 56,
+      "identity_sha256": "1851347d669aac82904d5a4c093e8d06d19eccb08ec9531a645ef3821269e727"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.7536053984391647,
+      "cell_count": 56,
+      "identity_sha256": "88ab11d0958d80204e74387ca55c9aa933459862550a755dd36395bdd1859015"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.5699182104618559,
+      "cell_count": 56,
+      "identity_sha256": "e27f06734e174ee41115a81cb772f1dde8c88b5bb1688e9ec06dceb8a79ffb07"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.7908362950073831,
+      "cell_count": 8,
+      "identity_sha256": "98f2b07190f329d12da04ddfd73cb6845d456fdb43fc0ad78df362ef3e67d053"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.888430121700311,
+      "cell_count": 8,
+      "identity_sha256": "e570cc9d848ace0fd958b90d01a97f9af10bbbac781232d7c30982b09f52b7f7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.9018844031617103,
+      "cell_count": 8,
+      "identity_sha256": "9ab5dd7fa85cd16eb3ea9941630044f9a1c93d9870bfe016ad4671ed0490ff59"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.9039854123134339,
+      "cell_count": 8,
+      "identity_sha256": "7ea98a8fd757ed08b43f16a85a71e9c6c3ba1ddcb614c7ba772966906341e243"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.8546245129898686,
+      "cell_count": 8,
+      "identity_sha256": "81f9259620060233be8a98e831c6773fe7f1bd2aad3cafb9727a81bc4b8583a8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.8522605059298367,
+      "cell_count": 8,
+      "identity_sha256": "7ba861533c6463295719af0ffa4a21dda8e2f77c952017920e48406fb5235fa9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.8940510092528847,
+      "cell_count": 8,
+      "identity_sha256": "536eec89cd93c3834cb170f73a9dc1108d7832a4e32ab1c33972108a76df1ab4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.8554507398010702,
+      "cell_count": 8,
+      "identity_sha256": "954e74a2a51446dc8d2a5a96788eb58304702d718e17e8e4225bb691a5bca2fb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.9182745307037248,
+      "cell_count": 8,
+      "identity_sha256": "48dfbc848375329f649bf9e95de70858fcfa049d6b1c84c70a382c0c6c64dcab"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.8863604483815652,
+      "cell_count": 8,
+      "identity_sha256": "a7e51292755be2060afe21f79eee8dccd4ab9df0ed4dde82f186fecd4d567ab4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.9199880872285576,
+      "cell_count": 8,
+      "identity_sha256": "b062c53b7d1871432bb74ca2070b15f8d48ddf0cbb30d458af5755a3304e5aed"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.9655581880427198,
+      "cell_count": 8,
+      "identity_sha256": "eeed3091807109646c16a8ed0e6ef986a28c61e0905b09c8779698458c71d211"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.964388817781201,
+      "cell_count": 8,
+      "identity_sha256": "99ecbaa8a4f74ad68a4e6cb91145b66723f7a6282ea9bf731b2b0b4ca250803c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.9650596435587265,
+      "cell_count": 8,
+      "identity_sha256": "5c5a12f0f6ea5e1d4ca3636cfbf35ee73c0ec0cdd9f80e2ef015d63cb1fb350a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.9564583735558765,
+      "cell_count": 8,
+      "identity_sha256": "b9c1c15d89711f988ebd5abe8ef3f634692b24ccbfb8dbe7b57d5bf82ede894f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.9569280852165866,
+      "cell_count": 8,
+      "identity_sha256": "8977b3907b21dd52a61643da3ad5d59f673341c7ff97cbb59313d6214171417f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.9663588425772652,
+      "cell_count": 8,
+      "identity_sha256": "6c6e02c89a72dcef8fb1755ca2a13c4217f52325c9eed45fdcc4249fd29df26e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.9573369842764143,
+      "cell_count": 8,
+      "identity_sha256": "0e77f9ea2fc11b2dd969a1e032f1e4ac7f7797d93df7919dd989ca41e77d92bb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.9744456037887582,
+      "cell_count": 8,
+      "identity_sha256": "6e8363f78526faa868f341237e76bfe11f28fe50cba8921a004839ab187bc58a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.9556568293611891,
+      "cell_count": 8,
+      "identity_sha256": "e089bb351615d481bdc5c2075c39c9fca901e57630a9f06fd85635b70b5949a5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.5386692543984289,
+      "cell_count": 56,
+      "identity_sha256": "ce5b17e0fab93e32762977ac7c15afc549927beb2abded25c0672ff4f9bff010"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.7560541385811683,
+      "cell_count": 56,
+      "identity_sha256": "812b6d2b89ccccddb304d24befc43fc2f55426b5eed0d160fae8f623193e88c1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.7472076986310917,
+      "cell_count": 56,
+      "identity_sha256": "c3cf4166b1b09b54afb2ed14b1f11814d882c34448bfe89452a8fd41314669b9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.7245246469968049,
+      "cell_count": 56,
+      "identity_sha256": "a366ed150e7853e2e8b0ef0ed761af0e45485272aebf0c29e952993701b85d95"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.7175940357390121,
+      "cell_count": 56,
+      "identity_sha256": "71e2603929d2fff75a27ccd203e51e099fafb9436db293ce3af9e20e339192a0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.6058742489188242,
+      "cell_count": 56,
+      "identity_sha256": "0ef73db8859b4ca6597f18013609c5902effb64cca601f70a17fe6ca9c7314bb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.6293993301928704,
+      "cell_count": 56,
+      "identity_sha256": "fe35aaf14faab6c361abb04a88f8668f8c13bfa6d491af354defc8cbea7aa605"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.5859622998211292,
+      "cell_count": 56,
+      "identity_sha256": "d3d02f19d6723a594fb2ea2ec0bc7426c32f8a16cc9a8a6872c2a7614802adc8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.7543325495083594,
+      "cell_count": 56,
+      "identity_sha256": "b710fee07f867da402744f0addc4be451028dde82a75ccc4609682611a6850e1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.5650584616127863,
+      "cell_count": 56,
+      "identity_sha256": "9d5dfeac8068d2a92a0f4681cb398500652340bfd488b887f83e800bda8aa3eb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_f1",
+      "value": 0.8014876992074798,
+      "cell_count": 8,
+      "identity_sha256": "b1115e7432d569a7aa855363e4b16e69ac3a72e02094edf54edd704193c4d3d5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_f1",
+      "value": 0.8941448880610883,
+      "cell_count": 8,
+      "identity_sha256": "90e0da08ad597aedbdc42a8808a48304b08b89bf6c7ecec01c7f5a44fc988625"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_f1",
+      "value": 0.9017530375429483,
+      "cell_count": 8,
+      "identity_sha256": "1b4ff565190536171ee6d677e148d8f8566073a2679c51079762281b1ca8a934"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_f1",
+      "value": 0.900804373662377,
+      "cell_count": 8,
+      "identity_sha256": "d0dc90fb4bfec3aef6dc52719c331cc75fecea3c24ce0519d99094fc7e27eaeb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_f1",
+      "value": 0.8558717421039141,
+      "cell_count": 8,
+      "identity_sha256": "6223a3a085706791d1a3ede39ca841dd04d094bf5a14e41e44066bdafa14a75b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_f1",
+      "value": 0.8565130398586313,
+      "cell_count": 8,
+      "identity_sha256": "20cec77fc825d7a404273d1156f796fcf0c3021ba1aee775b2926309bd4c269e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_f1",
+      "value": 0.9094709131967496,
+      "cell_count": 8,
+      "identity_sha256": "7097ccb053e36f664536099ab3254eedf48569e852c4a42b75a5f776fbcdc3f5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_f1",
+      "value": 0.8527161073078258,
+      "cell_count": 8,
+      "identity_sha256": "7fa0e7d073c2574df3678090702e5df2234ebb71b025e3349d8d7ce9ee16961c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_f1",
+      "value": 0.9141336001774248,
+      "cell_count": 8,
+      "identity_sha256": "a3f7c939f86699ebde09a05735f7a1084d444f13cb9de1676b6cd5ba89794925"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_f1",
+      "value": 0.9029093201869156,
+      "cell_count": 8,
+      "identity_sha256": "6fcfaa0d240f44ff62579d60d46c747c92c265b02073368ab275e8ffe646d20a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.9178370786516856,
+      "cell_count": 8,
+      "identity_sha256": "5066a1b00d6cf666c4c12f86ed28f38d8af2f5444a2eb6f1337173d115653af6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.967139175257732,
+      "cell_count": 8,
+      "identity_sha256": "48c3fad20650cc2291ffbdb1e72e03205f9b2b4c384b6373dcb7e3df082aba04"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "b467702b3330179669e1a6975c7bdf0e1ca255302bebf9142164615cacdd6559"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.9631249999999999,
+      "cell_count": 8,
+      "identity_sha256": "d3a31978863e9463f03da8dd6e51b2352fddcf922c2532788602e3576111b860"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.9561855670103093,
+      "cell_count": 8,
+      "identity_sha256": "bc08438b9e119084d42c59cb95566ea54afa311ab1ae3a9683c5f93cb09b05af"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.9551767676767676,
+      "cell_count": 8,
+      "identity_sha256": "0276dc1b1fa3f290c11d28570f3f7665cdf25369b55849abb1fc4bed13ab28e6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.9651315789473685,
+      "cell_count": 8,
+      "identity_sha256": "8d7eac63753132253481527cbaea252acae789f4170e6bd1fb12f9375f9cc3ac"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.952651515151515,
+      "cell_count": 8,
+      "identity_sha256": "e672a1ed6461f0f8c283ff3b452506b36ce496ba15219e5cde72ad2a09ff9ff5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.9713010204081635,
+      "cell_count": 8,
+      "identity_sha256": "174cac79a19c45c5b224473434992689c53d3aeeaccb715afaaa69bf7481bb33"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.9558423913043479,
+      "cell_count": 8,
+      "identity_sha256": "9bc846f083d3a0c9b425fa98051f0827c502c36c2be3e696d4a2d45e66455e42"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.6794743178170144,
+      "cell_count": 56,
+      "identity_sha256": "30f7e1a9e9a8601a3a93d35f6854dea4faeb66120536588359d2a47f6ec6777e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.8237297496318113,
+      "cell_count": 56,
+      "identity_sha256": "d2bdc02d9d07376abf7176908fd1284dec2a7a8dc072d722e08f00416883540b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.8060714285714283,
+      "cell_count": 56,
+      "identity_sha256": "6b4f14485edcbd54252c7c11aae99ca34d318a9befe282b29e237df118d305ed"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.7990178571428572,
+      "cell_count": 56,
+      "identity_sha256": "82f47eb5acb4ed59ebafad3c4ca5d21f1b2c823d79eabc48c70f3c4f10ee43ae"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.7889359351988219,
+      "cell_count": 56,
+      "identity_sha256": "69a1aa912d8d6c19b68bacb57498c868ace4ae9988aaad90f5fd1631fa3df979"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.7351190476190477,
+      "cell_count": 56,
+      "identity_sha256": "26aeba99bf9c7a1819248742e75f4a0f986950c0f434019f31a8574df9167a92"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.7366541353383461,
+      "cell_count": 56,
+      "identity_sha256": "0540e87c5bca1ba3a061dfc50e234d5a458e09632660fd74dde1e920a2d96921"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.7182539682539684,
+      "cell_count": 56,
+      "identity_sha256": "bacbcf49b36fbd69968f113a9706568840f7eae8698d027e277a6293500d2316"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.8209730320699703,
+      "cell_count": 56,
+      "identity_sha256": "5cf202d4a791a26fba3ccfc63e113b960882952518dac9c2b26ce4119b46b4b4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.7064246894409936,
+      "cell_count": 56,
+      "identity_sha256": "cb9c19f216bda8ea1ced0b82a9d260608d05ff56f489ee71c7cd591af74104e1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.7598314606741573,
+      "cell_count": 8,
+      "identity_sha256": "6db006dbb59e40530dfbade5a7b1cd39c909a764dbc4d38ff95b121426c1764c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.8878865979381444,
+      "cell_count": 8,
+      "identity_sha256": "b1e2bec82d450c01b2462db8ac39daf9fb93e5b0810916a0a998a956be962a05"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.903125,
+      "cell_count": 8,
+      "identity_sha256": "6142025e925eb52da0c06cc99f062571787df9173f8aa41831fcfdf609fcc0f3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.90375,
+      "cell_count": 8,
+      "identity_sha256": "4566d0f94e25e0847d450dc2851725c824a9bec9dd36b7de6cd9ec7d944b824f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.8518041237113403,
+      "cell_count": 8,
+      "identity_sha256": "2e7753cc4c860b3c79c038d6c79182faff42265cedb60bd261a9a071f5c8a3f1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.8465909090909092,
+      "cell_count": 8,
+      "identity_sha256": "b7a93da2b7d22731fd7ba45f0a0062d99722f8d8ef60300dd72137604a4c55d3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.893421052631579,
+      "cell_count": 8,
+      "identity_sha256": "d273f1a016f1d020c74b422e3960f7ab47e75922606ab68e1e4c9cac0ff6a1a7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.8453282828282829,
+      "cell_count": 8,
+      "identity_sha256": "17c581ed947656c8872c3c1169bb1695cfaad4845c154f89b202d3af3f4866c2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.9241071428571428,
+      "cell_count": 8,
+      "identity_sha256": "6018d7099bc4520210b0935a4476669c40a25c9e77ef1d2e97488a320eff6d63"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.8811141304347826,
+      "cell_count": 8,
+      "identity_sha256": "0ba69663fb5110cd90abe3ee3c539f1a697ea7398389b4d33825ba886a04a292"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.9213483146067415,
+      "cell_count": 8,
+      "identity_sha256": "9df60bc877a46aa1671558ce4b5dd2ac29efc7a285c3e8c8f8caef9da3a09308"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.9658505154639175,
+      "cell_count": 8,
+      "identity_sha256": "17ada58adaf807b50c587dda67ac813f66eed605f65e9b94833a9c00885bcaf1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "704648abbd68bfe17f62319f55e741484faddc1249c8eecfa267655207821bc0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "654def3923137612732b914f3110f63531606c153e54fedbfacd8e440046d9d4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.9574742268041236,
+      "cell_count": 8,
+      "identity_sha256": "a9bbe50c1b62558c394cc69bca0f9fc0bc07ee63706511278f6781607480d0f2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.9577020202020203,
+      "cell_count": 8,
+      "identity_sha256": "0a62d2e1d062143d967b4d55603e88031421dc4be1fcce3ab71653256f815f21"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.9664473684210527,
+      "cell_count": 8,
+      "identity_sha256": "af6ea1e6f9a2a8260e40faecb5e3d99969e92c58dda606c208669667f144af3e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.9570707070707071,
+      "cell_count": 8,
+      "identity_sha256": "135aca256c3bd408e071c37f67a5e8fc754f16337e7666aa514e358e53f4fda5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.9751275510204083,
+      "cell_count": 8,
+      "identity_sha256": "56ebe79425ad30fa9babd62300bd7216f771418f6dcbeed107ad5c0a43c069dd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.9558423913043479,
+      "cell_count": 8,
+      "identity_sha256": "20c4df6bda1f1d758992a371040c254edc393f679329c4bd9c6451281203299d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.6785714285714287,
+      "cell_count": 56,
+      "identity_sha256": "d8f84b2461b2b7351e45a845ca5b42d8040defbe1ef43d2cfc86d8873a947816"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.8191273932253311,
+      "cell_count": 56,
+      "identity_sha256": "8a8e76483aaa3c5b3867d975dcf5488c67c00eeb9bce21c8d1b434d48ff2575a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.8094642857142856,
+      "cell_count": 56,
+      "identity_sha256": "97c7b35448f0021373d6ffbf65050e95e981ea0bf365504ee47439f6fcd64936"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.7950892857142859,
+      "cell_count": 56,
+      "identity_sha256": "eb93adf4f1a673f04c734ae727584c19b044fbdc70418c70513b92bba7cb4898"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.7869108983799707,
+      "cell_count": 56,
+      "identity_sha256": "9e1aeff7b41f099595bb3e3a1094261aa86e502e0ca9043548b6058d2a341904"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.7258297258297258,
+      "cell_count": 56,
+      "identity_sha256": "fabb18bcbbca621567817d18dcadff2cddff3b52653259defbd5e868414a2cb6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.7365601503759397,
+      "cell_count": 56,
+      "identity_sha256": "a2fb5ca82cf6bcddd4cf575ae82f1abaaa18d332bff4a8cb995d031c94af9463"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.7135642135642136,
+      "cell_count": 56,
+      "identity_sha256": "edd7597d1cd0113bda0cba5263c2d71e7b3232748f94a9eafc881ba0e5662b11"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.8218841107871719,
+      "cell_count": 56,
+      "identity_sha256": "f18909190f6a4b7cd064d968a2e786af6a91b1341ca387d5c3a55f8bd1b2d480"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.704289596273292,
+      "cell_count": 56,
+      "identity_sha256": "a42eafe2dea6c48a1b3d8943bd639bb9c936696ab80a001a67171bf2685fe650"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "balanced_accuracy",
+      "value": 0.773876404494382,
+      "cell_count": 8,
+      "identity_sha256": "5386b6b92a39d7187be8ec93414efca4734bdf1da5c6f8c82f6ab8ab75996157"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "balanced_accuracy",
+      "value": 0.8943298969072166,
+      "cell_count": 8,
+      "identity_sha256": "737997e9fb7cbcccfd3bb41211866c5fd568c3bc978c963a2c21262aca6254f0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "balanced_accuracy",
+      "value": 0.90375,
+      "cell_count": 8,
+      "identity_sha256": "a8172692561a59ce73482151d13fcceb3daae94a58654004e05afcbbf45ec09a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "balanced_accuracy",
+      "value": 0.901875,
+      "cell_count": 8,
+      "identity_sha256": "860c1cf20a1d6ee8b5c126eab55837618ee58df8f8ef996ea9687372f2046372"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "balanced_accuracy",
+      "value": 0.8556701030927836,
+      "cell_count": 8,
+      "identity_sha256": "8184672401130f900fd7dad791f73b4e0ed2c94865381ccc89bd23e5c34a4189"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "balanced_accuracy",
+      "value": 0.8497474747474747,
+      "cell_count": 8,
+      "identity_sha256": "d9184ba86d376dba49605cc4200b7b8341e9183460fcfe2fd655c15f80925131"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "balanced_accuracy",
+      "value": 0.9098684210526315,
+      "cell_count": 8,
+      "identity_sha256": "471e7b31aff94ebe3541d19e6557b75be9933a4a3e69ba26b0c2398302c259a1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "balanced_accuracy",
+      "value": 0.8428030303030303,
+      "cell_count": 8,
+      "identity_sha256": "a01c6b9e0a17917baf0736630d0eb74dcfe7fb828bd582a805e1f7bd6438a3ed"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "balanced_accuracy",
+      "value": 0.9215561224489796,
+      "cell_count": 8,
+      "identity_sha256": "f17add3eee14a1b60b2750ae6d7c55c2af1d98b7bd0b289c8a322a44b38a47ae"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "balanced_accuracy",
+      "value": 0.8994565217391304,
+      "cell_count": 8,
+      "identity_sha256": "ce3f9bc8562a5c2a2aa25aaeed4b094e112b5e0dd534634bc29e89268d4718ed"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.9178370786516854,
+      "cell_count": 8,
+      "identity_sha256": "3591822618433d021c232fb172d9bdd60e661e74d7760c8029c208e6ab403b75"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.967139175257732,
+      "cell_count": 8,
+      "identity_sha256": "ab5797d0ff7ca88c0ced5cf6d1cb1a4dad6d0a5a5b999f0f78758f5528719ae1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "8939ceae7933d9081b63386a0756678a11dfa3041bb54f9e8d884be523b675da"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.9631249999999999,
+      "cell_count": 8,
+      "identity_sha256": "1a619c61f43cdaa439aa39efbecf47f086dac76ddd0cb7504674d080d7134598"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.9561855670103093,
+      "cell_count": 8,
+      "identity_sha256": "cfc6553a2a2cbf884aa3dcdfdf99364c945cb1a3dc6db9886b10bb5310b1432b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.9551767676767677,
+      "cell_count": 8,
+      "identity_sha256": "e82569ee16f1f27e024d4d78e49734a3a6b1a22b79f1f8964fe34eab8b438221"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.9651315789473685,
+      "cell_count": 8,
+      "identity_sha256": "7e19abef487ec6567bde8c8a147be98fc8d8c0e6019473eae85c26719001dfa0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.952651515151515,
+      "cell_count": 8,
+      "identity_sha256": "e947fd1fceb47a50878414fa02e6c59065804397c6056ea33f0b97fa67a43c8f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.9713010204081635,
+      "cell_count": 8,
+      "identity_sha256": "f4dac2ece5384aed6c9ed0ffdd16dbc566b8cba0ba1c8e501a4d43da7d22c88a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.9558423913043479,
+      "cell_count": 8,
+      "identity_sha256": "124886f41f91b704342eda84d162a6c404db4ba91e4169ca62ffda3e007c27db"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.6794743178170144,
+      "cell_count": 56,
+      "identity_sha256": "cb7e50457a5163db6f7af5911b5d88ecbcf37402bacd4aadb21c35e4bcaa36b8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.8237297496318113,
+      "cell_count": 56,
+      "identity_sha256": "33c1350ffc870b62d3910862669524b94ec0757fc5af54946a39e59884496cbe"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.8060714285714284,
+      "cell_count": 56,
+      "identity_sha256": "7904d80df6c28bcbdd89937589235bb7d5abe37a7a2875a270bab730a5a02644"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.7990178571428572,
+      "cell_count": 56,
+      "identity_sha256": "80a5e9f8d30f38dc7d285a691d5da43bb6a2f9049d7ffb9106950a279c6ce046"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.7889359351988219,
+      "cell_count": 56,
+      "identity_sha256": "526a81bcd23add1f00548c06a508353b1043bb58c2e7ac7dddae3918c2940b6b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.7351190476190477,
+      "cell_count": 56,
+      "identity_sha256": "8484222a7d6e84cd114e26e75a79a6dd9261d90cc08a46acbfce93739fe29da6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.7366541353383461,
+      "cell_count": 56,
+      "identity_sha256": "39f63c7f35e03055f3cf4b52369f977f8a82a907c5dc91e5cd5bfdaead1aa2f1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.7182539682539684,
+      "cell_count": 56,
+      "identity_sha256": "857b1045adbfa42ea13639c5b9ac2b457a6fbc6e1682d9991ce515ef47b3fd29"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.8209730320699703,
+      "cell_count": 56,
+      "identity_sha256": "0ca3dc600f26b0dcc8ab89483094a18694c9a0e60b4b6b186935e5682433ea78"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.7064246894409936,
+      "cell_count": 56,
+      "identity_sha256": "6e33e07217cab29e4554b0518fd6646c17060e8e4f157c231cc2e287b27a8c0f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.7598314606741573,
+      "cell_count": 8,
+      "identity_sha256": "41a373ebf89293aa863c34d47af322174970c7d6a4ad295f8a6e44391996c32d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.8878865979381444,
+      "cell_count": 8,
+      "identity_sha256": "a9a20b13a2063ec03c789fb7b85ccede38509f5f9d7875e793f3ac3e4881082a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.903125,
+      "cell_count": 8,
+      "identity_sha256": "3ab8dcd21ce382cc47849897c661fc8170c2c9aa4e2237357a0a0d6d8f91ecc3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.90375,
+      "cell_count": 8,
+      "identity_sha256": "8577d981d8556d399f2c3f8e96b8970f855769a32101121b575bd2c424039155"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.8518041237113403,
+      "cell_count": 8,
+      "identity_sha256": "8b9aff5803be6ff4506e40b2f6a0fa68199856da1d3a70c7a63d5c14c281942c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.8465909090909092,
+      "cell_count": 8,
+      "identity_sha256": "1578e5582f0388098ad2d44c7f10ae3952780b06ab2da6f9d6713b495715b05d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.893421052631579,
+      "cell_count": 8,
+      "identity_sha256": "785f117b95dd68b58ae5576f0abe21d7199345b27e1f6efd2576d46c996d49d5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.8453282828282829,
+      "cell_count": 8,
+      "identity_sha256": "04af05152b2fcf73a5d063e92756e9dac43138753d1f1f319fad751ed957aac6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.9241071428571428,
+      "cell_count": 8,
+      "identity_sha256": "4e755803b336a0f7e21e5f689b34864185eb04cf7e443e18a3df5801c8160fd7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.8811141304347826,
+      "cell_count": 8,
+      "identity_sha256": "b9bd108a267a15dcb6bfb19869eaf3d205e59a49a3fc21371e31d57432a7cc87"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.9213483146067415,
+      "cell_count": 8,
+      "identity_sha256": "2ecc87cec83e1072e42f44397e33b1d4df581c2223b5c74835a7c6c7490bb5e4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.9658505154639175,
+      "cell_count": 8,
+      "identity_sha256": "a2eedfab23b60faef97a3245ab3e16982387f56ba1701737a78c4f6f223fa734"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "78d4b0ce7c24e7d5929c21e80ea576a8fd27c6d12661e8dd76ee93a1b78ace29"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.965625,
+      "cell_count": 8,
+      "identity_sha256": "69c60e907c2ef378704beb66890f4b52e84a87963b8a2c4c2444979f0db58871"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.9574742268041236,
+      "cell_count": 8,
+      "identity_sha256": "486c974c587983253e73f42882ea31ee40a857432503b20f221b4c53716d4986"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.9577020202020202,
+      "cell_count": 8,
+      "identity_sha256": "91f57e166b1902e04efabb0e15d56f024da8952f90992963f12931c54e3a7f9c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.9664473684210527,
+      "cell_count": 8,
+      "identity_sha256": "f47f67f1b925e0a32f28812b181f26e271738852d86198d4c0841c5ff96b6b31"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.9570707070707072,
+      "cell_count": 8,
+      "identity_sha256": "a2d733484a8a333d9ecdbf655a77972cd5c3b9a36501674511156234077d8af6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.9751275510204083,
+      "cell_count": 8,
+      "identity_sha256": "ad9766bd5f1bc7104ab54defc81e117f52074de57c5bbafcc46f9cd5fe206720"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.9558423913043479,
+      "cell_count": 8,
+      "identity_sha256": "264a77f740da852f2d12ded09e30fe718ac4f27e99347f5f49823022d6712ba8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.6785714285714287,
+      "cell_count": 56,
+      "identity_sha256": "dcfaf39a02d825711bae9f508a4a74fb5485efeca70f6f8e70396b65af15f0ca"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.8191273932253311,
+      "cell_count": 56,
+      "identity_sha256": "0b63acfdf69d7174a8808ed4e7cd4ee52c80cb91e628c72ba7a2fe9634b98ae1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.8094642857142859,
+      "cell_count": 56,
+      "identity_sha256": "45c3fa492a168661a7efaef0f2baa7520e452fa9e8764d30d407185f130a9f89"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.7950892857142859,
+      "cell_count": 56,
+      "identity_sha256": "7f1520e8cd355ea65dfacad0db52c641827b6b787b317691688d1c710c36e6e7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.7869108983799707,
+      "cell_count": 56,
+      "identity_sha256": "a07ab37f13849ff58fc2ab230d8a8bb47dc0839715124c35a4f4a60c12184083"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.7258297258297258,
+      "cell_count": 56,
+      "identity_sha256": "a125027ba3fd04fdae802b2a56e8bdaed1adcd4794168f2b473225a218451a2b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.7365601503759397,
+      "cell_count": 56,
+      "identity_sha256": "ee2b37975ccd37e70a894d7bde0b19935596d9f7daffa44632f057139149598f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.7135642135642136,
+      "cell_count": 56,
+      "identity_sha256": "a7140b0a6ae306565a4d36da050e64eb8decc7583daa4c802cd414dd14c008db"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.8218841107871719,
+      "cell_count": 56,
+      "identity_sha256": "2b2ac6d17e3ffe45d2e6c37d2b56428f9b6374db3c973df2868c4ed642c70d6b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.704289596273292,
+      "cell_count": 56,
+      "identity_sha256": "391f513c91b90d32d148a41d62b16efd178b466fdf5c020c8a46ed1f23950b59"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "accuracy",
+      "value": 0.773876404494382,
+      "cell_count": 8,
+      "identity_sha256": "bb66d2675efc8f941fdf1ab5b57020c0a8a90fd42ab35d6d9f7122a6ba4dffae"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "accuracy",
+      "value": 0.8943298969072166,
+      "cell_count": 8,
+      "identity_sha256": "713ea06f17424aca6d22e9b001ef746cdbe2b2cc74cd8f5224006490921981d9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "accuracy",
+      "value": 0.90375,
+      "cell_count": 8,
+      "identity_sha256": "fe5d5c96de2ece0773101ba2a604ee685664890c6a322b5cb73ac23791a97fc8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "accuracy",
+      "value": 0.901875,
+      "cell_count": 8,
+      "identity_sha256": "2455f68642df15e79a38e6de8f2b91550a5e77e1072831a6d5acfcbe333cffc3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "accuracy",
+      "value": 0.8556701030927836,
+      "cell_count": 8,
+      "identity_sha256": "7ae5a308e899f0b854ab2304a5294d97ec5f89c79fd5131f0e58b2f3823fef3a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "accuracy",
+      "value": 0.8497474747474747,
+      "cell_count": 8,
+      "identity_sha256": "2c519d12032c2e3d9367240eb53256fabb4d463f728b6147adbcc38dd1f23f9c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "accuracy",
+      "value": 0.9098684210526318,
+      "cell_count": 8,
+      "identity_sha256": "09dbf4c11cb726fe2ea4746343765770dd071a7a91ffa4111321e15a66a5308b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "accuracy",
+      "value": 0.8428030303030303,
+      "cell_count": 8,
+      "identity_sha256": "384baf63b55e32a76d772e7ccbeeb4b74a25688498a6b470d6a5615ea654f136"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "accuracy",
+      "value": 0.9215561224489796,
+      "cell_count": 8,
+      "identity_sha256": "d285ef273332bc3b554b13b61756cf71fd8e9b41146bb4710c49913d8c1c5038"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "accuracy",
+      "value": 0.8994565217391304,
+      "cell_count": 8,
+      "identity_sha256": "bd74913c522721d6923e88f1c642911f5e70347862d29df9e42ffe7d0e6a3d82"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.9178149270511111,
+      "cell_count": 8,
+      "identity_sha256": "4b11be7f0d95a995e0b59f507b0f57819ec87325498dae891147131134fa8114"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.9671293255316434,
+      "cell_count": 8,
+      "identity_sha256": "ff73f38b9ec752559831ff2b58b053663c3b9d3fc417433abca46a079cb340f6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.9655820503551059,
+      "cell_count": 8,
+      "identity_sha256": "a63801df5f029be8b7b6c59e9edd9ca21370d6b092d3838d6ad61740bdfb44d7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.9630940124873177,
+      "cell_count": 8,
+      "identity_sha256": "676d5d69e564927e7d18a2f7c7f2459403599213d9f57fe752bacd02d831a6bd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.956166039189691,
+      "cell_count": 8,
+      "identity_sha256": "b72ed9532544a066e8edf0e76e585856cb84d203f2aa11e4c240d11809ef2c62"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.9551419130142748,
+      "cell_count": 8,
+      "identity_sha256": "ce91f98af5926bd87997acf8ac52d49a4f32716e0b0a1dc58e47d8eb8bd0a582"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.9651270397761015,
+      "cell_count": 8,
+      "identity_sha256": "6b658cce9609513fb3c3d4ed46f4a9fcd065df3e9d897b5a0c2b33bc059ef1b2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.9526209306642847,
+      "cell_count": 8,
+      "identity_sha256": "d40bde3a4616209ef8422f32e1ca141feede8247b1f8751c2dcfdf35e02e746f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.9712628911854159,
+      "cell_count": 8,
+      "identity_sha256": "22855393af3b2c26bebaac887e52cc97877312bcee65c245aceb54425d5b229c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.955837312670403,
+      "cell_count": 8,
+      "identity_sha256": "824b13653e86fc1bd6052480cd49127b5616a23ba47ca70eb416a856fde10be5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.6465948251147701,
+      "cell_count": 56,
+      "identity_sha256": "337599c150195e97845a11f257ee2b10975d0f0aeea62eeece2ccd2588744a12"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.8096584897775988,
+      "cell_count": 56,
+      "identity_sha256": "610c4b995a5c81d6182078b7c38c42d30a2f7cb328fd9a2ab3ab360217b8823e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.7918305677712487,
+      "cell_count": 56,
+      "identity_sha256": "07a8bae9d7a032251205b8986445e66e317e43290975e3ff44dfbc9a1ab49619"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.7834199402044558,
+      "cell_count": 56,
+      "identity_sha256": "e3c9aeaaf47ca6e536922e0416999383f3adc9f2c5741ded358a4fb70334680e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.7740887172800379,
+      "cell_count": 56,
+      "identity_sha256": "cc2d836c454b7f8ee033431cac1190b0db771cbdf7c5c3274b646668bc236a0c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.7079599092778953,
+      "cell_count": 56,
+      "identity_sha256": "8ce36481fa1acb79d2b774909cff8099b22f93f8ccfa0fe2b39957b7ee062715"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.7114156350102784,
+      "cell_count": 56,
+      "identity_sha256": "6be52b56039b0d632b59c60c511cd2c8c7e594e367ba1ccf70910d987a648001"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.6884855975671249,
+      "cell_count": 56,
+      "identity_sha256": "87a20528e215d6f851944952ed66b8158d9963df0f1a3c5a33dd847eeda2c40c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.8041403676124678,
+      "cell_count": 56,
+      "identity_sha256": "2126e1291b4596182ca51519c71b5a109af2c78553898b531ac06dc9ccc31a18"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.6708989571559071,
+      "cell_count": 56,
+      "identity_sha256": "7fa7f6e1872aa345f863e81ac570b342ebb89e4e71422ee1a0f474e0d1c81d05"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.7533400212360385,
+      "cell_count": 8,
+      "identity_sha256": "01e46f22c34b62eefe2bd18896ab3181810cc984425ce66361059d32a6b43690"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.8867310139926512,
+      "cell_count": 8,
+      "identity_sha256": "8aadc3815286b44f90f57fb226865eb528c1c7cc37cf4e7ba40932de07ff4407"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.9026987354553292,
+      "cell_count": 8,
+      "identity_sha256": "fdf414dc2dbb63c4ad7f61a2f421a8074b71b48cf44cd776a1e7bffd99e05c67"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.9033802503428772,
+      "cell_count": 8,
+      "identity_sha256": "2ba7c545e889ee7ee8b3b9d1ea76ce5e682e8c96db24a57abe3035d09b33ff4b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.8503750184262805,
+      "cell_count": 8,
+      "identity_sha256": "286a246c0df448c5658246cc1948576ba771a1a3711281f80294dacf3d9bc765"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.8458267532589236,
+      "cell_count": 8,
+      "identity_sha256": "9725993226be4c213150873627b340c5645a3f4c98054e225178d6955da6017a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.8930196720170361,
+      "cell_count": 8,
+      "identity_sha256": "a4179c5599c9f92c9d972c626500aecb04e541223c305d16875a7a65ec2ff5b7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.8441144235899198,
+      "cell_count": 8,
+      "identity_sha256": "b90b0878b86e1fbe4cb5a7ffd28ea9b1a552c804790d4153913ab4ccd10669d7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.9228710239728184,
+      "cell_count": 8,
+      "identity_sha256": "60f71a4eec07d7476dd9de9624d0f5d1f669ebbc26e339407bb38218437289ec"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.880762347846061,
+      "cell_count": 8,
+      "identity_sha256": "c377a2e541bdc2bf6f9a309b7a0e3ebdf38929e45e2643bb314acdc1d47b40bd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.9213221467404296,
+      "cell_count": 8,
+      "identity_sha256": "327ce642fef0d0a14fceb3be98ba135c0517d155ce75c010987b0ebef8b7290c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.965840700022506,
+      "cell_count": 8,
+      "identity_sha256": "171f011cd327dd4c443e9cabc45439769c9c9d7e62bfd25541617e51243f83e6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.9655530253569657,
+      "cell_count": 8,
+      "identity_sha256": "5c83e9a5804507c982ad8ec93d2233fd393b5a322677b61c7a52140e882366fc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.9656071481523101,
+      "cell_count": 8,
+      "identity_sha256": "556f409c3302d4de83f711a61de37e5ba7ff6b46da1ef32e761a0e3443295026"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.9574426454659,
+      "cell_count": 8,
+      "identity_sha256": "9dd8d2b378f189d01f9af37b6516e4b9b6d6079cd0b91fec14615bbb3dc53f3c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.9576724559794673,
+      "cell_count": 8,
+      "identity_sha256": "1510a293c2f1d9c36c1bcca80a65fda988f3b1e96528c506de024e32d14093cb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.9664454181319491,
+      "cell_count": 8,
+      "identity_sha256": "7209f541dfbc8603b59c1be7801807749087d8f06b20ac46d240f8d421ee736b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.9570429715427942,
+      "cell_count": 8,
+      "identity_sha256": "b70ff646bbe54f09be8975b879130df2c1d3e91a8757baa5863c157d109ef8e5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.9751008185593069,
+      "cell_count": 8,
+      "identity_sha256": "dedbd718d02a9c863999a413ddef934e5024bd5f03d074bd194b28ca244950c2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.9558378343966909,
+      "cell_count": 8,
+      "identity_sha256": "1c227c06d3b69cd1d40f19d798ca0ae731cab9600309d72efff8bbd69bab4e48"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.6437991855533591,
+      "cell_count": 56,
+      "identity_sha256": "2cf0e36d21d2099be324149c07d154c5ee01d958168e731dfc649043010529a6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.8037030509987425,
+      "cell_count": 56,
+      "identity_sha256": "42f4b9b5da9954c5db06b471ac41999880914bdc48811cae4b3e71ae08326ce6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.7955733731297696,
+      "cell_count": 56,
+      "identity_sha256": "46ea2a940ba4be0b3863c616906b928f5d7ba0f090631cdc4a8af30505fdd781"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.7787277129865066,
+      "cell_count": 56,
+      "identity_sha256": "6da2da421653daf2bd34a37f88b5ddb2e93e84756721c328094d3d4a0da968cf"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.7715401023503926,
+      "cell_count": 56,
+      "identity_sha256": "76f21666ac654786a05d09f4c1f17bda084840ea82a465ccb665bba136368881"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.6957694870345822,
+      "cell_count": 56,
+      "identity_sha256": "dc48d1c3e76c6c52bf64b5613dbe5701e339829fec76a4db8c8cdbafd5838a87"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.7107807262340498,
+      "cell_count": 56,
+      "identity_sha256": "f5916697f0b19ae7a08c4433b5302a58d7a2b98448d4ebdd733d8a762d480b35"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.6810024435248646,
+      "cell_count": 56,
+      "identity_sha256": "bbb79f3335d05ab56d4e40364a66676b338d779c589163bf127830a8bb338246"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.8050124573237706,
+      "cell_count": 56,
+      "identity_sha256": "35b8ed37f24e1eea9ac97254be0ac3d651067c314c89e181d2bb1f5561942197"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.6678157922448661,
+      "cell_count": 56,
+      "identity_sha256": "59c5cbf4453e1e98ecfa6e1fe202c2bf6e761937a7c2ad29e9589235a06d7efd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "macro_f1",
+      "value": 0.7685577400301429,
+      "cell_count": 8,
+      "identity_sha256": "5baa20cf539358b87d16aad75ca4c9ca47594f4f2e686cd53400622510dd2882"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "macro_f1",
+      "value": 0.8932656442707205,
+      "cell_count": 8,
+      "identity_sha256": "852640eb606940445a15d6398269b1988d3daff3cde74df4fc29d53b72b67d57"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "macro_f1",
+      "value": 0.9032107859603579,
+      "cell_count": 8,
+      "identity_sha256": "438ef26fc4ad66296e9db1e63273c9e2fdb81ddc1975a46bb64f561b07751251"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "macro_f1",
+      "value": 0.9012297486247715,
+      "cell_count": 8,
+      "identity_sha256": "b7ac23142ed5d013946046ee46c8c95c2105e7f285761ef484e0758ab804d7ad"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "macro_f1",
+      "value": 0.8541809476319346,
+      "cell_count": 8,
+      "identity_sha256": "517796aa88bbec535e06085720bd2e283c4b263b70a9fd9816f458de2c10a6d0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "macro_f1",
+      "value": 0.848986164484887,
+      "cell_count": 8,
+      "identity_sha256": "f2c9481059fd62d81bbfb4bef10a0e556bb4858878acd9012afbe86f2870290a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "macro_f1",
+      "value": 0.909656494551315,
+      "cell_count": 8,
+      "identity_sha256": "fc8c550d6172c5503ba84395fc76bb72e459fed2165beeee0cdaa5d4487433a1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "macro_f1",
+      "value": 0.8416161111452236,
+      "cell_count": 8,
+      "identity_sha256": "dafe8f41c9706a18b6f03ec5ddcf3c16e803fd0842d3fe3618a4b6ad777c9d54"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "macro_f1",
+      "value": 0.9199760457030594,
+      "cell_count": 8,
+      "identity_sha256": "6c71e08fd0041ddc77e403aa3e33c781b364273a2c90f8b0c918ea52c5fd2261"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "macro_f1",
+      "value": 0.8992551025885425,
+      "cell_count": 8,
+      "identity_sha256": "64e18394465f2972e4de8aba77ed20c117ec7865518ed0a635f5703ebdb8cf24"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.9698112612043934,
+      "cell_count": 8,
+      "identity_sha256": "228612ec9b09e69402d700a2759370d311a2df5d460accedb7eec23555834e1e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.9928924434052504,
+      "cell_count": 8,
+      "identity_sha256": "a3b60baf720c716ba31f7017f2f3fbba070a88636ca5ec2e9cf053ab32eb003c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.9924,
+      "cell_count": 8,
+      "identity_sha256": "ac27d241898f858a25e15133ef1ba96695ad7c0f62c3182c244163f461526604"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.9914375000000001,
+      "cell_count": 8,
+      "identity_sha256": "825b228265d5c7b6b974779dcb796bf47d9be87f3fb2fdc87cdad4b70c2a2706"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.9879237963651822,
+      "cell_count": 8,
+      "identity_sha256": "1857fbd8ac9e8063704fce37e215627123bc80ba3564b8e9b096552211bcbad9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.9898989898989898,
+      "cell_count": 8,
+      "identity_sha256": "6e579f52e3cc19e2ed41d759c8c80eaf75723e09ed1bc720d3e7705337d6e670"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.9930332409972298,
+      "cell_count": 8,
+      "identity_sha256": "31babba70f8a4106cfe1034211669ae9a424aab3806d321017fb824f6736fb60"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.9887639016426895,
+      "cell_count": 8,
+      "identity_sha256": "227f6d6b6220c5fdd1520d4e5226773245a0938cd5a87a3ccd2e1653d26e6c49"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9944424198250729,
+      "cell_count": 8,
+      "identity_sha256": "718889da825e675fe785f9ebbd43e3f03413cbcd3885f3c539ccd0cb4ae12660"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.9889532136105861,
+      "cell_count": 8,
+      "identity_sha256": "8a34bd1c8a0928e335d70418af62b1b69e681f40164dfa1def82cea00eabff77"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.8139822713582339,
+      "cell_count": 56,
+      "identity_sha256": "bc15f3d70b39e23616fb2f0f455761c0f79f85a6a28dd111f97377c9759b4943"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.9315378133398113,
+      "cell_count": 56,
+      "identity_sha256": "b020196a49658784929127383f67a9a9ad3428c748e62fa4df935b1a632156db"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.9278232142857147,
+      "cell_count": 56,
+      "identity_sha256": "7718488388929e2de1c49626a272938196b3a083a16220a587d2b3cbd8187fa2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.912057142857143,
+      "cell_count": 56,
+      "identity_sha256": "438e56a10959dcbed8def317b84dbb2cd8f01be5e5bb27165b501af215e05204"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.899674323975525,
+      "cell_count": 56,
+      "identity_sha256": "b4d3c62e8af686d0f827268baaba0e4895ddde1527c035bcedecc790ae10c195"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.8855473931231508,
+      "cell_count": 56,
+      "identity_sha256": "72b62543a50f629ddbc451f8a3851e174dd79e3ab5042ec10655058a52385ead"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.9023941432528692,
+      "cell_count": 56,
+      "identity_sha256": "1fe03f59e57c1d95495aa4c32ab8a842b50cfc7c201c300a7d0f842f79b75a1e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.8612769105193347,
+      "cell_count": 56,
+      "identity_sha256": "41a4b39ba3a0eb82a5a49d41d2870dad238f8a363a9b9f2ec9509667bd4bee7c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9358749330636041,
+      "cell_count": 56,
+      "identity_sha256": "1b90abe7f463cd3addb5e36bbcc8fd9103bb7f8dd522b465a3a78c3ac038933a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.8776266709424789,
+      "cell_count": 56,
+      "identity_sha256": "9b39bf31c0d99706a826afa87433fb76d5befb301d85b1f6d969fa40e548a77d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.8931006186087616,
+      "cell_count": 8,
+      "identity_sha256": "13cfad663ac4bcf4a5ac53dfdb67a4f49f1c1621548ab29f8e164e7ee10af221"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.9688197470506962,
+      "cell_count": 8,
+      "identity_sha256": "ea01ab98b583947f62f4e1e038bca116dab3b40c0e0138610693a0070e88809e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.9711249999999999,
+      "cell_count": 8,
+      "identity_sha256": "1238098b4086979396652419e133b0f1661948f5649f4f368f7fe5a75be98ac2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.9691125,
+      "cell_count": 8,
+      "identity_sha256": "f2ff892339476359ec81d55b918b64c7035248312d3e258c62388cde69b78c78"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.9473775108938252,
+      "cell_count": 8,
+      "identity_sha256": "b37f0466861f886d868363e25aa4b7ddf0b5f85675a2f61af486b70b54d5014d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.9463447607387002,
+      "cell_count": 8,
+      "identity_sha256": "8ead61e78565be2afc6ed75c68f9ad23db3335e9b7151a5233215ff05a705213"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.959432132963989,
+      "cell_count": 8,
+      "identity_sha256": "2183f664449538b43b99da275e45a07fc69f1923db7817083750fcee62040099"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.9392664013876135,
+      "cell_count": 8,
+      "identity_sha256": "65c0820a20d10321c8acb5ba4465d3428575a4b29354a3c3a089d50f440df36a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9737609329446064,
+      "cell_count": 8,
+      "identity_sha256": "4913bd739b8695255cc511fa2b94b39234ec9e462679d78cb90ab2713feecab8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.9557685491493384,
+      "cell_count": 8,
+      "identity_sha256": "1c2faa1882675665406d59cdcbebfe288aac8ac1607e26b7957da12657a1ce6b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.9718312081807854,
+      "cell_count": 8,
+      "identity_sha256": "778a3efe900340069d331c36749ea66d6556267d2d833e953210d48e86c29611"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.9930917206929536,
+      "cell_count": 8,
+      "identity_sha256": "9bcff55ae22da3c9aa9860369da359f2430311df6df78681d628fdf2c33de2f9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.99255,
+      "cell_count": 8,
+      "identity_sha256": "ffd5bc2c8bda382e85336392c3479d456d6e1bd8f5a2f5ad3a9f78de057741f6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.9922624999999999,
+      "cell_count": 8,
+      "identity_sha256": "af0bf764b1fe835c331aa273b693e72a715fc4d8110be23d21ba8a26fe5a00b1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.989292167074078,
+      "cell_count": 8,
+      "identity_sha256": "dda14dbbaab948520089fcc3df842eecd1c9ac4b5d750952e4b34d78b2eb96f7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.9917993061932455,
+      "cell_count": 8,
+      "identity_sha256": "8e143f53ff3937bd15143eda0b84726a5df097d33968b21bf17d6c6ae835c7bf"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.993781163434903,
+      "cell_count": 8,
+      "identity_sha256": "02f01dcbdddb8545a444acd69ee92e690138df0115a701643c9bebf4df5822dc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.9897331904907664,
+      "cell_count": 8,
+      "identity_sha256": "e92ddcd7aad302d0063da309e678044435d43853ccc9943e08f923cfdfd2c4fe"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9946766972094961,
+      "cell_count": 8,
+      "identity_sha256": "b31bcca7515205213054f90b924e2e863fc7939180bf8105ff84b3325b42eba2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.989071361058601,
+      "cell_count": 8,
+      "identity_sha256": "285ab0accf6cf966f7203bf782386a38497b0e4f7d321548e86d654a9908ff58"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.8199361552473531,
+      "cell_count": 56,
+      "identity_sha256": "804c90be88340e0f198692e734dd42cd88a1a24ebc03451a1ee761719350dc50"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.9307407041889987,
+      "cell_count": 56,
+      "identity_sha256": "fac89d56f462383efb6fd50004bc98ebcdb3419ba253e78ba1d7559ffbdd8f2b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.9305678571428572,
+      "cell_count": 56,
+      "identity_sha256": "99222e9227326da0200401e4e0c6557b1d3258412b49cbdadde310aaf18ffa4c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.9156035714285716,
+      "cell_count": 56,
+      "identity_sha256": "5ec2a47a1a7ea47a8161cf1cd3e5405cbf8bc8d127347598c77c32e3aeebfca6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.9017999483776931,
+      "cell_count": 56,
+      "identity_sha256": "676dfb1aa38248a1002f04c95e2d70f2292f4920a1f462731ef364bc0ebfa117"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.8891840482749576,
+      "cell_count": 56,
+      "identity_sha256": "53467b3266e2faebd875528c06f4e8f391a69215f5dbb5329257ea51feea8791"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.906450336367234,
+      "cell_count": 56,
+      "identity_sha256": "30f0320c0077abc382e4c8eb548fc55be033ec577ad59a6c434593c6bf5d2220"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.8630551547218214,
+      "cell_count": 56,
+      "identity_sha256": "831c461e85b31d896756165561a7d4920a78149e8e3797a702a365721b10f5a7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9385244987207714,
+      "cell_count": 56,
+      "identity_sha256": "bdc3e6770c620dd5a5bcbdb8cbb97ab6a685e4f8d35757e3e82a89d4ae002842"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.8814390359168243,
+      "cell_count": 56,
+      "identity_sha256": "bf7c80572890cbb26213c30cfecae99c1db7575aa0fac59c236fcbb0377babbc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "roc_auc",
+      "value": 0.8987659386441105,
+      "cell_count": 8,
+      "identity_sha256": "cb16ab1e4e832fd7a699ad30f8f259b7c73fe0aa28396059495aa22bf982fc89"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "roc_auc",
+      "value": 0.968115633967478,
+      "cell_count": 8,
+      "identity_sha256": "71bfd5869362c903ccb431f6bf36aeaa328f375168b40efdd43eea415052a4c5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "roc_auc",
+      "value": 0.9741249999999999,
+      "cell_count": 8,
+      "identity_sha256": "b2a307c189cabf201247301fb640f42c7dc2bb5302ee7c1e709635eec7f81685"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "roc_auc",
+      "value": 0.9701124999999999,
+      "cell_count": 8,
+      "identity_sha256": "e99885a3f7c7fdfa097cd6eb02bccffd283c91521d9c8d34305810b5a38a16f4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "roc_auc",
+      "value": 0.9464608353703902,
+      "cell_count": 8,
+      "identity_sha256": "e127d2e89c16625bc9abb903658f5befee7ad99b12ace1c664c91fb421716838"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "roc_auc",
+      "value": 0.9482323232323232,
+      "cell_count": 8,
+      "identity_sha256": "c11cfda1780680a7ae6cf49200b61c9398b49eb92e1135dc835a60eded71c269"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "roc_auc",
+      "value": 0.9621606648199446,
+      "cell_count": 8,
+      "identity_sha256": "9de004daa66d906012f2df05ed84ad7574997d7f76cbe8e9522c0dd01a55b641"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "roc_auc",
+      "value": 0.9399040914192429,
+      "cell_count": 8,
+      "identity_sha256": "8a1d6f280493e9307393f0b628b4aefde14f51935592f4b39c1fa7635589eebc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "roc_auc",
+      "value": 0.9729279466888796,
+      "cell_count": 8,
+      "identity_sha256": "e7e09b2dea3d30fe0c7544a9590704c2c63cb2c9de6344c3fee077818d6ea7f6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "roc_auc",
+      "value": 0.9601547731568999,
+      "cell_count": 8,
+      "identity_sha256": "4b90a51d92fd76dc7614667b51dd96b7e98f4f2d7be2b67bcb249fc384e3f9e7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.9729682525531927,
+      "cell_count": 8,
+      "identity_sha256": "2348c57ec90366e89e4002e0e1b0ca17a28394f2526760bcc9a300e10f6705ba"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9934880571852601,
+      "cell_count": 8,
+      "identity_sha256": "44b28b947c9d87e331de241dc1b09606cd0beff29da6d5169a41c3fcf81da9c4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9931455075695476,
+      "cell_count": 8,
+      "identity_sha256": "e4cb797b5fcc3ef6b1de05534e7c36ae9c80e5445f011c2cb202eac68244553a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9929145705358657,
+      "cell_count": 8,
+      "identity_sha256": "73c1abff2840fc17aa418c4355147daaa92aac43c21233242298655901721537"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.9891408572699903,
+      "cell_count": 8,
+      "identity_sha256": "dcd5c6602beacd3bb1899704dc5121006b4045fdf133a90d198379ddda103773"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.9915649623743089,
+      "cell_count": 8,
+      "identity_sha256": "74093f3b1fbcd2d7c717d593f75d1e436c7b0cd62ece4abceb285bb2ca4c40ba"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.9935262600137553,
+      "cell_count": 8,
+      "identity_sha256": "7a39c1f506994eb0e0a1d8b6f76f1de047258b33229b08f4964863302ec6c203"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.9891056500201532,
+      "cell_count": 8,
+      "identity_sha256": "ede733362307b7df4a7cc99488e6536b0766fc57180f1e994facda05c1c2f9c2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9943189248034311,
+      "cell_count": 8,
+      "identity_sha256": "fbc3ea7753519307bfe4c8b5e78ffe63f9fff48290b931dd1b8a038d2f1eb668"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.9884116557131349,
+      "cell_count": 8,
+      "identity_sha256": "6fc739e7636465bd71d79256fa22f6df9912853ffcbe6fb27fdc48a66752c6bd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.8097217703251399,
+      "cell_count": 56,
+      "identity_sha256": "dfc8b7860054b430022ee4b94dde8553ba1f9e8055c8ee2b76520c2b1c63cae4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9326571830856285,
+      "cell_count": 56,
+      "identity_sha256": "1643483df83acace547cfb85b0dc8c19dacfd9405a18a83bcdff56e1f7b4f4f3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9363977005806111,
+      "cell_count": 56,
+      "identity_sha256": "c5d76859a8bf400bc924a0565050c7ac8195e1b0cd57f514398301de39bbdc5a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9204282830801764,
+      "cell_count": 56,
+      "identity_sha256": "85b822e13980680c30d31947f09c21481c0e303fd19d50db2e12ddb450ed1aa9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.9097020127796326,
+      "cell_count": 56,
+      "identity_sha256": "3dba8064c1086e6798d83076469c40ed763e1cda18f383d5ed496870c4c368df"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.898590201575488,
+      "cell_count": 56,
+      "identity_sha256": "a3c289fb96ebc3b5a39d9845277d19708aa1727d4ac2134aab1c899905256573"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.9042072955020767,
+      "cell_count": 56,
+      "identity_sha256": "981a78fa1baa3a29bf227f0831da32f2f882b6620dd08c39b2c9eabb1187c109"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.8641845088840485,
+      "cell_count": 56,
+      "identity_sha256": "f0f87e65c90b6d08c380bc78488c2a0f6c19c5231ed5b8b044d315d5f78d022a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9375820713005577,
+      "cell_count": 56,
+      "identity_sha256": "4c06844b784e567faf03fb66c6b7c4c994215fd07c2f4afd68cc10204bf3b374"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.8640813745990356,
+      "cell_count": 56,
+      "identity_sha256": "e1a7a0877f436d3e5da31b5dc3f5518a68a085b40d6e87d8616f18bd329f7739"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.8908861998859257,
+      "cell_count": 8,
+      "identity_sha256": "24e55a1ee11b2bf3ce89cfe767c555a09ab86c90ce1da806c47aa5a82be2f949"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9689221703484479,
+      "cell_count": 8,
+      "identity_sha256": "94079537249cf8388814cedb5264305c56e7dcb15ebdc9d0d6852bca74db250d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9727112448213853,
+      "cell_count": 8,
+      "identity_sha256": "397de41b94102b5f2cfc0c15cded9ba4ec44c2e019dc744a5f1346ed21920cdf"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9725299434437441,
+      "cell_count": 8,
+      "identity_sha256": "9dd777532c25e2b1bf259f914746b9e85fb2244fe7655c3d24929492607739ff"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.9536216829725085,
+      "cell_count": 8,
+      "identity_sha256": "b67ea24d2ed596a3a08c25f3b1f799be237b58de01a05ab2ccb62c255cc10528"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.9539444679254343,
+      "cell_count": 8,
+      "identity_sha256": "19041b0346178f460e287452654611a886c3e61d88b26b122970cafe4a48ae5b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.9565423780459367,
+      "cell_count": 8,
+      "identity_sha256": "43325f86aabfd724dd32fda969e5b7621f684cbc95743f3ffee896c836893939"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.9428162081281938,
+      "cell_count": 8,
+      "identity_sha256": "f2e8c7f77ae6a2eeae3a2dd5825efb9172b334be203ae5a5194686aafdfd957f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9747093343506102,
+      "cell_count": 8,
+      "identity_sha256": "5ac5be18291d9c6b3d39cba3cf86ebe038b3ce18abe773904532eeb96a7a50cb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.9492366563239681,
+      "cell_count": 8,
+      "identity_sha256": "bc4d86abb9efd428bb4b38c866d3a71120e81ab269ab206ecb8e5b7a1a0ed4a8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.9747785622476987,
+      "cell_count": 8,
+      "identity_sha256": "999d9c3b3212121792818e431639f7dc6ff4d03a4107f2176e06800414849c5c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9936094800739484,
+      "cell_count": 8,
+      "identity_sha256": "fcb9201645d8be43e67cfc550ca30e55f683ddb994978ac136f4b011e99792e3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9933351277400715,
+      "cell_count": 8,
+      "identity_sha256": "395c68a9be852fe3e402c4230e81268b7f81e349ba3852dcbba9aae410ac6d58"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9935714265615931,
+      "cell_count": 8,
+      "identity_sha256": "af415abb3a5576cc6ace10a474440235ca55affc249f83dd031ad7d265aa114b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.9902494166754094,
+      "cell_count": 8,
+      "identity_sha256": "37059499a1bd3f426e511777dc21e6e6dbaac97b72dae40c7a92ab6398d58292"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.9931032026940535,
+      "cell_count": 8,
+      "identity_sha256": "b77d63ab2866afc43c120624039c3c4659c9ce334cd22cf21f7356fabca52203"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.9941402274085362,
+      "cell_count": 8,
+      "identity_sha256": "ccc597fe155c9e803159f5eaee46c1d79695679319b3dea21bbfad5374bcdfca"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.990147647054367,
+      "cell_count": 8,
+      "identity_sha256": "c1e3a30402f91d708cf10d765fd99fb0618681b061e0aca7cadcec99c12f1e70"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9944663597472719,
+      "cell_count": 8,
+      "identity_sha256": "933128149c7150e58689ff6151dff555de42a2ece161ecbe43235841d66d2696"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.9885202542941052,
+      "cell_count": 8,
+      "identity_sha256": "db8011b5f12ff96b3e483a529ae9c8d2b71d695be1169dedc50f59c95647ef7a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.8153150216274188,
+      "cell_count": 56,
+      "identity_sha256": "43df4371ee7c76c40d3715890a0b1bd3dec95665bfa25e2e95c9949401a56b2b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9319239585923507,
+      "cell_count": 56,
+      "identity_sha256": "fc293c74520ceff3742a1f9beb7d18f4c27ae5b41bf1a89c493e974320589d9c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9391440371771619,
+      "cell_count": 56,
+      "identity_sha256": "96e61e24230dc641473c0daedf45f7534d5f918f7d4c683c8f17a4c13df55f87"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9233665984688996,
+      "cell_count": 56,
+      "identity_sha256": "d39eb00b5232921ccb6844fae7b1ab3d65f8441a1d5cf626840039ef8d5b017d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.912393193254821,
+      "cell_count": 56,
+      "identity_sha256": "96daa05d723800da3cb2e1511f5b1cd90168b1b671eebc4c61904c476d3389c5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.9010910338511121,
+      "cell_count": 56,
+      "identity_sha256": "340187bc10a862b2b8a5daced6390f0fe4ebdf07f109d3343f2b9095b5e6633e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.9080985024371216,
+      "cell_count": 56,
+      "identity_sha256": "d4b76d01939b1c935140c3e2283e23d4ff0e690d33d66beb5b1da54deef372cf"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.86509702128894,
+      "cell_count": 56,
+      "identity_sha256": "80b34b665e3bd24a5bb21e9c994923c85643a86537aaeb3d9b9da1967c90ff3c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9397396708880271,
+      "cell_count": 56,
+      "identity_sha256": "7047c271177918f77c303446f748b46b89774c870e5112e023c9b024f9c915d9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.8681066064491689,
+      "cell_count": 56,
+      "identity_sha256": "38747aa30c2c05f7718c9a907456023aa19e10d26da1388ece54fa388fd995fe"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "average_precision",
+      "value": 0.898675678837666,
+      "cell_count": 8,
+      "identity_sha256": "1ab0c7d8f7481b6312e4034d6093cdfc67c01610ceeaa364075f8f6d6a8ff1bb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "average_precision",
+      "value": 0.9677985310264949,
+      "cell_count": 8,
+      "identity_sha256": "dd739980c2a951dc7bc7d20c4ab4dce86265ebafb139e9c0013aceb0b770eb61"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "average_precision",
+      "value": 0.9762791951241246,
+      "cell_count": 8,
+      "identity_sha256": "70da94c7419f9bea019bd553c8155b898bd5943c702a73c427b121fa7cf685c9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "average_precision",
+      "value": 0.9733125883174363,
+      "cell_count": 8,
+      "identity_sha256": "d374e35058cda223f1530e7dffa2b9c32df9a1134e225bf81991c6959b44c8cd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "average_precision",
+      "value": 0.9527194654539021,
+      "cell_count": 8,
+      "identity_sha256": "b1ee30a52e7566b93743ac23cb8d4afa9dac8cf8bbeac3ef5b1f458915141780"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "average_precision",
+      "value": 0.9563816167387316,
+      "cell_count": 8,
+      "identity_sha256": "ab062514f27436667f4bc18ce50e2cb8a2e7721f774e1b83859de73a996037d1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "average_precision",
+      "value": 0.95947996827525,
+      "cell_count": 8,
+      "identity_sha256": "37fb1b626e49237a13f8156e592ab546b3d11a00a60b78c8f1652fc67dda35dd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "average_precision",
+      "value": 0.9415885378332627,
+      "cell_count": 8,
+      "identity_sha256": "803ead6e778943177908088530ed6d9509f7755654b8d1400c7ef606ee45c453"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "average_precision",
+      "value": 0.9750087026190295,
+      "cell_count": 8,
+      "identity_sha256": "bd56b1c9cf5b829cc6badab3fafd56d9a317b3fb455f982c81658dfd76795089"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "average_precision",
+      "value": 0.9531375337030031,
+      "cell_count": 8,
+      "identity_sha256": "6657688abd7a4a2cdf5e582f16529ac5cf78c2bd57634a915715f70084674779"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.9335186660871245,
+      "cell_count": 8,
+      "identity_sha256": "c975bcf9495b75c5546c8e9f63390a63bb32ef52dc42b4e78753b964c499500c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.9675898570890806,
+      "cell_count": 8,
+      "identity_sha256": "c558ed786bf9890bc45aa1807d9779d283738f90473dedd6ae0f95568c599d35"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.9752942524281377,
+      "cell_count": 8,
+      "identity_sha256": "01ca4d9a2f4ce878334133fdfe29f58fc9336b1808c479ff6955a2ec27ada27b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.9730434878810725,
+      "cell_count": 8,
+      "identity_sha256": "8a3e40047069c50464feec592b746e846faf1fd4aeab97ef6731de9495c3326a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.9691470204787863,
+      "cell_count": 8,
+      "identity_sha256": "44a2a1ddec33de9a04d3a5f47b7521f56bc565a7ac33c6388148f9488bf944b8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.9679725388200073,
+      "cell_count": 8,
+      "identity_sha256": "96517ff1cc43ffce60e04d5c8037f888a8ea4ac2f558198dd642e00500a8a674"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.9686419985073451,
+      "cell_count": 8,
+      "identity_sha256": "044ebfc2087244f7c342ec9de9ae7da9fbe443df900815464c8117a5393c21fa"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.9548531993331858,
+      "cell_count": 8,
+      "identity_sha256": "f37993e4fa5a4dee416b4888491435b5d3a8072a0a213020484495a19018caf2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9811926325554147,
+      "cell_count": 8,
+      "identity_sha256": "8aa363cd38a9f6b41ca0d18cb4ee1e90d65f7f1163f2ba68b7127a6dd914d064"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.9591073664530887,
+      "cell_count": 8,
+      "identity_sha256": "6f971f1a73410b859d45f802dc510d8cd450d75cdf8eec74a60b08a78d4b7b93"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.8667187504252931,
+      "cell_count": 56,
+      "identity_sha256": "8ecbcac5e9242530cd613231e111796cf356ed737302993ad57c6b17de5267d3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.9488178935876269,
+      "cell_count": 56,
+      "identity_sha256": "2b14ecca4af295adef38c3f772f793427e58bf13f59d2e200d8812c0b55f0210"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.9640463695316451,
+      "cell_count": 56,
+      "identity_sha256": "4a53fdedc2a0cc6ee9444ba0be9db20defcc8475d2fb259eea55f00a285a2cc8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.9498368388839967,
+      "cell_count": 56,
+      "identity_sha256": "b274b3d1dfcb3fa9b66edecd8ffdba5aa9ac0f856759c3495af216f07159a544"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.953653640604181,
+      "cell_count": 56,
+      "identity_sha256": "da7e6f09a98c10c38360cfa070ca51dd8b49d4efd27029dab301feb481854521"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.9423578978632757,
+      "cell_count": 56,
+      "identity_sha256": "abd62e90e973e2b717d90b724fe12a1f011c16e540cd3eeaa679cf5cb8ef233f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.9386606845844646,
+      "cell_count": 56,
+      "identity_sha256": "40c726aff93bb45d024f13ef2bb5e902dd56640e956473b181ce30025363a1ea"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.9131095502926933,
+      "cell_count": 56,
+      "identity_sha256": "405e63e4260a8b72ebfc2e2ff63f4cdff36a0be83dd10f44f1dfa6ae52ac92b5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9622339536538236,
+      "cell_count": 56,
+      "identity_sha256": "790d0df9df8a621802ef3d2c7eaef04235897b4a987e595c386dd0a0ce14f0e4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.8984446587317825,
+      "cell_count": 56,
+      "identity_sha256": "15a821bd89a6f9f7629a3a4112bb2481b715af745f98876f92abfd75bc4784e7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.6973536964803876,
+      "cell_count": 8,
+      "identity_sha256": "e091c1486fc256983ab030c5503be3e9d1c5737b17ba68332e3cd8d62a43a703"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.8535896979004841,
+      "cell_count": 8,
+      "identity_sha256": "315ca6673b99d27f63f8a2386ed68b570ffe5365dbd2fa6434917d4aa3a16189"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.8882034284576636,
+      "cell_count": 8,
+      "identity_sha256": "34b745593be3ecf13e65e02e0c5f3a9f9a7ac68774ee1e85634cc6f6c7c51d9d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.8825885463857441,
+      "cell_count": 8,
+      "identity_sha256": "23537b4da73458283eedcd5a951860a86e68fc7b3e2bf0bbec8475eece1d22ff"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.8153792946397874,
+      "cell_count": 8,
+      "identity_sha256": "2570359315aa4b4e14ea94428c3129a11b0ce000b143ca7ff2b3d4f5f89d632f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.8128676605495393,
+      "cell_count": 8,
+      "identity_sha256": "954eb68ffc1cf8c9e1f81147ad2095b4bea7c2b961f29e04af06630af5781249"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.8736756614134663,
+      "cell_count": 8,
+      "identity_sha256": "dc6a814f9ff3bdcd53ff65a540439ada43d97a2a4d625a55137cc57a10e96106"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.7968283476887448,
+      "cell_count": 8,
+      "identity_sha256": "806e871412a41452a7ff7cd59d6d399e41d1e729f8f2e7e6f151f05d2b87c102"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9241377819103783,
+      "cell_count": 8,
+      "identity_sha256": "8b2ef16158b842b9a7857ed7fce0d76eeb15c9c575d7dcb8ff9da142c016e6d1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.8459789265353719,
+      "cell_count": 8,
+      "identity_sha256": "b7e43e5e34eaeab43ca6018a0746792071803b00309e43794cc10c5661d92a18"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.9376600019954684,
+      "cell_count": 8,
+      "identity_sha256": "8b18a7962bb1a73b2d21c19ded3347d17ef57770015b1cfd7a6f87ca4d00076c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.9700895824576969,
+      "cell_count": 8,
+      "identity_sha256": "7e15953bdc0e2e347b90b940fab4624d1fc84c96cbda9f8ec2077f988b82898f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.9789895631146308,
+      "cell_count": 8,
+      "identity_sha256": "ff06ad1e66c7f7782890897539bae10301ce066bd02d6ad3abbd4a148458f82f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.9731888123749062,
+      "cell_count": 8,
+      "identity_sha256": "44ab83d8b13315df53bf4f7dd135a8ed9bba7da2561e5749583efc5563eff2aa"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.9702709708016513,
+      "cell_count": 8,
+      "identity_sha256": "49eb79c96fb73fc6c069e12f215a0943a47507a765144e972fe600d617c85a57"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.9716691073102155,
+      "cell_count": 8,
+      "identity_sha256": "ffebe26990e129b8b5eb3c4afc569e3469c287475dadab3185adde71f81f8afc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.9710193939565815,
+      "cell_count": 8,
+      "identity_sha256": "b394c1b7a48848e754e393dc498a2ccb2c64035c3f2c2505a2b5d65490aa1360"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.9595784904101864,
+      "cell_count": 8,
+      "identity_sha256": "8983c2bc8e9640733dc8b176fc25cf2a98d6ff1076fdfbf5b9db6e7375f7bcff"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9839426554932635,
+      "cell_count": 8,
+      "identity_sha256": "7bdfa9448226176964ae094bacb2c0db31cd3b2a0f5db15c5d2fa48d8db83165"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.9590651430150028,
+      "cell_count": 8,
+      "identity_sha256": "2b908ae336d3e789f733a0814e170fb2af47b3c50020e18fdc3d1ec874fe98bc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.8733248018282626,
+      "cell_count": 56,
+      "identity_sha256": "b48e272cc9371d9ec0cdfb2e2be9eb89923e7278c49271d06804904a4220174e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.953695404375787,
+      "cell_count": 56,
+      "identity_sha256": "f18c824a0d094ff7a719ba5a2bc2146be457495f862112ee519b2cb56c283c40"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.9710651834751386,
+      "cell_count": 56,
+      "identity_sha256": "dd16dccd5f766f6fc397b1bec431570086cb9e177d3c809dcb0e5dde3a57ee1e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.9490109082842044,
+      "cell_count": 56,
+      "identity_sha256": "2ef2ac889288e6adc7f9912acb2b1694b1a6f96feda6174e1123589d38029ef0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.954471135175884,
+      "cell_count": 56,
+      "identity_sha256": "3f68dafcaa15a2d980ff754866f12d3209d7243d3502431a928044ba09650e8b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.9470190244445839,
+      "cell_count": 56,
+      "identity_sha256": "0e64c9220aed4f83fa1b062b2a588c87f788f4b011a57f801799b534213f9881"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.94337019943045,
+      "cell_count": 56,
+      "identity_sha256": "e411a25e5cc7e20e9470207614229d80ad81fd72af75430f99bf9ab1b12d30f8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.9198594451943948,
+      "cell_count": 56,
+      "identity_sha256": "3b2630baf3fa763f25b52ca965b75d2aa9d4d163276b6afe81cbc91303bb98a9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9667651372403526,
+      "cell_count": 56,
+      "identity_sha256": "9c96cc8f0b79ebcf62789bdce4d8703f61c5813a44a72a3bea4f612bd8bc822f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.896865485331255,
+      "cell_count": 56,
+      "identity_sha256": "1bf28eabe00f51721cf719ae08669f935ba755fc3ffe4a1a8af32c6e7054045c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_precision",
+      "value": 0.7111812791334864,
+      "cell_count": 8,
+      "identity_sha256": "1804f22bae149bc16315f45051321f3f77d8a812080d97c6d47c5588bc656d9f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_precision",
+      "value": 0.8615857947109149,
+      "cell_count": 8,
+      "identity_sha256": "6a71d82dcf25d52eff29d5fb4b60369160c9c530bb3b9a9ffc99b3ab4f259c1d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_precision",
+      "value": 0.8898563109401347,
+      "cell_count": 8,
+      "identity_sha256": "19b3df6f7bbe54793e29a30f3d95c224126c97bb63f691bf29007d0f775590b2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_precision",
+      "value": 0.8838636131001189,
+      "cell_count": 8,
+      "identity_sha256": "a9d4741ea9c169a2bae7fa6b1e44e974ca2eb39bcb2b4c28825206cff48a8d05"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_precision",
+      "value": 0.8252963764174305,
+      "cell_count": 8,
+      "identity_sha256": "dce1c3115308837c629919cc44ac10a3eae5f7680c080b096c5d99ea0a4fcdd4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_precision",
+      "value": 0.8127525271705949,
+      "cell_count": 8,
+      "identity_sha256": "12c4ba70d67358c39d255a1a4dd147621e010866167f028df1e24b8194f6213d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_precision",
+      "value": 0.8954594482973403,
+      "cell_count": 8,
+      "identity_sha256": "d04c7faefc13130d4c52c6d9d8bb6e03233743244b7a63f751ecef0c99d229ae"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_precision",
+      "value": 0.7949510779021725,
+      "cell_count": 8,
+      "identity_sha256": "89ba22cb31df7b308fd64816339f0836cfb2413dec51c60bb0b07f4320750b38"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_precision",
+      "value": 0.9225692790925067,
+      "cell_count": 8,
+      "identity_sha256": "ca7f58e2ddef60b6e45455736a298f6523c1d7f4aa3c5710f6a1de89782c69de"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_precision",
+      "value": 0.8706275231198796,
+      "cell_count": 8,
+      "identity_sha256": "db01728a1af0040fe878f79762d615ede624085c25db7683b777140f0d410977"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.9002808988764045,
+      "cell_count": 8,
+      "identity_sha256": "e5a3035e62083cc9f8c67ec501e6adf969477f0f8050a4f834e901b560a46cd1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.9664948453608248,
+      "cell_count": 8,
+      "identity_sha256": "f5019aced5a95afa1c0040e728a80137db7ad6fdb3efe08150a502bf32f21587"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.955,
+      "cell_count": 8,
+      "identity_sha256": "143530a328a969e3d8f9e5f02eb92722b0aa07986be943e10add17d5fb2f810e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.9524999999999999,
+      "cell_count": 8,
+      "identity_sha256": "8fb8447fd46bcd5c6488369ea01a5248081ed45fe57bf77ea87344d6568ba7d1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.9420103092783506,
+      "cell_count": 8,
+      "identity_sha256": "62bb2ab8d1cf0ad435dafccbbaffe6b29eb71664c6faa44d6b751140b37f1682"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.9419191919191919,
+      "cell_count": 8,
+      "identity_sha256": "7d61f8d21856efdbb9c29cf5fb6d3cd783f77c9a46506120720e80f14e54fecf"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.9618421052631578,
+      "cell_count": 8,
+      "identity_sha256": "335bccffd4e0d8676cf3a7c3a45a5bcd9de264064193defd3a7ca2e443c03a2d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.9520202020202021,
+      "cell_count": 8,
+      "identity_sha256": "f0476a4781f7e02484fd77e97367ae8bb53429609d4d37f5cb89b701410d1476"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.9604591836734694,
+      "cell_count": 8,
+      "identity_sha256": "2e1d52f56817c244ecd1d84568c280583d7aa5e7e19eb0fca783c81f63458122"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.9524456521739131,
+      "cell_count": 8,
+      "identity_sha256": "f1d0dfedfc5e52b3331d1cf201ab779fd8ec58418f6f3bf92f4e6f6d755cfbd9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.42355537720706266,
+      "cell_count": 56,
+      "identity_sha256": "89c6c140d714a12839493cc7896ebb280123d4c522f827afc6e9c5db8957ac05"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.6796759941089839,
+      "cell_count": 56,
+      "identity_sha256": "d6b869cfe59f767ac1eeed348343e96d75929fa03111424d89423776c4ad237b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.635892857142857,
+      "cell_count": 56,
+      "identity_sha256": "3a1e9ff021402e8d27815492ac5fbd4e0af03ec43fdb0d1da97a7cd7ad383a39"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.6242857142857142,
+      "cell_count": 56,
+      "identity_sha256": "0652ac5dccaed86fefc8d9348a9a1f813c3433a1d406cd9606e474e02f659348"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.6075110456553755,
+      "cell_count": 56,
+      "identity_sha256": "4d7f7d54fcd17f7583908d140934b86c4689745f324bcd120da8df8e0b6672ea"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.5018037518037518,
+      "cell_count": 56,
+      "identity_sha256": "594a9201ebb2c68eb2f2255a2e3d3ab27f659638c14a0c18680acbd30033e314"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.504887218045113,
+      "cell_count": 56,
+      "identity_sha256": "408a7a93c7ac26755b0be634810468c4a96c1a05415fe45c5e7f8ef31a71c509"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.4832251082251081,
+      "cell_count": 56,
+      "identity_sha256": "2978ca51e7703e3a55f04c5910a2b94e5fa9090d2b3bb09726417f3a72ff4b77"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.6598032069970848,
+      "cell_count": 56,
+      "identity_sha256": "2aae193acc1bb0bd9d4d6cafe7a12a2fbf689948c9321c9458593c2df66c87cb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.4536102484472049,
+      "cell_count": 56,
+      "identity_sha256": "aa5ea37d1d5454f8e7ab1c1625aedde1470c50dc48d22f5a8302a1f7c28154a1"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.9171348314606741,
+      "cell_count": 8,
+      "identity_sha256": "6bdf4ec2b115bef4bdd72ae617c9b3350e59935504c2fdfb053b85e2017fa26d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.9368556701030928,
+      "cell_count": 8,
+      "identity_sha256": "512495190802413144a5f83a35c1198bcc4a3b1f703016ee88f479278800e897"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.92125,
+      "cell_count": 8,
+      "identity_sha256": "96f2e4bdc1195d0d7831c457e0f4a6e9925958ea42b54b3653eb51f4e37be08c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.9312499999999999,
+      "cell_count": 8,
+      "identity_sha256": "9dcfc125de088e9263bcfe8800cef4c252ec4c296f3b283564399f2d8c712ad5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.9072164948453609,
+      "cell_count": 8,
+      "identity_sha256": "bf9f639cc2e730c98afeeb23aab598a3ce64d08b9ad21b53122642a8cde7f011"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.9002525252525253,
+      "cell_count": 8,
+      "identity_sha256": "270d8797e0084dd9ccb11dfdc099c0b06eb77fb73174d437620629bceb0600fd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.9210526315789475,
+      "cell_count": 8,
+      "identity_sha256": "da7cc677c10bc943295d4d8bab94fa82b95703b7cb5408cf3f2fb597001659f2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.9267676767676767,
+      "cell_count": 8,
+      "identity_sha256": "13be29365d041c21965e80753a296391085599950b23fd6e2045b2babf469614"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.9260204081632653,
+      "cell_count": 8,
+      "identity_sha256": "b9a94844b741a05dcc6a9de926fd23923d4e71efab0cfc175f21733efd5ca249"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.9320652173913042,
+      "cell_count": 8,
+      "identity_sha256": "39336e9c40db982f5ac55a2ff982c681a6da0b0189adb86e63eb84991b624292"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.9030898876404493,
+      "cell_count": 8,
+      "identity_sha256": "cd440f604034a9857345917304ecd2a6fa1d04cf192a17e6d725073a9cd3d811"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.961340206185567,
+      "cell_count": 8,
+      "identity_sha256": "cfb943db4796f3eb81e49b80fcaf43b5c7bdcda366943760ad757685c3aa89c3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.95125,
+      "cell_count": 8,
+      "identity_sha256": "8642ac6e4f3f6fcd4923ee677cf7c61b49c081ed3ee41ecd3178554064cf816f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.9574999999999999,
+      "cell_count": 8,
+      "identity_sha256": "298438234ecba9333d240b361a81dd98b387c4237fb6c6aa3e133e478553108d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.9432989690721649,
+      "cell_count": 8,
+      "identity_sha256": "a423372d45af6467f9397aa1c6b766ea836270c4aa38052f5245abf282208674"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.9431818181818182,
+      "cell_count": 8,
+      "identity_sha256": "22f1fd2ad3931ff474ff06b5a45d62fdaf6fe3264afe1f667967341e3638bcfd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.9618421052631579,
+      "cell_count": 8,
+      "identity_sha256": "131a7dd142f7aa529016fd7b920c6e85d457b15da56676588fa521d9b6f1619e"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.9558080808080809,
+      "cell_count": 8,
+      "identity_sha256": "64cc39e7ac0518700187bfa07e015b1d97812dc09fbe8c78f465254c6c30700d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.965561224489796,
+      "cell_count": 8,
+      "identity_sha256": "439d27aa119d9332bccdad614ccae6006bb640087d1271884c76a1e127ebfbc7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.9524456521739129,
+      "cell_count": 8,
+      "identity_sha256": "626cc42e8904e376380676ab02a9cae0ab9989f5cd429d714d8bb88d1c146362"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.41753611556982356,
+      "cell_count": 56,
+      "identity_sha256": "0a2349e600cad6421b533b097bb1059a1188b7dcd8a7ac131c486d651708ef1b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.6678939617083948,
+      "cell_count": 56,
+      "identity_sha256": "1f7c8ab1501c208e081fc06ec7a6161cf7be57b21b2eefc076279b60b29ffd1c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.6389285714285713,
+      "cell_count": 56,
+      "identity_sha256": "9ef99b77fca8602194bb7d70ad0adbb39013d539d34b067175c002a37876d131"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.6164285714285714,
+      "cell_count": 56,
+      "identity_sha256": "b9f6a45bd62607401a3c06651aac3a6bec4669bac5b028fafe886dac11962efe"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.6021723122238586,
+      "cell_count": 56,
+      "identity_sha256": "ae08680f16315d70e18d73d1d09cefbc6f363c8d4a3796df352d12060d2d57df"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.4794372294372294,
+      "cell_count": 56,
+      "identity_sha256": "06b7ce562bb6dfbce628d78cc4ef2a6d089e1bc87f0b642526ed765e17adc5df"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.5020676691729321,
+      "cell_count": 56,
+      "identity_sha256": "59c4c0dfc755e8165ca9056921e51dd23d3f149e5dd25f4d2bfb11369dd8c45f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.4687950937950936,
+      "cell_count": 56,
+      "identity_sha256": "12ea0f2d3f8a6dce84a480a6930ba9f0af03244de0cdeb335616ec13e68cdd26"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.6590743440233234,
+      "cell_count": 56,
+      "identity_sha256": "8d578ed085de68dde4b4fd5f2cf5442990245b2a0a3296cd6a62c759f241b035"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.44934006211180116,
+      "cell_count": 56,
+      "identity_sha256": "0c1ae5f730e36978bfee200821c85f31350e6e0d32321ab0533986da792ecd21"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "generated_recall",
+      "value": 0.9213483146067415,
+      "cell_count": 8,
+      "identity_sha256": "6eac9ee1624d3031233e41023d8c42e651db819ee6e01b2f4e0d90a995b41a8c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "generated_recall",
+      "value": 0.9394329896907216,
+      "cell_count": 8,
+      "identity_sha256": "d8d1fd77dd25c096b2c87e74d3a6e881e74752b2946b627d42e1d5ed411dd577"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "generated_recall",
+      "value": 0.92,
+      "cell_count": 8,
+      "identity_sha256": "53ea26b7a379f97b97dd9ed6fb4878efea7b54fbe6c94b6b3701ab45088f3800"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "generated_recall",
+      "value": 0.92625,
+      "cell_count": 8,
+      "identity_sha256": "f7d4a813af1c6fad31fdb778c553ebda2c2b40a8bec20214a04152790bbb712f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "generated_recall",
+      "value": 0.8994845360824743,
+      "cell_count": 8,
+      "identity_sha256": "2c55f6d4fb8abe11332af7ad9507406f83bb9c6a02c332f275ca685e86467b33"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "generated_recall",
+      "value": 0.9090909090909092,
+      "cell_count": 8,
+      "identity_sha256": "0f607b58978ba340f33caac49eea0af260818d190417020ab7d4e6afc182f9a3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "generated_recall",
+      "value": 0.9276315789473684,
+      "cell_count": 8,
+      "identity_sha256": "69b9448ca8823f3f2951790786e28a16827751c4319d8a7c66c2e1c6cb12505c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "generated_recall",
+      "value": 0.9229797979797979,
+      "cell_count": 8,
+      "identity_sha256": "61c96e39a482b6a20946ce5153165dfa31c996f856c86324b9b91040dfad16ce"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "generated_recall",
+      "value": 0.9209183673469387,
+      "cell_count": 8,
+      "identity_sha256": "22a53ffd61ff2165615bdae7e3c86a0333560597042287f28d8afcfa0d42813d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "generated_recall",
+      "value": 0.9388586956521738,
+      "cell_count": 8,
+      "identity_sha256": "ee2aa4796a4c49fe416181d9ad7f4e68b9560309784aabb38172d2ea0f73e629"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.48244382022471904,
+      "cell_count": 8,
+      "identity_sha256": "ffac06a7aa760acf5529c36dc24b8bc28327c8012fd711dba2d618509fb888a2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.4993556701030928,
+      "cell_count": 8,
+      "identity_sha256": "15343679aefbf2edcd00d1acab52f3dd4e93c9fc24877220a90936cda56403a9"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.48937499999999995,
+      "cell_count": 8,
+      "identity_sha256": "e0d54d00ba28f056290929411a71fa908a9969b126297817d5f61f97a543088c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.489375,
+      "cell_count": 8,
+      "identity_sha256": "8738e530c14d2efdfd5e84dc3a19c7288f4b9d3c0df34552b4151ef67c810f8b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.4858247422680413,
+      "cell_count": 8,
+      "identity_sha256": "6abbd94e11f6ec4eca2d80e4862b18f9a4665aa362069ae50c5a33482539ce92"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.48674242424242425,
+      "cell_count": 8,
+      "identity_sha256": "7941974f0b78ba6ae28673a5da21cb835772debc157e9bfd4976b7609325f9f0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.49671052631578944,
+      "cell_count": 8,
+      "identity_sha256": "1ac2d538163d63bf5ba2047383e30a68891914ea5e1595f987cf118f08cf982f"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.49936868686868685,
+      "cell_count": 8,
+      "identity_sha256": "ab859d29c0157ecfa93900b720fc3739dbfe4b5a5d1b7c15686f3a6be144bd02"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.4891581632653061,
+      "cell_count": 8,
+      "identity_sha256": "75245065cf99e41a72e9de68054be966d315606f82a2ba6366916b6a6bd0dfbb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.49660326086956524,
+      "cell_count": 8,
+      "identity_sha256": "faf50b5d70514f809c42f840ec1d274c74ca8aab6ca7cc7bc54c6c7499b8cb0d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.2440810593900482,
+      "cell_count": 56,
+      "identity_sha256": "96ac63e209ee5102e322dcb325a3fadba70cfc0154aa3d2ea1c64b7c81367906"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.35594624447717244,
+      "cell_count": 56,
+      "identity_sha256": "9c3215c03baaf318cbacfabfa676d242efc63d74e6fb68327c23323245cc9aab"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.32982142857142865,
+      "cell_count": 56,
+      "identity_sha256": "909df320d2d89eeb04005099b41d95bfcb4093f877cc4c44fe89237e8d3c385b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.32526785714285705,
+      "cell_count": 56,
+      "identity_sha256": "d4798d63f7b84d91625f69af93976723b7ac9f75ba239c8f5a6d1d68f719aa92"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.3185751104565538,
+      "cell_count": 56,
+      "identity_sha256": "8bfdc6b4196b5ae26b37d535e33f7b0a8cf5d0ce27a0cd2ce3cfe92c75b34b64"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.2666847041847042,
+      "cell_count": 56,
+      "identity_sha256": "5cf380a29b2d2ec05f26c6f582e5d9d3cb0bd87ec6eb9f70ccc96adad1b1c1fb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.26823308270676693,
+      "cell_count": 56,
+      "identity_sha256": "d2902b78e9bb436102cc430cd0804c2abfe9c8304e966238349ed125dde6ed76"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.26497113997114,
+      "cell_count": 56,
+      "identity_sha256": "5e7f9cb4f16817087186883bd94d81f4ad1415c47c03c7df674205c9e1244172"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.3388301749271137,
+      "cell_count": 56,
+      "identity_sha256": "bfe5a1a48c47d56fef43ada88598207ce96a612137119b7e376e2701c62b68e8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.24718555900621114,
+      "cell_count": 56,
+      "identity_sha256": "94e5c0eb3c91eac5e1e9a4fde2b9b23aa4c9f553d858d2047f1de84cd3236a6d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.6573033707865169,
+      "cell_count": 8,
+      "identity_sha256": "be2d0a25e651fce2eb407f316157443abb936baf4057238b1f254fa6813cf7d4"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.5489690721649485,
+      "cell_count": 8,
+      "identity_sha256": "515e5bd0ed9531d466a3d52faff9be684995428acdbf71613a76571aa29554ca"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.5181250000000001,
+      "cell_count": 8,
+      "identity_sha256": "245f9816fd3e992fd671b07f85c1f86682423581db4420e0a833b849707dfffc"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.5275,
+      "cell_count": 8,
+      "identity_sha256": "d60497781e7485abe5a5703d779d96bd533f4f091128820293157f78d0445f5d"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5554123711340205,
+      "cell_count": 8,
+      "identity_sha256": "a88f30f2804afda164a9635fe2324e06e775323e0d0839f706f75cfbec5b5ac5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.5536616161616162,
+      "cell_count": 8,
+      "identity_sha256": "fec983a921896f2f2f4bba7560369da9554625571eadf794ecca0b599accb10a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5276315789473685,
+      "cell_count": 8,
+      "identity_sha256": "695b4dc4b41caacf0bdd7525a60b61a3f543c724e2f01f8354bb15f612f3b5e2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5814393939393939,
+      "cell_count": 8,
+      "identity_sha256": "83cb0c1ecbc7fb8ae022eadf78738d9590eb951290476b424083d2be92588fbb"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.5019132653061225,
+      "cell_count": 8,
+      "identity_sha256": "46712931b4f9514f56cd14a943c31299c87f0b857b2df675d5fb0e0e5b821382"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "logistic_regression",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.5509510869565217,
+      "cell_count": 8,
+      "identity_sha256": "5b0d0e259e743e8c490807274326b7ce747b8e1ee00af00b88e56f123da60fb5"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.4817415730337079,
+      "cell_count": 8,
+      "identity_sha256": "bd996513d7625a6f592626d42ae4727c0fc89cd35840a73ca224391cde724533"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.4954896907216495,
+      "cell_count": 8,
+      "identity_sha256": "a0c12363cc82a1d9d53195c8336385805a5028733b72e26ba9be1e40124f7739"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.48562500000000003,
+      "cell_count": 8,
+      "identity_sha256": "dc569749138d7db571e41ce841b8f127e8f3b561c42ee39788d037ffd3195725"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.491875,
+      "cell_count": 8,
+      "identity_sha256": "1ba479d7beaf40c648c99718feffe1c851c304e6e723bc35986bf67d4e4f9d10"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.4858247422680413,
+      "cell_count": 8,
+      "identity_sha256": "65c1f8e3bd8eef34332f2931857799486bbdccf85e7e7573316575e599384e0b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.485479797979798,
+      "cell_count": 8,
+      "identity_sha256": "98b9e0f69f88a0bb9451e9274ef4ffb1123ecd57e430e34fa6324946d981ab79"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.4953947368421052,
+      "cell_count": 8,
+      "identity_sha256": "761b637fb232321eaac7236bd02fc025b0ae6fbd250a57c0141a5dd93c9e0002"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.4987373737373737,
+      "cell_count": 8,
+      "identity_sha256": "d682c9564024139e8150a746bfda111ca031d980d2bb0b85e72b7f693353a9b6"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.49043367346938777,
+      "cell_count": 8,
+      "identity_sha256": "5672cf4764ebd90d8b2bc65688168b39f8ca57ed617987da0f3890345c8426db"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "seen",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.49660326086956524,
+      "cell_count": 8,
+      "identity_sha256": "0193d5c50fa9d1691782049ca4f60ca6a4f81588576897c2b9876ca6fa28f4cd"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.23896468699839482,
+      "cell_count": 56,
+      "identity_sha256": "264b09206a04c8ee0c72b8849f286d33578ea638e465c7257f6df908d5f21a2a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.34876656848306326,
+      "cell_count": 56,
+      "identity_sha256": "4143b20dd96325aec2ff339f782a4372ddbbc3dcbf05057dbc8e25bd772d9932"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.32946428571428565,
+      "cell_count": 56,
+      "identity_sha256": "644c849ea404430271bccf709a18746774cf96c62ab64b699aa02fdadbda0ae2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.3213392857142857,
+      "cell_count": 56,
+      "identity_sha256": "2bd89d54a03b30d19401b49a7c25ce5268489bd5fc0b2e1693e8267fddb861e7"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.31526141384388806,
+      "cell_count": 56,
+      "identity_sha256": "e87b959bceb2da0d99d1e69ddd08f65f3d1f09d32ad1a0d8d0e03997defc7dc3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.25360750360750356,
+      "cell_count": 56,
+      "identity_sha256": "d101be46c158deac69e069dd0aeb655bb41e1708636a20fb26ad5c4ad68c19b3"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.2655075187969925,
+      "cell_count": 56,
+      "identity_sha256": "c7d81e91fe20335bfd0da47787eb065be13e3c6bffa8288b395d65874a1c70af"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.2552308802308802,
+      "cell_count": 56,
+      "identity_sha256": "e52b6e9e5acc93cebaeb957751d1896b27bf3e3f1e23b45340a164ac81db5bff"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.33719023323615155,
+      "cell_count": 56,
+      "identity_sha256": "4610d630671e85c21fd740892960f2b301f3c7407ff501581f4a46f5653abea2"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "cross_generator",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.24505046583850928,
+      "cell_count": 56,
+      "identity_sha256": "d1c86ebfb44fc72f8b192f3dab09d74b68d0c8f512054cb587755951cd24e001"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Chinese",
+      "metric": "predicted_generated_rate",
+      "value": 0.6474719101123596,
+      "cell_count": 8,
+      "identity_sha256": "5cfcf714b65a881de2e6b375df61bd1d2264629896bbcd69ca69d95bba8aae77"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "English",
+      "metric": "predicted_generated_rate",
+      "value": 0.5451030927835051,
+      "cell_count": 8,
+      "identity_sha256": "2142d6462531765283504f2fcde486e405369c21d433c1c0584b0a4226d8dfd8"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "French",
+      "metric": "predicted_generated_rate",
+      "value": 0.51625,
+      "cell_count": 8,
+      "identity_sha256": "75fac3cd255d3150d7d64cac653070989aa011140854caa8da1c4af71ac00bed"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "German",
+      "metric": "predicted_generated_rate",
+      "value": 0.524375,
+      "cell_count": 8,
+      "identity_sha256": "1ab54a5fb99a8ce5e1a61a88d1286007e979d563635f816711e90a5a57469519"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Italian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5438144329896907,
+      "cell_count": 8,
+      "identity_sha256": "ac1c4096161275253a3ed854f3791c73d437cb64932d692bdf58b4988700da4c"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Korean",
+      "metric": "predicted_generated_rate",
+      "value": 0.5593434343434343,
+      "cell_count": 8,
+      "identity_sha256": "9b134163a597a54e46d69e28fa51b665f864230b5e47423fc7e3c5a04fef395b"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Romanian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5177631578947368,
+      "cell_count": 8,
+      "identity_sha256": "583c69de4cd9f78d3b5c6d0486f6f6761cefa30b84f9005c2634c0a74df87047"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Russian",
+      "metric": "predicted_generated_rate",
+      "value": 0.5801767676767677,
+      "cell_count": 8,
+      "identity_sha256": "bf48c8e768e897fc534ee59b09e6602e50c95d747146d51f9d189eeb04731ce0"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Spanish",
+      "metric": "predicted_generated_rate",
+      "value": 0.4993622448979592,
+      "cell_count": 8,
+      "identity_sha256": "fcc3e54845cc033b1b0fc35cf139bbd00c841f8fbb0cd21a56eaa4986bed179a"
+    },
+    {
+      "family": "language_summary",
+      "classifier": "linear_svc",
+      "regime": "logo",
+      "language": "Turkish",
+      "metric": "predicted_generated_rate",
+      "value": 0.5394021739130435,
+      "cell_count": 8,
+      "identity_sha256": "2e74aa2af046b4ec09af7bfb96e239d02376a5150d992ab8d846a7abf79aa32b"
+    }
+  ],
+  "payload_sha256": "547e0652a3f621be3e1f997dc9a582c5db07d6475d4b036942e31cf53ad1703e"
+}

@@ -1,0 +1,147 @@
+{
+  "by_historical_group": {
+    "GENERATOR_PAIR": {
+      "max_absolute_difference": 3.431699369116359e-13,
+      "mean_absolute_difference": 1.8939745472255297e-13,
+      "n_compared": 522,
+      "n_matching": 522,
+      "n_mismatching": 0
+    },
+    "LANGUAGE_GENERATOR_PAIR": {
+      "max_absolute_difference": 3.086420008457935e-14,
+      "mean_absolute_difference": 2.0779866924283568e-14,
+      "n_compared": 7684,
+      "n_matching": 7684,
+      "n_mismatching": 0
+    },
+    "LANGUAGE_UNIQUE": {
+      "max_absolute_difference": 1.3011813848606835e-13,
+      "mean_absolute_difference": 8.404684619283776e-14,
+      "n_compared": 562,
+      "n_matching": 562,
+      "n_mismatching": 0
+    },
+    "OVERALL_UNIQUE": {
+      "max_absolute_difference": 1.5432100042289676e-12,
+      "mean_absolute_difference": 9.15912939361839e-13,
+      "n_compared": 58,
+      "n_matching": 58,
+      "n_mismatching": 0
+    }
+  },
+  "checks": {
+    "aggregation_semantics_pass": true,
+    "comparison_normalization_pass": true,
+    "e4_input_hash_pass": true,
+    "historical_source_hash_pass": true,
+    "mapping_uniqueness_pass": true,
+    "package_checksum_pass": true,
+    "physical_readback_pass": true
+  },
+  "comparison_categories": {
+    "FULL_PRECISION_COMPARABLE": 8826,
+    "NOT_COMPARABLE": 1182,
+    "NO_HISTORICAL_COMPARATOR": 2240,
+    "ROUNDED_VALUE_COMPARABLE": 16,
+    "SAME_FROZEN_HISTORICAL_POPULATION": 640
+  },
+  "full_precision_absolute_tolerance": 1e-11,
+  "full_precision_relative_tolerance": 0,
+  "max_absolute_difference": 1.5432100042289676e-12,
+  "mean_absolute_difference": 4.066340888904703e-14,
+  "mismatching_record_ids": [],
+  "n_compared": 8826,
+  "n_current_e4_cells_with_exact_historical_population_and_bin_hash": 640,
+  "n_current_e4_cells_without_exact_historical_population_and_bin_hash": 2240,
+  "n_display_matches": 16,
+  "n_display_mismatching": 0,
+  "n_historical_aggregation_not_materialized": 1062,
+  "n_intentional_display_or_source_mirrors": 8034,
+  "n_machine_readable_artifacts": 34,
+  "n_matching": 8826,
+  "n_mismatching": 0,
+  "n_not_comparable": 1182,
+  "n_records": 10024,
+  "n_rounded_value_comparable": 16,
+  "n_source_artifacts": 47,
+  "n_unique_e4_historical_groups_covered": 792,
+  "no_historical_comparator_by_current_cell_type": [
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 560,
+      "regime": "CROSS"
+    },
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "LOGO"
+    },
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "SEEN"
+    },
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "ZS_CONFIDENCE",
+      "n_cells": 560,
+      "regime": "CROSS"
+    },
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "ZS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "LOGO"
+    },
+    {
+      "analysis_namespace": "MATCHED_SENSITIVITY",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "ZS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "SEEN"
+    },
+    {
+      "analysis_namespace": "PROTOCOL_NATIVE",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 560,
+      "regime": "CROSS"
+    },
+    {
+      "analysis_namespace": "PROTOCOL_NATIVE",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "LOGO"
+    },
+    {
+      "analysis_namespace": "PROTOCOL_NATIVE",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "FS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "SEEN"
+    },
+    {
+      "analysis_namespace": "PROTOCOL_NATIVE",
+      "comparison_status": "NO_HISTORICAL_COMPARATOR",
+      "condition": "ZS_CONFIDENCE",
+      "n_cells": 80,
+      "regime": "LOGO"
+    }
+  ],
+  "schema_version": "maideup_calibration_step_e5_validation_v1",
+  "source_package_checksum_entries": {
+    "ADVISOR": 70,
+    "ANALYSIS_EXTRACT": 20,
+    "CANONICAL_AUDIT": 16
+  },
+  "status": "PASS"
+}

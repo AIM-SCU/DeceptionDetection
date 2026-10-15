@@ -1,0 +1,348 @@
+{
+  "colormap": {
+    "name": "viridis_5_anchor_linear_rgb_v1",
+    "rgb_anchors": [
+      [
+        68,
+        1,
+        84
+      ],
+      [
+        59,
+        82,
+        139
+      ],
+      [
+        33,
+        145,
+        140
+      ],
+      [
+        94,
+        201,
+        98
+      ],
+      [
+        253,
+        231,
+        37
+      ]
+    ]
+  },
+  "e6_metric_recomputed": false,
+  "input_files": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_manifest_v1.json",
+      "sha256": "810dcf6f894c96cbedc62e7542a1769a39c67dfaa6784c2a21d57e0596ceb2bd"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_checksums.sha256",
+      "sha256": "9c057249b87b7e75fb8beb01d00e0e8ed9b7b597280c816c5ff1e79d0feccf37"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_native_display_metrics_v1.csv.gz",
+      "sha256": "c22e7aa1f3f1a881ed618b79a1e463dd06f6cf481cc3d2c2d1af02d612134829"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_reliability_source_v1.csv.gz",
+      "sha256": "3b8405abde3b3a9039de119b5149403752d3a6d4820465a5e929daf077f651ef"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_display_contract_v1.json",
+      "sha256": "974434c70197c5511f3a35460ee1482fb05bad3c47005755f3585be76f245238"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_validation_v1.json",
+      "sha256": "b7a536d9e78019bc7d54690ae5651f82a3de224ac1b6b1f4f7ad0661c908a776"
+    }
+  ],
+  "manual_review_status": "PENDING_HUMAN_INSPECTION_OF_CONTACT_SHEETS",
+  "outputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/maideup_calibration_step_e7_figure_manifest_v1.csv",
+      "sha256": "0b9896f37abcd57dde0746c3047c763511b5384424612e9624a1870f7964e6e9"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/maideup_calibration_step_e7_validation_v1.json",
+      "sha256": "50abebed97c48ccca24995c5b0a37787a6755f43e20934681277400bfcaca830"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/maideup_calibration_step_e7_audit_v1.md",
+      "sha256": "53b2a2254c519a9487902b6a9e5e11af906399b36403c4751f50e6faa924002c"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/maideup_calibration_step_e7_review_manifest_v1.json",
+      "sha256": "87ecb524ef6a502d9aaf27704c8282d2a0771796d2da4bd95a06fc0c0a8bc088"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_chinese.pdf",
+      "sha256": "68aedcb67a5b83acae5d35ebaa54bb2b5b8a1db49b327706c87fa69dd8b970f4"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_chinese.png",
+      "sha256": "962a463b88924577a14ced292ac756f8ce4316d8555603305ebca9a156b8efe6"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_english.pdf",
+      "sha256": "f4a5f2d6bf45cfe89b7664d95f387f1c9f25b13aa1cfb2f37688500462ae5905"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_english.png",
+      "sha256": "3f1e4f17535e24ac6fc3532d1748dffb387a14eca8f9bd571fb6c1eda5c6db8c"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_french.pdf",
+      "sha256": "c54e316e793f613103d4d3bad2b4980da425ce947031134256e161fa0f0d01df"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_french.png",
+      "sha256": "2a2780ae73efebf4e04250b5990e199ef22c6b375b3096372b8b170de6f69ccd"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_german.pdf",
+      "sha256": "24eac8f11243f7039d4c9a826f5398e53d29782e2b2cd362bde712fc138d28f6"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_german.png",
+      "sha256": "1aa5ac6487b6319657644211010708d2236a7c342e3e8ac72a3b4423f3efd4e9"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_italian.pdf",
+      "sha256": "1000d02a1b73192d44e16b713ea9dce1aa72995d30152f113ce83d242134dbae"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_italian.png",
+      "sha256": "e7b580711eb59b8117156f6d44e47611f5fd1d77f38b4b08bd0123aa218bd0b6"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_korean.pdf",
+      "sha256": "9e2fc17379186c0f5ae33369ba71b3096c1130f2844e063571cbc1a9039fc287"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_korean.png",
+      "sha256": "55604ad7813dfb0ae719ea130420101e6966dc268b9f7a23bbca192cc7d6df20"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_romanian.pdf",
+      "sha256": "a51b61b186bfb4914c82517983c505bbbe86898784cad77f0a1334af7fc68464"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_romanian.png",
+      "sha256": "cd38e5effd4f314761d451e33e3c2df526d773ce477ca8a1421a49a451ac22bb"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_russian.pdf",
+      "sha256": "1cbddf43b4b159c04b7e2a15b25ea1e480bd79f329ec4b19e7c19f85eaf01ab8"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_russian.png",
+      "sha256": "078f69cbdc364f8dc6b8f8cf66f3f0343c55f8a8fae9244062d9bb77a4a48902"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_spanish.pdf",
+      "sha256": "f817f1c83df9b1f63be01f316be9ee06fde70a18979eff718fece59eae44a3ff"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_spanish.png",
+      "sha256": "ea158362798ba01966e8b0d5b491510128288195cdbbbec446f658ce74e1cce2"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_turkish.pdf",
+      "sha256": "b77c4491f4f0a72e9d3cf0ad88c7fd1b76defd696e91aa1dfd74c9e09a40c4ec"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_cross_turkish.png",
+      "sha256": "592c5ce8cf869387b5f2722f80b64fe2c4491e1ccbef8f573f64d99a0dff11b4"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_logo.pdf",
+      "sha256": "499a8fdc5427dd4ac39161987373393f04ce105ae2eaedef7c430b3873ccf6aa"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_logo.png",
+      "sha256": "20063324f8f08bb0fe0476863dbcba0b93a0675400c5ced67514b08378509fb9"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_cross_chinese_qwen35_9b_gemma3_12b.pdf",
+      "sha256": "16fbf854b43769bfdf632b88a91828bb868a2eca8218354bdf97cf7bfaeba47f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_cross_chinese_qwen35_9b_gemma3_12b.png",
+      "sha256": "4d378757466ba473d40fa02d36f2b2b3d64a93d06edc541fb7437d2f56afce39"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_logo_chinese_none_qwen35_9b.pdf",
+      "sha256": "931d36ba60648b35fac25b35865852594420820ebf62868611bc0348fc47f468"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_logo_chinese_none_qwen35_9b.png",
+      "sha256": "084c8decf891301566faaca0e562da0f8441b0cb283025a40883e51e4fcb7b8f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_seen_chinese_qwen35_9b_qwen35_9b.pdf",
+      "sha256": "864f16970ffb2ed06d3eb7bfc353617df0acc81f84062d7e68c7428cd982b94d"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_reliability_seen_chinese_qwen35_9b_qwen35_9b.png",
+      "sha256": "04120389f8d0f9818427174066af335cdbf5250d04b483f58a658f7b1065f3a0"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_seen.pdf",
+      "sha256": "0df811081eada4a777278bffdd0ee4f05e0b6246c6b27ac8631495d2a88728f1"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/fs_confidence_ece_seen.png",
+      "sha256": "82b77fcffb3e2e1b9b48f3ea6bfce862b2e7ae4e63e7ac34b4dc6fa1084594d4"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_chinese.pdf",
+      "sha256": "8d03d95dac6f7e08c74bab4047411ca66f6cb194ffd38278de61909a29526bf9"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_chinese.png",
+      "sha256": "b401a3de862c541096e7024692097be3e465f16bb619adac19cc4e762be2f7a7"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_english.pdf",
+      "sha256": "f00e324973699975d7cedae0255e0fc4f9df5bf86bcd129d8870f216cbf7d148"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_english.png",
+      "sha256": "449eca444840f98c374f658b996b78d0c067d12391542e00226dc2136613e580"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_french.pdf",
+      "sha256": "c21983a12e3edc603915c9ac95c34e793a9434182131e87af54d03cbe337cfc8"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_french.png",
+      "sha256": "4bdd4a4fa70d1010dc0fbf594be974acafc943f6610881948956207e56da754d"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_german.pdf",
+      "sha256": "5dfe2d53b4055a433e078790ace7a039ed4ba705e8a3c799d3ee6b090964c381"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_german.png",
+      "sha256": "32b66ecac2f89049876a47f0cd7bb8635c2fd4af8d9b5b137b0abb7ed63863cd"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_italian.pdf",
+      "sha256": "55e6abbf9d75fed4ef1e141629a3252761a9380855e1f62366a7793eeae22d69"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_italian.png",
+      "sha256": "331198bc236911d7a957997ea4436783411a5374e8d6c1aac9778f0533ddf054"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_korean.pdf",
+      "sha256": "1a3b4a96b2c2f63dde42ff015c6146f2eabdf7b9a9c1323e29661a53684da4ea"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_korean.png",
+      "sha256": "9ac8b1735b0d0f6bf30486883f00b9e234b031fff0be69204aef523ed1b6e665"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_romanian.pdf",
+      "sha256": "98699912da0abd8f6840e52b7b01a34db6de0f3adb4ecc481b099114c1558593"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_romanian.png",
+      "sha256": "bd1efcc7625df0374c83d1a59183d5bbc22732b0c8d1a65e2a536235afa21276"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_russian.pdf",
+      "sha256": "e407d92f32c10123aab8f472b3af7e607afd475f435c2de40c1de7ba9d7c6dcc"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_russian.png",
+      "sha256": "25000f00a6d4fb9276737b3f9ac548f40401ea0caeff14027beaacf8267ae306"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_spanish.pdf",
+      "sha256": "7a299a842eee075f00ff17828f1e1eb74c6590000821f18a464980ddba5a8762"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_spanish.png",
+      "sha256": "2bb5df57448e667c2d9a63268939e8fc8d8d5b0db71af20e17c0ea91b5f5c81c"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_turkish.pdf",
+      "sha256": "4631874a9a13034e61222ff5e7c6591ed45fb4d79480c36bc401e4d575bd1a83"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_cross_turkish.png",
+      "sha256": "2057fa74317d6b1b45800ee9cb0e93f759ced78dcc152db2f62b72e462436e46"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_logo.pdf",
+      "sha256": "52e55149b9673f98c89733b93d8cab3db972c356fccf58c8b14aab84e8a5d4ef"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_logo.png",
+      "sha256": "86c9be190be1ac95431e7a11a4c57a7dd503d7c69b975423ed75fe37343b1317"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_cross_chinese_qwen35_9b_gemma3_12b.pdf",
+      "sha256": "d33f14f89a612927186b4171e19f1b91683bf398f9c42365feb418675092c508"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_cross_chinese_qwen35_9b_gemma3_12b.png",
+      "sha256": "1153eeda111b9e18ed8b187ecc9737a70b87b6d3a69cc612cd5c697b979b0803"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_logo_chinese_none_qwen35_9b.pdf",
+      "sha256": "21dba062e178dad4f2ac3c12790c0f7cb37d986ab11c969fa92fb174fba8b5a7"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_logo_chinese_none_qwen35_9b.png",
+      "sha256": "688acacf515cfed0fbf740162a6489708b2c80ad780847ca48f4fd3ccd1aaac3"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_seen_chinese_qwen35_9b_qwen35_9b.pdf",
+      "sha256": "697c8610f0126e041b1b16e724ef4b2ec57ab6864749f0d13e6143aebaadff09"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_reliability_seen_chinese_qwen35_9b_qwen35_9b.png",
+      "sha256": "12ed6ee32cd06732909a4b98ff86453f9f53a6d66d24f50c8932037d456143bf"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_seen.pdf",
+      "sha256": "c78d8c0faf5699ab5ba70ed47acaaf6ec3c07ea1071d7f49f162bd494764219c"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/figures/zs_confidence_ece_seen.png",
+      "sha256": "4d706f485ae0ff379a3e9052395dabe20795e148cebdc7d5d8ed4fbf7176b98a"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/fs_confidence_primary_heatmap_review_sheet_1.png",
+      "sha256": "6ee99669a7168980cf4b79c98c1bd88c5774b6f0d3d7f88f38b36236d2ae704f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/fs_confidence_primary_heatmap_review_sheet_2.png",
+      "sha256": "9825723fb80e1d9f80753e5401c9a09fa557987425ecfcc06d8a4ba4e332e90e"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/fs_confidence_primary_heatmap_review_sheet_3.png",
+      "sha256": "14cf118ae86ccc0a91fcb97a9a3fc876e836e0fda44d058539813a345402b169"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/zs_confidence_primary_heatmap_review_sheet_1.png",
+      "sha256": "8ed5a2905eeb25bf10f009cb2831a77945d0b94815dc259673800058f26dcbd5"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/zs_confidence_primary_heatmap_review_sheet_2.png",
+      "sha256": "f6d04aede97b20eac1c30c1fea450658d86bef436d30eafb492a60e9d375083f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e7_v1/review/zs_confidence_primary_heatmap_review_sheet_3.png",
+      "sha256": "7a58dc005086c852d0e707d3227eb65d8457a6707ef7ffd1a2c5f6945c1c7d61"
+    }
+  ],
+  "schema_version": "maideup_calibration_step_e7_manifest_v1",
+  "script": {
+    "path": "scripts/plot_maideup_calibration_step_e7_v1.py",
+    "sha256": "25502620a3c60d1abcdb9341da401692e1094e2b98ff631909dc39e144324e5d"
+  },
+  "status": "PASS"
+}

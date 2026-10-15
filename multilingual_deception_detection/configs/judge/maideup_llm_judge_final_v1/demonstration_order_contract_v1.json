@@ -1,0 +1,18 @@
+{
+  "schema_version": "maideup_demonstration_order_contract_v1",
+  "status": "ALGORITHM_ONLY_PENDING_FINAL_EXAMPLE_IDS",
+  "domain": "maideup_few_shot_mirrored_order_v1",
+  "condition_independent_order_identity": true,
+  "same_order_required_for": [
+    "FS_BINARY",
+    "FS_CONFIDENCE"
+  ],
+  "patterns": {
+    "orientation_0": "HUMAN, AI GENERATED, repeated",
+    "orientation_1": "AI GENERATED, HUMAN, repeated"
+  },
+  "orientation_selection": "least-significant parity of SHA-256(domain NUL order_identity)",
+  "seen_cross_examples_per_class": 3,
+  "logo_nonself_examples_per_class": 7,
+  "final_order_frozen": false
+}

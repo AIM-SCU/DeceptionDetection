@@ -1,0 +1,90 @@
+{
+  "artifacts": {
+    "audit": {
+      "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_audit_v1.md",
+      "rows": null,
+      "sha256": "10335073d00ed3592cf927ae27db9b9263a9b5c04f065c5ecdedbc4430a36ee0"
+    },
+    "comparisons": {
+      "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_population_comparisons_v1.csv.gz",
+      "rows": 3212,
+      "sha256": "cafa002cd910529d8d93a83ea6abc6fb935a8639b72efe4d47dfa7be792ca25c"
+    },
+    "decomposition": {
+      "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_zs_fs_difference_decomposition_v1.csv",
+      "rows": 6429,
+      "sha256": "7a8cad10dd215744ad6032355752d92a346befe022e92e8ee620aeca851c6572"
+    },
+    "differences": {
+      "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_population_differences_v1.csv.gz",
+      "rows": 2253757,
+      "sha256": "47a238912a6bb61685d32b958af86de5a51218b697df6c4c438901a2ab16f1ac"
+    },
+    "inventory": {
+      "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_population_inventory_v1.csv.gz",
+      "rows": 3600,
+      "sha256": "c7beb16450f85b35c0978b70e84d7022f6a249a723897610375b83bba225b30f"
+    }
+  },
+  "cell_identity": [
+    "method",
+    "analysis_regime",
+    "language",
+    "cell_row_backend",
+    "cell_col_backend"
+  ],
+  "comparison_script": {
+    "path": "scripts/audit_maideup_heatmap_step3a_v1.py",
+    "sha256": "66871afdd83b03cdf0b281b1c31e9eca2d0c849f1867d29daf6b9de46743c9d1"
+  },
+  "created_at_utc": "2026-09-28T05:54:13.986128+00:00",
+  "frozen_allocation_implementation": {
+    "path": "scripts/maideup_llm_judge_protocol_v1.py",
+    "sha256": "5dbcba89728d070b6975c858e895f93c3662f76fb33a944238230b91e50271d4"
+  },
+  "fs_exclusions": {
+    "path": "reports/maideup_llm_judge_final_v1/few_shot_deterministic_freeze_v1/demo_target_exclusions.csv",
+    "sha256": "d7480678bd7728e5fc617577df9ed84eb8be714a628c52592d47423d75f6b1c9"
+  },
+  "fs_freeze_manifest": {
+    "path": "reports/maideup_llm_judge_final_v1/few_shot_deterministic_freeze_v1/freeze_manifest.json",
+    "sha256": "31fccf726b26e6c0af51e80627af3160c48d07b974cac437c52008a09838a6d9"
+  },
+  "fs_runtime_builder": {
+    "path": "scripts/build_maideup_few_shot_runtime_bundle_v1.py",
+    "sha256": "5dcd00d5a27bc1d868d44f96ac5dddd89b39712fc9628091ded2ac61ac73ddc6"
+  },
+  "hash_serialization": "For each identity: UTF-8 JSON array [language,target_id,review_id,true_label], ensure_ascii=false, compact separators, followed by LF; sort serialized identities lexicographically and SHA-256 concatenate. Valid hash uses valid subset only.",
+  "observation_identity": [
+    "language",
+    "target_id",
+    "review_id",
+    "true_label"
+  ],
+  "schema_version": "maideup_heatmap_step3a_manifest_v1",
+  "status": "PASS",
+  "step1_contract": {
+    "path": "docs/experiments/maideup_heatmap_step1_v1/heatmap_contract_v1.yaml",
+    "sha256": "27378b7478b38fdbff274b6e74f1eefa8d116660712906d1b585cb177b952212"
+  },
+  "step2_manifest": {
+    "path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_manifest_v1.json",
+    "sha256": "3827f13777c65b0c3bdc513398a2e3c13d53a87e336afa2a9b92d86fbdc894db"
+  },
+  "step2_schema": {
+    "path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_canonical_schema_v1.json",
+    "sha256": "f7d08c2a5a1b098ce782028ce9d70dfe1d09747ce08fb723f3f33f5dd5e50226"
+  },
+  "step2_validation": {
+    "path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_validation_v1.json",
+    "sha256": "c83c5510c2edfb9cbde47d453e7d5e0ecbdc43e44f353b5406264a2ea8043efd"
+  },
+  "validation": {
+    "path": "data/evaluation/maideup_heatmap_step3a_v1/heatmap_step3a_validation_v1.json",
+    "sha256": "5a99d4bea916d60841da344ff9bff2f8e096bac5990aa604c7ceaa47350b18b2"
+  },
+  "zs_logo_allocation": {
+    "path": "docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1.csv",
+    "sha256": "801e7a08704a9f004493b8c75a1788a59dd8634de888a77a1a05194c7744bb42"
+  }
+}

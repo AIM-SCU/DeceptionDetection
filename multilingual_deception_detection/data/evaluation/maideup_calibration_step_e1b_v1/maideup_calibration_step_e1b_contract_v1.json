@@ -1,0 +1,102 @@
+{
+  "schema_version": "maideup_calibration_step_e1b_contract_v1",
+  "status": "FROZEN_METHODOLOGY_ONLY",
+  "decision": "Apply the exact historical ZS_CONFIDENCE top-label ECE definition to both confidence conditions on the frozen population namespaces below.",
+  "analysis_scope": ["ZS_CONFIDENCE", "FS_CONFIDENCE"],
+  "excluded_conditions": ["ZS_BINARY", "FS_BINARY"],
+  "condition_classification": {
+    "ZS_CONFIDENCE": "HISTORICAL_DEFINITION_CONTINUATION; historical-value reproduction expected only where exact historical population semantics coincide",
+    "FS_CONFIDENCE": "CANONICAL EXTENSION OF HISTORICAL ZS ECE DEFINITION; no historical FS ECE claim"
+  },
+  "positive_class": "AI GENERATED",
+  "confidence_semantics": "Finite JSON number in inclusive [0.50,1.00], estimated probability that the returned selected label is correct; no prompt/parser rounding or required decimal precision",
+  "predicted_label_semantics": "The valid returned label is exactly HUMAN or AI GENERATED",
+  "truth_label_semantics": "The frozen review provenance label is exactly HUMAN or AI GENERATED",
+  "p_ai_derivation_rule": {"AI GENERATED": "confidence", "HUMAN": "1-confidence", "ece_uses_p_ai": false},
+  "primary_ece_definition": {
+    "name": "TOP_LABEL_ECE",
+    "historical_authority": "configs/judge/maideup_llm_judge_final_v1/metric_specification_v1.json#top_label_ece and scripts/maideup_llm_judge_protocol_v1.py:193-239",
+    "confidence_per_valid_observation": "returned selected-label confidence, unchanged",
+    "correct_per_valid_observation": "1 iff returned predicted label equals frozen truth label; otherwise 0",
+    "number_of_bins": 10,
+    "bin_type": "fixed equal-width; independent bin assignment within every population/cell",
+    "bin_edges": [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+    "bin_index_algorithm": "Convert parsed numeric confidence to Decimal(str(confidence)); assign exactly 1.00 to bin 9, otherwise int((value-Decimal('0.50'))/Decimal('0.05')); require index 0..9",
+    "intervals": "[0.50,0.55), [0.55,0.60), [0.60,0.65), [0.65,0.70), [0.70,0.75), [0.75,0.80), [0.80,0.85), [0.85,0.90), [0.90,0.95), [0.95,1.00]",
+    "endpoint_policy": "0.50 and 1.00 included; 0 and any value outside [0.50,1.00] invalid",
+    "n_b": "number of valid observations assigned to bin b within this exact population/cell",
+    "N_valid": "number of valid observations in this exact population/cell; sum_b n_b",
+    "acc_b": "arithmetic mean of correct indicators among valid observations in nonempty bin b",
+    "conf_b": "arithmetic mean of unchanged selected-label confidence among valid observations in nonempty bin b",
+    "formula": "sum over nonempty b of (n_b/N_valid)*abs(acc_b-conf_b)",
+    "empty_bin_policy": "omit with zero contribution; display-only zero-count rows do not change ECE",
+    "scale": "fraction on [0,1]; no multiplication by 100",
+    "rounding": "no pre-binning rounding or metric rounding in the historical implementation; presentation formatting is downstream",
+    "zero_valid_policy": "undefined; the historical implementation requires at least one valid observation and raises on an empty input"
+  },
+  "metric_interpretation": "Calibration of confidence assigned to the predicted class against whether that class prediction was correct; it is not AI-class probability calibration",
+  "validity_rule": {
+    "ZS_CONFIDENCE": "terminal completed_valid with valid parsed_response label and confidence; Step-2 valid_prediction=True",
+    "FS_CONFIDENCE": "terminal runtime_status=completed_valid and parser_status=valid with parsed_output label and confidence; Step-2 valid_prediction=True",
+    "valid_confidence": "finite numeric confidence in inclusive [0.50,1.00]",
+    "invalid_observation": "remains assigned; null valid predicted label and confidence in Step-2; excluded from ECE; never imputed, repaired, replaced, or resampled",
+    "support_fields_required": ["n_assigned", "n_valid", "n_invalid"],
+    "support_identity": "n_assigned=n_valid+n_invalid within every reported cell, separately for each condition"
+  },
+  "primary_namespace": {
+    "name": "PROTOCOL_NATIVE",
+    "source": "data/evaluation/maideup_heatmap_step2_v1/{zs_confidence,fs_confidence}.csv.gz and frozen Step-2 schema/manifest",
+    "conditions": ["ZS_CONFIDENCE", "FS_CONFIDENCE"],
+    "atomic_regimes": ["SEEN", "CROSS", "LOGO"],
+    "selection": "Each condition's own assigned rows; apply its validity rule after population assignment. ZS and FS populations need not coincide.",
+    "primitive_cell_key": ["condition", "analysis_regime", "language", "cell_row_backend", "cell_col_backend"],
+    "cell_col_backend": "judge_backend for all three regimes",
+    "seen": "cell_row_backend is evaluated/generated backend and equals judge backend; FS source_backend is demonstration source generator",
+    "cross": "off-diagonal only; cell_row_backend is evaluated/generated backend for ZS and demonstration-source generator for FS (also generated-review backend on AI rows); cell_col_backend is judge backend; row and column differ",
+    "logo": "cell_row_backend is null in frozen Step-2 schema; cell_col_backend is judge; generated review backend is target_backend on AI rows; HUMAN/AI are paired by frozen assignment",
+    "cross_matrix": "not a primitive calibration population; no display matrix frozen here"
+  },
+  "secondary_namespace": {
+    "name": "MATCHED_SENSITIVITY",
+    "purpose": "direct ZS_CONFIDENCE vs FS_CONFIDENCE sensitivity comparisons only",
+    "selection_stage": "ASSIGNED before validity filtering",
+    "source": "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_metric_population_contract_v1.yaml and heatmap_step3b_matched_population_manifest_v1.json",
+    "seen": "DETECTOR_ANCHORED_SEEN: detector_anchored_seen_population_v1.csv.gz",
+    "cross": "DETECTOR_ANCHORED_CROSS: detector_anchored_cross_population_v1.csv.gz, with Step-3B role mapping",
+    "logo": "FS_ANCHORED_LOGO: fs_anchored_logo_population_v1.csv.gz; ZS HUMAN from canonical ZS LOGO and ZS AI from existing ZS CROSS at FS-assigned generated backend",
+    "validity": "Preserve every matched assigned identity; compute condition-specific n_valid and n_invalid after selection. No implicit complete-case intersection, paired-common-valid restriction, replacement, or rematching.",
+    "primary_substitution": "forbidden"
+  },
+  "logo_provenance": {
+    "ZS_CONFIDENCE": "Frozen Step-1D post-inference outcome-blind canonical analysis allocation; no historical advisor LOGO ECE claim",
+    "FS_CONFIDENCE": "Frozen FS protocol-native LOGO allocation",
+    "MATCHED_SENSITIVITY": "Only frozen FS-anchored Step-3B LOGO identities"
+  },
+  "historical_reconciliation": {
+    "ZS_exact_historical_population_and_definition": "EXPECTED_TO_REPRODUCE",
+    "ZS_native_LOGO_vs_historical_advisor": "NOT_EXPECTED_TO_REPRODUCE unless an independently frozen historical advisor LOGO population is discovered",
+    "FS_CONFIDENCE": "NO HISTORICAL VALUE REQUIRED; any later-discovered old value is a provenance-qualified reconciliation target only",
+    "methodology_tuning_to_old_values": "forbidden"
+  },
+  "possible_later_secondary_metrics": {
+    "brier_score": {"capability": "SUPPORTED", "status": "NOT_SELECTED_OR_COMPUTED", "basis": "binary truth and derived P(AI) exist"},
+    "binary_negative_log_loss": {"capability": "SUPPORTED", "status": "NOT_SELECTED_OR_COMPUTED", "basis": "binary truth and derived P(AI) exist; an endpoint error yields +infinity and later reporting policy is required"},
+    "ai_class_calibration_ece": {"capability": "SUPPORTED", "status": "NOT_SELECTED_OR_COMPUTED", "basis": "binary truth and derived P(AI) exist; binning/aggregation not frozen for this secondary statistic"}
+  },
+  "provenance_paths": {
+    "step_e1_contract": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_contract_v1.json",
+    "step_e1_audit": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_audit_v1.md",
+    "step_e1_source_inventory": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_source_inventory_v1.csv",
+    "historical_zs_metric_specification": "configs/judge/maideup_llm_judge_final_v1/metric_specification_v1.json",
+    "historical_zs_metric_implementation": "scripts/maideup_llm_judge_protocol_v1.py",
+    "historical_zs_population_implementation": "scripts/build_maideup_zero_shot_canonical_audit_v1.py",
+    "step2_schema": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_canonical_schema_v1.json",
+    "step2_manifest": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_manifest_v1.json",
+    "step3b_policy": "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_metric_population_contract_v1.yaml",
+    "step3b_identity_manifest": "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_matched_population_manifest_v1.json",
+    "zs_logo_allocation": "docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1.csv"
+  },
+  "metrics_computed_in_step_e1b": false,
+  "canonical_tables_created_in_step_e1b": false,
+  "figures_created_in_step_e1b": false
+}

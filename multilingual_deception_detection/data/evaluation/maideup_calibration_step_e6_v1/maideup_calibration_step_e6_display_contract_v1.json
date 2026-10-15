@@ -1,0 +1,117 @@
+{
+  "annotation_decimal_places": 2,
+  "backend_order": [
+    "qwen35_9b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "aya_expanse_8b",
+    "command_r7b",
+    "phi_4",
+    "pangea_7b"
+  ],
+  "cross_axes": {
+    "FS_CONFIDENCE": {
+      "column": "judge backend",
+      "row": "demonstration-source generator; also evaluated/generated backend for AI rows"
+    },
+    "ZS_CONFIDENCE": {
+      "column": "judge backend",
+      "row": "evaluated/generated backend"
+    }
+  },
+  "ece_scale": {
+    "vmax": 1,
+    "vmin": 0
+  },
+  "f1_order_source": {
+    "path": "data/evaluation/maideup_heatmap_step4_v1/heatmap_step4_figure_manifest_v1.csv",
+    "sha256": "ccffb529c9120d691c26b6c7891b74c8d62814cbf84ca52efbc6bf6fbd69c22e"
+  },
+  "historical_namespace_role": "validation/provenance only; E5 reconciliation PASS",
+  "interpretation": {
+    "binning": "dependent on frozen historical ten-bin top-label definition",
+    "direction": "ECE alone does not identify overconfidence versus underconfidence; inspect signed bin accuracy minus confidence",
+    "higher_ece": "larger average absolute calibration discrepancy under the frozen definition",
+    "lower_ece": "smaller average absolute calibration discrepancy under the frozen definition"
+  },
+  "language_order": [
+    "Chinese",
+    "English",
+    "French",
+    "German",
+    "Italian",
+    "Korean",
+    "Romanian",
+    "Russian",
+    "Spanish",
+    "Turkish"
+  ],
+  "metric": "TOP_LABEL_ECE",
+  "panels": {
+    "CROSS_MATRIX": "10 language-specific 8x8 matrices; diagonal copies SEEN, off-diagonal copies CROSS",
+    "LOGO": "10 languages x 8 judge backends",
+    "SEEN": "10 languages x 8 judge backends"
+  },
+  "primary_namespace": "PROTOCOL_NATIVE",
+  "reliability_diagram_policy": {
+    "eligible_source": "all 1,440 native cells and their ten E4 bins",
+    "fixed_example_roles_if_examples_are_requested": [
+      {
+        "cell_col_backend": "qwen35_9b",
+        "cell_row_backend": "qwen35_9b",
+        "condition": "ZS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "SEEN",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"SEEN\",\"Chinese\",\"qwen35_9b\",\"qwen35_9b\"]"
+      },
+      {
+        "cell_col_backend": "qwen35_9b",
+        "cell_row_backend": "",
+        "condition": "ZS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "LOGO",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"LOGO\",\"Chinese\",\"\",\"qwen35_9b\"]"
+      },
+      {
+        "cell_col_backend": "gemma3_12b",
+        "cell_row_backend": "qwen35_9b",
+        "condition": "ZS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "CROSS",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"CROSS\",\"Chinese\",\"qwen35_9b\",\"gemma3_12b\"]"
+      },
+      {
+        "cell_col_backend": "qwen35_9b",
+        "cell_row_backend": "qwen35_9b",
+        "condition": "FS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "SEEN",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"SEEN\",\"Chinese\",\"qwen35_9b\",\"qwen35_9b\"]"
+      },
+      {
+        "cell_col_backend": "qwen35_9b",
+        "cell_row_backend": "",
+        "condition": "FS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "LOGO",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"LOGO\",\"Chinese\",\"\",\"qwen35_9b\"]"
+      },
+      {
+        "cell_col_backend": "gemma3_12b",
+        "cell_row_backend": "qwen35_9b",
+        "condition": "FS_CONFIDENCE",
+        "language": "Chinese",
+        "regime": "CROSS",
+        "source_metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"CROSS\",\"Chinese\",\"qwen35_9b\",\"gemma3_12b\"]"
+      }
+    ],
+    "historical_overall_zs": "E4 historical per-judge pooled group exists for provenance, not current primary figure substitution",
+    "overall_fs": "no equivalent E4 pooled group",
+    "pooled_overall_or_regime_curves": "not authorized or materialized in E6; require a new observation-membership freeze before any pooled bin statistics",
+    "selection_basis": "frozen identifiers and final F1 axis order only; no ECE value or difference used"
+  },
+  "schema_version": "maideup_calibration_step_e6_display_contract_v1",
+  "secondary_namespace": "MATCHED_SENSITIVITY",
+  "stored_metric_precision": "unchanged E4 full-precision string"
+}

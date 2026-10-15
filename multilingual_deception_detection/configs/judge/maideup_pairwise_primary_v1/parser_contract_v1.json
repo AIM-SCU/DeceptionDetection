@@ -1,0 +1,28 @@
+{
+  "additional_keys": false,
+  "contract_id": "maideup_pairwise_primary_parser_v1",
+  "duplicate_keys": "reject",
+  "each_label_exactly_once": true,
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "fences": "reject",
+  "implementation": "scripts/maideup_pairwise_primary_v1_protocol.py::parse_response",
+  "infrastructure_retry_implemented": false,
+  "invalid_terminal_status": "model_invalid",
+  "key_order": "either",
+  "labels": [
+    "HUMAN",
+    "AI GENERATED"
+  ],
+  "multiple_objects": "reject",
+  "non_string_values": "reject",
+  "normalization": false,
+  "outer_whitespace": "JSON whitespace only (space, tab, CR, LF)",
+  "preserve_raw_output": true,
+  "repair": false,
+  "required_keys": [
+    "review_A",
+    "review_B"
+  ],
+  "schema_version": "maideup_pairwise_primary_parser_contract_v1",
+  "semantic_reprompt": false
+}

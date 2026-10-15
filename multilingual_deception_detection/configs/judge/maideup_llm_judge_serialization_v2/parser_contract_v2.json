@@ -1,0 +1,34 @@
+{
+  "schema_version": "maideup_single_judge_parser_contract_v2",
+  "serialization_contract_path": "configs/judge/maideup_llm_judge_serialization_v2/serialization_contract_v2.json",
+  "processing_order": [
+    "classify_complete_raw_response_as_bare_json_or_exact_json_fence",
+    "if_and_only_if_exact_json_fence_remove_the_fixed_prefix_and_suffix",
+    "apply_unchanged_v1_strict_condition_parser_to_the_complete_selected_JSON_text",
+    "persist_raw_and_parsing_provenance"
+  ],
+  "strict_schema_contract": {
+    "implementation_path": "scripts/maideup_llm_judge_protocol_v1.py",
+    "implementation_sha256_at_v2_definition": "5dbcba89728d070b6975c858e895f93c3662f76fb33a944238230b91e50271d4",
+    "ZS_BINARY_schema_sha256": "85b4db339982f2c6a3655c6bb7f3134b45a35042d5ae10bed99225858ecaf668",
+    "ZS_CONFIDENCE_schema_sha256": "d9ff9d46b813bc662c500ddd0e6bee29360463e6a6eb2877ecf5b4842eae2c8f"
+  },
+  "required_result_provenance": [
+    "inference_call_id",
+    "source_attempt_id",
+    "original_raw_response",
+    "original_raw_response_sha256",
+    "serialization_form",
+    "lossless_outer_unwrapping_occurred",
+    "canonical_parsed_object",
+    "parsing_artifact_id"
+  ],
+  "inference_call_id_policy": "PRESERVE_EXISTING_CALL_ID; parsing is downstream and model-visible inference identity is unchanged.",
+  "parsing_artifact_identity_fields": [
+    "inference_call_id",
+    "source_attempt_id",
+    "original_raw_response_sha256",
+    "serialization_contract_sha256",
+    "parser_contract_sha256"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maideup_detector_scientific_record_schema_v1",
+  "title": "MAIDE-UP V2 detector scientific record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "identity",
+    "identity_sha256",
+    "input_provenance",
+    "fit_provenance",
+    "artifact_provenance",
+    "valid_for_aggregation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "maideup_detector_scientific_record_v1"
+    },
+    "identity": {
+      "$ref": "#/$defs/scientific_identity"
+    },
+    "identity_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "input_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_manifest_sha256",
+        "detector_eligibility_overlay_sha256",
+        "detector_matched_population_sha256",
+        "training_population_sha256",
+        "vectorizer_configuration_sha256",
+        "vocabulary_sha256"
+      ],
+      "properties": {
+        "release_manifest_sha256": { "$ref": "#/$defs/sha256" },
+        "detector_eligibility_overlay_sha256": { "$ref": "#/$defs/sha256" },
+        "detector_matched_population_sha256": { "$ref": "#/$defs/sha256" },
+        "training_population_sha256": { "$ref": "#/$defs/sha256" },
+        "vectorizer_configuration_sha256": { "$ref": "#/$defs/sha256" },
+        "vocabulary_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "fit_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classifier",
+        "classifier_configuration_sha256",
+        "C",
+        "tol",
+        "max_iter",
+        "n_iter_",
+        "warnings",
+        "fit_time_seconds",
+        "peak_rss_bytes",
+        "software_versions",
+        "numerical_thread_configuration"
+      ],
+      "properties": {
+        "classifier": { "enum": ["logistic_regression", "linear_svc"] },
+        "classifier_configuration_sha256": { "$ref": "#/$defs/sha256" },
+        "C": { "type": "number", "exclusiveMinimum": 0 },
+        "tol": { "type": "number", "exclusiveMinimum": 0 },
+        "max_iter": { "type": "integer", "minimum": 1 },
+        "n_iter_": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["warning_class", "warning_text"],
+            "properties": {
+              "warning_class": { "type": "string" },
+              "warning_text": { "type": "string" }
+            }
+          }
+        },
+        "fit_time_seconds": { "type": "number", "minimum": 0 },
+        "peak_rss_bytes": { "type": "integer", "minimum": 0 },
+        "software_versions": { "type": "object" },
+        "numerical_thread_configuration": { "type": "object" }
+      }
+    },
+    "artifact_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "bytes"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "valid_for_aggregation": { "const": true }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scientific_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_manifest_sha256",
+        "detector_eligibility_overlay_sha256",
+        "detector_matched_population_sha256",
+        "language",
+        "regime",
+        "source_generator",
+        "target_generator",
+        "heldout_generator",
+        "representation",
+        "vectorizer_configuration_sha256",
+        "classifier",
+        "classifier_configuration_sha256",
+        "seed",
+        "split",
+        "run_id",
+        "attempt_id",
+        "model_identity"
+      ],
+      "properties": {
+        "release_manifest_sha256": { "$ref": "#/$defs/sha256" },
+        "detector_eligibility_overlay_sha256": { "$ref": "#/$defs/sha256" },
+        "detector_matched_population_sha256": { "$ref": "#/$defs/sha256" },
+        "language": {
+          "enum": ["Chinese", "English", "French", "German", "Italian", "Korean", "Romanian", "Russian", "Spanish", "Turkish"]
+        },
+        "regime": { "enum": ["seen", "cross_generator", "logo"] },
+        "source_generator": {
+          "enum": [null, "qwen35_9b", "gemma3_12b", "llama31_8b_instruct", "ministral_8b", "aya_expanse_8b", "command_r7b", "phi_4", "pangea_7b"]
+        },
+        "target_generator": {
+          "enum": [null, "qwen35_9b", "gemma3_12b", "llama31_8b_instruct", "ministral_8b", "aya_expanse_8b", "command_r7b", "phi_4", "pangea_7b"]
+        },
+        "heldout_generator": {
+          "enum": [null, "qwen35_9b", "gemma3_12b", "llama31_8b_instruct", "ministral_8b", "aya_expanse_8b", "command_r7b", "phi_4", "pangea_7b"]
+        },
+        "representation": { "enum": ["unmasked_primary", "hotel_city_masked"] },
+        "vectorizer_configuration_sha256": { "$ref": "#/$defs/sha256" },
+        "classifier": { "enum": ["logistic_regression", "linear_svc"] },
+        "classifier_configuration_sha256": { "$ref": "#/$defs/sha256" },
+        "seed": { "const": 12345 },
+        "split": { "enum": ["train", "validation", "test"] },
+        "run_id": { "type": "string", "minLength": 1 },
+        "attempt_id": { "type": "string", "minLength": 1 },
+        "model_identity": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

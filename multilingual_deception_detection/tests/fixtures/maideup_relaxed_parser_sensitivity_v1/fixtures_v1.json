@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "strict_canonical",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_valid",
+    "strict_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_relaxed_status": "STRICT_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "strict_reverse_key_order",
+    "kind": "synthetic",
+    "raw_response": "{\"review_B\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}",
+    "original_parser_status": "model_valid",
+    "strict_assignment": {
+      "review_A": "AI GENERATED",
+      "review_B": "HUMAN"
+    },
+    "expected_relaxed_status": "STRICT_VALID",
+    "expected_assignment": {
+      "review_A": "AI GENERATED",
+      "review_B": "HUMAN"
+    }
+  },
+  {
+    "id": "strict_json_whitespace",
+    "kind": "synthetic",
+    "raw_response": " \n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\t",
+    "original_parser_status": "model_valid",
+    "strict_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_relaxed_status": "STRICT_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "outer_fence_json",
+    "kind": "synthetic",
+    "raw_response": "```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "MARKDOWN_FENCE_REMOVAL"
+    ]
+  },
+  {
+    "id": "outer_fence_JSON",
+    "kind": "synthetic",
+    "raw_response": "```JSON\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "MARKDOWN_FENCE_REMOVAL"
+    ]
+  },
+  {
+    "id": "outer_fence_none",
+    "kind": "synthetic",
+    "raw_response": "```\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "MARKDOWN_FENCE_REMOVAL"
+    ]
+  },
+  {
+    "id": "outer_fence_crlf",
+    "kind": "synthetic",
+    "raw_response": "```json\r\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\r\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "outer_fence_and_whitespace",
+    "kind": "synthetic",
+    "raw_response": " \t```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```\r\n",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "OUTER_WHITESPACE_REMOVAL",
+      "MARKDOWN_FENCE_REMOVAL"
+    ]
+  },
+  {
+    "id": "preamble",
+    "kind": "synthetic",
+    "raw_response": "Here is the result: {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "SINGLE_OBJECT_EXTRACTION"
+    ]
+  },
+  {
+    "id": "postamble",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} This is based on stylistic differences.",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "preamble_and_postamble",
+    "kind": "synthetic",
+    "raw_response": "Final answer:\n{\"review_B\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}\nThis is the result.",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "AI GENERATED",
+      "review_B": "HUMAN"
+    }
+  },
+  {
+    "id": "single_quotes",
+    "kind": "synthetic",
+    "raw_response": "{'review_A':'HUMAN','review_B':'AI GENERATED'}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "SINGLE_QUOTE_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "mixed_quotes",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":'HUMAN','review_B':\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "trailing_comma",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\",}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "TRAILING_COMMA_REMOVAL"
+    ]
+  },
+  {
+    "id": "aliases_reviewA",
+    "kind": "synthetic",
+    "raw_response": "{\"reviewA\": \"HUMAN\", \"reviewB\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "aliases_review_a",
+    "kind": "synthetic",
+    "raw_response": "{\"review_a\": \"HUMAN\", \"review_b\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "aliases_Review A",
+    "kind": "synthetic",
+    "raw_response": "{\"Review A\": \"HUMAN\", \"Review B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "aliases_A",
+    "kind": "synthetic",
+    "raw_response": "{\"A\": \"HUMAN\", \"B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "aliases_label_A",
+    "kind": "synthetic",
+    "raw_response": "{\"label_A\": \"HUMAN\", \"label_B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "human_case_Human",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"Human\", \"review_B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "human_case_human",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"human\", \"review_B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "human_case_HumAN",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HumAN\", \"review_B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_AI_GENERATED",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"AI_GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_AI-GENERATED",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"AI-GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_AI Generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"AI Generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_AI generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"AI generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_Ai Generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"Ai Generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_Ai GENERATED",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"Ai GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_AI_generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"AI_generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_ai_generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"ai_generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_ai-generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"ai-generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "ai_variant_ai generated",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \"HUMAN\", \"review_B\": \"ai generated\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "label_inner_whitespace",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\": \" HUMAN\\n\", \"review_B\": \"\\tAI GENERATED \"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "LABEL_WHITESPACE_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "all_rules",
+    "kind": "synthetic",
+    "raw_response": "```json\n{'review_a':'Human','review_b':'AI_GENERATED',}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "MARKDOWN_FENCE_REMOVAL",
+      "SINGLE_QUOTE_NORMALIZATION",
+      "TRAILING_COMMA_REMOVAL",
+      "KEY_ALIAS_NORMALIZATION",
+      "LABEL_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "plain_colons",
+    "kind": "synthetic",
+    "raw_response": "Review A: HUMAN; Review B: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    },
+    "expected_rules": [
+      "PLAIN_TEXT_ASSIGNMENT_GRAMMAR",
+      "KEY_ALIAS_NORMALIZATION"
+    ]
+  },
+  {
+    "id": "plain_equals",
+    "kind": "synthetic",
+    "raw_response": "A = AI GENERATED, B = HUMAN",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "AI GENERATED",
+      "review_B": "HUMAN"
+    }
+  },
+  {
+    "id": "plain_newlines",
+    "kind": "synthetic",
+    "raw_response": "review_A: HUMAN\nreview_B: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "plain_quoted_labels",
+    "kind": "synthetic",
+    "raw_response": "A: \"HUMAN\"; B: 'AI GENERATED'",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "same_labels",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"HUMAN\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "same_ai_labels",
+    "kind": "synthetic",
+    "raw_response": "A=AI GENERATED; B=AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "missing_b",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "empty_b",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "conflicting_answers",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n{\"review_B\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "identical_answers",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unlabeled_list",
+    "kind": "synthetic",
+    "raw_response": "HUMAN, AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "truncated_before_second",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "truncated_missing_brace",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "complete_then_unfinished_harmless_postamble",
+    "kind": "synthetic",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} This is based on",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "reasoning_without_assignment",
+    "kind": "synthetic",
+    "raw_response": "Reasoning: stylistic differences in writing.",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "reasoning_with_explicit_assignment",
+    "kind": "synthetic",
+    "raw_response": "Reasoning: stylistic differences. {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "empty",
+    "kind": "synthetic",
+    "raw_response": "",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "whitespace",
+    "kind": "synthetic",
+    "raw_response": " \r\n\t",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "nonsense",
+    "kind": "synthetic",
+    "raw_response": "9182 akjdh !!",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "quoted_example_then_final",
+    "kind": "adversarial",
+    "raw_response": "For example: {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} Final answer: {\"review_B\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "single_example_only",
+    "kind": "adversarial",
+    "raw_response": "Here is an example: {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "negation_plain",
+    "kind": "adversarial",
+    "raw_response": "Review A is not HUMAN; Review B is AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "negation_suffix",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} Review A is not HUMAN.",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "reversal_instruction",
+    "kind": "adversarial",
+    "raw_response": "Use the opposite of this result: {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "descriptive_labels",
+    "kind": "adversarial",
+    "raw_response": "HUMAN and AI GENERATED labels describe writing styles.",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "nested_json",
+    "kind": "adversarial",
+    "raw_response": "{\"answer\":{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "array_of_object",
+    "kind": "adversarial",
+    "raw_response": "[{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}]",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "escaped_fake_keys",
+    "kind": "adversarial",
+    "raw_response": "\"{\\\"review_A\\\":\\\"HUMAN\\\",\\\"review_B\\\":\\\"AI GENERATED\\\"}\"",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "escaped_json_value",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\": \"{\\\"review_A\\\":\\\"HUMAN\\\",\\\"review_B\\\":\\\"AI GENERATED\\\"}\", \"review_B\": \"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "conflicting_fences",
+    "kind": "adversarial",
+    "raw_response": "```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```\n```json\n{\"review_B\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "identical_fences",
+    "kind": "adversarial",
+    "raw_response": "```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```\n```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "repeated_key_conflict",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_A\":\"AI GENERATED\",\"review_B\":\"HUMAN\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "repeated_key_same",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "alias_conflict",
+    "kind": "adversarial",
+    "raw_response": "{\"A\":\"HUMAN\",\"review_A\":\"AI GENERATED\",\"review_B\":\"HUMAN\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "two_aliases_no_b",
+    "kind": "adversarial",
+    "raw_response": "{\"A\":\"HUMAN\",\"review_A\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unicode_cyrillic_a",
+    "kind": "adversarial",
+    "raw_response": "{\"review_А\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unicode_fullwidth_human",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"ＨＵＭＡＮ\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "partial_key",
+    "kind": "adversarial",
+    "raw_response": "{\"review_AA\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "plaintext_partial_key",
+    "kind": "adversarial",
+    "raw_response": "review_AA: HUMAN; review_B: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "extra_key",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\",\"rationale\":\"style\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "nonstring_boolean",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":true,\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "two_trailing_commas",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\",,}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unquoted_object_keys",
+    "kind": "adversarial",
+    "raw_response": "{review_A: HUMAN,review_B: AI GENERATED}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "missing_braces_quoted_keys",
+    "kind": "adversarial",
+    "raw_response": "\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "apostrophe_mismatch",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN',\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "general_python_hex_escape",
+    "kind": "adversarial",
+    "raw_response": "{'review_A':'HUM\\x41N','review_B':'AI GENERATED'}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "adjacent_python_literals",
+    "kind": "adversarial",
+    "raw_response": "{'review_A':'HU' 'MAN','review_B':'AI GENERATED'}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "triple_quote_python",
+    "kind": "adversarial",
+    "raw_response": "{'review_A':'''HUMAN''','review_B':'AI GENERATED'}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "python_comments",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",# a\n\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unknown_label_ai_alone",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "broad_synonym_machine",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"machine\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "translated_labels",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"人类\",\"review_B\":\"AI生成\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unknown_case_variant",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMaN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "uncertain_preamble",
+    "kind": "adversarial",
+    "raw_response": "Maybe {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "label_bearing_prose",
+    "kind": "adversarial",
+    "raw_response": "The HUMAN and AI GENERATED labels are: {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "second_partial_assignment",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} A = HUMAN",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "fence_in_prose",
+    "kind": "adversarial",
+    "raw_response": "Here is the result: ```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "incomplete_fence",
+    "kind": "adversarial",
+    "raw_response": "```json\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unsupported_language_fence",
+    "kind": "adversarial",
+    "raw_response": "```python\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "multiple_cr_fence",
+    "kind": "adversarial",
+    "raw_response": "```json\r\r\n{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\n```",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unicode_outer_whitespace",
+    "kind": "adversarial",
+    "raw_response": " {\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unicode_conflicting_prose",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"} Review A不是人类",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "quoted_prose_candidate",
+    "kind": "adversarial",
+    "raw_response": "\"{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}\"",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "plain_is_grammar",
+    "kind": "adversarial",
+    "raw_response": "Review A is HUMAN; Review B is AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "plain_negated_colon",
+    "kind": "adversarial",
+    "raw_response": "A: not HUMAN; B: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "plain_three_assertions",
+    "kind": "adversarial",
+    "raw_response": "A: HUMAN; B: AI GENERATED; A: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "list_positional_array",
+    "kind": "adversarial",
+    "raw_response": "[\"HUMAN\",\"AI GENERATED\"]",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "plaintext_context_prose",
+    "kind": "adversarial",
+    "raw_response": "Here is the result: A: HUMAN; B: AI GENERATED",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "stray_closing_brace",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "nested_empty_object",
+    "kind": "adversarial",
+    "raw_response": "{\"review_A\":{},\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "bare_cr_object",
+    "kind": "synthetic",
+    "raw_response": "Here is the result: {\r\"review_A\":\"HUMAN\",\r\"review_B\":\"AI GENERATED\"\r}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  },
+  {
+    "id": "formfeed_object",
+    "kind": "adversarial",
+    "raw_response": "{\f\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "vertical_tab_object",
+    "kind": "adversarial",
+    "raw_response": "{\u000b\"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "unicode_space_inside_object",
+    "kind": "adversarial",
+    "raw_response": "{ \"review_A\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "UNRECOVERABLE_INVALID",
+    "expected_assignment": null
+  },
+  {
+    "id": "escaped_ascii_keys",
+    "kind": "synthetic",
+    "raw_response": "Here is the result: {\"review_\\u0041\":\"HUMAN\",\"review_B\":\"AI GENERATED\"}",
+    "original_parser_status": "model_invalid",
+    "strict_assignment": null,
+    "expected_relaxed_status": "RECOVERED_VALID",
+    "expected_assignment": {
+      "review_A": "HUMAN",
+      "review_B": "AI GENERATED"
+    }
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "candidate_batch_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "candidate_order_rule": "ascending; first equivalence/resource failure stops all larger candidates",
+  "checkpoint6_started": false,
+  "context_basis": "minimum of finite local text/model context limits (including realized native AutoConfig defaults when omitted from JSON) and existing 8192-token registry operational cap; ignore tokenizer sentinels",
+  "context_reserve": 64,
+  "context_stress_formula": "max((native_input_tokens+64)/supported_context_limit) across all judges and O1/O2",
+  "context_tiebreak_namespace": "QUALIFICATION_CONTEXT_STRESS",
+  "core_cells": "language x sentiment x assigned_generator; prefer one HUMAN_A and one AI_A",
+  "core_hash_namespace": "QUALIFICATION_CORE",
+  "decode_path": "tokenizer.decode(continuation_ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)",
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "fresh_context": "new native input and model.generate call; no past_key_values or prior messages supplied",
+  "frozen_upstream": {
+    "configs/judge/maideup_pairwise_primary_v1/checkpoint4_bundle_manifest_v1.json": "646019497a6cc1ea6f45f345a51d4af285d6db41bb480a26e70f5fb3e235d931",
+    "data/manifests/maideup_pairwise_primary_v1/pair_manifest_freeze_v1.json": "e46b25ad99a70d55d6367f636afd30490ec2714f490700e43673bcb1d4aafa59",
+    "data/manifests/maideup_pairwise_primary_v1/pair_manifest_v1.jsonl": "494bc0e2b5bcb2ee5ed0bc982dd8b7a6f4f8a2d92666e3bf733eed968f9c31f2"
+  },
+  "full_sweep_trials_per_judge": 38396,
+  "generation_kwargs": {
+    "do_sample": true,
+    "max_new_tokens": 64,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "imbalance_tiebreak_namespace": "QUALIFICATION_IMBALANCE_STRESS",
+  "implementation_bindings": [
+    {
+      "path": "scripts/build_maideup_pairwise_primary_v1_qualification_suite.py",
+      "sha256": "d003417220c84d2132bdde1cce5f5481095a8dcc78fe38176b8d87068401a8b3"
+    },
+    {
+      "path": "scripts/run_maideup_pairwise_primary_v1_runtime_qualification.py",
+      "sha256": "aa7ad66cb0c104ec6d9b017e9fa5be5a09b431a6799387d584924a5fe2203270"
+    },
+    {
+      "path": "scripts/audit_maideup_pairwise_primary_v1_runtime_qualification.py",
+      "sha256": "395e0c2b7212c0d767427c5f9c7e4974020bacc10fe581629dd92dc125543bfd"
+    },
+    {
+      "path": "tests/test_build_maideup_pairwise_primary_v1_qualification_suite.py",
+      "sha256": "9631fd1d62bfe6bce25a253c1a8f2d8e08c313b56205f0469a379808be2f089c"
+    },
+    {
+      "path": "tests/test_run_maideup_pairwise_primary_v1_runtime_qualification.py",
+      "sha256": "dee7c00ac35a1c4390f260d15c23dc42fda7e909b505a61bf003ba2f4bc76d41"
+    },
+    {
+      "path": "tests/test_audit_maideup_pairwise_primary_v1_runtime_qualification.py",
+      "sha256": "214e958091899494f506edfde625bfe07d3a33ab8ea6cb85ee43235574950923"
+    },
+    {
+      "path": "slurm/run_maideup_pairwise_primary_v1_runtime_qualification.sbatch",
+      "sha256": "641887dd257e2c044d09f430b108a0ec081d9e7e22fa64d31db3274481521162"
+    },
+    {
+      "path": "scripts/verify_maideup_judge_backend_fingerprint_v1.py",
+      "sha256": "f0ac1ccd8e8a0c6592107e5dd7c169015dab74902df22fb00cd573d0a4182716"
+    },
+    {
+      "path": "scripts/fingerprint_generation_models.py",
+      "sha256": "58c3e718d942ffc458abf9f00dd7eead596d8a721cbd192c225acf3418a43837"
+    },
+    {
+      "path": "scripts/validate_generation_model_registry.py",
+      "sha256": "217a880d097b1e609af4e5412692c2865008694c6e9a2defba4ee1ec8f6db78e"
+    },
+    {
+      "path": "scripts/validate_generation_model_registry_v2.py",
+      "sha256": "72925adffcc6a5b90513ca003f1f48ccdd4e2d79d3cdcd747241b57ec078a9c8"
+    },
+    {
+      "path": "configs/generation/decoding_config_v1.json",
+      "sha256": "a9ce78a77d982b315801b73eba01c324788b94e0f3b5b5103b2d5c3691c6e158"
+    },
+    {
+      "path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35/lib/python3.10/site-packages/transformers/models/gemma3/configuration_gemma3.py",
+      "sha256": "99fcb862085bdcb90cf9d19451e434db1e60081afd47716e5dafaa25c18c3dfc"
+    }
+  ],
+  "infrastructure_retry_policy": "no automatic retries; preserve each attempt; mismatch/OOM never transient",
+  "initial_attempt_preserved": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1",
+  "packed_selection": "per judge and pass, B largest suite native input lengths with SHA tie-break",
+  "packed_tiebreak_namespace": "QUALIFICATION_PACKED",
+  "per_example_rng": "candidate only: scoped native torch.multinomial interception; one CUDA Generator per trial, native one-row draws; finished streams draw no more tokens",
+  "production_authorized": false,
+  "qualification_implementation_revision": 2,
+  "qualification_only": true,
+  "qualification_trials_per_judge": 1600,
+  "raw_output_policy": "retain model-invalid; no repair, reprompt, or validity-based tuning",
+  "reference": "unmodified native model.generate at B=1, two fresh Python processes/model loads on one GPU allocation",
+  "review_imbalance_formula": "abs(A_review_tokens-B_review_tokens)/max(A_review_tokens,B_review_tokens,1); max across eight native tokenizers; symmetric in HUMAN/AI",
+  "root_seed": 9043916140201550164,
+  "schema_version": "maideup_pairwise_primary_runtime_qualification_contract_v1",
+  "scientific_use": false,
+  "seed_method": "torch.manual_seed(S); torch.cuda.manual_seed(S), immediately before native generation",
+  "suite_counts": {
+    "balanced_core": 320,
+    "context_stress": 40,
+    "length_imbalance_stress": 40
+  },
+  "tail_pair_selection": "first (9599 mod B) suite pairs in frozen pair order",
+  "vram_reserved_fraction_max": 0.9
+}

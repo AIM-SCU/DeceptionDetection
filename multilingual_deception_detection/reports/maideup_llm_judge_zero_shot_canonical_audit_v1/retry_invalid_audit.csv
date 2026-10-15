@@ -1,0 +1,17 @@
+condition,judge,expected_calls,attempt_rows,attempt_1_rows,retry_attempt_rows,maximum_attempt_number,initial_nonvalid_attempts,infrastructure_failure_attempts,recovered_calls,terminal_model_invalid,terminal_completed_valid,residual_infrastructure_failures,parser_invalid_terminal,original_batch_1_v1_attempts,qualified_execution_v2_attempts,bare_json_valid,json_fence_valid
+ZS_BINARY,qwen35_9b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_BINARY,gemma3_12b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,13315,73076
+ZS_BINARY,llama31_8b_instruct,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_BINARY,ministral_8b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_BINARY,aya_expanse_8b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_BINARY,command_r7b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_BINARY,phi_4,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,0,86391
+ZS_BINARY,pangea_7b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,14007,72384,86391,0
+ZS_CONFIDENCE,qwen35_9b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_CONFIDENCE,gemma3_12b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,0,86391
+ZS_CONFIDENCE,llama31_8b_instruct,86391,86391,86391,0,1,6,0,0,6,86385,0,6,0,86391,86385,0
+ZS_CONFIDENCE,ministral_8b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_CONFIDENCE,aya_expanse_8b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_CONFIDENCE,command_r7b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0
+ZS_CONFIDENCE,phi_4,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,0,86391
+ZS_CONFIDENCE,pangea_7b,86391,86391,86391,0,1,0,0,0,0,86391,0,0,0,86391,86391,0

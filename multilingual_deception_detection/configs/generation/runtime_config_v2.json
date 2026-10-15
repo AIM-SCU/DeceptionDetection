@@ -1,0 +1,16 @@
+{
+  "automatic_json_repair": false,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "flush_every_n_records": 1,
+  "local_files_only": true,
+  "low_cpu_mem_usage": true,
+  "one_model_at_a_time": true,
+  "pass_explicit_generator_to_generate": false,
+  "retry_on_generation_failure": false,
+  "retry_on_parse_failure": false,
+  "runtime_config_id": "maideup_multigen_runtime_v2",
+  "seed_control_mode": "fork_rng_manual_seed_v1",
+  "strict_output_parsing": true,
+  "trust_remote_code": false
+}

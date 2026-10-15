@@ -1,0 +1,5 @@
+# Version recorded in the generation/addendum environment.
+# Confirm the original figure execution environment before claiming byte reproduction.
+Pillow==12.2.0
+# System dependency: DejaVuSans.ttf and DejaVuSans-Bold.ttf at the paths
+# recorded in scripts/plot_maideup_heatmap_step4_v1.py.

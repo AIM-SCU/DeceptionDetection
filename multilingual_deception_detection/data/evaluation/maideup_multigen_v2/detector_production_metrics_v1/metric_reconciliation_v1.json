@@ -1,0 +1,25 @@
+{
+  "schema_version": "maideup_detector_metric_reconciliation_v1",
+  "status": "PASS",
+  "expected_metric_records": 1440,
+  "completed_valid_metric_records": 1440,
+  "missing_metric_identities": [],
+  "extra_metric_identities": [],
+  "invalid_metric_identities": [],
+  "duplicate_metric_identities": [],
+  "per_classifier": {
+    "logistic_regression": {
+      "seen_valid": 80,
+      "cross_generator_valid": 560,
+      "logo_valid": 80,
+      "combined_valid": 720
+    },
+    "linear_svc": {
+      "seen_valid": 80,
+      "cross_generator_valid": 560,
+      "logo_valid": 80,
+      "combined_valid": 720
+    }
+  },
+  "performance_interpreted": false
+}

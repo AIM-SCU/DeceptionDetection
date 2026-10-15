@@ -1,0 +1,70 @@
+{
+  "documented_macro_without_e4_group": {
+    "aggregation_method": "derived_unweighted_generator_macro_of_pooled_human_generator_pairs",
+    "comparison_status": "HISTORICAL_AGGREGATION_NOT_MATERIALIZED",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/fig_judge_language_balanced.csv",
+    "historical_raw_value": "0.45076557550161345",
+    "historical_record_id": "ADVISOR:fig_judge_language_balanced.csv:482:top_label_ece",
+    "notes": "documented aggregate or presentation summary absent from E4"
+  },
+  "generator": {
+    "bin_membership_hash": "6744600e41d18cd3698318d2698c054095172e4b7ec8102793aaf926fefc610d",
+    "comparison_status": "MATCH",
+    "e4_ece_top_label": "0.4513569121783519",
+    "e4_metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"GENERATOR_PAIR\",\"ZS_CONFIDENCE\",\"PAIR\",\"ALL\",\"qwen35_9b\",\"qwen35_9b\"]",
+    "historical_group_id": "[\"GENERATOR_PAIR\",\"ALL\",\"qwen35_9b\",\"qwen35_9b\"]",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/exploratory_self_generator.csv",
+    "historical_raw_value": "0.45135691217865959",
+    "historical_record_id": "ADVISOR:exploratory_self_generator.csv:10:same_generator_ece",
+    "judge_backend": "qwen35_9b",
+    "population_hash": "c429e08db744d49ac2f1eacb2f4153af6c2af42070019b97b48c4e6430547736"
+  },
+  "judge_level": {
+    "bin_membership_hash": "370c9a8ce80fe19535d04f6aa4f2498a99f1ab8c7d1b5ea7e40693f661481cc3",
+    "comparison_status": "MATCH",
+    "e4_ece_top_label": "0.7661416119734694",
+    "e4_metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"OVERALL_UNIQUE\",\"ZS_CONFIDENCE\",\"ALL_UNIQUE\",\"ALL\",\"\",\"gemma3_12b\"]",
+    "historical_group_id": "[\"OVERALL_UNIQUE\",\"ALL\",\"\",\"gemma3_12b\"]",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/confidence_calibration.csv",
+    "historical_raw_value": "0.7661416119730572",
+    "historical_record_id": "ADVISOR:confidence_calibration.csv:3:selected_label_ece",
+    "judge_backend": "gemma3_12b",
+    "population_hash": "ad85ac30e05e71514f7b2bd89a53465eb199bfb45669ee12aabec97d6bcef8de"
+  },
+  "language": {
+    "bin_membership_hash": "ed728d9cb8aae4b1fbd254a618a3485fbac4738a6c9fe370726176b7c038fe5d",
+    "comparison_status": "MATCH",
+    "e4_ece_top_label": "0.7903280203280203",
+    "e4_metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"LANGUAGE_UNIQUE\",\"ZS_CONFIDENCE\",\"ALL_UNIQUE\",\"Spanish\",\"\",\"gemma3_12b\"]",
+    "historical_group_id": "[\"LANGUAGE_UNIQUE\",\"Spanish\",\"\",\"gemma3_12b\"]",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/fig_judge_language_f1.csv",
+    "historical_raw_value": "0.7903280203279476",
+    "historical_record_id": "ADVISOR:fig_judge_language_f1.csv:100:top_label_ece",
+    "judge_backend": "gemma3_12b",
+    "population_hash": "e75abb21471abebf09a0e6408fecba7121539380f9d4b6c036cd01cc524c7382"
+  },
+  "language_generator": {
+    "bin_membership_hash": "6ee44e81548410f9ff0cf097b4c27845720ae3cbb0713f90ce54e3d2c653c787",
+    "comparison_status": "MATCH",
+    "e4_ece_top_label": "0.4511879619852165",
+    "e4_metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"LANGUAGE_GENERATOR_PAIR\",\"ZS_CONFIDENCE\",\"PAIR\",\"Chinese\",\"qwen35_9b\",\"qwen35_9b\"]",
+    "historical_group_id": "[\"LANGUAGE_GENERATOR_PAIR\",\"Chinese\",\"qwen35_9b\",\"qwen35_9b\"]",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/fig_language_generator_cells.csv",
+    "historical_raw_value": "0.451187961985246",
+    "historical_record_id": "ADVISOR:fig_language_generator_cells.csv:3842:top_label_ece",
+    "judge_backend": "qwen35_9b",
+    "population_hash": "2100fa3af1c4d3ca84c25681eb77972baede4fb8b9171473c8affcd82e5c8607"
+  },
+  "overall": {
+    "bin_membership_hash": "0abec2edb7dd1cbb4ec8f8da4e15e819117d4740797ac6e3c613cd4c23f9885e",
+    "comparison_status": "MATCH",
+    "e4_ece_top_label": "0.8379992128809715",
+    "e4_metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"OVERALL_UNIQUE\",\"ZS_CONFIDENCE\",\"ALL_UNIQUE\",\"ALL\",\"\",\"qwen35_9b\"]",
+    "historical_group_id": "[\"OVERALL_UNIQUE\",\"ALL\",\"\",\"qwen35_9b\"]",
+    "historical_path": "reports/maideup_llm_judge_zero_shot_advisor_package_v1/confidence_calibration.csv",
+    "historical_raw_value": "0.8379992128794584",
+    "historical_record_id": "ADVISOR:confidence_calibration.csv:2:selected_label_ece",
+    "judge_backend": "qwen35_9b",
+    "population_hash": "ad85ac30e05e71514f7b2bd89a53465eb199bfb45669ee12aabec97d6bcef8de"
+  }
+}

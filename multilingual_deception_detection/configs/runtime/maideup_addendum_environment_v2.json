@@ -1,0 +1,20 @@
+{
+  "environment_path": "/WAVE/users2/unix/jchang5/miniconda3/envs/deceptiondetect_qwen35",
+  "python_version": "3.10.19",
+  "packages": {
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.7.1",
+    "numpy": "2.2.6",
+    "pillow": "12.2.0",
+    "pyyaml": "6.0.3",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.10.0",
+    "transformers": "5.6.0.dev0"
+  },
+  "torch_cuda_build": "12.8",
+  "transformers_source": {
+    "repository": "https://github.com/huggingface/transformers.git",
+    "commit": "7028c30b6df3369f984469a089d26037e4ce3c1b"
+  }
+}

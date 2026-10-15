@@ -1,0 +1,23 @@
+{
+  "schema_version": "maideup_detector_prediction_reconciliation_v1",
+  "status": "PASS",
+  "expected_groups": 1440,
+  "completed_valid_groups": 1440,
+  "missing_group_identities": [],
+  "extra_group_identities": [],
+  "invalid_group_identities": [],
+  "duplicate_group_identities": [],
+  "per_classifier": {
+    "logistic_regression": {
+      "source_target_valid": 640,
+      "logo_valid": 80,
+      "combined_valid": 720
+    },
+    "linear_svc": {
+      "source_target_valid": 640,
+      "logo_valid": 80,
+      "combined_valid": 720
+    }
+  },
+  "performance_calculated": false
+}

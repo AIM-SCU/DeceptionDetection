@@ -1,0 +1,54 @@
+{
+  "schema_version": "maideup_zero_shot_production_batched_protocol_v2",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "purpose": "RESUME_EXISTING_V1_SCIENTIFIC_CALL_UNIVERSE_WITH_QUALIFIED_INTERNAL_BATCHING",
+  "base_scientific_protocol": {
+    "path": "configs/judge/maideup_llm_judge_zero_shot_production_v1/production_protocol_v1.json",
+    "sha256": "a698a5224de8f092a657440a2275d09b3f67162ea0eacefd1687042d03a68e3d"
+  },
+  "original_production_runner": {
+    "path": "scripts/run_maideup_zero_shot_production_shard_v1.py",
+    "sha256": "0c8696e7af9f78cea02cafd0c0dbef643f5ee4e06aa9c7dcaeb845167dff112f"
+  },
+  "batch_registry": {
+    "path": "configs/judge/maideup_llm_judge_zero_shot_production_batched_v2/batch_registry_v2.json",
+    "sha256": "2057f622f1b4be6f5a34c5ae845674026af6ad5e15a11ee20ab9a2289ca1bee1"
+  },
+  "qualified_batching_implementation": {
+    "path": "scripts/run_maideup_judge_batching_qualification_v1.py",
+    "sha256": "9a9065837dda87438f25eced1e53bf5382ce8f46a69817c9d768369dd139b4e7"
+  },
+  "production_runner": {
+    "path": "scripts/run_maideup_zero_shot_production_batched_v2.py",
+    "sha256": "701ff91a163f805573eb14fee467bd2f7eb3b877c0f388fa47ecb4ad79fa65d2"
+  },
+  "canonical_index": {
+    "path": "data/manifests/maideup_llm_judge_zero_shot_production_v1/production_index_manifest_v1.json",
+    "sha256": "8b7193ec32fbeed4942af0d9dc567ed5256eb0b5d89cff99c028911dd49c9443"
+  },
+  "pre_batching_checkpoint": {
+    "path": "reports/maideup_llm_judge_zero_shot_production_v1/pre_batching_checkpoint_v1.json",
+    "sha256": "0a736a88b8b647cceecd95c561e4ff2e71fcdee97144055541e344d17ea75f2a"
+  },
+  "output_root": "reports/maideup_llm_judge_zero_shot_production_v1",
+  "attempts_append_only": true,
+  "scientific_call_identity_unchanged": true,
+  "shard_membership_unchanged": true,
+  "shards": 128,
+  "execution": {
+    "one_backend_model_process_per_gpu_task": true,
+    "internal_batching_only": true,
+    "partial_final_batch_permitted": true,
+    "duplicate_call_padding_prohibited": true,
+    "fsync_after_each_completed_batch": true,
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "retry": {
+    "completed_valid": "PRESERVE_AND_SKIP",
+    "model_invalid": "PRESERVE_AND_SKIP_NO_SCIENTIFIC_RETRY",
+    "infrastructure_failure": "RETRY_IDENTICAL_SCIENTIFIC_CALL_WITH_NEW_EXECUTION_AND_ATTEMPT_ID",
+    "unpersisted_after_interruption": "REMAIN_PENDING",
+    "conflicting_terminal_attempts": "FAIL_CLOSED"
+  }
+}

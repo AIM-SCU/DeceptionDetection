@@ -1,0 +1,9 @@
+comparison,primary_assigned_class,primary_interpretation,secondary_class,secondary_population,reason
+ZS_BINARY_vs_ZS_CONFIDENCE,EXACT_ASSIGNED_POPULATION,direct assigned-population comparison,EXACT_ASSIGNED_POPULATION,,all corresponding native cells have identical assigned identities; validity can differ
+FS_BINARY_vs_FS_CONFIDENCE,EXACT_ASSIGNED_POPULATION,direct assigned-population comparison,EXACT_ASSIGNED_POPULATION,,all corresponding native cells have identical assigned identities; validity can differ
+ZS_vs_FS_SEEN,PROTOCOL_NATIVE_ONLY,frozen protocols with different scored targets,MATCHABLE_EXACT_POPULATION,DETECTOR_ANCHORED_SEEN,35 frozen FS demonstration targets are excluded; detector TEST anchor is available in all four judge conditions
+ZS_vs_FS_CROSS,PROTOCOL_NATIVE_ONLY,frozen protocols with different scored targets,MATCHABLE_EXACT_POPULATION,DETECTOR_ANCHORED_CROSS,35 frozen FS demonstration targets are excluded; detector TEST anchor is available under explicit transposed role mapping
+ZS_vs_FS_LOGO,PROTOCOL_NATIVE_ONLY,frozen protocols with different scored targets and generated allocations,MATCHABLE_EXACT_POPULATION,FS_ANCHORED_LOGO,FS-safe assigned LOGO identities are available from the universal ZS tensor; canonical ZS LOGO remains unchanged
+DETECTOR_vs_JUDGE_SEEN,PROTOCOL_NATIVE_ONLY,structurally comparable native populations of different size,MATCHABLE_EXACT_POPULATION,DETECTOR_ANCHORED_SEEN,all detector TEST Seen identities occur in every judge condition
+DETECTOR_vs_JUDGE_CROSS,PROTOCOL_NATIVE_ONLY,structurally comparable native populations of different size,MATCHABLE_EXACT_POPULATION,DETECTOR_ANCHORED_CROSS,detector train B/test A maps to judge evaluated A/judge B without changing either role
+DETECTOR_vs_JUDGE_LOGO,PROTOCOL_NATIVE_ONLY,structural protocol comparison only,NOT_SCIENTIFICALLY_DEFINED,,matching generated reviews would redefine frozen detector or judge LOGO selection

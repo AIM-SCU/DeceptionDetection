@@ -1,0 +1,2431 @@
+{
+  "FS_CONFIDENCE_CROSS": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1850,
+      13,
+      21
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1.50",
+      "1.6",
+      "1572.50",
+      "11.7",
+      "20.19"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1048,
+      13,
+      11
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.00026483050847457627",
+      "0.0008474576271186442",
+      "0.2778072033898305",
+      "0.0006885593220338982",
+      "0.0048675847457627115"
+    ],
+    "ece_top_label": "0.2844756355932203",
+    "frozen_bin_membership_hash": "c7218607d0cd8399f0bb9c506e2532a44436401442078cef48d1e2706daf6112",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"CROSS\",\"Chinese\",\"aya_expanse_8b\",\"command_r7b\"]",
+    "n_assigned": 1888,
+    "n_invalid": 0,
+    "n_valid": 1888,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_d2d20b4b0507f5437e9532ddad776d615134cd0b97cfd6768e5b4ade76b9fbfe\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7553",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_58d037c00266adac10e03a4b3269fc153ff65b6ab572dd2fde16887a64b4db73\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7554",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_917c30b2fbedc55320d60caac26de381f88bcfe6e80a5897750b8dee03f9c3fa\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7555",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_7a656bcbebc6dfec40d3a140de8a957e9a1e91d48ad0c5ffcd1becfaf2cb7128\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7556",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_43bb074b3b68ce7f949bc0912f30c4c452a056d1851c6df39da47db2de1a5d79\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7557",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_1d544ee1a662a6f5fa38ec7bda3cd241eac4fb69bc949416e8fb5837b6584c1d\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7558",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_7615a80ed606015b565f5f0467ba4e1c43a599c838f28fa4e13a1f3d2d82204f\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7559",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_ff26fe0526d9f4ef27d0e77160551527900536dfecc6af75686da8dc155f4abc\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7560",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_307d1a1b13389b9c147679030c63eed19b0c205ce314cd6a64d083ed5ea2c235\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7561",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_12f1375a885e70be41195a5ddd26d377b0f6bed12a8a7a3e556c61835856993a\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7562",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_511ab4e4596b35298234fb0c34b793d4b1819219337528c8197b3232c26141ff\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7563",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_fa936d9f097b8fba0f13dac8fab823ec98d34fa343e39e7e38fea937e2d477af\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7564",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_0ffe7b8c004577566cfdac91a2531ff2027e1752c830bb380bb74b23dd5e54f9\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7565",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_39ccdf78f46465131a8779cf753529a14cc8b1350928af73e650e23055260a99\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7566",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_54f630fa0aaee7899018a154b6f472769f059ff2b2e1dbce8fb2193a2f1d44a4\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7567",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_fa967b5a6eef9f15f9f4ec48856635a2c7593367885ff1cba39f290f90b67b5b\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7568",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_2319b671e35fb5dc1c399d9008b9df1fb251903d515948c8cc910ef5d44aa3d8\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7569",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_5c0b53d19a1a884851fc97b141239f440d2297152e38765288cc0ab864a61edd\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7570",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_a89f09d34860be89e6e149cff9f6b9c87b19556dc8c2b25726f5e09c0104c073\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7571",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_b592e770da226219cbcf7bff30a957b55739a18f7334bac9d141baf352f6546b\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7572",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  },
+  "FS_CONFIDENCE_LOGO": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      874,
+      73,
+      896
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "33.75",
+      "0",
+      "742.90",
+      "65.7",
+      "851.40"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      23,
+      0,
+      485,
+      49,
+      473
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.00569385593220339",
+      "0.0",
+      "0.1365995762711864",
+      "0.008845338983050849",
+      "0.20042372881355935"
+    ],
+    "ece_top_label": "0.3515625",
+    "frozen_bin_membership_hash": "07ec0e3aab2d99feabd94daf26f8cb770893cfacbebc14afb4a0d900e293e878",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"LOGO\",\"Chinese\",\"\",\"aya_expanse_8b\"]",
+    "n_assigned": 1888,
+    "n_invalid": 0,
+    "n_valid": 1888,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_02ff9f8057f1173e35c33068b5b674b3cf367ea7dd1aef966192cc60b1fccce5\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:1",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_19d8d348ab152a3ee60b829c03383e1fd0f4741eb3212bece1e6d9e9391a6b7d\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:2",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_2b4f7076454ea773dc413157f2bc8f86349a63f5c973832d5410c3be8ba6d3fc\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:3",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_853228fe522bd2a74f0fe3ac278fe05e7a93f460a2cc128469aee1447b79b1b0\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:4",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_ae5bb927f7fa0f45561496a6418cb583e072dea6050d50c28505428f13db255a\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:5",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_300dc331529295794a5990ddd625d3c2547e11c9871aadc1d34028b1130c2a36\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:7",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_fe98c55427d410e734faf6383ab27cde0f6dbc6bf6233ac45375915d76e63061\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:8",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_03cc19292393d557db44f0dc22176c30f1ae962f452b7318cb49829cb95c706e\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:9",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_db7de12fbd6d4f0837ec0c3bfefe1f1c530a9d780da91a5980322e05982ad5b1\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:10",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_9d76c818347375367f96aa74e4b9e30544135fc0498f97cc14e44fe26684da8e\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:11",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_5895f4e274655c45ccdb42ccda6a73ba0e1d29422cd31efe7ee5cf680dde5836\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:12",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_49c257d9a43af8a0ee750d3f1f97b50fd4a137cd56208fe960243ebbf51442eb\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:13",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_7aa8dc3e4e3dccf817b096413090da9e6ab45970e33bd3381b0b231b758d178e\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:14",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_5ea5777926a82a5547d3ee3cc9a3a99044b8a2b7064d9572e028ab8d2b9bca4d\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:15",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_d3b7683fb8e95eceac511685fdbe287a7c04434cf661fdae8100de1afcb9af94\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:16",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_f24b404eff9830d865066b7b0009714bcc23a52513e7d91e82fdb367fccfb141\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:17",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_4fa66f05c8df49ae070983ef754421a5acf48f81529542f9d133a6fc383c6248\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:18",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_eb8f94ac4e55d2629e47b61aa0e98c1e4313c316a8378f8bfe48c1a91208d612\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:19",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_affa105921caf480e7d5234151e9f4dd21a4909adef574fff8dd5e02313ecc7f\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:20",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_0e1c78f917d6c48fec353d891d38cf3ceef7959a1c8a1da1f879e559887fe97a\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:21",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  },
+  "FS_CONFIDENCE_SEEN": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      737,
+      83,
+      1067
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0.75",
+      "0",
+      "626.45",
+      "74.7",
+      "1013.85"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      374,
+      58,
+      521
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.00039724576271186443",
+      "0.0",
+      "0.13371292372881355",
+      "0.008845338983050847",
+      "0.2610434322033898"
+    ],
+    "ece_top_label": "0.4039989406779661",
+    "frozen_bin_membership_hash": "ef2298375cbac49fe846a59267a53f6cf5d2132217ccdb04f6e2e86b8ca68210",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"FS_CONFIDENCE\",\"SEEN\",\"Chinese\",\"aya_expanse_8b\",\"aya_expanse_8b\"]",
+    "n_assigned": 1888,
+    "n_invalid": 0,
+    "n_valid": 1888,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_1c6ed59cf43a394063097bc0b92ad420bd6883c7cb2dd3b8d7f5ee85fb8fc3e1\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7553",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_1d8f3dc41a87f19cb3219c6aad4d412a2754813198e7239fedddcf2042453c03\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7554",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_c7bd8c0f15c0c6fe855e1ce83ecd065147e76a20f695d4cf4c2d10a5a8037e8c\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7555",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f208a7e692c1f0ebf18ac43862e6ce63f14babe2a35f0b44a73e9f16ec085823\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7556",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_280d8cb97934e9cbcddfe5fd67d6e44ac9a4f6a621f6ecfa04626e8a62629598\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7557",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f705fe7cad207f1b69016a39cb934c9cdccd6c746bdeb9879872f6be2df55af1\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7558",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_3808581c447611acb80511f1fa088424565a5acc40e0add0743153ccf2420a1d\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7559",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f12f927a9f0a8021194f75a89107d9a253700b9884d23725a1c8b3e455e8c9bf\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7560",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_bb005a815f5d9678b69e2f1b812e1369903dad82f468969c63ec6d1df9207319\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7561",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_4cd82f1eef34087eb58123282da542a1d156a11a02ed77a7867a271a74fa2b4a\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7562",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_9d47322243867c86c414f3649c538d6a043ba001fd7fef651ee79c65175fa9fe\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7563",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_c4b5c395323a0172234589f4953e671745a22312247a6cf784447309510b57de\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7564",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_a9eef3ee97450c71a9f4bd76b5e404bb95065a86fd4aa95907c86b62cb11d60d\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7565",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_65ff6de8218cc13f161a58f9413e675966adf4d07083474a4dd53169861e1df5\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7566",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_240b7fb66e17065b3d6503b6b79216881a0289b4047fe11c4cd90eaf068b2a91\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7567",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_9dbf81fa112ba37cc6929d384bc3b3a651b13b344a6c76bcf30b641e3a6a16be\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7568",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f6c14006256abb9a9022a287ba183bdf85d7d87d737c0020e515f0a930ede927\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7569",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_3684af7006aae874ed9d40c82f2e75a51acc8171ef21a4686824faa06d549990\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7570",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_66b5828c369eef118911341024f97116b2cb3df3d014567105bc46d132666669\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7571",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_b75d2204bb5358b8bf901596943f96ebfaf89c6d7d7ea9b533688b7c7c9f4a72\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7572",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  },
+  "HISTORICAL_ZS": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      905,
+      5528,
+      12765
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "769.25",
+      "4975.2",
+      "12127.15"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      788,
+      3047,
+      5628
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0009766642358579006",
+      "0.10043754557766436",
+      "0.3385326596520471"
+    ],
+    "ece_top_label": "0.4399468694655694",
+    "frozen_bin_membership_hash": "cb8e2c0479bacc3c10890d712779ab32090c7219bed6939134a022696089371e",
+    "metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"GENERATOR_PAIR\",\"ZS_CONFIDENCE\",\"PAIR\",\"ALL\",\"aya_expanse_8b\",\"aya_expanse_8b\"]",
+    "n_assigned": 19198,
+    "n_invalid": 0,
+    "n_valid": 19198,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_7f0f3d1be44411a14f5ddb49ea1bcde7d5392d93ebdd33b698f695ae7eb01ed8\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:1",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_fedf54590efa8b2a4ed6ff7c398c27b4949eabbdf71d24b9b09ff3cb0e1f80b0\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:4",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_d6f3fa3b0bdd3128b3da3af4b9501e94e05b7194df178ab53c8b87c04f465f38\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:5",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_93cfb5ae0ee8f5cdd53c495d2fd019d1d4f5ed9e1d4d3c96288edd79784fa478\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:8",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_a6c39c1a69df7c8281d0437d86966c6e188a14660d806ea6aa60f5f2c5f3e398\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_c7f7b363cbdf8e25f7f974c14ccfd95c05681744887d72459b4330f261117250\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:12",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_0ae933de14a845fd78de05c5c2a24a939de3c645312def96d3c84f35e0839f68\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:15",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_f31ce7869a97c0d147f5fa5cd6405032726e4b8f6407611852e44f8dc82f18a8\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:17",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_c25d9763740532b40c0102bd2b71fdd420070e15d60989d891c854ee6393b5f0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:19",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_65baa4b4881b805bf57ade63debbb74db672e7f12be1dee00622435cae2295a0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:23",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_f5e135fb9c825a4a86857b06befe9f589374a7785d963682655dcda39fcaeb20\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:31",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_4fdfc8fb23e0f112ffc72ff29c9effce4acc8c28beb8a909fe5e82e289c10728\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:38",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_8f435175df5df793949c516c9c2e8a2c521f9e7550efd2f0f4ba284482171300\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:43",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_c09becf001da7cbbed3d8e3d24e67c14aa63119c94e2e1d4d383f50b2d6dcb08\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:47",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_b9bb44886b373623a0c441e792b0869f27070aa2331fd8c348f12b0d18d4fa78\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:53",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_e82c8dfd2f31070b45e51966280a472fc90244cfe01be57b439d14e598c4f330\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:61",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_1e64e524e1ee2ede768ae66349f4238c4cba37688ec6a0918a5385dc05a5dbe0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:67",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_5e3a21c5017dacf16fde05085f05fdc72075c2a01908fadbed4685646fe02790\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:76",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_43e86a96c3f057ac598c3820f77df3ca37ee516092fea81a69da188561c8ac28\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:79",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_f507b7373a6dd0820e8de0b954ea736409c22a3312fe61fe6e8e87b794137c70\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:87",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_historical_zs_bin_membership_v1.csv.gz"
+  },
+  "INVALID_MEMBERSHIP_CELL": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      0,
+      81,
+      19091
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "20.0",
+      "0",
+      "72.9",
+      "18238.70"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22,
+      0,
+      57,
+      9523
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.00010418294525186223",
+      "0.0",
+      "0.000828254414752305",
+      "0.454013647965828"
+    ],
+    "ece_top_label": "0.45494608532583214",
+    "frozen_bin_membership_hash": "8541c9d0c189902ae8f20312937c8a1403503dae79267e456adaa79eda75b149",
+    "metric_cell_id": "[\"HISTORICAL_ZS_ADVISOR_RECONCILIATION\",\"GENERATOR_PAIR\",\"ZS_CONFIDENCE\",\"PAIR\",\"ALL\",\"command_r7b\",\"llama31_8b_instruct\"]",
+    "n_assigned": 19198,
+    "n_invalid": 1,
+    "n_valid": 19197,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_648b990f6e3eca84ba10e7659072ccbc07dabd5b88d494dc0537f7be085b4d28\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:4",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_b1edbf9b0bbb61951d633c680c00d1812e41d74bdda0438009798ed7d83b0dc8\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:5",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_156de50534797bfb4eb46192c9070b85a073f92e50b8e3acc4bb542b2f5f53e0\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:6",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_359640b4b3e088a7ade54c46d3c7ceaaa661f2731606a562409592bf53f60948\",\"command_r7b\"]",
+        "confidence": "1.0",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:12",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_5212989ac5ab1b5e8c4b144dd1ecd42a66a3a793c31a772edc38ae8f2ae6cda8\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:17",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_f6c106f2ce764683dac9d0fcd032f69d3a35b94dfe7090ae4a23c385f3397528\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:18",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_2466089afa72a994d5e7abad0fbd5f53478eda137c2485c4bed6aa5168a5e4e0\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:19",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_46609a4b29a52642353f2e85bf0fcdd2d5744fd4cc5a8815b514d1f9fbf36cb8\",\"command_r7b\"]",
+        "confidence": "1.0",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:22",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_7cfc2bf65ad978776a17c97ee478454137ecaf8ed2ece738fd6bc19e178e7fe0\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:23",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_6e8c4b5fe2cf4dfc5f923e928d047aab68befb14fa4cfa3cacf0f1f0b40fe850\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:24",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_ee70946f1f8f9e69be69ea0a7b744685755686b945b85c9202f9db6e6f7af510\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:25",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_e492cee562540881c80928ecaa416033d2db57b858efac423389cbed977475d8\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:37",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_82f5ee543eb871322d8b399172d7c01c1cd86bedd7d682804b2fae0eabaf97d0\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:62",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_a6285d0872f84a6ab4c0e11f183921d44fb3607c3a60a3c9d1824223b068be68\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:72",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_552eb799966ba2ea21c9c92844212520ca99cc4046b07ecb7109d11f95379db8\",\"command_r7b\"]",
+        "confidence": "1.0",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:78",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_298ef903cdadf116d29248fb170f7a5ae93358c78c3f51c430b8c4e1f0c01618\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:79",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_95e459b2f0172a72d73af1497e5e96b4af702ad261cea04fcf5be1bd09e6f3a8\",\"command_r7b\"]",
+        "confidence": "1.0",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:88",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_e2afec4a4fe7839db151955e9a1c35a20fa4654f2659bbba4e9939b7db659d98\",\"command_r7b\"]",
+        "confidence": "1.0",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:93",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_5075972fea419d4b808d39835edae47b5b2d9365e820bd8600afa0d2b6a28e88\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:100",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_469284c39b7bea89e759f89f429f8a63ec9383d56daec926b125b32c1dd77fa0\",\"command_r7b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_00/attempts.jsonl:101",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_8a542d40aadbf13c0c15c27b4f1a8a769cc4cb988a4526b88d5e2608d702212d\",\"command_r7b\"]",
+        "confidence": "",
+        "correct": "",
+        "ece_bin_id": "",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/llama31_8b_instruct/shard_05/attempts.jsonl:8042",
+        "valid_prediction": "False"
+      }
+    ],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_historical_zs_bin_membership_v1.csv.gz"
+  },
+  "MATCHED_CROSS": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      177,
+      0,
+      1
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "150.45",
+      "0",
+      "0.95"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      99,
+      0,
+      1
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.2890449438202247",
+      "0.0",
+      "0.0002808988764044946"
+    ],
+    "ece_top_label": "0.2893258426966292",
+    "frozen_bin_membership_hash": "49d2384eb39d0dc7f0f36876d51fc9b37e4216a59227284485f9c95b5a45960b",
+    "metric_cell_id": "[\"MATCHED_SENSITIVITY\",\"DETECTOR_ANCHORED_CROSS\",\"FS_CONFIDENCE\",\"CROSS\",\"Chinese\",\"aya_expanse_8b\",\"command_r7b\"]",
+    "n_assigned": 178,
+    "n_invalid": 0,
+    "n_valid": 178,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_917c30b2fbedc55320d60caac26de381f88bcfe6e80a5897750b8dee03f9c3fa\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7555",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_7a656bcbebc6dfec40d3a140de8a957e9a1e91d48ad0c5ffcd1becfaf2cb7128\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7556",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_0ffe7b8c004577566cfdac91a2531ff2027e1752c830bb380bb74b23dd5e54f9\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7565",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_39ccdf78f46465131a8779cf753529a14cc8b1350928af73e650e23055260a99\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7566",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_37f37c9d1321469776976de5077ffd914f2814a90e77da03e6c635949d3310c9\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7605",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_b5da381b449361963424cddbaeb3508fe6f1dec5b69e5d6d5cb73f4184360f67\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7606",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_ec07609e492013d33426632f163a04cc9c6226ba30d565c9fe0ba469e57a3013\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7619",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_0a1856fe0376df0ad5e5d21e10e6528743c75fb16f9bd22221b267b947d72393\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7620",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_69b828de221418a03d7041820d14b1bf22c1626cd80b32e6ff840d69e7c6b026\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7641",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_184d2d82269764ad52c9776db9a7173cae617887e7ead6a9eda6616e3cba6118\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7642",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_1ed086e371e9d90c59dfc7017bcc28b89dbc2d6ca0c492a5371a0a10a01aee1f\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7725",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_5ee548bd08596c6f0a463b83c50bc480efebbd45d0f0828917eac03023ec88b8\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7726",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_726b77142e9ea48211205ca85df544478d9c3c40de1fdb7d3d3f2553bba93449\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7757",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_d5866a43aeab8c444cc9c1281b0badebe49119a4b6c711926de1074246568281\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7758",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_bd0e2ac44e4ceb4c9681d6484426f3aa642178178ebfd3c35406e041edabe072\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7785",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_d8875abe83ae180dac894d896f9278e2cef515d8dc68fb940453d7abb177dd6d\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7786",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_b1994241ae33b38edcfcc6e4badb42d2e2a7c62d4fa5479cd1881d57e7e0128d\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7801",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_6c790d7bd97197226eb8033da74e86c4d3d12b00b88d1bb731228b5397101064\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7802",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_cc904274bba9f9019814cad9a72c7e9c14d9a2070c9fc93434259bf9222e2df5\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7833",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"CROSS\",\"fsc_dc3c619bf974a362851c81d630d25b98c447d2ea85d032fc3fd00d12f1c27d97\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/command_r7b/SEEN_CROSS/fsprod_0018/attempts.jsonl:7834",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_bin_membership_v1.csv.gz"
+  },
+  "MATCHED_LOGO": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      874,
+      73,
+      896
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "33.75",
+      "0",
+      "742.90",
+      "65.7",
+      "851.40"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      23,
+      0,
+      485,
+      49,
+      473
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.00569385593220339",
+      "0.0",
+      "0.1365995762711864",
+      "0.008845338983050849",
+      "0.20042372881355935"
+    ],
+    "ece_top_label": "0.3515625",
+    "frozen_bin_membership_hash": "07ec0e3aab2d99feabd94daf26f8cb770893cfacbebc14afb4a0d900e293e878",
+    "metric_cell_id": "[\"MATCHED_SENSITIVITY\",\"FS_ANCHORED_LOGO\",\"FS_CONFIDENCE\",\"LOGO\",\"Chinese\",\"\",\"aya_expanse_8b\"]",
+    "n_assigned": 1888,
+    "n_invalid": 0,
+    "n_valid": 1888,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_02ff9f8057f1173e35c33068b5b674b3cf367ea7dd1aef966192cc60b1fccce5\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:1",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_19d8d348ab152a3ee60b829c03383e1fd0f4741eb3212bece1e6d9e9391a6b7d\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:2",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_2b4f7076454ea773dc413157f2bc8f86349a63f5c973832d5410c3be8ba6d3fc\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:3",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_853228fe522bd2a74f0fe3ac278fe05e7a93f460a2cc128469aee1447b79b1b0\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:4",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_ae5bb927f7fa0f45561496a6418cb583e072dea6050d50c28505428f13db255a\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:5",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_300dc331529295794a5990ddd625d3c2547e11c9871aadc1d34028b1130c2a36\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:7",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_fe98c55427d410e734faf6383ab27cde0f6dbc6bf6233ac45375915d76e63061\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:8",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_03cc19292393d557db44f0dc22176c30f1ae962f452b7318cb49829cb95c706e\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:9",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_db7de12fbd6d4f0837ec0c3bfefe1f1c530a9d780da91a5980322e05982ad5b1\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:10",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_9d76c818347375367f96aa74e4b9e30544135fc0498f97cc14e44fe26684da8e\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:11",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_5895f4e274655c45ccdb42ccda6a73ba0e1d29422cd31efe7ee5cf680dde5836\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:12",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_49c257d9a43af8a0ee750d3f1f97b50fd4a137cd56208fe960243ebbf51442eb\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:13",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_7aa8dc3e4e3dccf817b096413090da9e6ab45970e33bd3381b0b231b758d178e\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:14",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_5ea5777926a82a5547d3ee3cc9a3a99044b8a2b7064d9572e028ab8d2b9bca4d\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:15",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_d3b7683fb8e95eceac511685fdbe287a7c04434cf661fdae8100de1afcb9af94\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:16",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_f24b404eff9830d865066b7b0009714bcc23a52513e7d91e82fdb367fccfb141\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:17",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_4fa66f05c8df49ae070983ef754421a5acf48f81529542f9d133a6fc383c6248\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:18",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_eb8f94ac4e55d2629e47b61aa0e98c1e4313c316a8378f8bfe48c1a91208d612\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:19",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_affa105921caf480e7d5234151e9f4dd21a4909adef574fff8dd5e02313ecc7f\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:20",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"LOGO\",\"fsc_0e1c78f917d6c48fec353d891d38cf3ceef7959a1c8a1da1f879e559887fe97a\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/LOGO_NONSELF/fsprod_0005/attempts.jsonl:21",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_bin_membership_v1.csv.gz"
+  },
+  "MATCHED_SEEN": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      68,
+      6,
+      104
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "57.80",
+      "5.4",
+      "98.80"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      34,
+      5,
+      50
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.1337078651685393",
+      "0.0022471910112359544",
+      "0.2741573033707865"
+    ],
+    "ece_top_label": "0.41011235955056174",
+    "frozen_bin_membership_hash": "b595631ca51b81bcba9c00ee90fe2f7c408954104e73a067b5306a692a1e5e24",
+    "metric_cell_id": "[\"MATCHED_SENSITIVITY\",\"DETECTOR_ANCHORED_SEEN\",\"FS_CONFIDENCE\",\"SEEN\",\"Chinese\",\"aya_expanse_8b\",\"aya_expanse_8b\"]",
+    "n_assigned": 178,
+    "n_invalid": 0,
+    "n_valid": 178,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_c7bd8c0f15c0c6fe855e1ce83ecd065147e76a20f695d4cf4c2d10a5a8037e8c\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7555",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f208a7e692c1f0ebf18ac43862e6ce63f14babe2a35f0b44a73e9f16ec085823\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7556",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_a9eef3ee97450c71a9f4bd76b5e404bb95065a86fd4aa95907c86b62cb11d60d\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7565",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_65ff6de8218cc13f161a58f9413e675966adf4d07083474a4dd53169861e1df5\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7566",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_0e92fc125e9526d457a3331e01684a9700204d4c8d9d44e7735323441125a4ce\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7605",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_a3d3695a5ca3a318fcb86a9d037752378b59c2840d773ddd2a0b43643dba531b\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7606",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_afb0591c735a46788d757a80217c31f98c2f84512caa3f67cf3c02393cb7c461\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7619",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_96eeea0a13e66968405c6ab2c235c83e14ffc0c2674235b0263ed0d288084d84\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7620",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_e793693dc9847558646ed6ad55bbcf6a6b9be98a694896870ce6bda3b403aec3\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7641",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_9ab7193d1cfb9206bb8d6c0102ac5f75483a81986968fe01af2dff3f837dca40\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7642",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_9a62eb1f7079e9f52443580d2bc6d3c52f4c352378e133e5991711667bda791a\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7725",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_f635014abc9df4e3c93340b377d21cd227a12ae74e2504201051d293e43703e3\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7726",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_fe5d3cd397c9299d8a2cc0517b64c31df3fab98747764856119c6be76c503f06\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7757",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_aeaccaeb46295eff43dfc91c90109beb7b8bc4e2edd5820d4e18936389e8e424\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7758",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_780fada4494030f0c981f9653b7a147b40276ce06b5417cdfc98b2d6ff59e66e\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7785",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_df2d272c04ea5d2a5f67356943cae8f0172976c6c13a10ab6f004b78a8abd5fd\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7786",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_7872cd920558f30860efbd4bf78caf9a8a3eced008e381b328c0a92d983a7ccb\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7801",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_ff5953fddac5eb87b0019345b4a5ac054b8110a0e9295b5a1466d5863d3d7ce6\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7802",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_cc3a993df31e9b3a690ba0980b4fe3e24ed335f41ea5e12ab21f12312b9c9645\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7833",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"FS_CONFIDENCE\",\"SEEN\",\"fsc_856d7bb4e2f16d1e13d39009e5fade44cb04c8b8fca3359f234023449410f1f9\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_final_v1/few_shot_production_v1_2/execution_attempt_v3/FS_CONFIDENCE/aya_expanse_8b/SEEN_CROSS/fsprod_0006/attempts.jsonl:7834",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_matched_bin_membership_v1.csv.gz"
+  },
+  "ZS_CONFIDENCE_CROSS": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      493,
+      8,
+      1393
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "419.05",
+      "7.2",
+      "1337.37"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      195,
+      7,
+      743
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.11829461457233367",
+      "0.00010559662090813103",
+      "0.3138173178458289"
+    ],
+    "ece_top_label": "0.4322175290390707",
+    "frozen_bin_membership_hash": "9b66314a2e3fc85790e87eb7392b762af45a42fb2271265e8a4251dc259cb80d",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"CROSS\",\"Chinese\",\"aya_expanse_8b\",\"command_r7b\"]",
+    "n_assigned": 1894,
+    "n_invalid": 0,
+    "n_valid": 1894,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_6b2eb56d438bdd37b477c9ff5bec61103a98862a360e2f6cbc692f2c31db79f0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9704",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_1cf94b983d9b7a30f11881b06fed7b491e09b0ac8a2bf4c20f631b958cfbd228\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9712",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_e38b031a05008ce11fa02141924c38c962d3940f7c45b675300878d62f3658f8\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9714",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_92e55671f3def5870d4d218deaa9badbf1f3e46bb756d87076975bfeb303cd78\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9717",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_18619502c37edf0758df8ebcfd2ea5cda257deb6eaf6af44ff7b07e64561f610\",\"aya_expanse_8b\"]",
+        "confidence": "0.98",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9723",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_1df87b92b5149783fe6742a6d33e42e1f2d0abada0f1c8749294d7ec6ab9d328\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9734",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_1bd2005cd0f919b0145c214e026be0dc0c8abab179ee441816ed778789a67fc8\",\"aya_expanse_8b\"]",
+        "confidence": "0.98",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9738",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_eb238c664fc8ad44119bd46e9c9b36f66fbfe302674a3f0ceed80690ffcbdd90\",\"aya_expanse_8b\"]",
+        "confidence": "0.98",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9741",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_f1dae8afc2e9ca464933477e4b969b0588169b7565aa5ddeb286ce9168fe1588\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9747",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_93712d264ed164281fe8c992bdf28a562748ece80c89b898f4db52c58943f760\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9748",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_de5a0d14371e473a91a9ddd55e106e6dc635f9afe23b721155c983d2c5b36360\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9752",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_74602d40b5a4bab34f9d731de303dbf133e8126bfe5e6687281876fe0b480950\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "0",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9754",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_b045c4b95a55a9675d1b67f50bf36e958e7725716a5e353ff8c87f17b4955e98\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9755",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_c7656f640a42678cfcc8d156cd1a6bcba84024033b963c79c00a744d83bc1a50\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9757",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_5ad99745a4babd80e6421a419ca8a7cd5032046c4e546ef9fdbe9c681c8bf740\",\"aya_expanse_8b\"]",
+        "confidence": "0.99",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9759",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_ee6d643242602d7255ce84a20be87500a75f5e47244ef6280b209a1ad74fa830\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9760",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_087950a1e74ad5d4d0f5660ce2fc6a4edd3982af27abf33012e2b54b55b7d5e8\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9765",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_662feb040ddb2fd3215f94abd675b55eadb69920c24223b89cf4b9d14217ae28\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9766",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_4aa84295f5ea854c4821ca4be8bbce1415756aafec8512167493ff0ae9141608\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9770",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"CROSS\",\"call_c635f4a5843f51572169135dae92f0f5e10fc12b3911af8f413a6649c9937478\",\"aya_expanse_8b\"]",
+        "confidence": "0.85",
+        "correct": "1",
+        "ece_bin_id": "7",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/command_r7b/shard_00/attempts.jsonl:9778",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  },
+  "ZS_CONFIDENCE_LOGO": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      76,
+      688,
+      1130
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "64.60",
+      "619.2",
+      "1073.80"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      47,
+      318,
+      564
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.009292502639915521",
+      "0.1590285110876452",
+      "0.2691657866948257"
+    ],
+    "ece_top_label": "0.43748680042238647",
+    "frozen_bin_membership_hash": "f2feb9dbe537f286ac97419720460f34058d497a1300e2758e25b401f1891b1b",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"LOGO\",\"Chinese\",\"\",\"aya_expanse_8b\"]",
+    "n_assigned": 1894,
+    "n_invalid": 0,
+    "n_valid": 1894,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_79e23c4ed131c79e6f3021927eab93a47558b4ddcab463b63f6a4ddc8b9ebd00\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9874",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_077e6e93f715471361e8cb655ebc93583f98fbf0bc6ecfcc17576ab94f5ca520\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9878",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_9aa15cb38cb33514ae1990a211d1325ecdc3c200e6cf699926cd67da7ec8b350\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9881",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_aa7baeb22ab6c806fa7b655f6d5a99fb298a7b75b736c26aab1085f9158413e8\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9896",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_a1f14baa06b3f5d605612e74c6c578b7eb1ef42605a04ca4f649dc2fae5c7b18\",null]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9906",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_2fbfec647905148769c2125792c644ba111355440153486bfaa1b623f106a078\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9908",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_6a0d4ad1a67233883675423ca3acab77d893a88a86221111a7e2769f16ab7f78\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9910",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_ff9be7f4d26e92e337241248b8a8568a94e4b35f88a226ef8fda1529b4c15650\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9915",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_d754d780362b47e0c0219a89e23ed262249d1c22d963d19e0420b47654fbb168\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9919",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_9962aa0d8f289f6a6cce606ada238eae8a98d852e5938eff7cf627fcf5f8d200\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9921",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_582a3bd74446ee75296dea55ad00e809d431037bdc5cbb0dbe2e11ee8e6574e8\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9922",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_cf1685ac881f0d8c9eb2860b71d88f12403c289566ec3cd92b0f239db234fe50\",null]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9926",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_f2328d6819125f7e422194e76039b7d6d9db57bbaeaa4fab08302221223e6898\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9931",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_30aa263be3cbc6b31afb7e73a06a3c170af6b1667ebf0a8659cf906dafff46d0\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9934",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_664bff4d6ddcc422aed5d7cf5396dc52902d31b59fa1ac4d3c57768c55205b30\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9943",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_82548268f5e7fa0cbe16a556140a7f30871503d228513f3076601f9138623a30\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9948",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_c28d4798157ac45ac47672c76ff3d53d6c770f2bb7064988df7c2b40b3007540\",null]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9953",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_14748722f3fb9a24b1a3551cc80e6f207af26a2c1500e6ddda067e756c8cb550\",null]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9955",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_0ad08435d3c4b072fe1945be53dec95d44bd22869ee9ca4fa01f6e61dad84c20\",null]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9962",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"LOGO\",\"call_207fe4f49adbf208c0fc181c66d935bb6b6b3bd3f96814f2737c70cd55db3c50\",null]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9963",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  },
+  "ZS_CONFIDENCE_SEEN": {
+    "e3_bin_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      61,
+      600,
+      1233
+    ],
+    "e4_confidence_sums": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "51.85",
+      "540.0",
+      "1171.60"
+    ],
+    "e4_correct_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      47,
+      318,
+      558
+    ],
+    "e4_weighted_gaps": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0025607180570221756",
+      "0.11721224920802534",
+      "0.3239704329461457"
+    ],
+    "ece_top_label": "0.4437434002111932",
+    "frozen_bin_membership_hash": "2ed41556e48b8c1032bd4ebd3fcc3e33fc9eb3b0aa4fb1558cb32ef0e1a56e1b",
+    "metric_cell_id": "[\"PROTOCOL_NATIVE\",\"\",\"ZS_CONFIDENCE\",\"SEEN\",\"Chinese\",\"aya_expanse_8b\",\"aya_expanse_8b\"]",
+    "n_assigned": 1894,
+    "n_invalid": 0,
+    "n_valid": 1894,
+    "sample_e3_memberships": [
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_89150300b7560c39c87537d69caa9ffc76ac388181b81ed03109cbf29b72c398\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9872",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_79e23c4ed131c79e6f3021927eab93a47558b4ddcab463b63f6a4ddc8b9ebd00\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9874",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_077e6e93f715471361e8cb655ebc93583f98fbf0bc6ecfcc17576ab94f5ca520\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9878",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_5652979d7910fddf3f11b178cb98a5149724d0eb17d7aa16402202c1d0c45ce8\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9879",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_ac16675729b504ef91199f783a94bab5692142b04ce2152eb6b441be900a2630\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9885",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_a5af1a3413a99dc102d84e45ace92f7d011e48123c8536b8b7ca97051dcd81f0\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "0",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9900",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_a1f14baa06b3f5d605612e74c6c578b7eb1ef42605a04ca4f649dc2fae5c7b18\",\"aya_expanse_8b\"]",
+        "confidence": "0.9",
+        "correct": "1",
+        "ece_bin_id": "8",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9906",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_6a0d4ad1a67233883675423ca3acab77d893a88a86221111a7e2769f16ab7f78\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9910",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_fcc71041608bc6616c852d01bc1a1e768347a59f7ed48cb2bc323da6237ff8e0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9913",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_ff9be7f4d26e92e337241248b8a8568a94e4b35f88a226ef8fda1529b4c15650\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9915",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_d754d780362b47e0c0219a89e23ed262249d1c22d963d19e0420b47654fbb168\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9919",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_9962aa0d8f289f6a6cce606ada238eae8a98d852e5938eff7cf627fcf5f8d200\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9921",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_f2328d6819125f7e422194e76039b7d6d9db57bbaeaa4fab08302221223e6898\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9931",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_30aa263be3cbc6b31afb7e73a06a3c170af6b1667ebf0a8659cf906dafff46d0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9934",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_664bff4d6ddcc422aed5d7cf5396dc52902d31b59fa1ac4d3c57768c55205b30\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9943",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_82548268f5e7fa0cbe16a556140a7f30871503d228513f3076601f9138623a30\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9948",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_2523374c8d4887af05587974034263495f2a54c90766b08ed668616e02d26f98\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9951",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_945411e9e0a456b893ec39213fb79c29144b0aead0f53ef68bfe14f0db379cf0\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9957",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_207fe4f49adbf208c0fc181c66d935bb6b6b3bd3f96814f2737c70cd55db3c50\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "1",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9963",
+        "valid_prediction": "True"
+      },
+      {
+        "canonical_row_key": "[\"ZS_CONFIDENCE\",\"SEEN\",\"call_b4585dc8989e31fd065dc8fc55742c8b734527df8a9d80198fd95646f7017930\",\"aya_expanse_8b\"]",
+        "confidence": "0.95",
+        "correct": "0",
+        "ece_bin_id": "9",
+        "source_row_key": "reports/maideup_llm_judge_zero_shot_production_v1/ZS_CONFIDENCE/aya_expanse_8b/shard_00/attempts.jsonl:9969",
+        "valid_prediction": "True"
+      }
+    ],
+    "sample_invalid_memberships": [],
+    "source_e3_membership_file": "data/evaluation/maideup_calibration_step_e3_v1/maideup_calibration_step_e3_native_bin_membership_v1.csv.gz"
+  }
+}

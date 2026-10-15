@@ -1,0 +1,38 @@
+{
+  "schema_version": "maideup_zero_shot_production_batched_resource_plan_v2",
+  "common": {
+    "account": "student",
+    "partition": "oignat_lab",
+    "nodelist": "oignat01",
+    "gpu": "gpu:ada:1",
+    "gpu_class": "NVIDIA L40S",
+    "cpus": 16,
+    "walltime": "24:00:00",
+    "shards_per_condition": 8,
+    "conditions": 2,
+    "maximum_total_concurrent_gpu_tasks": 4
+  },
+  "memory_gib": {
+    "qwen35_9b": 64,
+    "gemma3_12b": 64,
+    "llama31_8b_instruct": 64,
+    "ministral_8b": 64,
+    "aya_expanse_8b": 64,
+    "command_r7b": 64,
+    "phi_4": 64,
+    "pangea_7b": 128
+  },
+  "routing": {
+    "standard_array": {
+      "tasks": 112,
+      "array": "0-111%4",
+      "wrapper": "slurm/run_maideup_zero_shot_production_batched_standard_v2.sbatch"
+    },
+    "pangea_array": {
+      "tasks": 16,
+      "array": "0-15%4",
+      "wrapper": "slurm/run_maideup_zero_shot_production_batched_pangea_v2.sbatch"
+    }
+  },
+  "submission_policy": "RUN_PANGEA_ARRAY_TO_COMPLETION_THEN_STANDARD_ARRAY;_DO_NOT_RUN_BOTH_PERCENT_4_ARRAYS_CONCURRENTLY"
+}

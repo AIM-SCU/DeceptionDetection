@@ -1,0 +1,30 @@
+{
+  "schema_version": "maideup_single_judge_prompt_registry_v1",
+  "registry_id": "maideup_single_judge_zero_shot_prompts_v1",
+  "container_format": {
+    "encoding": "UTF-8",
+    "system_prefix": "SYSTEM PROMPT\n\n",
+    "user_separator": "\n\nUSER PROMPT\n\n",
+    "preserve_message_bytes_after_split": true,
+    "review_placeholder": "{REVIEW_TEXT}",
+    "review_placeholder_occurrences_in_user_message": 1
+  },
+  "prompts": {
+    "ZS_BINARY": {
+      "path": "configs/judge/maideup_llm_judge_final_v1/prompts/zero_shot_binary.txt",
+      "raw_bytes": 767,
+      "raw_sha256": "9ed6de8d5b0566042976cf341411127369f66152fab0ab38b2269fd832fdab06",
+      "expected_response_schema_path": "configs/judge/maideup_llm_judge_final_v1/response_schemas/zero_shot_binary_response_v1.schema.json",
+      "expected_response_schema_sha256": "85b4db339982f2c6a3655c6bb7f3134b45a35042d5ae10bed99225858ecaf668"
+    },
+    "ZS_CONFIDENCE": {
+      "path": "configs/judge/maideup_llm_judge_final_v1/prompts/zero_shot_binary_confidence.txt",
+      "raw_bytes": 952,
+      "raw_sha256": "d53ea67e494e49b5a1e1cfda9313f508cf8bd36cd4d76bb91e8a6906b06e41c0",
+      "expected_response_schema_path": "configs/judge/maideup_llm_judge_final_v1/response_schemas/zero_shot_confidence_response_v1.schema.json",
+      "expected_response_schema_sha256": "d9ff9d46b813bc662c500ddd0e6bee29360463e6a6eb2877ecf5b4842eae2c8f"
+    }
+  },
+  "independent_inference_universes": true,
+  "cross_condition_prediction_reuse_permitted": false
+}

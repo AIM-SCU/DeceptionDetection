@@ -1,0 +1,80 @@
+{
+  "schema_version": "maideup_detector_bootstrap_provenance_v1",
+  "status": "COMPLETED",
+  "provenance": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "metric_reconciliation_sha256": "4c7096f5ddbbf9f3478c265d48dc185edb6411796f9a9dd00090973d7e3f1789",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "analysis_contract_sha256": "8441efde6294cfef58a2593d949001ba9075963a064d03c4066987ef00521d5e",
+    "analysis_implementation_sha256": "4f5cd101968cd68bc368cb05f1cb41fcc0bcfae06c5555d1e6b4b2e987629be4",
+    "numpy_version": "2.2.6"
+  },
+  "configuration": {
+    "cluster": "target_id",
+    "stratification": "language",
+    "replicates": 10000,
+    "seed": 12345,
+    "rng": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "confidence_level": 0.95,
+    "interval_method": "percentile",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "numpy_percentile_method": "linear",
+    "common_resample": true
+  },
+  "target_id_population_hashes": {
+    "Russian": "05acaf773d1693d1fd14ef13975477b79e16106fdd9298cc9ed001f301e88853",
+    "Turkish": "266bbf9173b23257063d32f7f7a4657373596e8a6f6ed80fb5781848be638ba4",
+    "Korean": "6c800c6118a2d664de5b43281335b23f876472069ce19c900e5b5ec8edf62624",
+    "German": "59e04b43490050c3ceaf674c0237f223af6e26972a24f382491901c3b0bed53e",
+    "Italian": "2ec69cee303b73103aeca3e1f5499ed4be0cd3a70791d38f829e59dcba473eaa",
+    "French": "3659b6fb2d07a099392a33425f7a68239ed1a9d2c2fa0007cf4fed00c205b65a",
+    "English": "662f3d7855e28f1e95c1c93e1e3cff5e24d8f269a65e993414afffa868b44841",
+    "Chinese": "23f22f65b3d2f98793a3813270fa51e2b1b8132030ff1d4c4994e771e412c9f9",
+    "Spanish": "4575e0bc969b4baa087315a8666cfe1b304e1a777f346cb642b36653278fe44b",
+    "Romanian": "6fd78ffba6e58991411a97b639132ba17db2133d42174abbf771aef60dffe164"
+  },
+  "replicate_artifact": {
+    "path": "bootstrap_replicates_v1.npz",
+    "sha256": "99d42be9d01639e7f31fe4b552c6ff6f98184f6d29c8dbe9ca6a2888ef849890",
+    "shape": [
+      26,
+      10000
+    ],
+    "dtype": "float64",
+    "statistic_count": 26
+  },
+  "statistic_identity_order": [
+    "15a4a471da95aa1787ec52ee72c95ca98542b83671bc8b4368bd8a969c2ee8dd",
+    "7076515da23d0670409f85f7a9e7e49e8326f5a2be7c3e5dd46d8524b1bb6a8a",
+    "256945c574f97f141b79f30db241d0f169b6a7aaad40733c29e3586246a55d33",
+    "678489e5666592f383bd7d70fc08693b36f59a387d3375e9338832bd2132a7b1",
+    "829cce20366d95855f550d4958d4949c78c26132ae8cf67d009bc038f845060c",
+    "1e74be69fab673b3ef9ab9b35e5a7b1acd7e52262285b47a5aae00be76094cad",
+    "7d1e75f7846f25e31bbf6e6e2b153c45872476a0b6702e4c92c486864b22581d",
+    "2036a14f152d1eab41f6f2df5f8264a0099ba8679e2bdea644b31705d51c9d40",
+    "a64d2f47e1beddec5e0b23073acc64ed91c7fa5cb17dea123189916ab9d28032",
+    "d8bdd26422423b2edc2962d19c2e5966c48cc3daa624ab32d2807a9c5f4fecf8",
+    "2980f63bee094f39064847cba148aa3c209b276326f2db6e9c97e235256703c6",
+    "0920d72ff542aeeb29d1c725df94372693599a664e51324f9fd8599be8b6f712",
+    "a802a41517b30bc612274c4f35e0c94120ee0d72f4104f79504d9350f70b6c6b",
+    "be03a2f37707f43453582fd0d8248e681a041239d42d574e56a8c448f4b7d80b",
+    "040c82246b2e518be89477be58eb75dfb1f085403705692dbfbd4df4b97c2db3",
+    "c7b7138767a3394ba2e54670fea8483cdbbd600ad8a4de5b46051b88f8aa100a",
+    "796479ccc51d995838e8f3d70e89664d80ecb0f52fedad25d19d1e2ba5776cae",
+    "2eb20935778a99c4fafa8f4c3758e0f4acef27e1bc9aa8a3b7078215e8c21daf",
+    "28421c0ced5bfb59965fea68168f42f51180efb7429e4ce4af20a1b58509b5d8",
+    "9dba8f1277bf1b5d5cb80d00a506f2d9a241adc7920cb903aa40e03bd445a56a",
+    "36eb54f0ee301203b30741a38639a9c6cfe090e10d1ce86f66b739cdbf21a9d8",
+    "48f84855101827ac96eef198e93a136ace11a970652ca4af8fa58a24394bfc52",
+    "9f38c14d5dab5860ccf294cbbe72ea31965e50b9438a0bc68d3dd1d15ea0a463",
+    "4e91734c669dbebda8664123a313f94d2f95006b60d12ff9e2261524465e86a4",
+    "96c1ccc8ffdb1b15c03fc23c2716358b2294b4b27ade56a8758d55f4aafb5a49",
+    "cdbc7e6f28b7186a1fa2c2b63a3f6f7998870b9793f9e24bf392e21ff25b8f8a"
+  ],
+  "payload_sha256": "ad8cd99ff704c28c025bcad66c46dff656fbe288a00e46dd41e8557a045c77d9"
+}

@@ -1,0 +1,48 @@
+{
+  "metric_schema_version": "maideup_detector_metric_record_v1",
+  "status": "completed_point_metrics_only",
+  "identity": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "metric_implementation_version": "compute_maideup_detector_metrics_v1",
+    "metric_implementation_sha256": "a45ae340c7e90fd12cd83a88cac34dba84e63042b4fec42dc103751a82f6009a",
+    "prediction_artifact_sha256": "237259c074f3d9316c04c426d4cce0f4c0fce2e4e50086b237c90ed086507e80",
+    "prediction_payload_sha256": "d94e8e22d8936e5004940d7fafac6f2e121901771b35b38c3d70711107958f32",
+    "prediction_group_identity_sha256": "861f8a2c1c266e8c31d1c01d60971b3fb7980ee72c3105a4d273eb140c705b8a",
+    "classifier": "logistic_regression",
+    "representation": "unmasked_primary",
+    "language": "Korean",
+    "regime": "cross_generator",
+    "source_generator": "qwen35_9b",
+    "target_generator": "command_r7b",
+    "heldout_generator": null,
+    "test_population_sha256": "6a91b21c32fd8afe289d559994279c5f273deacf8855d1e1f52b55f50475162d",
+    "model_artifact_sha256": "fad1d50543479c6608e43f3a99318538a681e70ecf3838e0e7be12bf3b34a8b0",
+    "vectorizer_artifact_sha256": "fd17bb740919379b981c15e451bf54b74ecf2630a6628ee26adc8b482eaac33c",
+    "classifier_configuration_sha256": "0f3df28acd191f8010786a2ede1fd9d64f94e50e34b038a16ecbc679581a056f",
+    "decision_rule": "GENERATED if P(GENERATED) >= 0.5",
+    "frozen_threshold_or_boundary": 0.5,
+    "n_rows": 198
+  },
+  "metric_identity_sha256": "c55fa8e409e5dd1f903383ccc52b8b4017f56033d3602716ec7117f90d602d61",
+  "primary": {
+    "generated_f1": 0.5142857142857142,
+    "balanced_accuracy": 0.6565656565656566
+  },
+  "secondary": {
+    "accuracy": 0.6565656565656566,
+    "macro_f1": 0.6243303571428571,
+    "roc_auc": 0.8050198959289868,
+    "average_precision": 0.8214102137858487,
+    "generated_precision": 0.8780487804878049,
+    "generated_recall": 0.36363636363636365,
+    "predicted_generated_rate": 0.20707070707070707,
+    "tn": 94,
+    "fp": 5,
+    "fn": 63,
+    "tp": 36
+  },
+  "metric_payload_sha256": "e6711c78f130d2c25f5b516b307ae80b24e13efc14536c4c288f9b01c22e109e"
+}

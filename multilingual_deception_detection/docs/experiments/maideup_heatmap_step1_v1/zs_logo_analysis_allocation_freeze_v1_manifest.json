@@ -1,0 +1,83 @@
+{
+  "allocation_algorithm": {
+    "function": "build_logo_nonself_allocation",
+    "path": "scripts/maideup_llm_judge_protocol_v1.py",
+    "sha256": "5dbcba89728d070b6975c858e895f93c3662f76fb33a944238230b91e50271d4"
+  },
+  "allocation_algorithm_preexisting_and_frozen": true,
+  "allocation_csv_sha256": "801e7a08704a9f004493b8c75a1788a59dd8634de888a77a1a05194c7744bb42",
+  "allocation_rules": "SHA-256 domain-separated ordering; no RNG seed; seven nonself generators; balanced floor(N/7) quotas and hashed remainder; zero exclusions; same assignment for both conditions",
+  "allocation_selected_using_predictions": false,
+  "availability_validation": {
+    "path": "docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1_validation.json",
+    "result": "PASS",
+    "selected_terminal_invalid": {
+      "ZS_BINARY": 0,
+      "ZS_CONFIDENCE": 1
+    },
+    "sha256": "32cd4ada6e27d4bef1da2122e168604c95d6c9dffe10600757e63949a0584c23"
+  },
+  "backend_order": [
+    "qwen35_9b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "aya_expanse_8b",
+    "command_r7b",
+    "phi_4",
+    "pangea_7b"
+  ],
+  "backend_registry": {
+    "path": "configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json",
+    "sha256": "eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f"
+  },
+  "canonical_final_analysis_allocation": true,
+  "created_after_inference": true,
+  "created_at_utc": "2026-09-28T05:15:51.983011+00:00",
+  "exclusion_policy": "No zero-shot exclusions: all 9,599 targets bound to the completed universal production index are retained; no zero-shot exclusion manifest is bound to that index.",
+  "freeze_script": {
+    "path": "scripts/freeze_maideup_zs_logo_analysis_v1.py",
+    "sha256": "c58e1bf41b58d75ec2186768fb3d1af2d87c6d9ea098916d38ed84eb0b64e845"
+  },
+  "git_commit": null,
+  "historical_production_allocation_found": false,
+  "historical_production_binding": false,
+  "historical_recovery": "FAIL: bounded search found no production-bound LOGO selection",
+  "invariant_checks": {
+    "all_9599_production_targets_assigned_per_judge": true,
+    "all_assigned_review_ids_in_bound_index": true,
+    "all_generators_nonself_and_in_registry": true,
+    "all_languages_and_judges_in_frozen_registry": true,
+    "duplicate_language_judge_target_keys": 0,
+    "maximum_within_language_judge_generator_quota_difference": 1,
+    "no_additional_zero_shot_exclusions": true,
+    "out_of_population_targets": 0,
+    "required_production_calls_available_both_conditions": true
+  },
+  "language_order": [
+    "Chinese",
+    "English",
+    "French",
+    "German",
+    "Italian",
+    "Korean",
+    "Romanian",
+    "Russian",
+    "Spanish",
+    "Turkish"
+  ],
+  "production_config": {
+    "path": "configs/judge/maideup_llm_judge_zero_shot_production_v1/production_protocol_v1.json",
+    "sha256": "a698a5224de8f092a657440a2275d09b3f67162ea0eacefd1687042d03a68e3d"
+  },
+  "review_index": {
+    "path": "data/manifests/maideup_llm_judge_zero_shot_production_v1/canonical_review_index_v1.jsonl",
+    "sha256": "a38c53286b0f5c19a5fd5cb7ada2837ee88ed479ef06bf8df6e7ea309e9b140c"
+  },
+  "row_count": 76792,
+  "schema_version": "zs_logo_analysis_allocation_freeze_v1",
+  "target_source": {
+    "path": "data/manifests/maideup_multigen_v2/detector_final_protocol_v1/detector_matched_population_v1.jsonl",
+    "sha256": "c566c25ba57b7080bea0390fe36032da2b0a317ade73ff52a889080f16c906f1"
+  }
+}

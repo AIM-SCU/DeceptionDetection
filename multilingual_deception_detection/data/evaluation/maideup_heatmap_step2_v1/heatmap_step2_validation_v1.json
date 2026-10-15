@@ -1,0 +1,2147 @@
+{
+  "canonical_key_uniqueness_checked_during_extraction": true,
+  "frozen_zs_logo_allocation_hash_verified": true,
+  "invalid_by_method_regime": {
+    "FS_BINARY/CROSS": 61,
+    "FS_BINARY/LOGO": 2,
+    "FS_BINARY/SEEN": 1,
+    "FS_CONFIDENCE/CROSS": 0,
+    "FS_CONFIDENCE/LOGO": 0,
+    "FS_CONFIDENCE/SEEN": 0,
+    "TRADITIONAL/CROSS": 0,
+    "TRADITIONAL/LOGO": 0,
+    "TRADITIONAL/SEEN": 0,
+    "ZS_BINARY/CROSS": 0,
+    "ZS_BINARY/LOGO": 0,
+    "ZS_BINARY/SEEN": 0,
+    "ZS_CONFIDENCE/CROSS": 6,
+    "ZS_CONFIDENCE/LOGO": 1,
+    "ZS_CONFIDENCE/SEEN": 0
+  },
+  "no_synthetic_cross_diagonal": true,
+  "output_sha256_verified": true,
+  "physical_rows": 5658048,
+  "rows_by_method_regime": {
+    "FS_BINARY/CROSS": 1071168,
+    "FS_BINARY/LOGO": 153024,
+    "FS_BINARY/SEEN": 153024,
+    "FS_CONFIDENCE/CROSS": 1071168,
+    "FS_CONFIDENCE/LOGO": 153024,
+    "FS_CONFIDENCE/SEEN": 153024,
+    "TRADITIONAL/CROSS": 108192,
+    "TRADITIONAL/LOGO": 15456,
+    "TRADITIONAL/SEEN": 15456,
+    "ZS_BINARY/CROSS": 1075088,
+    "ZS_BINARY/LOGO": 153584,
+    "ZS_BINARY/SEEN": 153584,
+    "ZS_CONFIDENCE/CROSS": 1075088,
+    "ZS_CONFIDENCE/LOGO": 153584,
+    "ZS_CONFIDENCE/SEEN": 153584
+  },
+  "rows_by_method_regime_language_true_class": [
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 52864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 52864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 54936,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 54936,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 54488,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 54488,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 54376,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 54376,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 54432,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 54432,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 52808,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 52808,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 53368,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 53368,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 53536,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 53536,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 53760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 53760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 51016,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 51016,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 7552,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 7552,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 7848,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 7848,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 7784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 7784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 7768,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 7768,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 7776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 7776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 7544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 7544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 7624,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 7624,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 7648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 7648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 7288,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 7288,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 7552,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "FS_BINARY",
+      "rows": 7552,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 7848,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "FS_BINARY",
+      "rows": 7848,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 7784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "FS_BINARY",
+      "rows": 7784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 7768,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "FS_BINARY",
+      "rows": 7768,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 7776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "FS_BINARY",
+      "rows": 7776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 7544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "FS_BINARY",
+      "rows": 7544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 7624,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "FS_BINARY",
+      "rows": 7624,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 7648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "FS_BINARY",
+      "rows": 7648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "FS_BINARY",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 7288,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "FS_BINARY",
+      "rows": 7288,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 52864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 52864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 54936,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 54936,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 54488,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 54488,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 54376,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 54376,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 54432,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 54432,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 52808,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 52808,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 53368,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 53368,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 53536,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 53536,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 53760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 53760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 51016,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 51016,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 7552,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 7552,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 7848,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 7848,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 7784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 7784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 7768,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 7768,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 7544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 7544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7624,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7624,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7288,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7288,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 7552,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "FS_CONFIDENCE",
+      "rows": 7552,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 7848,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "FS_CONFIDENCE",
+      "rows": 7848,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 7784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "FS_CONFIDENCE",
+      "rows": 7784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 7768,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "FS_CONFIDENCE",
+      "rows": 7768,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 7544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "FS_CONFIDENCE",
+      "rows": 7544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7624,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7624,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "FS_CONFIDENCE",
+      "rows": 7648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7288,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "FS_CONFIDENCE",
+      "rows": 7288,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 4984,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 4984,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 5432,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 5432,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 5600,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 5600,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 5600,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 5600,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 5432,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 5432,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 5544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 5544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 5320,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 5320,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 5544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 5544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 5488,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 5488,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 5152,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 5152,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 712,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 712,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 736,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 736,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 712,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "TRADITIONAL",
+      "rows": 712,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "TRADITIONAL",
+      "rows": 800,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "TRADITIONAL",
+      "rows": 776,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "TRADITIONAL",
+      "rows": 760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "TRADITIONAL",
+      "rows": 792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 784,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "TRADITIONAL",
+      "rows": 784,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 736,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "TRADITIONAL",
+      "rows": 736,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 53032,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 53032,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 55048,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 55048,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 54824,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 54824,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 54544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 54544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 54712,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 54712,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 52976,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 52976,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 53760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 53760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 53648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 53648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 53872,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 53872,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 51128,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 51128,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 7576,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 7576,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 7864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 7864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 7832,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 7832,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 7792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 7792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 7816,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 7816,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 7568,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 7568,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 7664,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 7664,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 7696,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 7696,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 7304,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 7304,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 7576,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "ZS_BINARY",
+      "rows": 7576,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 7864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "ZS_BINARY",
+      "rows": 7864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 7832,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "ZS_BINARY",
+      "rows": 7832,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 7792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "ZS_BINARY",
+      "rows": 7792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 7816,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "ZS_BINARY",
+      "rows": 7816,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 7568,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "ZS_BINARY",
+      "rows": 7568,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "ZS_BINARY",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 7664,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "ZS_BINARY",
+      "rows": 7664,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 7696,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "ZS_BINARY",
+      "rows": 7696,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 7304,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "ZS_BINARY",
+      "rows": 7304,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53032,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53032,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 55048,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 55048,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54824,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54824,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54544,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54544,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54712,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 54712,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 52976,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 52976,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53760,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53760,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53648,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53648,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53872,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 53872,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 51128,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "CROSS",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 51128,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7576,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7576,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7832,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7832,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7816,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7816,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7568,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7568,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7664,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7664,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7696,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7696,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7304,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "LOGO",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7304,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7576,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Chinese",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7576,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7864,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "English",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7864,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7832,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "French",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7832,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7792,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "German",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7792,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7816,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Italian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7816,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7568,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Korean",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7568,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Romanian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7680,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7664,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Russian",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7664,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7696,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Spanish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7696,
+      "true_label": "HUMAN"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7304,
+      "true_label": "AI GENERATED"
+    },
+    {
+      "analysis_regime": "SEEN",
+      "language": "Turkish",
+      "method": "ZS_CONFIDENCE",
+      "rows": 7304,
+      "true_label": "HUMAN"
+    }
+  ],
+  "schema_version": "maideup_heatmap_step2_validation_v1",
+  "selected_zs_confidence_logo_invalid_preserved": true,
+  "source_trace_samples_verified": 11,
+  "status": "PASS"
+}

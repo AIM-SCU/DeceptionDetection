@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maideup_demonstration_exclusion_manifest_row_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target_id",
+    "language",
+    "reason",
+    "demonstration_type",
+    "generator_backend",
+    "example_set_ids",
+    "record_id",
+    "rendered_review_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "maideup_demonstration_exclusion_manifest_row_v1"
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "enum": [
+        "Chinese",
+        "English",
+        "French",
+        "German",
+        "Italian",
+        "Korean",
+        "Romanian",
+        "Russian",
+        "Spanish",
+        "Turkish"
+      ]
+    },
+    "reason": {
+      "const": "selected_as_few_shot_demonstration"
+    },
+    "demonstration_type": {
+      "enum": [
+        "HUMAN",
+        "AI GENERATED"
+      ]
+    },
+    "generator_backend": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "example_set_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rendered_review_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "demonstration_type": {
+            "const": "HUMAN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "generator_backend": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "demonstration_type": {
+            "const": "AI GENERATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "generator_backend": {
+            "enum": [
+              "qwen35_9b",
+              "gemma3_12b",
+              "llama31_8b_instruct",
+              "ministral_8b",
+              "aya_expanse_8b",
+              "command_r7b",
+              "phi_4",
+              "pangea_7b"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

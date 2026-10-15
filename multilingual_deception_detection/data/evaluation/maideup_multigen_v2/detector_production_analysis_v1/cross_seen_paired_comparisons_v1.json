@@ -1,0 +1,69 @@
+{
+  "schema_version": "maideup_detector_cross_seen_paired_comparisons_v1",
+  "status": "COMPLETED",
+  "provenance": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "metric_reconciliation_sha256": "4c7096f5ddbbf9f3478c265d48dc185edb6411796f9a9dd00090973d7e3f1789",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "analysis_contract_sha256": "8441efde6294cfef58a2593d949001ba9075963a064d03c4066987ef00521d5e",
+    "analysis_implementation_sha256": "4f5cd101968cd68bc368cb05f1cb41fcc0bcfae06c5555d1e6b4b2e987629be4",
+    "numpy_version": "2.2.6"
+  },
+  "records": [
+    {
+      "family": "cross_seen_paired_comparison",
+      "classifier": "logistic_regression",
+      "metric": "generated_f1",
+      "delta": "cross-A-to-B-minus-seen-B-to-B",
+      "observed": -0.28806171225610266,
+      "ci_lower": -0.2961116934501179,
+      "ci_upper": -0.2819560297845207,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "9f38c14d5dab5860ccf294cbbe72ea31965e50b9438a0bc68d3dd1d15ea0a463"
+    },
+    {
+      "family": "cross_seen_paired_comparison",
+      "classifier": "logistic_regression",
+      "metric": "balanced_accuracy",
+      "delta": "cross-A-to-B-minus-seen-B-to-B",
+      "observed": -0.19553609333236294,
+      "ci_lower": -0.19952757249564868,
+      "ci_upper": -0.19139781743827156,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "4e91734c669dbebda8664123a313f94d2f95006b60d12ff9e2261524465e86a4"
+    },
+    {
+      "family": "cross_seen_paired_comparison",
+      "classifier": "linear_svc",
+      "metric": "generated_f1",
+      "delta": "cross-A-to-B-minus-seen-B-to-B",
+      "observed": -0.29575027909868196,
+      "ci_lower": -0.30377706555138656,
+      "ci_upper": -0.28967895918222736,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "96c1ccc8ffdb1b15c03fc23c2716358b2294b4b27ade56a8758d55f4aafb5a49"
+    },
+    {
+      "family": "cross_seen_paired_comparison",
+      "classifier": "linear_svc",
+      "metric": "balanced_accuracy",
+      "delta": "cross-A-to-B-minus-seen-B-to-B",
+      "observed": -0.19968220064576736,
+      "ci_lower": -0.20366767114046527,
+      "ci_upper": -0.1956075085743174,
+      "confidence_level": 0.95,
+      "interval_method": "percentile",
+      "replicate_count": 10000,
+      "identity_sha256": "cdbc7e6f28b7186a1fa2c2b63a3f6f7998870b9793f9e24bf392e21ff25b8f8a"
+    }
+  ],
+  "payload_sha256": "002d483540f97d58ba00d5de2e232617da4f4ce2374c57f268e6db27b630ece1"
+}

@@ -1,0 +1,48 @@
+{
+  "metric_schema_version": "maideup_detector_metric_record_v1",
+  "status": "completed_point_metrics_only",
+  "identity": {
+    "production_execution_id": "maideup-detector-prod-v1-20260908T195121Z-fccfd8e24292466b8d9417dc6439cc06",
+    "prediction_reconciliation_sha256": "282a2bd77740d1267cdecff275a5c5598f4a9603f7ab9aa4177a0dc9233b3841",
+    "final_methodology_freeze_sha256": "587f75a22c02b12999cf0ff3be8468846a0ae18798d56ffa82334619749c6612",
+    "metric_specification_sha256": "13bca81a00e784bb7d857eb71c189f844e687204761f94f3bc44f720bc1980bf",
+    "metric_implementation_version": "compute_maideup_detector_metrics_v1",
+    "metric_implementation_sha256": "a45ae340c7e90fd12cd83a88cac34dba84e63042b4fec42dc103751a82f6009a",
+    "prediction_artifact_sha256": "6e8f109d5c932696abb9bfcaa7f47efccac63beae17aaf0ce135899ec7f30913",
+    "prediction_payload_sha256": "637b87e11cb9b41cccad3ecf9ed69f0b5bba02dcda04b1a1953495a07c4d1b85",
+    "prediction_group_identity_sha256": "d2dca385c697af1b62f7f998bcc84284f67625c518d9d05c9a48a96f02f913c6",
+    "classifier": "linear_svc",
+    "representation": "unmasked_primary",
+    "language": "Spanish",
+    "regime": "seen",
+    "source_generator": "gemma3_12b",
+    "target_generator": "gemma3_12b",
+    "heldout_generator": null,
+    "test_population_sha256": "696a718e35e5660849a4b4e5e0ccfb6905bfdcc1ee5f003d75315f1c503ddc08",
+    "model_artifact_sha256": "8bcf694c43c3495781351ce15df65193dc2026c24d28a39c921ac957cc881573",
+    "vectorizer_artifact_sha256": "9745de62625d9f54aea0ec83282ef2c9f2b2e0b14de5e681c5a3a368dcc028bc",
+    "classifier_configuration_sha256": "6dec032994544ed50b86e025df958e54d2105fc9fc1461b8f7186a4a309ef9e4",
+    "decision_rule": "GENERATED if decision_function >= 0",
+    "frozen_threshold_or_boundary": 0.0,
+    "n_rows": 196
+  },
+  "metric_identity_sha256": "56ce0aa3097dbd88de972d5c347a7747a0a8fd3e059c18a659260c586f948394",
+  "primary": {
+    "generated_f1": 1.0,
+    "balanced_accuracy": 1.0
+  },
+  "secondary": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "generated_precision": 1.0,
+    "generated_recall": 1.0,
+    "predicted_generated_rate": 0.5,
+    "tn": 98,
+    "fp": 0,
+    "fn": 0,
+    "tp": 98
+  },
+  "metric_payload_sha256": "7fa79f773133f645bc3998ae5c2998456b57da258bdcee606bdac63d30eabb74"
+}

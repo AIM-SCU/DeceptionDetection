@@ -1,0 +1,46 @@
+{
+  "analysis_namespace": "PROTOCOL_NATIVE",
+  "annotation_precision": 2,
+  "common_scale": [
+    0.0,
+    1.0
+  ],
+  "cross_regime_counts": {
+    "CROSS": 2800,
+    "SEEN": 400
+  },
+  "display_rows_consumed_once": 4000,
+  "figure_count": 60,
+  "input_display_ledger_sha256": "ae9d4deabccb4ed2ca29537d429a8c917b6a5bdb10df47587c6a3eeaaa802020",
+  "metric_recomputed": false,
+  "panel_value_counts": {
+    "CROSS_MATRIX": 3200,
+    "LOGO": 400,
+    "SEEN": 400
+  },
+  "pdf_count": 60,
+  "plot_script_sha256": "5c69c9d670584ac007705d845e8782231db300845051a9e2f7f74533eed31d38",
+  "png_count": 60,
+  "schema_version": "maideup_heatmap_step4_validation_v1",
+  "status": "PASS",
+  "step3d_inputs_used": false,
+  "visual_qa_checks": [
+    "labels_not_clipped",
+    "heatmap_region_filled",
+    "annotations_legible",
+    "fixed_colorbars",
+    "canonical_backend_and_language_order",
+    "titles_correct",
+    "cross_role_orientation"
+  ],
+  "visual_qa_representative_figures": [
+    "traditional_seen_f1.png",
+    "traditional_logo_f1.png",
+    "traditional_cross_english_f1.png",
+    "zs_binary_seen_f1.png",
+    "zs_confidence_cross_korean_f1.png",
+    "fs_binary_logo_f1.png",
+    "fs_confidence_cross_turkish_f1.png"
+  ],
+  "visual_qa_status": "PASS"
+}

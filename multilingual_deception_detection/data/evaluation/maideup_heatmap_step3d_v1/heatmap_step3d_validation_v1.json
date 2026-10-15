@@ -1,0 +1,33 @@
+{
+  "all_assigned_hashes_match": true,
+  "all_count_invariants_pass": true,
+  "all_source_rows_matched_once": true,
+  "analysis_namespace": "MATCHED_COMPARISON_SENSITIVITY",
+  "cross_diagonal_primitive_created": false,
+  "detector_anchored_logo_created": false,
+  "detector_judge_comparisons": 2560,
+  "frozen_identity_rows": {
+    "DETECTOR_ANCHORED_CROSS": 108192,
+    "DETECTOR_ANCHORED_SEEN": 15456,
+    "FS_ANCHORED_LOGO": 153024
+  },
+  "heatmaps_generated": false,
+  "independent_f1_tolerance": 1e-15,
+  "max_independent_f1_absolute_difference": 2.220446049250313e-16,
+  "primitive_cells": 3520,
+  "primitive_cells_by_namespace": {
+    "DETECTOR_ANCHORED_CROSS": 2800,
+    "DETECTOR_ANCHORED_SEEN": 400,
+    "FS_ANCHORED_LOGO": 320
+  },
+  "prompt_comparisons": 1440,
+  "schema_version": "maideup_heatmap_step3d_validation_v1",
+  "source_matches_by_method": {
+    "FS_BINARY": 276672,
+    "FS_CONFIDENCE": 276672,
+    "TRADITIONAL": 123648,
+    "ZS_BINARY": 276672,
+    "ZS_CONFIDENCE": 276672
+  },
+  "status": "PASS"
+}

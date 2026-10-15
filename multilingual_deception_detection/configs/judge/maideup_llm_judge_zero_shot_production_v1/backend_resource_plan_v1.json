@@ -1,0 +1,8 @@
+{
+  "schema_version": "maideup_zero_shot_production_resource_plan_v1",
+  "hardware_evidence": "scontrol show node oignat01: ada/ad102, gpu:ada:4; frozen canaries and live Gemma/Phi qualification",
+  "common": {"account":"student","partition":"oignat_lab","nodelist":"oignat01","gpu":"gpu:ada:1","gpu_class":"NVIDIA L40S","cpus":16,"walltime":"24:00:00","shards_per_condition":8,"conditions":2},
+  "memory_gib": {"qwen35_9b":64,"gemma3_12b":64,"llama31_8b_instruct":64,"ministral_8b":64,"aya_expanse_8b":64,"command_r7b":64,"phi_4":64,"pangea_7b":128},
+  "routing": {"standard_array":{"backends":["qwen35_9b","gemma3_12b","llama31_8b_instruct","ministral_8b","aya_expanse_8b","command_r7b","phi_4"],"tasks":112,"wrapper":"slurm/run_maideup_zero_shot_production_standard_v1.sbatch"},"pangea_array":{"backends":["pangea_7b"],"tasks":16,"wrapper":"slurm/run_maideup_zero_shot_production_pangea_v1.sbatch"}},
+  "different_gpu_architecture_requires_qualification": true
+}

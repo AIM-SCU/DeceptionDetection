@@ -1,0 +1,30 @@
+{
+  "automatic_json_repair": false,
+  "backend_native_chat_controls_version": "maideup_backend_native_chat_v2",
+  "backend_runtime_overrides": {
+    "pangea_7b": {
+      "dtype": "float16",
+      "handler_family": "processor_text_only",
+      "model_class": "LlavaNextForConditionalGeneration"
+    },
+    "phi_4": {
+      "dtype": "bfloat16",
+      "handler_family": "tokenizer_direct",
+      "model_class": "AutoModelForCausalLM"
+    }
+  },
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "flush_every_n_records": 1,
+  "local_files_only": true,
+  "low_cpu_mem_usage": true,
+  "one_model_at_a_time": true,
+  "output_serialization_normalization_id": "maideup_lossless_serialization_v1",
+  "pass_explicit_generator_to_generate": false,
+  "retry_on_generation_failure": false,
+  "retry_on_parse_failure": false,
+  "runtime_config_id": "maideup_multigen_runtime_v5",
+  "seed_control_mode": "fork_rng_manual_seed_v1",
+  "strict_output_parsing": true,
+  "trust_remote_code": false
+}

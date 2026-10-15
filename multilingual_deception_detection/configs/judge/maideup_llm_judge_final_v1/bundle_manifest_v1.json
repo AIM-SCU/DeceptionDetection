@@ -1,0 +1,116 @@
+{
+  "schema_version": "maideup_single_judge_protocol_bundle_manifest_v1",
+  "bundle_id": "maideup_single_judge_zero_shot_and_demo_candidates_v1",
+  "status": "STATIC_CANARY_READY",
+  "artifacts": [
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/README.md",
+      "sha256": "5f9bc3723696b0ce37590ebfba1c95a716e9ead96c0e30f508f9904375ca42c1"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/protocol_v1.json",
+      "sha256": "e1d551ea930ed0ab3c7051303cbc16e3c2589a027d9f4fb76665255059d24ed7"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/population_registry_v1.json",
+      "sha256": "c21a0c05be04302d550b2a39cdd1ed83588f56478dd22f45243cebd18a84464b"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/prompt_registry_v1.json",
+      "sha256": "ac34ea4dd0f731e1caec37e9894e0769c20b7093ce21c14eb74d2e83a85a4331"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/prompts/zero_shot_binary.txt",
+      "sha256": "9ed6de8d5b0566042976cf341411127369f66152fab0ab38b2269fd832fdab06"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/prompts/zero_shot_binary_confidence.txt",
+      "sha256": "d53ea67e494e49b5a1e1cfda9313f508cf8bd36cd4d76bb91e8a6906b06e41c0"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/response_schemas/zero_shot_binary_response_v1.schema.json",
+      "sha256": "85b4db339982f2c6a3655c6bb7f3134b45a35042d5ae10bed99225858ecaf668"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/response_schemas/zero_shot_confidence_response_v1.schema.json",
+      "sha256": "d9ff9d46b813bc662c500ddd0e6bee29360463e6a6eb2877ecf5b4842eae2c8f"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/metric_specification_v1.json",
+      "sha256": "0eb734b1f5d5d477aa14e6d3cda265bca423a61df59d8393e6329b7420d355dd"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json",
+      "sha256": "eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/decoding_contract_v1.json",
+      "sha256": "d67533281140254141e208b65bb8db740b38173bb141ee9bd9433e5effa4f415"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/call_identity_contract_v1.json",
+      "sha256": "e8e5a0abb002fd3d8334dc64ccc3e5dc632a4e5027fd0a520ad070517ac025bb"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/attempt_record_v1.schema.json",
+      "sha256": "d0743c209edd55efb74e1abe5309296ccd67288fd50ccc33a8b11d08b775d80b"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/logo_nonself_allocation_contract_v1.json",
+      "sha256": "b73b43efddf4278aa3af7a7698130bde7e223e9f4b134a88c136c12977838add"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/demonstration_order_contract_v1.json",
+      "sha256": "277a36faaf9154cb228bb1c8a8d6a9fa8919e5807c102d82744e86b502b41de1"
+    },
+    {
+      "path": "configs/judge/maideup_llm_judge_final_v1/demonstration_exclusion_manifest_v1.schema.json",
+      "sha256": "c568517da2bcb799709c7dca827122a0809028380b92501674c2e97bc598d1ef"
+    },
+    {
+      "path": "scripts/maideup_llm_judge_protocol_v1.py",
+      "sha256": "5dbcba89728d070b6975c858e895f93c3662f76fb33a944238230b91e50271d4"
+    },
+    {
+      "path": "scripts/build_maideup_judge_demo_candidates_v1.py",
+      "sha256": "730a67cbf9e46f64cf19e09761beeb1e3103f5e601553af303928eda0c67e1de"
+    },
+    {
+      "path": "scripts/validate_maideup_llm_judge_protocol_v1.py",
+      "sha256": "7e23d838b3b95c959944051adf81a849baffc97beb84d270687c6cc33fca7ae2"
+    },
+    {
+      "path": "tests/test_maideup_llm_judge_protocol_v1.py",
+      "sha256": "cdabc991c5e91ef8e278ae59e62b6f589565eb15b62793b0509ea25142d325d2"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/static_zero_shot_canary_readiness_v1.json",
+      "sha256": "11b5084264f3486489291d4b029ab936d36e9f3c61f51a05c3c2a0b3695e0e8b"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/demo_candidates_v1/README.md",
+      "sha256": "b17b93c92460286cbc214d65fe04dfa464ae7a74195051518b23e4dd6fb065bc"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/demo_candidates_v1/candidate_report_manifest_v1.json",
+      "sha256": "75cee5d0f1738f32841c26a5fe9dd0d8460326d71029194220a70e8064953733"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/demo_candidates_v1/human_demonstration_candidates_v1.jsonl",
+      "sha256": "da17af9181d842d94f1ae8a945e462e24df1db15610f261505ca3d7659b2a4ae"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/demo_candidates_v1/ai_demonstration_candidates_v1.jsonl",
+      "sha256": "fcd1838f950285a569429aba71089cfcd9a6c48e0bcc0f6634f0fd56e0d0ba0f"
+    },
+    {
+      "path": "reports/maideup_llm_judge_final_v1/demo_candidates_v1/candidate_population_impact_v1.json",
+      "sha256": "6bb012dd9f81e13c6721dc503c2efdb62b8ceabbe81df1a61648776425d76738"
+    }
+  ],
+  "artifact_count": 26,
+  "model_weights_loaded": false,
+  "inference_run": false,
+  "production_call_universe_materialized": false,
+  "slurm_jobs_submitted": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "maideup_calibration_step_e1b_manifest_v1",
+  "status": "PASS_METHODOLOGY_FREEZE_ONLY",
+  "created_at_utc": "2026-10-03T03:03:57.858587+00:00",
+  "analysis_scope": [
+    "ZS_CONFIDENCE",
+    "FS_CONFIDENCE"
+  ],
+  "primary_metric": "TOP_LABEL_ECE",
+  "historical_definition_scope": "ZS_CONFIDENCE",
+  "few_shot_classification": "CANONICAL EXTENSION OF HISTORICAL ZS ECE DEFINITION",
+  "primary_population_namespace": "PROTOCOL_NATIVE",
+  "secondary_population_namespace": "MATCHED_SENSITIVITY",
+  "inputs": [
+    {
+      "role": "step_e1_contract",
+      "path": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_contract_v1.json",
+      "sha256": "116fdfb35eedc36c513e759577b31b187d3e8ff41772ec31a1bfb77fba80d744"
+    },
+    {
+      "role": "step_e1_audit",
+      "path": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_audit_v1.md",
+      "sha256": "3eddee10bb29723851953501e0feb1a8dd8db47fb2dad2126f40a4b8e435954b"
+    },
+    {
+      "role": "step_e1_source_inventory",
+      "path": "data/evaluation/maideup_calibration_step_e1_v1/maideup_calibration_step_e1_source_inventory_v1.csv",
+      "sha256": "1a9fcde538a6ccd51d8b4e8354befb002758e3cda18eb1f1e7e3a6fabcb70e6d"
+    },
+    {
+      "role": "historical_zs_metric_specification",
+      "path": "configs/judge/maideup_llm_judge_final_v1/metric_specification_v1.json",
+      "sha256": "0eb734b1f5d5d477aa14e6d3cda265bca423a61df59d8393e6329b7420d355dd"
+    },
+    {
+      "role": "historical_zs_metric_implementation",
+      "path": "scripts/maideup_llm_judge_protocol_v1.py",
+      "sha256": "5dbcba89728d070b6975c858e895f93c3662f76fb33a944238230b91e50271d4"
+    },
+    {
+      "role": "historical_zs_population_implementation",
+      "path": "scripts/build_maideup_zero_shot_canonical_audit_v1.py",
+      "sha256": "a7df9053b2b017b978093771281583586dedefe86b2a3f56ddb1f1ffac2fef69"
+    },
+    {
+      "role": "step2_schema",
+      "path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_canonical_schema_v1.json",
+      "sha256": "f7d08c2a5a1b098ce782028ce9d70dfe1d09747ce08fb723f3f33f5dd5e50226"
+    },
+    {
+      "role": "step2_manifest",
+      "path": "data/evaluation/maideup_heatmap_step2_v1/heatmap_step2_manifest_v1.json",
+      "sha256": "3827f13777c65b0c3bdc513398a2e3c13d53a87e336afa2a9b92d86fbdc894db"
+    },
+    {
+      "role": "step3b_policy",
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_metric_population_contract_v1.yaml",
+      "sha256": "d9b38be0f02f7847765b203ba7c5493c111124d4552cfbd1ceffe9984fb88ea9"
+    },
+    {
+      "role": "step3b_identity_manifest",
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/heatmap_step3b_matched_population_manifest_v1.json",
+      "sha256": "f8931c05394b72a77ceb0553887683d0af54e80b6dc7cbe33a0fd3c0de3ddf60"
+    },
+    {
+      "role": "zs_logo_allocation",
+      "path": "docs/experiments/maideup_heatmap_step1_v1/zs_logo_analysis_allocation_freeze_v1.csv",
+      "sha256": "801e7a08704a9f004493b8c75a1788a59dd8634de888a77a1a05194c7744bb42"
+    }
+  ],
+  "frozen_step2_confidence_views": {
+    "ZS_CONFIDENCE": {
+      "path": "data/evaluation/maideup_heatmap_step2_v1/zs_confidence.csv.gz",
+      "rows": 1382256,
+      "sha256": "031b69395e45988520c70803c2164d06e18508d46e10ad07a3db14e67f82fd17"
+    },
+    "FS_CONFIDENCE": {
+      "path": "data/evaluation/maideup_heatmap_step2_v1/fs_confidence.csv.gz",
+      "rows": 1377216,
+      "sha256": "19d970f89329db330864d07d156d607c8f913ce8b5e830e71b4b9e02887a3674"
+    }
+  },
+  "frozen_step3b_identity_files": {
+    "DETECTOR_ANCHORED_CROSS": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/detector_anchored_cross_population_v1.csv.gz",
+      "rows": 108192,
+      "sha256": "4d45ed9326c0d6cfa55a049f7a90a501178e877dc77074d8995b4ec1ecaf43fa"
+    },
+    "DETECTOR_ANCHORED_SEEN": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/detector_anchored_seen_population_v1.csv.gz",
+      "rows": 15456,
+      "sha256": "59a6628084af1fe968dc3430ecf75e7cccc2412022a07bae13c0325681bdbbad"
+    },
+    "FS_ANCHORED_LOGO": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/fs_anchored_logo_population_v1.csv.gz",
+      "rows": 153024,
+      "sha256": "604166c16fb354c9913c54e9c9827ce48c03c9e3e16aa262af342a643984de03"
+    }
+  },
+  "outputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e1b_v1/maideup_calibration_step_e1b_contract_v1.json",
+      "sha256": "6b3f5e488cf72c922cb51ba2d35834215cbd80f874226b9545fd596ad4208d07"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e1b_v1/maideup_calibration_step_e1b_audit_v1.md",
+      "sha256": "b96295bd2d419b17c7bec3c15e7499bef7e2e539efa484af8fa5572126cfaf40"
+    }
+  ],
+  "metrics_computed": false,
+  "calibration_tables_created": false,
+  "figures_created": false
+}

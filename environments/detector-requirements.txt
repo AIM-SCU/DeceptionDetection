@@ -1,0 +1,7 @@
+# Recorded production model-bundle software_versions; Python 3.10.19.
+# Reproduction profile, not a newly tested environment lock.
+scikit-learn==1.7.2
+numpy==2.2.6
+scipy==1.15.3
+joblib==1.5.3
+PyYAML==6.0.3

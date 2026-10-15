@@ -1,0 +1,559 @@
+{
+  "benchmark_eligibility_frozen": true,
+  "build_timestamp_utc": "2026-09-04T21:51:44.536267Z",
+  "duplicate_audit_complete": true,
+  "final_dataset_materialized": true,
+  "final_dataset_release_frozen": true,
+  "frozen_parent_hashes": {
+    "global_contamination_manifest": "9170cc986bc943e9c2b9f94b76529a6d318b6914589b98dafc8d3c1ec7cad962",
+    "human_corpus": "6647da9ccfa99d370edfe99d75dabd2d922643e0137b5a0e9e0bcd09c09704b8",
+    "matched_core": "91b75d1ec3b08eee2a133468b87e2a97865a12f4e87172ea3a292c7bc6671b7a",
+    "original_split_mapping": "e87c3d8a5397bf80d32f479da2b55161f2a334804e567114e3fb566dce9c269b",
+    "review_eligibility_index": "7a3a98aa7d37125b59a145393dd20982ebcb8f38e6695aac27f13d33f61266d1",
+    "step5a_duplicate_audit": "a942a2b2944162e08e74a872d166e5d18364e3dd0adde1c179292d76f271909c",
+    "step5b_benchmark_eligibility": "1234cc8e72e9222aec17aec6ec8ddc59297020c370bd5e56023d0c679b2b745a",
+    "terminal_generation_index": "11aa635c473e600246487470e17554044d2a1a7e4621b9fb3c8e2d11c39664ba"
+  },
+  "generation_complete": true,
+  "generation_further_retries_allowed": false,
+  "git_observational_provenance": {
+    "branch": "F1-diagnostic",
+    "head": "646be1c6ceeb94d0b4445226c49459beeeec889c",
+    "repository_root": "/WAVE/projects2/oignat_lab/Jeromy/DeceptionDetection"
+  },
+  "implementation_identities": {
+    "duplicate_normalization": {
+      "exact_version": "maideup_review_renderer_v1",
+      "normalization_version": "maideup_duplicate_comparison_normalization_v1",
+      "path": "data/manifests/maideup_multigen_v2/step5a_global_duplicate_audit_v1/duplicate_text_contract_v1.json",
+      "sha256": "8ec034db6a9c80b0e68d89d0774e2c9960133c4a6cbdc58411c2e4d412656942"
+    },
+    "lossless_serialization_normalizer": {
+      "identity": "maideup_lossless_serialization_v1",
+      "path": "scripts/maideup_lossless_serialization_v1.py",
+      "sha256": "b019fe761fe020f2d5ee5fd5fd20eed3689a3b508bdf57994a12ee5c0ef8c880"
+    },
+    "strict_parser": {
+      "identity": "run_maideup_generation.strict_parse_output",
+      "path": "scripts/run_maideup_generation.py",
+      "sha256": "7d9abb443818b31b1ea1fcb03ef6183e41922aa5828ebbb3b8ff89ce21b0a3a5"
+    },
+    "text_renderer": {
+      "path": "scripts/render_maideup_review_v1.py",
+      "sha256": "e603b2f312fdb9deca848a6d8b6cef35e0f28c6523916510a396bd46503cfe61",
+      "version": "maideup_review_renderer_v1"
+    }
+  },
+  "matched_core": {
+    "language_counts": {
+      "Chinese": 949,
+      "English": 983,
+      "French": 979,
+      "German": 974,
+      "Italian": 978,
+      "Korean": 953,
+      "Romanian": 972,
+      "Russian": 969,
+      "Spanish": 962,
+      "Turkish": 954
+    },
+    "sentiment_counts": {
+      "NEG": 4880,
+      "POS": 4793
+    },
+    "split_counts": {
+      "test": 973,
+      "train": 7736,
+      "validation": 964
+    },
+    "target_count": 9673
+  },
+  "missingness": {
+    "missing": 213,
+    "missing_by_backend": {
+      "aya_expanse_8b": 142,
+      "command_r7b": 23,
+      "gemma3_12b": 5,
+      "llama31_8b_instruct": 0,
+      "ministral_8b": 7,
+      "pangea_7b": 32,
+      "phi_4": 1,
+      "qwen35_9b": 3
+    },
+    "missing_slots_are_review_rows": false,
+    "path": "data/manifests/maideup_multigen_v2/step5a_global_duplicate_audit_v1/eight_backend_terminal_generation_index_v1.jsonl",
+    "schema_version": "maideup_multigen_v2_terminal_slot_reference_v1",
+    "sha256": "11aa635c473e600246487470e17554044d2a1a7e4621b9fb3c8e2d11c39664ba",
+    "terminal_slots": 79880,
+    "unique_targets_with_missing": 200,
+    "valid": 79667
+  },
+  "original_split_backbone_unchanged": true,
+  "per_backend_eligible_targets": {
+    "aya_expanse_8b": 9729,
+    "command_r7b": 9845,
+    "gemma3_12b": 9862,
+    "llama31_8b_instruct": 9867,
+    "ministral_8b": 9860,
+    "pangea_7b": 9836,
+    "phi_4": 9866,
+    "qwen35_9b": 9864
+  },
+  "per_backend_split_targets": {
+    "aya_expanse_8b": {
+      "test": 980,
+      "train": 7781,
+      "validation": 968
+    },
+    "command_r7b": {
+      "test": 982,
+      "train": 7888,
+      "validation": 975
+    },
+    "gemma3_12b": {
+      "test": 986,
+      "train": 7899,
+      "validation": 977
+    },
+    "llama31_8b_instruct": {
+      "test": 986,
+      "train": 7904,
+      "validation": 977
+    },
+    "ministral_8b": {
+      "test": 986,
+      "train": 7900,
+      "validation": 974
+    },
+    "pangea_7b": {
+      "test": 982,
+      "train": 7878,
+      "validation": 976
+    },
+    "phi_4": {
+      "test": 986,
+      "train": 7904,
+      "validation": 976
+    },
+    "qwen35_9b": {
+      "test": 986,
+      "train": 7902,
+      "validation": 976
+    }
+  },
+  "population_counts": {
+    "all_eight_generation_coverage_percent": 99.73335,
+    "contamination_clean_target_universe": 9867,
+    "full_review_bearing_corpus": 89652,
+    "generated_intended_slots": 79880,
+    "generated_terminal_missing": 213,
+    "generated_terminal_valid": 79667,
+    "global_contamination_blacklist_targets": 118,
+    "human": 9985,
+    "matched_core_generated_rows": 77384,
+    "matched_core_human_rows": 9673,
+    "matched_core_longform_rows": 87057,
+    "matched_core_targets": 9673
+  },
+  "release_artifacts": [
+    {
+      "artifact_role": "release_documentation",
+      "bytes": 2088,
+      "path": "README.md",
+      "rows": null,
+      "schema_version": "maideup_multigen_v2_release_documentation_v1",
+      "sha256": "68ce046694bcc47a4249b1f115c580730298170e83851a77788ce344352f33a5"
+    },
+    {
+      "artifact_role": "matched_core_longform",
+      "bytes": 192064151,
+      "path": "benchmarks/matched_core/matched_8_backend_longform_v1.jsonl",
+      "rows": 87057,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "00b88ecdb3eff9cff3addb1f83f2353c0f7e3c43ec79e0f2e202ca80209cdfaf"
+    },
+    {
+      "artifact_role": "matched_core_targets",
+      "bytes": 14874099,
+      "path": "benchmarks/matched_core/matched_8_backend_targets_v1.jsonl",
+      "rows": 9673,
+      "schema_version": "maideup_multigen_v2_matched_target_v1",
+      "sha256": "91b75d1ec3b08eee2a133468b87e2a97865a12f4e87172ea3a292c7bc6671b7a"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 40249140,
+      "path": "benchmarks/matched_core/pairs/aya_expanse_8b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "38f0c609e52958c5b307a04c436f5e684284058f6e4d97a46315b7ac04e6b80f"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 39131648,
+      "path": "benchmarks/matched_core/pairs/command_r7b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "e1aeb2cd1d9bd00fb630561e3dd2536e8802e2a7d9a59390d6659447c3a4167d"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 40572047,
+      "path": "benchmarks/matched_core/pairs/gemma3_12b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "f8e01196487e8880ca22e5c630937b882964f1cd4a309df440878a6b820aaef8"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 41790849,
+      "path": "benchmarks/matched_core/pairs/llama31_8b_instruct_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "a2e87ad89ca804a0ed126fa3bbf4f86f3264ffaa97dcb301defac34b2281eb1e"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 38959625,
+      "path": "benchmarks/matched_core/pairs/ministral_8b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "b31a65df06579324c3242019f46280bdb47badfc7054ba2de79bf69c228834b0"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 38916416,
+      "path": "benchmarks/matched_core/pairs/pangea_7b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "0b0d74b644e638bf6dbefee8ff4363b183c4046dd48438181eed5fee26e7da26"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 40564417,
+      "path": "benchmarks/matched_core/pairs/phi_4_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "bb176e917c0e4be5872229ec2f8b4f82d862189a6fb84b1f43f23cc364d99739"
+    },
+    {
+      "artifact_role": "matched_core_backend_pair",
+      "bytes": 41412447,
+      "path": "benchmarks/matched_core/pairs/qwen35_9b_matched_core_pair_v1.jsonl",
+      "rows": 19346,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "26da4313c7d5ba7f21b45d3c7e544c6b67d8dcd093617b1bec0c68853e6bffde"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 40498040,
+      "path": "benchmarks/per_backend/aya_expanse_8b_benchmark_clean_v1.jsonl",
+      "rows": 19458,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "f4a9db8112f071f8280b2f8c185d32b1432a2b2eca5bd23c491cdd508b1c6cf7"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 39839986,
+      "path": "benchmarks/per_backend/command_r7b_benchmark_clean_v1.jsonl",
+      "rows": 19690,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "0e325b65f0ea7fff80f1eabd56e0fe758338b6c7e0b85c85f4b1f489bc42ff5c"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 41353676,
+      "path": "benchmarks/per_backend/gemma3_12b_benchmark_clean_v1.jsonl",
+      "rows": 19724,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "696ff69a076e4756acf4e4200c5fd9b062ca70edc5891c9733909b6a06b74de5"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 42614768,
+      "path": "benchmarks/per_backend/llama31_8b_instruct_benchmark_clean_v1.jsonl",
+      "rows": 19734,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "6bdf287efb12313082fe0c4b208cae71709aa420d2bd0104f7b2fdff47268913"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 39710914,
+      "path": "benchmarks/per_backend/ministral_8b_benchmark_clean_v1.jsonl",
+      "rows": 19720,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "9f77ded57e1aa17c3ba288f6d262e280f75924b3dc0921a6df440338d9d1eba7"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 39540187,
+      "path": "benchmarks/per_backend/pangea_7b_benchmark_clean_v1.jsonl",
+      "rows": 19672,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "9e5c467afbe0c806c0520befc1a184b494eb6a487d75b7325f5e43a048b2ec27"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 41381699,
+      "path": "benchmarks/per_backend/phi_4_benchmark_clean_v1.jsonl",
+      "rows": 19732,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "700b58e8064ec58ce4d8bdbd072a892019564c34c96fc29c813a852a4a6b60b4"
+    },
+    {
+      "artifact_role": "per_backend_benchmark_clean",
+      "bytes": 42215338,
+      "path": "benchmarks/per_backend/qwen35_9b_benchmark_clean_v1.jsonl",
+      "rows": 19728,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "c439680446af895113cf4426d7a9af422b1d68bb6a93d5fce759e1f541f38029"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4073675,
+      "path": "benchmarks/per_backend_splits/aya_expanse_8b_test_benchmark_clean_v1.jsonl",
+      "rows": 1960,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "c08ee5d5d4917e4d0fd6aca4f36b320140db24a8242ad1aed0c884124dad8c99"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 32379697,
+      "path": "benchmarks/per_backend_splits/aya_expanse_8b_train_benchmark_clean_v1.jsonl",
+      "rows": 15562,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "06710dcac95275c1909e00b1e98cbdd32c4a46e38f47f6e7bef7dd84be415df0"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4044668,
+      "path": "benchmarks/per_backend_splits/aya_expanse_8b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1936,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "0a3b66485b1a58f39e0b4c58592a3aa1e48630787b86895a92b16cd0f554b1e3"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3969868,
+      "path": "benchmarks/per_backend_splits/command_r7b_test_benchmark_clean_v1.jsonl",
+      "rows": 1964,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "ef869ea50874bcd7a37934d48aed89bb0244f53034bdfd715ea168b8515b488c"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 31906385,
+      "path": "benchmarks/per_backend_splits/command_r7b_train_benchmark_clean_v1.jsonl",
+      "rows": 15776,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "d4c27fad68817014fa32fe52e5f4f6d6b235cf4ebf85f5699f8ae5fd99c8162f"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3963733,
+      "path": "benchmarks/per_backend_splits/command_r7b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1950,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "732d081ed3fab2d5a8ab2251b22eac5edcf59552b00a912f1d550805b582b1e7"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4132344,
+      "path": "benchmarks/per_backend_splits/gemma3_12b_test_benchmark_clean_v1.jsonl",
+      "rows": 1972,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "b26c316f57a67dbb3e27e2deda52baf33dfe9390d6fcf34a403351ea00330f7b"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 33113384,
+      "path": "benchmarks/per_backend_splits/gemma3_12b_train_benchmark_clean_v1.jsonl",
+      "rows": 15798,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "ff8e9aa759e48eff6fcb74d8492f91b55789d1fbe3e2a01096bdd5a041cce303"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4107948,
+      "path": "benchmarks/per_backend_splits/gemma3_12b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1954,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "be90004c08d70cce5068e94dd7eb345ace05fc047d61a798fd6654906a361e51"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4257608,
+      "path": "benchmarks/per_backend_splits/llama31_8b_instruct_test_benchmark_clean_v1.jsonl",
+      "rows": 1972,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "d771a8fceab9416157ea3fbe353acdb8345f5b63e73b0aa0f4b3cf3b8dd7f73c"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 34132126,
+      "path": "benchmarks/per_backend_splits/llama31_8b_instruct_train_benchmark_clean_v1.jsonl",
+      "rows": 15808,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "1d4a3aec0b8164d03a565173b90f1a16c4c8a85170877893effad79df510bf8a"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4225034,
+      "path": "benchmarks/per_backend_splits/llama31_8b_instruct_validation_benchmark_clean_v1.jsonl",
+      "rows": 1954,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "0b1ff2621d7b2f9d98ee59006913f4f6cc96113689c5878ea7df8b0457abfabf"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3954942,
+      "path": "benchmarks/per_backend_splits/ministral_8b_test_benchmark_clean_v1.jsonl",
+      "rows": 1972,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "9d926e7b01b2d651148313dd97a473924ed0ffa32e11ae8b0dd3c677003f4732"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 31819531,
+      "path": "benchmarks/per_backend_splits/ministral_8b_train_benchmark_clean_v1.jsonl",
+      "rows": 15800,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "8968e6825a517b7ee2d769cb5a5b442f99534858adea4407e003671260be0ffb"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3936441,
+      "path": "benchmarks/per_backend_splits/ministral_8b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1948,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "3e725db8b2372851304ee1619d5583baec61fa22f3d917366b687eceb12724c2"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3929203,
+      "path": "benchmarks/per_backend_splits/pangea_7b_test_benchmark_clean_v1.jsonl",
+      "rows": 1964,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "901540814297d0e9eada7d82176d3f6125eff8c0b49166bd0ee23b1dc3a29c1f"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 31687848,
+      "path": "benchmarks/per_backend_splits/pangea_7b_train_benchmark_clean_v1.jsonl",
+      "rows": 15756,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "f71cc91bee03e168c68f374b2c8b6205216dd97417516f4bed57b358011af98e"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 3923136,
+      "path": "benchmarks/per_backend_splits/pangea_7b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1952,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "a82b7573bddaf3de88988a445f28259439745fae8053871219a0d8caa93b1a3c"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4137184,
+      "path": "benchmarks/per_backend_splits/phi_4_test_benchmark_clean_v1.jsonl",
+      "rows": 1972,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "4c6a3ad5f78f775130facbea9ac27138573bc6ee958ec1118fc3cf5d00ae8817"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 33139249,
+      "path": "benchmarks/per_backend_splits/phi_4_train_benchmark_clean_v1.jsonl",
+      "rows": 15808,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "d8a2ecd2198b3970d717ee24f448e4c56ffd5e79521fe254cb5bef85731f7637"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4105266,
+      "path": "benchmarks/per_backend_splits/phi_4_validation_benchmark_clean_v1.jsonl",
+      "rows": 1952,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "9e2efb62f3147fdcce3863ac95d65bc6f7230c969e4fa21358a703cf751c7b98"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4226199,
+      "path": "benchmarks/per_backend_splits/qwen35_9b_test_benchmark_clean_v1.jsonl",
+      "rows": 1972,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "edc0124e16b1c3c1f9bea2569b07598a1d44e7db935850fa721c3485da8b8cfe"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 33797420,
+      "path": "benchmarks/per_backend_splits/qwen35_9b_train_benchmark_clean_v1.jsonl",
+      "rows": 15804,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "1daf767a5444328db1dad8f5cb2b6b678a7f97ea00c2b7f333bac191ae9c7679"
+    },
+    {
+      "artifact_role": "per_backend_split_benchmark_clean",
+      "bytes": 4191719,
+      "path": "benchmarks/per_backend_splits/qwen35_9b_validation_benchmark_clean_v1.jsonl",
+      "rows": 1952,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "0c2bd208f119e23b028f28821955fd9c203595e5da897018426c72ad2b2ae9ca"
+    },
+    {
+      "artifact_role": "full_terminal_review_corpus",
+      "bytes": 197485093,
+      "path": "corpora/full_terminal_review_corpus_v1.jsonl",
+      "rows": 89652,
+      "schema_version": "maideup_multigen_v2_final_review_row_v1",
+      "sha256": "e54e321600e6edd52aa88db0626bce3d06f7818f3163a467092019511c4f1c66"
+    },
+    {
+      "artifact_role": "frozen_provenance_references",
+      "bytes": 4346,
+      "path": "provenance/frozen_input_references_v1.json",
+      "rows": null,
+      "schema_version": "maideup_multigen_v2_frozen_input_references_v1",
+      "sha256": "36c95b9b1307d1b49131e7a986f30860222b1f2dd64a1f959c59e40bfd83185e"
+    },
+    {
+      "artifact_role": "terminal_slot_index_reference",
+      "bytes": 637,
+      "path": "provenance/terminal_slot_index_reference_v1.json",
+      "rows": null,
+      "schema_version": "maideup_multigen_v2_terminal_slot_reference_v1",
+      "sha256": "2dad24bc05b844a8dba7b6c8d9efb710e4904baba9ddc1246da647e251b37191"
+    },
+    {
+      "artifact_role": "release_schema_data_dictionary",
+      "bytes": 8167,
+      "path": "schema/release_schema_v1.json",
+      "rows": null,
+      "schema_version": "maideup_multigen_v2_release_schema_v1",
+      "sha256": "ee6cf4bd167a295d47c742c29f3d2f59e290a4cbfe25b88f1d5f3d54599c15c7"
+    },
+    {
+      "artifact_role": "release_payload_checksum_inventory",
+      "bytes": 13629,
+      "path": "maideup_multigen_v2_final_release_checksums_v1.jsonl",
+      "rows": 47,
+      "schema_version": "maideup_multigen_v2_release_checksums_v1",
+      "sha256": "152be95688d073c65e3757b04d5e6a6eb8d260c2fc2656a1ff06f626ce587ccf"
+    }
+  ],
+  "release_checksum_manifest": {
+    "artifact_role": "release_payload_checksum_inventory",
+    "bytes": 13629,
+    "path": "maideup_multigen_v2_final_release_checksums_v1.jsonl",
+    "rows": 47,
+    "schema_version": "maideup_multigen_v2_release_checksums_v1",
+    "sha256": "152be95688d073c65e3757b04d5e6a6eb8d260c2fc2656a1ff06f626ce587ccf"
+  },
+  "release_version": "maideup_multigen_v2_final_v1",
+  "reproducible_build_command": "python3 scripts/build_maideup_final_release_v1.py --build-timestamp 2026-09-04T21:51:44.536267Z",
+  "review_text_modified": false,
+  "schema_version": "maideup_multigen_v2_final_release_manifest_v1",
+  "scientific_policy_changed": false,
+  "terminal_generation_frozen": true,
+  "verdict": "PASS"
+}

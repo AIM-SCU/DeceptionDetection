@@ -1,0 +1,11 @@
+# Recorded configs/runtime/maideup_addendum_environment_v2.json.
+# Python 3.10.19; torch CUDA build 12.8. Local runtime patch remains unresolved.
+torch==2.10.0
+transformers @ git+https://github.com/huggingface/transformers.git@7028c30b6df3369f984469a089d26037e4ce3c1b
+accelerate==1.13.0
+huggingface-hub==1.7.1
+numpy==2.2.6
+Pillow==12.2.0
+PyYAML==6.0.3
+safetensors==0.7.0
+tokenizers==0.22.2

@@ -1,0 +1,33 @@
+{
+  "schema_version": "maideup_single_judge_serialization_v2_bundle_manifest",
+  "status": "FROZEN_AFTER_RAW_OUTPUT_REQUALIFICATION",
+  "artifacts": {
+    "serialization_contract": {"path":"configs/judge/maideup_llm_judge_serialization_v2/serialization_contract_v2.json","sha256":"3d2c911b5a7b67fc994fa57fc696d403d3f74094b5718932debb742083855175"},
+    "parser_contract": {"path":"configs/judge/maideup_llm_judge_serialization_v2/parser_contract_v2.json","sha256":"c7c6e0b8fdc436b94a61ae091193b2fdc3e4a39b784dd0b21b30650f9528b21e"},
+    "protocol": {"path":"configs/judge/maideup_llm_judge_serialization_v2/protocol_v2.json","sha256":"6d0323a4ff66a6f341e32b6add34fce47a80b24b28d33449a9377136223786ac"},
+    "migration_note": {"path":"configs/judge/maideup_llm_judge_serialization_v2/CHANGELOG.md","sha256":"88903452993320f744857777426d27ff2fb4a979bfbb0645c70243bf06848714"},
+    "parser_implementation": {"path":"scripts/maideup_llm_judge_serialization_v2.py","sha256":"b861acca272cc807b0424b294201638e6711e629f2f8616bfafd530c7a846108"},
+    "reconciler_implementation": {"path":"scripts/reconcile_maideup_zero_shot_canary_v2.py","sha256":"3601f5175292f5a68e73b8d8c4e125c3607388086c1945f160ac203f902d2873"},
+    "regression_tests": {"path":"tests/test_maideup_llm_judge_serialization_v2.py","sha256":"2cbd8419f7eedfedcce9f830d2b3bfab4dc63f688cd185e198bdb8a3548ad3a5"},
+    "fence_pattern_audit": {"path":"reports/maideup_llm_judge_zero_shot_canary_v2/fence_pattern_audit_v2.json","sha256":"6076b9e08f41cdf8fbbdc0a0411266da5934cb5fdcd84416e46a0dafdbafdfa8"},
+    "reprocessed_results": {"path":"reports/maideup_llm_judge_zero_shot_canary_v2/reprocessed_results_v2.jsonl","sha256":"aeedd10a3171bc3e7d7956cc798ed67ce1fa2602ed971aabfe0718f9684dd98b","rows":320},
+    "invalid_responses": {"path":"reports/maideup_llm_judge_zero_shot_canary_v2/invalid_responses_v2.jsonl","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rows":0},
+    "serialization_adherence": {"path":"reports/maideup_llm_judge_zero_shot_canary_v2/serialization_adherence_v2.json","sha256":"5ab1e7bfd2009a7d5d6bba5d84d87406c8b4d70ede0b3d4ec0d3378537fc3946"},
+    "qualification_summary": {"path":"reports/maideup_llm_judge_zero_shot_canary_v2/qualification_summary_v2.json","sha256":"c71d81df3bfa136dd233d654438420417836f8469a7217d7537dd2879cc6c18a"}
+  },
+  "source_v1": {
+    "bundle_manifest_sha256": "170abbcd8f4f03ffc74b2154706af154140a810a0b827ab68a78b89090e939b3",
+    "failed_qualification_sha256": "f9d3515a961ea9201d6f575d13bc01627cbc08a8dc7bdfb13f855fe0861b45e2",
+    "canary_manifest_sha256": "c3e5306d84bac9f66bc18426f4e756b7bea153c9e562978a29c77a21f5ac3690"
+  },
+  "requalification": {
+    "expected_calls": 320,
+    "valid": 320,
+    "invalid": 0,
+    "bare_json": 243,
+    "json_fence": 77,
+    "semantic_repairs": 0,
+    "classification_values_changed": 0,
+    "verdict": "PASS"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "checks": {
+    "counts_by_condition": {
+      "FS_CONFIDENCE": {
+        "CROSS": 560,
+        "LOGO": 80,
+        "SEEN": 80,
+        "TOTAL": 720
+      },
+      "ZS_CONFIDENCE": {
+        "CROSS": 560,
+        "LOGO": 80,
+        "SEEN": 80,
+        "TOTAL": 720
+      }
+    },
+    "cross_matrix_rows_included": 0,
+    "duplicate_metric_cell_ids": 0,
+    "duplicate_scientific_cell_identities": 0,
+    "e4_source_hash_matches_e8": true,
+    "e8_manifest_hash_matches_checksums": true,
+    "ece_outside_0_1": 0,
+    "historical_group_rows_included": 0,
+    "matched_population_rows_included": 0,
+    "missing_ece_values": 0,
+    "missing_expected_primitive_cells": 0,
+    "missing_metric_cell_ids": 0,
+    "n_native_primitive_cells": 1440,
+    "non_finite_ece_values": 0,
+    "non_native_rows_included": 0,
+    "primitive_axes": {
+      "backends": [
+        "aya_expanse_8b",
+        "command_r7b",
+        "gemma3_12b",
+        "llama31_8b_instruct",
+        "ministral_8b",
+        "pangea_7b",
+        "phi_4",
+        "qwen35_9b"
+      ],
+      "languages": [
+        "Chinese",
+        "English",
+        "French",
+        "German",
+        "Italian",
+        "Korean",
+        "Romanian",
+        "Russian",
+        "Spanish",
+        "Turkish"
+      ]
+    },
+    "summary_csv_readback_pass": true,
+    "summary_csv_rows": 8,
+    "unexpected_primitive_cells": 0
+  },
+  "independent_overall_check": {
+    "FS_CONFIDENCE": {
+      "absolute_difference": 0.0,
+      "absolute_tolerance": 1e-15,
+      "direct_mean": 0.36161834114606095,
+      "pass": true,
+      "regime_reconstructed_mean": 0.36161834114606095,
+      "relative_tolerance": 0
+    },
+    "ZS_CONFIDENCE": {
+      "absolute_difference": 0.0,
+      "absolute_tolerance": 1e-15,
+      "direct_mean": 0.4311040111250412,
+      "pass": true,
+      "regime_reconstructed_mean": 0.4311040111250412,
+      "relative_tolerance": 0
+    }
+  },
+  "inputs": [
+    {
+      "e8_expected_sha256": "b8377bb7c3b2f658ca434079b181c8c484ff33594d7729c54916f0b0962aa63a",
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_cell_metrics_v1.csv.gz",
+      "sha256": "b8377bb7c3b2f658ca434079b181c8c484ff33594d7729c54916f0b0962aa63a"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_final_freeze_v1/maideup_calibration_final_freeze_v1.json",
+      "sha256": "339b6d02096ed6a8058d7ee04d6b4e4b24b1be9a9578155f905fe7d53c54b78f"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_final_freeze_v1/maideup_calibration_final_checksums.sha256",
+      "sha256": "100d03d328d0d106b08b8d998b012bcfe011ee40644739dc0ed8684f4dcee631"
+    }
+  ],
+  "methodology": {
+    "aggregation": "Unweighted arithmetic mean of primitive cell ECE values; math.fsum / cell count",
+    "analysis_namespace": "PROTOCOL_NATIVE",
+    "confidence_bins_averaged": false,
+    "display_cells_averaged": false,
+    "ece_recomputed": false,
+    "historical_reconciliation_population_used": false,
+    "matched_population_used": false,
+    "overall_cells_per_condition": 720,
+    "overall_regime_weights": {
+      "CROSS": "560/720",
+      "LOGO": "80/720",
+      "SEEN": "80/720"
+    },
+    "pooled_ece": false,
+    "prediction_level_data_used": false,
+    "source": "Frozen E4 primitive cell-level ece_top_label values",
+    "summary_scope_definitions": {
+      "OVERALL_NATIVE_MACRO": "Equal weight per native primitive cell across all 720 cells",
+      "REGIME_NATIVE_MACRO": "Equal weight per native primitive cell within the named regime"
+    },
+    "weighting_by_reviews_n_valid_language_judge_or_other_sizes": false
+  },
+  "output_checksums_required_before_pass": true,
+  "schema_version": "maideup_calibration_native_summary_validation_v1",
+  "source_namespace_row_counts": {
+    "HISTORICAL_ZS_ADVISOR_RECONCILIATION": 792,
+    "MATCHED_SENSITIVITY": 1440,
+    "PROTOCOL_NATIVE": 1440
+  },
+  "status": "PASS"
+}

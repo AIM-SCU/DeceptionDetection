@@ -1,0 +1,47 @@
+{
+  "allocation_csv_sha256": "801e7a08704a9f004493b8c75a1788a59dd8634de888a77a1a05194c7744bb42",
+  "attempt_rows_scanned": 1382256,
+  "availability_not_historical_correspondence": true,
+  "canonical_allocation_required_keys": {
+    "ZS_BINARY": 153584,
+    "ZS_CONFIDENCE": 153584
+  },
+  "duplicate_required_terminal_keys": {
+    "ZS_BINARY": 0,
+    "ZS_CONFIDENCE": 0
+  },
+  "missing_required_keys": {
+    "ZS_BINARY": 0,
+    "ZS_CONFIDENCE": 0
+  },
+  "observed_required_terminal_keys": {
+    "ZS_BINARY": 153584,
+    "ZS_CONFIDENCE": 153584
+  },
+  "schema_version": "zs_logo_analysis_allocation_freeze_v1_validation",
+  "selected_terminal_invalid": {
+    "ZS_BINARY": 0,
+    "ZS_CONFIDENCE": 1
+  },
+  "selected_terminal_invalid_records": [
+    {
+      "condition": "ZS_CONFIDENCE",
+      "generator_backend": "pangea_7b",
+      "judge": "llama31_8b_instruct",
+      "language": "Romanian",
+      "parser_failure_category": "strict_invalid_confidence",
+      "review_record_id": "generated::pangea_7b::maideup_human_ro_0674",
+      "scientific_call_id": "call_4a78d9e65e27a610db622c5e1c55fa8414a4b8bd45ee16b1b912d7ac38ca5680",
+      "target_id": "maideup_human_ro_0674"
+    }
+  ],
+  "selected_valid": {
+    "ZS_BINARY": 153584,
+    "ZS_CONFIDENCE": 153583
+  },
+  "universal_production_keys": {
+    "ZS_BINARY": 691128,
+    "ZS_CONFIDENCE": 691128
+  },
+  "verdict": "PASS"
+}

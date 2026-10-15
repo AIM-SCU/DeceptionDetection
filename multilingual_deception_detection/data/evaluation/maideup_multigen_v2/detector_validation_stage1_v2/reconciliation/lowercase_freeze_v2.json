@@ -1,0 +1,52 @@
+{
+  "schema_version": "maideup_detector_lowercase_freeze_v2",
+  "status": "FROZEN_AFTER_STAGE1_VALIDATION",
+  "protocol_config_path": "configs/maideup_detector_validation_protocol_v2.json",
+  "protocol_config_sha256": "2df92e34df611bcc2327096053ac3854f8dcdfe70c9666794866f515d3078210",
+  "stage1_reconciliation_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage1_v2/reconciliation/stage1_reconciliation_v2.json",
+  "stage1_reconciliation_sha256": "ef553c5190cd77ecacbad76b3b1d5396236a12be5e292647f9dd0a9e3ba46e4f",
+  "stage1_review_path": "data/evaluation/maideup_multigen_v2/detector_validation_stage1_v2/reconciliation/lowercase_review_v2.json",
+  "stage1_review_sha256": "73fa33034aa44fcf80668e4a6845e4ad6d59f5e9dd84ff7992cf8837a768c135",
+  "selected_lowercase": true,
+  "frozen_representation": {
+    "input_field": "rendered_review_text",
+    "unicode_normalization": "NFC",
+    "lowercase": true,
+    "analyzer": "char",
+    "ngram_range": [3, 5],
+    "min_df": 2,
+    "max_df": 1.0,
+    "max_features": 200000,
+    "max_features_status": "FROZEN_VALIDATED_NON_BINDING_GLOBAL_CEILING",
+    "binary": false,
+    "dtype": "float64",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false
+  },
+  "decision_timestamp_utc": "2026-09-08T06:40:16Z",
+  "stage1_aggregate_primary_metrics": {
+    "lowercase_true_mean_f1_generated": 0.9391593413826262,
+    "lowercase_true_mean_balanced_accuracy": 0.9401875148244319,
+    "lowercase_false_mean_f1_generated": 0.9404527769263449,
+    "lowercase_false_mean_balanced_accuracy": 0.9415059457893967,
+    "false_minus_true_mean_f1_generated": 0.0012934355437186865,
+    "false_minus_true_mean_balanced_accuracy": 0.0013184309649650213
+  },
+  "predeclared_decision_criteria": {
+    "minimum_mean_f1_generated_delta": 0.005,
+    "minimum_languages_with_positive_mean_f1_delta": 6
+  },
+  "observed_criteria_values": {
+    "mean_f1_generated_delta": 0.0012934355437186865,
+    "mean_balanced_accuracy_delta": 0.0013184309649650213,
+    "languages_with_positive_mean_f1_delta": 5
+  },
+  "decision_statement": "lowercase=False showed a small numerical aggregate advantage, but it did not meet the prospectively specified magnitude and consistency criteria required to replace the default lowercase=True representation.",
+  "test_data_used": false,
+  "per_language_casing_policy_allowed": false,
+  "stage1_results_rewritten": false,
+  "scientific_approver": "user_explicit_scientific_decision",
+  "freeze_payload_sha256": "d5c5495bdd1e80fa3633105a2e56b84ac3619727086e70ff6c7d89c1e952a3f6"
+}

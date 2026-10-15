@@ -1,0 +1,82 @@
+{
+  "builder": {
+    "path": "scripts/assemble_maideup_calibration_step_e6_v1.py",
+    "sha256": "e10b1571cea9a25cad52255b89a511ef00565869a87c5a89108465c94e8fde73"
+  },
+  "ece_recomputed": false,
+  "figures_created": false,
+  "inputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_manifest_v1.json",
+      "sha256": "b4f15c77fb3f9dd9a7102c849bf606141ea5e0f147b9abc219c963e73a90bc71"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_checksums.sha256",
+      "sha256": "b882e19bfead2a5549938ec43b3a83b16a7bfc9a7947b3e1c7dfc897f05401fc"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_cell_metrics_v1.csv.gz",
+      "sha256": "b8377bb7c3b2f658ca434079b181c8c484ff33594d7729c54916f0b0962aa63a"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e4_v1/maideup_calibration_step_e4_bin_primitives_v1.csv.gz",
+      "sha256": "a0b1f8921dfc04a6fb1baf19c252c3aae9be192747a4253405c300305dc5d6e9"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_manifest_v1.json",
+      "sha256": "91d4ff78938d1ddd0cd5bb23c2bf39ec664f6a4daf1230ba8bf0739c48949b45"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_checksums.sha256",
+      "sha256": "23964ccb3d8520455fe797915dce49600d027301d6e5ddeb3266c38d8f8cdf0c"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e5_v1/maideup_calibration_step_e5_validation_v1.json",
+      "sha256": "9c45c525c70f5c3ad1e2b3c9640732d7dea4e987ceca1a8a29816c1726e16b42"
+    },
+    {
+      "path": "data/evaluation/maideup_heatmap_step4_v1/heatmap_step4_figure_manifest_v1.csv",
+      "sha256": "ccffb529c9120d691c26b6c7891b74c8d62814cbf84ca52efbc6bf6fbd69c22e"
+    },
+    {
+      "path": "data/evaluation/maideup_heatmap_step4_v1/heatmap_step4_validation_v1.json",
+      "sha256": "ba3fae9ac586d4c26ed22aa6d6ce2e63200cb850b5675d96251ebe3bc12a8f62"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_native_display_metrics_v1.csv.gz",
+      "rows": 1600,
+      "sha256": "c22e7aa1f3f1a881ed618b79a1e463dd06f6cf481cc3d2c2d1af02d612134829"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_native_comparison_v1.csv.gz",
+      "rows": 720,
+      "sha256": "850372121b215a6dc0605d6c49fea71f1c877883a7a719fb99446d919468352a"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_matched_comparison_v1.csv.gz",
+      "rows": 720,
+      "sha256": "23bea413d83a2e44c4eee86ddb17233cc79d82403bdd46fd496f366153b71182"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_reliability_source_v1.csv.gz",
+      "rows": 14400,
+      "sha256": "3b8405abde3b3a9039de119b5149403752d3a6d4820465a5e929daf077f651ef"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_display_contract_v1.json",
+      "sha256": "974434c70197c5511f3a35460ee1482fb05bad3c47005755f3585be76f245238"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_validation_v1.json",
+      "sha256": "b7a536d9e78019bc7d54690ae5651f82a3de224ac1b6b1f4f7ad0661c908a776"
+    },
+    {
+      "path": "data/evaluation/maideup_calibration_step_e6_v1/maideup_calibration_step_e6_audit_v1.md",
+      "sha256": "09b0467e8403dcf37782d57199ecd722e12078200fe67ef220269dc7e6e0150c"
+    }
+  ],
+  "schema_version": "maideup_calibration_step_e6_manifest_v1",
+  "status": "PASS"
+}

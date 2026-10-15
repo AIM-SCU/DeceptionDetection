@@ -1,0 +1,25 @@
+{
+  "constrained_decoding": false,
+  "contract_id": "maideup_pairwise_primary_decoding_v1",
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "fresh_conversation_per_trial": true,
+  "generation_kwargs": {
+    "do_sample": true,
+    "max_new_tokens": 64,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "generation_kwargs_route": "maideup_pairwise_primary_v1_protocol.generation_kwargs",
+  "generation_qualification_status": "PENDING_CHECKPOINT_5",
+  "native_chat_template": true,
+  "native_eos_pad_source": "configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json",
+  "schema_version": "maideup_pairwise_primary_decoding_contract_v1",
+  "seed_application": "one frozen trial seed per future native generation invocation",
+  "seed_source": "frozen pair manifest seed_R1/seed_R2/seed_R3",
+  "semantic_reprompt": false,
+  "thinking_disabled_where_applicable": true,
+  "top_k_semantics": "top-k filtering disabled"
+}

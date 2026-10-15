@@ -1,0 +1,47 @@
+{
+  "cross_role_mapping": "detector train B/test A -> judge evaluated A/judge B; transpose role positions, preserve scientific meanings",
+  "detector_anchor_source": "Step-2 TRADITIONAL TEST Seen/Cross assigned rows",
+  "exact_source_coverage": {
+    "DETECTOR_ANCHORED_CROSS": {
+      "FS_BINARY": 108192,
+      "FS_CONFIDENCE": 108192,
+      "ZS_BINARY": 108192,
+      "ZS_CONFIDENCE": 108192
+    },
+    "DETECTOR_ANCHORED_SEEN": {
+      "FS_BINARY": 15456,
+      "FS_CONFIDENCE": 15456,
+      "ZS_BINARY": 15456,
+      "ZS_CONFIDENCE": 15456
+    },
+    "FS_ANCHORED_LOGO": {
+      "FS_BINARY": 153024,
+      "FS_CONFIDENCE": 153024,
+      "ZS_BINARY": 153024,
+      "ZS_CONFIDENCE": 153024
+    }
+  },
+  "files": {
+    "DETECTOR_ANCHORED_CROSS": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/detector_anchored_cross_population_v1.csv.gz",
+      "rows": 108192,
+      "sha256": "4d45ed9326c0d6cfa55a049f7a90a501178e877dc77074d8995b4ec1ecaf43fa"
+    },
+    "DETECTOR_ANCHORED_SEEN": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/detector_anchored_seen_population_v1.csv.gz",
+      "rows": 15456,
+      "sha256": "59a6628084af1fe968dc3430ecf75e7cccc2412022a07bae13c0325681bdbbad"
+    },
+    "FS_ANCHORED_LOGO": {
+      "path": "data/evaluation/maideup_heatmap_step3b_v1/fs_anchored_logo_population_v1.csv.gz",
+      "rows": 153024,
+      "sha256": "604166c16fb354c9913c54e9c9827ce48c03c9e3e16aa262af342a643984de03"
+    }
+  },
+  "fs_logo_anchor_source": "Step-2 FS_BINARY LOGO assigned rows; Step-3A proves FS_BINARY and FS_CONFIDENCE assigned equality",
+  "fs_logo_zs_lookup": "HUMAN from ZS LOGO for same judge/target; AI from ZS CROSS at generated backend G and judge J, where G is frozen FS LOGO generator",
+  "matching_precedes_validity_filtering": true,
+  "schema_version": "maideup_heatmap_step3b_matched_population_manifest_v1",
+  "selection_uses_prediction_or_validity_fields": false,
+  "uncovered_or_duplicate_required_source_rows": 0
+}

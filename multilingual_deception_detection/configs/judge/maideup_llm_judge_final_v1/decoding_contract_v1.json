@@ -1,0 +1,27 @@
+{
+  "schema_version": "maideup_single_judge_decoding_contract_v1",
+  "decoding_id": "maideup_single_judge_greedy_64_v1",
+  "generation_kwargs": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "forbidden_generation_kwargs": [
+    "temperature",
+    "top_p",
+    "top_k",
+    "typical_p"
+  ],
+  "native_chat_template": true,
+  "add_generation_prompt": true,
+  "return_rationale": false,
+  "eos_policy": "Use the judge-registry native EOS token ID list without replacement.",
+  "pad_policy": "Use the judge-registry native pad token when present; do not invent a model-visible pad token for a single-example canary.",
+  "qwen35_9b": {
+    "enable_thinking": false,
+    "chat_template_mode": "direct_response",
+    "prohibit_no_think_text_injection": true
+  },
+  "operational_context_limit_tokens": 8192,
+  "context_check": "input_token_count + max_new_tokens <= min(operational limit, known native limit)",
+  "qualification_required_before_production": true
+}

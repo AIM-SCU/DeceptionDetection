@@ -1,0 +1,369 @@
+{
+  "experiment_id": "MAIDEUP_PAIRWISE_PRIMARY_V1",
+  "independent_qualification_report_sha256": "86691b9a515fef662f811130f7ed47b692bc2cb8d7bddcd05ddf79ec6f0fa76c",
+  "judges": [
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "51dffa494747ba54b2d832a01dda7f167644377b18437c0a5593689267e05d4e",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "469dc55c580f6f4d9dd3e49c5e4bfc37a9bac63821053c3a9b6739c0af3acae2",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/qwen35_9b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "52910b32ecf0e0664f2d26dc51b49412c10cefb5d38f08f2de22799d83a748fe"
+        },
+        {
+          "fingerprint_evidence_sha256": "469dc55c580f6f4d9dd3e49c5e4bfc37a9bac63821053c3a9b6739c0af3acae2",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/qwen35_9b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "050167b3d749435f35e69a5d239ef27f0fb963fdbcece24c19df216850008fd0"
+        },
+        {
+          "fingerprint_evidence_sha256": "469dc55c580f6f4d9dd3e49c5e4bfc37a9bac63821053c3a9b6739c0af3acae2",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/qwen35_9b/B2/raw_generations.jsonl",
+          "sha256": "9d9f43aabce9ebb6e5c5e9ea9a1155279bc0be59665f9421783037a0d2f3ff3b"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::qwen35_9b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/qwen35_9b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "e4a58fd29c8746c4af8457ef04872540385167a1f9e7f27638323592b81cc7db",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.5916579415264461,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 19476250624,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "2f5d4548f761f33e3cfebe06fe381c96d297d430cb50df873ddde1a78c604348",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "420e0da4b745fd79afe282776719d413668f398e4c1d4b38c18e491af797534c",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/gemma3_12b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "8a0565e5405024cc731c140b442f97cb2049d7ba074e5e2d2560747a13a55fd9"
+        },
+        {
+          "fingerprint_evidence_sha256": "420e0da4b745fd79afe282776719d413668f398e4c1d4b38c18e491af797534c",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/gemma3_12b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "81daf3406718d6cee2d7ca1b90f3025b4ae39d90becce6e36fe1f77cb5fb0b46"
+        },
+        {
+          "fingerprint_evidence_sha256": "420e0da4b745fd79afe282776719d413668f398e4c1d4b38c18e491af797534c",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/gemma3_12b/B2/raw_generations.jsonl",
+          "sha256": "fa4f9655822a1ce34423b8a986856e0e6ba8aeb7f56b94a7e2704217f9e2a692"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::gemma3_12b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/gemma3_12b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "8a41db319f416c6a5d0f5d0addc30fb5c671cbca30c4c9cef6e635a1d8e92a8c",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.459222679318807,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 25792872448,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "37f1b5b3d8097e5d87a9f4feef2864d79f04271554ef06f85862f5be67644ea8",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "fdc39ddd1167ae6499e7ed0aff521035560994e70486a3c393c9ce585f6ac01d",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/llama31_8b_instruct/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "cd7c77b9933bc24bf224237ba1b628e9b9f12a6928e03dad034645707eb7c429"
+        },
+        {
+          "fingerprint_evidence_sha256": "fdc39ddd1167ae6499e7ed0aff521035560994e70486a3c393c9ce585f6ac01d",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/llama31_8b_instruct/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "003962df45acb45604e06bea258c45220d3101ab89cf0dc1a694ae9191ab6881"
+        },
+        {
+          "fingerprint_evidence_sha256": "fdc39ddd1167ae6499e7ed0aff521035560994e70486a3c393c9ce585f6ac01d",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/llama31_8b_instruct/B2/raw_generations.jsonl",
+          "sha256": "1057c0c8f17f8134e1e21c3f8c1bcb508a88635ad3605db6e84e3991a9951532"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::llama31_8b_instruct",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/llama31_8b_instruct/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "deec9a7d60bd6acaeb541b8313caa05082cc37045fe4a6c42cb409f5b9d1cd55",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.6467513623585084,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 16848519168,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "ee54159bcf5cde848010a2c8b5cbd345e9053b5d29046081bb727e3842fe9e48",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "c3491b0435e13771b62bcad1b58888b5c17f6bc900e28b2ad374af09bf13c5aa",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/ministral_8b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "9f40f158f7bfc1cf643bc7f4c005c375a1b1caaf99e98336c9feb6fdfa3cffdc"
+        },
+        {
+          "fingerprint_evidence_sha256": "c3491b0435e13771b62bcad1b58888b5c17f6bc900e28b2ad374af09bf13c5aa",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/ministral_8b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "22a8e57ffa582918e158af81420d20c90dbc4902c21ed84a0864fd848fd07c4f"
+        },
+        {
+          "fingerprint_evidence_sha256": "c3491b0435e13771b62bcad1b58888b5c17f6bc900e28b2ad374af09bf13c5aa",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/ministral_8b/B2/raw_generations.jsonl",
+          "sha256": "e64f6949542ffa5d43c5f660204ad4189f8a0f8fe5a8b196763b7f9d419d8f0e"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::ministral_8b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/ministral_8b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "053a3f4074b601aeb73ceae2a863a5e4b65acb5293cd53a000db7f9add602e53",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.6505327144666947,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 16668164096,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "67fefb94066a6da0d32921a037d81a67f1f4c6c5d7afbfb8955caa9908943ba0",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "f3350a1158338c2c0afa668c2606ed9968063ae1b41fd7a1e57dec734063961e",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/aya_expanse_8b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "94cc22c65cad12655888f79412886182fa8b34cc3c42a0308ce56f50780e41b9"
+        },
+        {
+          "fingerprint_evidence_sha256": "f3350a1158338c2c0afa668c2606ed9968063ae1b41fd7a1e57dec734063961e",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/aya_expanse_8b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "0d67ef8ca43c4b95bc2d5f2485427d95c82eaadda6da3863ad174aeb9e264c8a"
+        },
+        {
+          "fingerprint_evidence_sha256": "f3350a1158338c2c0afa668c2606ed9968063ae1b41fd7a1e57dec734063961e",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/aya_expanse_8b/B2/raw_generations.jsonl",
+          "sha256": "1a91c8bffc14cc6ce81de6286a1c1af25ecfff4d271ef23e65d95b92309c8e63"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::aya_expanse_8b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/aya_expanse_8b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "f362cb63f20935d6cfe023ae0dc0f7e0297f8f8df34c8d7e2db8f203cb77124a",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.6490817305182046,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 16737370112,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "633ed66259d8a21dc4ded83ea255f32bd5377933d6ff313b67147fcfe4f2a2a5",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "b4e7b4ac44682c73207ba1a5e5f75178b12932b430738e19275f1b6a3a875c5f",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/command_r7b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "5990e1a02bcd4ec96e3070bec2df582330f3297625ef8575e6f7a719c503ff6a"
+        },
+        {
+          "fingerprint_evidence_sha256": "b4e7b4ac44682c73207ba1a5e5f75178b12932b430738e19275f1b6a3a875c5f",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/command_r7b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "031e255a5653a8bd6a3b4afacd83176580f730b4c556011c1d29f7cd1b1e3a42"
+        },
+        {
+          "fingerprint_evidence_sha256": "b4e7b4ac44682c73207ba1a5e5f75178b12932b430738e19275f1b6a3a875c5f",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/command_r7b/B2/raw_generations.jsonl",
+          "sha256": "e7cd1b6e6885a475aead67c757f6e915ebb4b25b4207b8847c138ec068dcd139"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::command_r7b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/command_r7b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "2553761584c15ddbde9e0076380e2e1cb0485891a613e2458582fbf3c1168cf1",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.6488179152548428,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 16749953024,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "cdc50b56290723830e140ebfc6bded29dc0b56697f22876d553dee18c93957ab",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "2ddef1c88272388a5ad68b8567fd7d5c4619cef063e1593e2e75373976239c56",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/phi_4/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "f539ed63274421409d946f5ce34cc76773b145be04a7e5f8ffcb5d474bc6ce4e"
+        },
+        {
+          "fingerprint_evidence_sha256": "2ddef1c88272388a5ad68b8567fd7d5c4619cef063e1593e2e75373976239c56",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/phi_4/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "b489f6effe26e3df0715f8cd8f6887c4b6ee19a2144e1231bbb53f61a61b6f66"
+        },
+        {
+          "fingerprint_evidence_sha256": "2ddef1c88272388a5ad68b8567fd7d5c4619cef063e1593e2e75373976239c56",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/phi_4/B2/raw_generations.jsonl",
+          "sha256": "01f3df15168c445126e615b1097a72dfc5b0543b8c61e258db059a90263cbf45"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::phi_4",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/phi_4/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "2e4788df239348aeb210b9b89225eba7b9bd3dd8b935366edcc7cc0b07265938",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.35571915765984874,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 30729568256,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    },
+    {
+      "b1_reference_identity": [
+        "B1_REFERENCE_A",
+        "B1_REFERENCE_B"
+      ],
+      "checkpoint_fingerprint": "fc41f443217b57a51b767bcc1e9321a929df44ecfb052dc41fd216efe8151625",
+      "equivalence_evidence": [
+        {
+          "fingerprint_evidence_sha256": "e3cc5e34754d15e831d6710015ccaf49ab35e2f8f9298b38f3989f8500259289",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/pangea_7b/B1_REFERENCE_A/raw_generations.jsonl",
+          "sha256": "3bd481af1af5c62b47bc2e564ba6fdfd722be222ed351f70084ca2a06a94ede9"
+        },
+        {
+          "fingerprint_evidence_sha256": "e3cc5e34754d15e831d6710015ccaf49ab35e2f8f9298b38f3989f8500259289",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/pangea_7b/B1_REFERENCE_B/raw_generations.jsonl",
+          "sha256": "74455be77b88d07a24ce89905216d45e0ecc0ca75c8d2a495eaf36400e2d790e"
+        },
+        {
+          "fingerprint_evidence_sha256": "e3cc5e34754d15e831d6710015ccaf49ab35e2f8f9298b38f3989f8500259289",
+          "path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/pangea_7b/B2/raw_generations.jsonl",
+          "sha256": "79a3f970e3cacb0aef2661aa7a04c3a6ac6eb351d48ca6cebaebf4712f53044a"
+        }
+      ],
+      "judge_id": "pairwise_primary_v1::pangea_7b",
+      "qualification_suite_sha256": "593510b7d3977646bb4ad56db3bf9a2f5722c726f71104239dfddc6aa150d352",
+      "runtime_qualification_report_path": "reports/maideup_pairwise_primary_v1/checkpoint5_runtime_qualification_v1/attempt_2/pangea_7b/final_independent_audit.json",
+      "runtime_qualification_report_sha256": "d81723a25bbf9727f136f225e6759ed2d6fa2cb5c2123894783ea0553be4a563",
+      "selected_production_candidate_batch_size": 1,
+      "selection_rule": "largest sequential size passing exact equivalence and >=10% VRAM headroom",
+      "tested_candidate_sizes": [
+        2
+      ],
+      "vram_evidence": {
+        "exact_matches": 1600,
+        "headroom_fraction": 0.6460918242001039,
+        "mismatch_count": 0,
+        "packed_stress": "covered by B1 suite references",
+        "peak_reserved_vram_bytes": 16879976448,
+        "physical_vram_bytes": 47695921152,
+        "resource": "PASS",
+        "result": "PASS",
+        "tail": "NOT_APPLICABLE",
+        "tested": true
+      }
+    }
+  ],
+  "production_authorized": false,
+  "schema_version": "maideup_pairwise_primary_qualified_batch_registry_v1",
+  "status": "RUNTIME_QUALIFIED"
+}

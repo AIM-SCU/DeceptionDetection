@@ -1,0 +1,77 @@
+{
+  "annotation_decimal_places": 2,
+  "common_color_scale": [
+    0.0,
+    1.0
+  ],
+  "common_colormap_rgb_stops": [
+    [
+      68,
+      1,
+      84
+    ],
+    [
+      59,
+      82,
+      139
+    ],
+    [
+      33,
+      145,
+      140
+    ],
+    [
+      94,
+      201,
+      98
+    ],
+    [
+      253,
+      231,
+      37
+    ]
+  ],
+  "contact_sheet_count": 15,
+  "cross_regime_counts": {
+    "CROSS": 2800,
+    "SEEN": 400
+  },
+  "display_rows_consumed_exactly_once": 4000,
+  "figure_counts_by_method": {
+    "FS_BINARY": 12,
+    "FS_CONFIDENCE": 12,
+    "TRADITIONAL": 12,
+    "ZS_BINARY": 12,
+    "ZS_CONFIDENCE": 12
+  },
+  "figure_counts_by_panel": {
+    "CROSS_MATRIX": 50,
+    "LOGO": 5,
+    "SEEN": 5
+  },
+  "figures_audited": 60,
+  "figures_passed": 60,
+  "git_finalization": "BLOCKED_UNRELATED_WORKTREE_CHANGES",
+  "numeric_qa_method": "Reconstructed stored Step-3C display-value matrices; no F1 recomputation or image OCR",
+  "pdf_count": 60,
+  "png_count": 60,
+  "png_dimensions_by_family": {
+    "CROSS_MATRIX": [
+      1896,
+      1554
+    ],
+    "LOGO": [
+      1764,
+      1626
+    ],
+    "SEEN": [
+      1764,
+      1626
+    ]
+  },
+  "schema_version": "maideup_heatmap_final_60figure_qa_summary_v1",
+  "shared_plot_template_verified": true,
+  "status": "PASS",
+  "step3d_primary_figure_contamination": false,
+  "visual_qa": "PASS: all 60 inspected on 15 four-figure contact sheets; ambiguous thumbnails cross-checked against full-size originals"
+}

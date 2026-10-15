@@ -1,0 +1,64 @@
+{
+  "schema_version": "maideup_single_judge_metric_specification_v1",
+  "positive_class": "AI GENERATED",
+  "hard_label_authority": "returned label",
+  "invalid_response_policy": {
+    "performance_metrics": "valid responses only",
+    "valid_output_coverage": "N_valid / N_expected",
+    "scientific_retry": false,
+    "infrastructure_retry": "identical call under the same call_id only"
+  },
+  "conditions": {
+    "ZS_BINARY": {
+      "metrics": [
+        "f1_ai_generated",
+        "accuracy",
+        "precision_ai_generated",
+        "recall_ai_generated",
+        "valid_output_coverage"
+      ],
+      "forbidden_metrics": [
+        "roc_auc",
+        "ece"
+      ]
+    },
+    "ZS_CONFIDENCE": {
+      "metrics": [
+        "f1_ai_generated",
+        "accuracy",
+        "precision_ai_generated",
+        "recall_ai_generated",
+        "roc_auc",
+        "top_label_ece",
+        "valid_output_coverage"
+      ],
+      "p_ai": {
+        "AI GENERATED": "confidence",
+        "HUMAN": "1 - confidence"
+      },
+      "roc_auc_one_class_cell": "null_not_estimable"
+    }
+  },
+  "zero_division": 0,
+  "top_label_ece": {
+    "quantity": "calibration of selected-label confidence against correctness",
+    "correct": "1 iff returned label equals truth; otherwise 0",
+    "confidence": "returned confidence without transformation",
+    "bins": 10,
+    "range": [
+      0.5,
+      1.0
+    ],
+    "width": 0.05,
+    "boundary_rule": "left-closed/right-open except final bin [0.95,1.00]",
+    "empty_bins": "omit with zero contribution",
+    "per_bin_gap": "abs(mean(confidence) - mean(correct))",
+    "formula": "sum((n_bin / N_valid) * per_bin_gap)"
+  },
+  "aggregation": {
+    "atomic_unit": "condition x language x judge x analysis cell",
+    "language_macro": "unweighted mean of available language-cell metrics after cell-level computation",
+    "pool_repeated_human_predictions_across_analysis_cells": false,
+    "cross_condition_pairing": "not specified by this protocol"
+  }
+}

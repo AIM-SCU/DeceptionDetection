@@ -1,0 +1,145 @@
+{
+  "all_backend_ids": [
+    "qwen35_9b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "aya_expanse_8b",
+    "command_r7b",
+    "phi_4",
+    "pangea_7b"
+  ],
+  "applies_before_every_canonical_parse": true,
+  "backend_independent": true,
+  "canonical_parser": {
+    "path": "scripts/run_maideup_generation.py",
+    "semantics_unchanged": true,
+    "symbol": "strict_parse_output"
+  },
+  "closing_fence": {
+    "codepoints": [
+      "U+0060",
+      "U+0060",
+      "U+0060"
+    ],
+    "line_payload": "```"
+  },
+  "interior": {
+    "copied_exactly": true,
+    "must_be_nonempty": true,
+    "unicode_normalization": false,
+    "whitespace_trimming": false
+  },
+  "line_delimiters": [
+    {
+      "codepoints": [
+        "U+000A"
+      ],
+      "id": "lf"
+    },
+    {
+      "codepoints": [
+        "U+000D",
+        "U+000A"
+      ],
+      "id": "crlf"
+    }
+  ],
+  "outer_wrapper_requirement": {
+    "additional_content_outside_wrapper_prohibited": true,
+    "exactly_one_wrapper": true,
+    "fence_lines_compared_without_stripping": true,
+    "inline_fences_prohibited": true,
+    "multiple_or_nested_fence_blocks_prohibited": true
+  },
+  "normalization_id": "maideup_lossless_serialization_v1",
+  "opening_fence_forms": [
+    {
+      "codepoints": [
+        "U+0060",
+        "U+0060",
+        "U+0060"
+      ],
+      "id": "markdown_fence_unlabeled",
+      "line_payload": "```"
+    },
+    {
+      "codepoints": [
+        "U+0060",
+        "U+0060",
+        "U+0060",
+        "U+006A",
+        "U+0073",
+        "U+006F",
+        "U+006E"
+      ],
+      "id": "markdown_fence_json",
+      "line_payload": "```json"
+    }
+  ],
+  "outer_whitespace": {
+    "all_frozen_ascii_whitespace_codepoints": [
+      "U+0009",
+      "U+000A",
+      "U+000B",
+      "U+000C",
+      "U+000D",
+      "U+0020"
+    ],
+    "line_payload_codepoints": [
+      "U+0009",
+      "U+000B",
+      "U+000C",
+      "U+0020"
+    ],
+    "must_occupy_complete_lines": true,
+    "unicode_wide_whitespace_prohibited": true
+  },
+  "prohibited_transformations": [
+    "semantic_repair",
+    "json_repair",
+    "parse_and_reserialize",
+    "key_reordering",
+    "interior_whitespace_trimming",
+    "interior_line_ending_normalization",
+    "unicode_normalization",
+    "escape_or_quote_repair",
+    "brace_or_bracket_repair",
+    "comma_repair",
+    "object_extraction",
+    "multiple_object_selection",
+    "key_removal_or_renaming",
+    "key_or_value_inference",
+    "type_conversion",
+    "null_modification",
+    "score_removal",
+    "review_text_modification"
+  ],
+  "nonmatching_behavior": {
+    "candidate_equals_raw_exactly": true,
+    "normalization_applied": false,
+    "secondary_strategy_prohibited": true
+  },
+  "provenance_fields_required_per_attempt": [
+    "backend_key",
+    "source_human_review_id",
+    "request_id",
+    "attempt_number",
+    "generation_seed",
+    "raw_model_output",
+    "raw_output_sha256",
+    "normalization_rule_id",
+    "normalization_applied",
+    "normalization_matched_form",
+    "normalized_candidate_sha256",
+    "direct_raw_parser_result",
+    "post_normalization_parser_result",
+    "parser_failure_category",
+    "terminal_selection_status",
+    "generation_configuration_identity",
+    "max_new_tokens"
+  ],
+  "raw_continuation_immutable": true,
+  "scientific_purpose": "Remove only one exact outer Markdown fence wrapper while preserving model-generated content and retaining the unchanged strict canonical parser as the sole validity authority.",
+  "version": 1
+}

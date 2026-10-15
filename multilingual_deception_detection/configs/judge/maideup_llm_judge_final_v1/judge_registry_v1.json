@@ -1,0 +1,287 @@
+{
+  "schema_version": "maideup_single_judge_registry_v1",
+  "registry_id": "maideup_eight_local_judges_v1",
+  "backend_order": [
+    "qwen35_9b",
+    "gemma3_12b",
+    "llama31_8b_instruct",
+    "ministral_8b",
+    "aya_expanse_8b",
+    "command_r7b",
+    "phi_4",
+    "pangea_7b"
+  ],
+  "source_artifacts": {
+    "generation_registry": {
+      "path": "configs/generation/model_registry_v2.yaml",
+      "sha256": "4bca3566edc16f22a658ab3a2decfc81e6549b8b428e958fea23b5ef96db2502"
+    },
+    "generation_runtime": {
+      "path": "configs/generation/runtime_config_v5.json",
+      "sha256": "d7fa857a51ff993c50930750adee066e65d50bd23d680bc925d11bde492f3de4"
+    },
+    "native_chat": {
+      "path": "configs/generation/backend_native_chat_v2.json",
+      "sha256": "96375e56a925d9ebce1d6710670e2feb53628f77a491883b4b6f6e8aa634847e"
+    },
+    "historical_six_fingerprints": {
+      "path": "data/manifests/maideup_multigen_v1/model_fingerprints_v1.json",
+      "sha256": "7087f227961fe2064d03ef0ee55a5cebefeb9c4d620aee14fd7d6366a95da8e7"
+    }
+  },
+  "operational_context_limit_tokens": 8192,
+  "models": [
+    {
+      "backend_id": "qwen35_9b",
+      "repository": "Qwen/Qwen3.5-9B",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/QWEN3.5_9B",
+      "model_fingerprint_sha256": "51dffa494747ba54b2d832a01dda7f167644377b18437c0a5593689267e05d4e",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "loader": "AutoModelForImageTextToText",
+      "handler": "tokenizer_text_only",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": null,
+      "native_context_limit_tokens": 262144,
+      "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "tokenizer_config_sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "chat_template_source": "chat_template.jinja",
+      "chat_template_source_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "chat_template_value_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true,
+        "enable_thinking": false
+      },
+      "thinking_disabled": true,
+      "native_eos_token_ids": [
+        248046
+      ],
+      "native_pad_token_id": 248044
+    },
+    {
+      "backend_id": "gemma3_12b",
+      "repository": "google/gemma-3-12b-it",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/Gemma3",
+      "model_fingerprint_sha256": "2f5d4548f761f33e3cfebe06fe381c96d297d430cb50df873ddde1a78c604348",
+      "architecture": "Gemma3ForConditionalGeneration",
+      "loader": "AutoModelForImageTextToText",
+      "handler": "processor_text_only",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "bfloat16",
+      "native_context_limit_tokens": null,
+      "native_context_limit_status": "NOT_EXPLICIT_IN_LOCAL_CONFIG; 8192-TOKEN JUDGE OPERATIONAL CAP IS FROZEN",
+      "config_sha256": "39172c4124d3470341bbbb25f2926fd97edf68f0fe3a9fa4cde6acb9b7ed2cc6",
+      "tokenizer_class": "GemmaTokenizer",
+      "tokenizer_config_sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1",
+      "tokenizer_json_sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+      "chat_template_source": "chat_template.json",
+      "chat_template_source_sha256": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9",
+      "chat_template_value_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+      "chat_template_interface": "processor.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true,
+        "tokenize": true,
+        "return_dict": true,
+        "return_tensors": "pt"
+      },
+      "text_only": true,
+      "native_eos_token_ids": [
+        1,
+        106
+      ],
+      "native_pad_token_id": 0
+    },
+    {
+      "backend_id": "llama31_8b_instruct",
+      "repository": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/Meta-Llama-3.1-8B-Instruct",
+      "model_fingerprint_sha256": "37f1b5b3d8097e5d87a9f4feef2864d79f04271554ef06f85862f5be67644ea8",
+      "architecture": "LlamaForCausalLM",
+      "loader": "AutoModelForCausalLM",
+      "handler": "tokenizer_direct",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "bfloat16",
+      "native_context_limit_tokens": 131072,
+      "config_sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+      "tokenizer_class": "PreTrainedTokenizerFast",
+      "tokenizer_config_sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+      "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+      "chat_template_value_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true
+      },
+      "native_eos_token_ids": [
+        128001,
+        128008,
+        128009
+      ],
+      "native_pad_token_id": null,
+      "pad_behavior": "no native pad token; single-example execution"
+    },
+    {
+      "backend_id": "ministral_8b",
+      "repository": "mistralai/Ministral-8B-Instruct-2410",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/Mistral",
+      "model_fingerprint_sha256": "ee54159bcf5cde848010a2c8b5cbd345e9053b5d29046081bb727e3842fe9e48",
+      "architecture": "MistralForCausalLM",
+      "loader": "AutoModelForCausalLM",
+      "handler": "tokenizer_direct",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "bfloat16",
+      "native_context_limit_tokens": 32768,
+      "config_sha256": "c675c1d724fdf951ba97b7241da3b1dab23371ab6af069f20c4001eaa0ce1dd6",
+      "tokenizer_class": "LlamaTokenizer",
+      "tokenizer_config_sha256": "7cf3f858feed324a6890898d95c208796b1a946e9841ee45e035ef84e9dc3699",
+      "tokenizer_json_sha256": "d7edbeaf20dd7f571b5dd1c54d9ace4f9b6299127cc7ba2afb14a6d51a4a79a4",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "7cf3f858feed324a6890898d95c208796b1a946e9841ee45e035ef84e9dc3699",
+      "chat_template_value_sha256": "e4676cb56dffea7782fd3e2b577cfaf1e123537e6ef49b3ec7caa6c095c62272",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true,
+        "fix_mistral_regex": true
+      },
+      "native_eos_token_ids": [
+        2
+      ],
+      "native_pad_token_id": null,
+      "pad_behavior": "no native pad token; single-example execution"
+    },
+    {
+      "backend_id": "aya_expanse_8b",
+      "repository": "CohereLabs/aya-expanse-8B",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/AyaExpanse",
+      "model_fingerprint_sha256": "67fefb94066a6da0d32921a037d81a67f1f4c6c5d7afbfb8955caa9908943ba0",
+      "architecture": "CohereForCausalLM",
+      "loader": "AutoModelForCausalLM",
+      "handler": "tokenizer_direct",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "float16",
+      "native_context_limit_tokens": 8192,
+      "config_sha256": "81b7c1977e7c57052496bcbd50e94837db24e8188a5dc98efa0f9518fda9de7a",
+      "tokenizer_class": "CohereTokenizer",
+      "tokenizer_config_sha256": "579bbdf6ad451c006373873e3f033e999673b39f909592338f0aa484db16e4ef",
+      "tokenizer_json_sha256": "c69a7ea6c0927dfac8c349186ebcf0466a4723c21cbdb2e850cf559f0bee92b8",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "579bbdf6ad451c006373873e3f033e999673b39f909592338f0aa484db16e4ef",
+      "chat_template_value_sha256": "90c33aee14aa2a226127516d48ee9184c9b90745d4a04c484621ec2e82fb712c",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true
+      },
+      "native_eos_token_ids": [
+        255001
+      ],
+      "native_pad_token_id": 0
+    },
+    {
+      "backend_id": "command_r7b",
+      "repository": "CohereLabs/c4ai-command-r7b-12-2024",
+      "repository_revision": null,
+      "repository_revision_status": "NOT_RECORDED_IN_AUTHORITATIVE_LOCAL_SNAPSHOT",
+      "local_path": "/WAVE/datasets/oignat_lab/c4ai-command-r7b-12-2024",
+      "model_fingerprint_sha256": "633ed66259d8a21dc4ded83ea255f32bd5377933d6ff313b67147fcfe4f2a2a5",
+      "architecture": "Cohere2ForCausalLM",
+      "loader": "AutoModelForCausalLM",
+      "handler": "tokenizer_direct",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "bfloat16",
+      "native_context_limit_tokens": 132096,
+      "config_sha256": "3e312ab977357cfc7ea6bf87c7a4227c70bd187d91383f23200c5033664511ef",
+      "tokenizer_class": "CohereTokenizer",
+      "tokenizer_config_sha256": "fc3ed85cd392befe9f8b808784fafdec473075b890a7360d62a15af5a0293232",
+      "tokenizer_json_sha256": "953b2730d23ca19e7dca96f75f3e10b497bb679290b06d8981190bff2039fc72",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "fc3ed85cd392befe9f8b808784fafdec473075b890a7360d62a15af5a0293232",
+      "chat_template_value_sha256": "01dfd1eb4bbe2b40f75f522bf91b43c8184fe22de2f071d4bcb80945fed19e60",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true
+      },
+      "native_eos_token_ids": [
+        255001
+      ],
+      "native_pad_token_id": 0
+    },
+    {
+      "backend_id": "phi_4",
+      "repository": "microsoft/phi-4",
+      "repository_revision": "187ef0342fff0eb3333be9f00389385e95ef0b61",
+      "repository_revision_status": "FROZEN",
+      "runtime_stopping_policy_revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "local_path": "/WAVE/datasets/oignat_lab/Phi",
+      "model_fingerprint_sha256": "cdc50b56290723830e140ebfc6bded29dc0b56697f22876d553dee18c93957ab",
+      "architecture": "Phi3ForCausalLM",
+      "loader": "AutoModelForCausalLM",
+      "handler": "tokenizer_direct",
+      "runtime_dtype": "bfloat16",
+      "checkpoint_dtype": "bfloat16",
+      "native_context_limit_tokens": 16384,
+      "config_sha256": "07eedad2c48798b6e3728e4a1b75e0e092019a375ba725a40e40c78d13664045",
+      "tokenizer_class": "GPT2Tokenizer",
+      "tokenizer_config_sha256": "2b707658c7c2b41580155a45503d7d3b42dc2f530bef678f67a39bf5d10b0510",
+      "tokenizer_json_sha256": "9f38d05d9d25756bb2f181ab5a0cebcd59e638df10336fc7ed1010f7296d0298",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "2b707658c7c2b41580155a45503d7d3b42dc2f530bef678f67a39bf5d10b0510",
+      "chat_template_value_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+      "chat_template_interface": "tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true
+      },
+      "native_eos_token_ids": [
+        100257,
+        100265
+      ],
+      "native_pad_token_id": 100349
+    },
+    {
+      "backend_id": "pangea_7b",
+      "repository": "neulab/Pangea-7B-hf",
+      "repository_revision": "b53e887e55c8ed18e233c598510248272f0ba39e",
+      "repository_revision_status": "FROZEN",
+      "local_path": "/WAVE/datasets/oignat_lab/Pangea-7B-hf",
+      "model_fingerprint_sha256": "fc41f443217b57a51b767bcc1e9321a929df44ecfb052dc41fd216efe8151625",
+      "architecture": "LlavaNextForConditionalGeneration",
+      "text_architecture": "Qwen2ForCausalLM",
+      "loader": "LlavaNextForConditionalGeneration",
+      "handler": "processor_text_only",
+      "runtime_dtype": "float16",
+      "checkpoint_dtype": "float16",
+      "native_context_limit_tokens": 32768,
+      "config_sha256": "a4adc91027dfebb0c7eecc884db7272aab5d18cec96511556bd35757c875475e",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "tokenizer_config_sha256": "5e9e067c94ce359947efc9d92c49f245abfd17149459fa76ccd6a05accf290f1",
+      "tokenizer_json_sha256": "bbac2d3f916c26542c1b3038c2681c31d3ba68f54c20838cc5bdbea350488280",
+      "chat_template_source": "tokenizer_config.json:chat_template",
+      "chat_template_source_sha256": "5e9e067c94ce359947efc9d92c49f245abfd17149459fa76ccd6a05accf290f1",
+      "chat_template_value_sha256": "793202280c0910ab26bc6eb57c8212c2417324c6d8c4efd0d10d59092ab3e3eb",
+      "chat_template_interface": "processor.tokenizer.apply_chat_template",
+      "chat_template_kwargs": {
+        "add_generation_prompt": true,
+        "images": null
+      },
+      "text_only": true,
+      "forbid_image_token_id": 151646,
+      "resize_token_embeddings_to": 151647,
+      "native_eos_token_ids": [
+        151645
+      ],
+      "native_pad_token_id": 151643
+    }
+  ]
+}

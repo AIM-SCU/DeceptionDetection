@@ -1,0 +1,39 @@
+{
+  "schema_version": "maideup_judge_adaptive_batching_qualification_protocol_v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "purpose": "QUALIFICATION_ONLY_NOT_PRODUCTION_NOT_SCIENTIFIC_RETRY",
+  "backends": ["qwen35_9b","gemma3_12b","llama31_8b_instruct","ministral_8b","aya_expanse_8b","command_r7b","phi_4","pangea_7b"],
+  "conditions": ["ZS_BINARY","ZS_CONFIDENCE"],
+  "candidate_batch_sizes": [2,4,8,16],
+  "batch_1_reference_is_reused_not_rerun": true,
+  "adaptive_progression": "STOP_AFTER_FIRST_OOM_RUNTIME_ERROR_EQUIVALENCE_FAILURE_OR_RESERVED_VRAM_OVER_85_PERCENT",
+  "equivalence_gate": "EVERY_RAW_CONTINUATION_BYTE_IDENTICAL_TO_FROZEN_BATCH_1_REFERENCE",
+  "throughput_plateau_rule": {"decision":"PREFER_N_IF_2N_GAINS_LESS_THAN_10_PERCENT_WITH_MATERIALLY_HIGHER_MEMORY","minimum_gain_fraction":0.10,"material_reserved_vram_increase_absolute_fraction":0.05,"material_reserved_vram_increase_relative_fraction":0.10,"batch_1_memory_comparison_available":false},
+  "padding": {"side":"left","mask_padding_value":0,"native_pad_when_available":true,"fallback_for_null_native_pad":"last frozen native EOS token; fully attention-masked","decoder_slice":"common padded prompt width","early_eos":"retain through first native EOS and discard only batch-finish padding"},
+  "memory": {"maximum_peak_reserved_fraction":0.85,"one_process":true,"one_model_copy":true,"one_gpu":true},
+  "length_stress":{"progression":"ascending through canary-selected qualified sizes; stop at first unsafe result","batch_1":"qualification-only upper-tail baseline, not a rerun of the frozen canary","batch_2_plus_equivalence":"byte-identical to the upper-tail batch-1 baseline","fallback":"retain highest length-stress-qualified lower size"},
+  "frozen": {
+    "canary_manifest":{"path":"data/manifests/maideup_llm_judge_zero_shot_canary_v1/canary_input_manifest_v1.json","sha256":"c3e5306d84bac9f66bc18426f4e756b7bea153c9e562978a29c77a21f5ac3690"},
+    "stress_manifest":{"path":"data/manifests/maideup_llm_judge_batching_qualification_v1/length_stress_reviews_v1.json","sha256":"2d6fa97d8d5b0ba379af0ab02aa0f0ec27587857bc4d6dcfaf6ce565f20bf2c5"},
+    "judge_registry":{"path":"configs/judge/maideup_llm_judge_final_v1/judge_registry_v1.json","sha256":"eac89893de0d122c1201e7d9dbd889a074707c9885c4cde8299fd4dc5e3c1c0f"},
+    "decoding_contract":{"path":"configs/judge/maideup_llm_judge_final_v1/decoding_contract_v1.json","sha256":"d67533281140254141e208b65bb8db740b38173bb141ee9bd9433e5effa4f415"},
+    "ZS_BINARY_prompt_sha256":"9ed6de8d5b0566042976cf341411127369f66152fab0ab38b2269fd832fdab06",
+    "ZS_CONFIDENCE_prompt_sha256":"d53ea67e494e49b5a1e1cfda9313f508cf8bd36cd4d76bb91e8a6906b06e41c0",
+    "serialization_contract_sha256":"3d2c911b5a7b67fc994fa57fc696d403d3f74094b5718932debb742083855175",
+    "parser_contract_sha256":"c7c6e0b8fdc436b94a61ae091193b2fdc3e4a39b784dd0b21b30650f9528b21e",
+    "serialization_protocol_sha256":"6d0323a4ff66a6f341e32b6add34fce47a80b24b28d33449a9377136223786ac",
+    "pre_batching_checkpoint":{"path":"reports/maideup_llm_judge_zero_shot_production_v1/pre_batching_checkpoint_v1.json","sha256":"0a736a88b8b647cceecd95c561e4ff2e71fcdee97144055541e344d17ea75f2a"},
+    "batch_1_references":{
+      "qwen35_9b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/qwen35_9b/attempts.jsonl","sha256":"29214dd34438cf83173e7acfcc77ddc19b195e5138a094b91391e5e3380681a3"},
+      "gemma3_12b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v2_live/gemma3_12b/attempts.jsonl","sha256":"424d9840196f53f35af6ed3897092c14169f6c54f9857333968edce8a959e823"},
+      "llama31_8b_instruct":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/llama31_8b_instruct/attempts.jsonl","sha256":"e35a9fe5f2dfeda8295fe4d66038268f2878f464da6e8a26741887a4c5b42572"},
+      "ministral_8b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/ministral_8b/attempts.jsonl","sha256":"d8d5bb46dff4982dc34f2658625aa8e7c52a1711227ab0038354ad3ac8eb4b11"},
+      "aya_expanse_8b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/aya_expanse_8b/attempts.jsonl","sha256":"4ccc7cbe24f2a1111e2b8c2db84b04185af10d47e470a44f46500b8c5bf23095"},
+      "command_r7b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/command_r7b/attempts.jsonl","sha256":"0cd44963b98107855722aaad57c1875adc1751faa52af2bf4f4e46a032d0f2fd"},
+      "phi_4":{"path":"reports/maideup_llm_judge_zero_shot_canary_v2_live/phi_4/attempts.jsonl","sha256":"caf832eaf6d7d0946e28af1ea037a44d27ea3445eebfddf6493dd27deeeea724"},
+      "pangea_7b":{"path":"reports/maideup_llm_judge_zero_shot_canary_v1/runtime/pangea_7b/attempts.jsonl","sha256":"a9b83e7b56195477ca992a28a4f3c6e2e68ced8a186b5c95ece673eb2e11b170"}
+    }
+  },
+  "production_runner_modified": false,
+  "production_resume_authorized": false
+}
