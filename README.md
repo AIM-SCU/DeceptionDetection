@@ -1,16 +1,50 @@
-# Multilingual Deception Detection
+# Behavioral Analysis of LLM Judges for Multilingual Review Deception Detection
 
 ## Overview
 
-Research on multilingual human-versus-generated hotel review detection, with three experiment families: traditional detectors, single-judge evaluations, and the latest forced-choice pairwise experiment. Frozen scientific outputs are preserved with their original populations and metric definitions.
+How reliably can LLM judges distinguish human-written hotel reviews from AI-generated ones across languages? We compare lightweight supervised detectors with zero-shot and few-shot LLM judges, then examine whether pairwise judgments remain consistent when the same reviews are presented in reverse order. We also analyze the linguistic cues that contribute to detector predictions.
+
+**[Dataset](datasets/maideup-expanded/) · [Evaluation protocols](docs/scientific_protocols.md) · [Reproducibility](docs/reproducibility.md) · [Result traceability](docs/result_traceability.csv)**
+
+### Key findings
+
+- Logistic regression achieved the highest generated-class F1 across the ten languages in the Seen, Cross, and leave-one-generator-out (LOGO) evaluations.
+- LLM judges more accurately classified human–human pairs than AI–AI pairs in the same-origin controls. Reversing mixed-origin pairs also often changed their judgments.
+- Lightweight detectors used both recurring and language-specific cues. In English, downtoners were associated with AI-generated reviews and contributed to detector predictions.
 
 ## Dataset
 
-Ten languages: Chinese, English, French, German, Italian, Korean, Romanian, Russian, Spanish, and Turkish. Eight generators: Qwen3.5-9B, Gemma-3-12B, Llama-3.1-8B-Instruct, Ministral-8B, Aya-Expanse-8B, Command-R7B, Phi-4, and Pangea-7B (exact model identities are in the judge registries).
+The [expanded MAiDE-up corpus](datasets/maideup-expanded/) is stored in this branch. It contains **89,652 hotel reviews** across **10 languages** and **8 generators**.
 
-The generated reviews are hosted in the private [AIM-SCU dataset](https://huggingface.co/datasets/AIM-SCU/multilingual-deception-detection-generated-reviews), revision `fee828ff8bc285b7a9eaf634b96fea2955397dc9`. Authorized AIM-SCU access is required. Original MAiDE-up reviews, generated reviews, and model weights are excluded from this repository. [Data restoration requirements](docs/data_access.md) include original human data, exact handpicked examples, and private prediction archives for full replay.
+| Population | Human-written | AI-generated | Total |
+|---|---:|---:|---:|
+| Full corpus | 9,985 | 79,667 | 89,652 |
+| Matched detector and judge core | 9,599 | 76,792 | 86,391 |
 
-The detector/judge core contains 9,599 targets after the frozen matched-core and U+FFFD eligibility filters. The frozen splits contain 7,679 training, 954 validation, and 966 test targets. Different evaluation families use different subsets of this core.
+The matched core applies the frozen eligibility filters. Its target split contains 7,679 training, 954 validation, and 966 test targets. Individual experiments use different subsets of this core.
+
+**Generators:** Qwen3.5-9B, Gemma-3-12B, Llama-3.1-8B-Instruct, Ministral-8B, Aya-Expanse-8B, Command-R7B, Phi-4, and Pangea-7B. Exact model identities are recorded in the judge registries.
+
+### Browse reviews by language
+
+Each JSONL file contains one review per line. The generated column links to one generator partition per language. The language folders contain the other seven generator partitions.
+
+| Language | Human-written reviews | AI-generated reviews |
+|---|---|---|
+| Chinese | [Human](datasets/maideup-expanded/human/Chinese/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Chinese/qwen35_9b/reviews.jsonl) |
+| English | [Human](datasets/maideup-expanded/human/English/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/English/qwen35_9b/reviews.jsonl) |
+| French | [Human](datasets/maideup-expanded/human/French/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/French/qwen35_9b/reviews.jsonl) |
+| German | [Human](datasets/maideup-expanded/human/German/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/German/qwen35_9b/reviews.jsonl) |
+| Italian | [Human](datasets/maideup-expanded/human/Italian/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Italian/qwen35_9b/reviews.jsonl) |
+| Korean | [Human](datasets/maideup-expanded/human/Korean/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Korean/qwen35_9b/reviews.jsonl) |
+| Romanian | [Human](datasets/maideup-expanded/human/Romanian/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Romanian/qwen35_9b/reviews.jsonl) |
+| Russian | [Human](datasets/maideup-expanded/human/Russian/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Russian/qwen35_9b/reviews.jsonl) |
+| Spanish | [Human](datasets/maideup-expanded/human/Spanish/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Spanish/qwen35_9b/reviews.jsonl) |
+| Turkish | [Human](datasets/maideup-expanded/human/Turkish/reviews.jsonl) | [Qwen3.5-9B](datasets/maideup-expanded/Turkish/qwen35_9b/reviews.jsonl) |
+
+See the [dataset schema](datasets/maideup-expanded/dataset_schema.json), [generation protocol](datasets/maideup-expanded/generation_protocol.json), and [human-review provenance](datasets/maideup-expanded/human_source_provenance.json). The [dataset card](datasets/maideup-expanded/README.md) documents attribution and redistribution status.
+
+The corpus is available in this branch. Full historical replay also requires model snapshots, environment bindings, and protected artifacts such as the original attempt or prediction archives. See [Data access and restoration](docs/data_access.md).
 
 ## Experiment 1 — Traditional Detectors
 
