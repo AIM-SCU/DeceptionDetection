@@ -1,7 +1,6 @@
 {
   "documentation_schema": "maideup_human_source_provenance_v1",
   "source_dataset": "MichiganNLP/MAiDE-up",
-  "source_dataset_url": "https://huggingface.co/datasets/MichiganNLP/MAiDE-up",
   "upstream_code_url": "https://github.com/MichiganNLP/multilingual_reviews_deception",
   "attribution": "Oana Ignat, Xiaomeng Xu, and Rada Mihalcea. MAiDE-up: Multilingual Deception Detection of AI-generated Hotel Reviews. 2025.",
   "paper_url": "https://aclanthology.org/2025.findings-naacl.88/",

@@ -25,6 +25,100 @@ The matched core applies the frozen eligibility filters. Its target split contai
 
 **Generators:** Qwen3.5-9B, Gemma-3-12B, Llama-3.1-8B-Instruct, Ministral-8B, Aya-Expanse-8B, Command-R7B, Phi-4, and Pangea-7B. Exact model identities are recorded in the judge registries.
 
+### Sample reviews
+
+Each pair shows excerpts from a human-written review and its AI-generated counterpart for the same target. Personal names and exact dates are omitted where applicable.
+
+<details>
+<summary>Chinese</summary>
+
+**Human-written:** 性价比超高的酒店，虽然价格比较贵，但是享受到的服务环境都还不错。
+
+**AI-generated (Qwen3.5-9B):** 这家酒店的位置非常便利，前台的服务也特别热情，让我在安卡拉的停留感到十分舒适。
+
+</details>
+
+<details>
+<summary>English</summary>
+
+**Human-written:** Staff. [name omitted] was a great help during our stay.
+
+**AI-generated (Qwen3.5-9B):** The room was spotless and the breakfast spread was amazing with fresh Turkish pastries.
+
+</details>
+
+<details>
+<summary>French</summary>
+
+**Human-written:** Pas besoin de tourner pendant un moment pour trouver une place de Parking, un membre de l’hôtel se charge de prendre votre voiture En soirée la rue n’est pas très familiale
+
+**AI-generated (Qwen3.5-9B):** L'accueil chaleureux et la chambre spacieuse avec vue sur la ville ont rendu notre séjour très agréable. Le petit-déjeuner était un peu limité en termes de choix de fruits frais.
+
+</details>
+
+<details>
+<summary>German</summary>
+
+**Human-written:** hotel war sehr sauber und sehr zentral
+
+**AI-generated (Qwen3.5-9B):** Die freundlichen Mitarbeiter und die zentrale Lage machten unseren Aufenthalt in Ankara unvergesslich.
+
+</details>
+
+<details>
+<summary>Italian</summary>
+
+**Human-written:** Staff molto gentile, veramente. Colazione tipica ricca. Camera pulita molto bene, spaziosa. Letti grandi e comodi. Bagno in ordine.
+
+**AI-generated (Qwen3.5-9B):** L'hotel si trova in una zona centrale molto comoda per esplorare Ankara. La camera era moderna, pulita e disponeva di tutto ciò che serve per un soggiorno breve. Il personale è…
+
+</details>
+
+<details>
+<summary>Korean</summary>
+
+**Human-written:** 싸고 침대가 진짜 너무 좋아요 없어요
+
+**AI-generated (Qwen3.5-9B):** 안قرة의 중심에 위치한 숙소로 깔끔한 인테리어와 조용한 객실이 인상적이었습니다. 아침에 서비스가 다소 느려서 조금 서둘러야 했습니다.
+
+</details>
+
+<details>
+<summary>Romanian</summary>
+
+**Human-written:** locație, personalul, curățenia , piscinele și mâncarea !
+
+**AI-generated (Qwen3.5-9B):** Săptămâna mea la acest hotel a fost minunată; serviciile au fost impecabile și personalul foarte primitor.
+
+</details>
+
+<details>
+<summary>Russian</summary>
+
+**Human-written:** Отдыхали в этом отеле с [date omitted] по [date omitted]. Отель хороший, завтрак тоже хороший, даже традиционный суп Çorba подавали утром. Отзывчивый и дружелюбный персонал, гов…
+
+**AI-generated (Qwen3.5-9B):** Мы приехали в Анкару и сразу почувствовали уют в этом отеле. Персонал был очень гостеприимным и помог со всеми вопросами на ресепшене. Номер чистый и светлый, с удобным постельн…
+
+</details>
+
+<details>
+<summary>Spanish</summary>
+
+**Human-written:** Buena ubicación. Bonitas instalaciones.
+
+**AI-generated (Qwen3.5-9B):** La habitación estaba impecable y el personal fue extremadamente amable, haciendo que nuestra estancia en Ankara fuera muy agradable.
+
+</details>
+
+<details>
+<summary>Turkish</summary>
+
+**Human-written:** Personeli kaliteli ve güler yüzlü gerisi teferruat 🥰🥰🥰
+
+**AI-generated (Qwen3.5-9B):** Huzurlu bir konum ve çok memnun kaldığım temiz odalar.
+
+</details>
+
 ### Browse reviews by language
 
 Each JSONL file contains one review per line. The generated column links to one generator partition per language. The language folders contain the other seven generator partitions.
@@ -115,6 +209,6 @@ python3 -B -m unittest discover -s tests -p 'test_maideup_calibration_metrics_v1
 
 ## Attribution and Limitations
 
-This release preserves the AIM-SCU research artifacts and upstream MAiDE-up data provenance. No new licensing grant, author list, or publication citation is asserted; a redistribution license and citation metadata require owner confirmation before external publication. Model and dataset permissions remain governed by their respective owners.
+This release preserves the research artifacts and upstream MAiDE-up data provenance. No new dataset license is assigned. Redistribution remains subject to the permissions of the respective data and model owners.
 
 Native zero-shot and few-shot outcomes are not a prompt-only controlled comparison. Detector TEST populations differ from all-split judge populations. Zero-shot LOGO is a post-inference analysis allocation. Few-shot relationship units reuse observations. Matched-comparison target-cluster intervals were deferred. Pairwise strict validity varies substantially across judges; undefined values are retained. Human pairwise annotation completion is not established. Exact data restoration and a portable Gemma runtime patch remain unvalidated; these limits prevent an unconditional end-to-end reproduction claim.

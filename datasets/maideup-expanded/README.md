@@ -244,11 +244,11 @@ configs:
 
 ## Overview
 
-This **PRIVATE**, AIM-SCU-owned research corpus contains **79,667 AI-generated reviews** and **9,985 original MAiDE-up human-written reviews**, for **89,652 total reviews** across ten languages and eight generator models. The human reviews were previously collected for MAiDE-up; they were not newly collected for this extension. There are **80 generated-review partitions** and **10 human-review partitions**, for **90 review partitions**. The existing generated data and paths are preserved byte for byte.
+This research corpus contains **79,667 AI-generated reviews** and **9,985 original MAiDE-up human-written reviews**, for **89,652 total reviews** across ten languages and eight generator models. The human reviews were previously collected for MAiDE-up; they were not newly collected for this extension. There are **80 generated-review partitions** and **10 human-review partitions**, for **90 review partitions**. The existing generated data and paths are preserved byte for byte.
 
 ## Relationship to MAiDE-up
 
-The project extends [MAiDE-up](https://huggingface.co/datasets/MichiganNLP/MAiDE-up) with eight additional generators. Original human reviews supply target hotel/city metadata, sentiment, section structure, length guidance, exemplar assignments, and the inherited split mapping. The original MAiDE-up human records used in our frozen research population are included under `human/<Language>/reviews.jsonl`. Original MAiDE-up GPT-4 records are excluded. `detector_label` distinguishes `HUMAN` source records from `GENERATED` model outputs; some independently recorded model outputs reproduce source text, as disclosed below.
+The project extends [MAiDE-up](https://aclanthology.org/2025.findings-naacl.88/) with eight additional generators. Original human reviews supply target hotel/city metadata, sentiment, section structure, length guidance, exemplar assignments, and the inherited split mapping. The original MAiDE-up human records used in our frozen research population are included under `human/<Language>/reviews.jsonl`. Original MAiDE-up GPT-4 records are excluded. `detector_label` distinguishes `HUMAN` source records from `GENERATED` model outputs; some independently recorded model outputs reproduce source text, as disclosed below.
 
 ## Languages
 
@@ -281,14 +281,14 @@ Human `target_id` preserves the existing `human_review_id`; `record_id` preserve
 
 | Research backend | Model identity | Reviews |
 | --- | --- | ---: |
-| `aya_expanse_8b` | [CohereLabs/aya-expanse-8B](https://huggingface.co/CohereLabs/aya-expanse-8B) | 9,843 |
-| `command_r7b` | [CohereLabs/c4ai-command-r7b-12-2024](https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024) | 9,962 |
-| `gemma3_12b` | [google/gemma-3-12b-it](https://huggingface.co/google/gemma-3-12b-it) | 9,980 |
-| `llama31_8b_instruct` | [meta-llama/Meta-Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct) | 9,985 |
-| `ministral_8b` | [mistralai/Ministral-8B-Instruct-2410](https://huggingface.co/mistralai/Ministral-8B-Instruct-2410) | 9,978 |
-| `pangea_7b` | [neulab/Pangea-7B-hf](https://huggingface.co/neulab/Pangea-7B-hf) | 9,953 |
-| `phi_4` | [microsoft/phi-4](https://huggingface.co/microsoft/phi-4) | 9,984 |
-| `qwen35_9b` | [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 9,982 |
+| `aya_expanse_8b` | CohereLabs/aya-expanse-8B | 9,843 |
+| `command_r7b` | CohereLabs/c4ai-command-r7b-12-2024 | 9,962 |
+| `gemma3_12b` | google/gemma-3-12b-it | 9,980 |
+| `llama31_8b_instruct` | meta-llama/Meta-Llama-3.1-8B-Instruct | 9,985 |
+| `ministral_8b` | mistralai/Ministral-8B-Instruct-2410 | 9,978 |
+| `pangea_7b` | neulab/Pangea-7B-hf | 9,953 |
+| `phi_4` | microsoft/phi-4 | 9,984 |
+| `qwen35_9b` | Qwen/Qwen3.5-9B | 9,982 |
 
 Identifiers come from frozen completion manifests and checkpoint records. `generation_protocol.json` preserves verified checkpoint fingerprints and available revisions. The six historical checkpoints are identified by their recorded metadata fingerprints; remote model revisions are not invented.
 
@@ -308,24 +308,14 @@ The frozen lossless serializer can remove one exact outer JSON Markdown fence; c
 
 ## Dataset organization and loading
 
-Generated files retain `<Language>/<backend>/reviews.jsonl`; human files use `human/<Language>/reviews.jsonl`. One JSON object is one review. The 90 review-bearing files accompany this card, `dataset_schema.json`, unchanged `generation_protocol.json`, and `human_source_provenance.json`. The `default` configuration combines both classes. Each language configuration combines its eight generated partitions and its human partition. The `human` configuration loads all human reviews and the `generated` configuration loads only the original generated reviews.
+The review files are included in this branch. From the repository root:
 
-The Hub split is called `corpus`; the scientifically inherited split is stored in `original_split`. Filter that field for train/validation/test experiments. The corpus includes all valid terminal outputs, including flagged contaminated records, so a researcher must also apply the documented eligibility flags when constructing clean benchmarks.
+- Human-written reviews: `datasets/maideup-expanded/human/<Language>/reviews.jsonl`
+- AI-generated reviews: `datasets/maideup-expanded/<Language>/<generator>/reviews.jsonl`
 
-```python
-from datasets import load_dataset
-reviews = load_dataset(
-    "AIM-SCU/multilingual-deception-detection-generated-reviews",
-    "English", split="corpus", streaming=True, token=True,
-)
-for review in reviews:
-    if review["backend"] == "aya_expanse_8b":
-        print(review["Upside_Review"], review["Downside_Review"])
-```
-
-Explicit column types are declared for every loading configuration to support nullable human generation fields and backend-specific eligibility maps. Missing per-backend map keys load as null; the stored JSONL records are unchanged.
-
-The private repository requires authorized access and a locally configured token. This usage example applies after publication and access verification; preparation did not install or run `datasets`.
+Each line contains one JSON record. Use `original_split` for the inherited train,
+validation, and test assignments. Apply the documented eligibility flags when
+constructing evaluation subsets. See [the schema](dataset_schema.json) for field definitions.
 
 ## Dataset fields
 
@@ -515,15 +505,15 @@ This export has no newly assigned dataset license. Private storage is not a gran
 
 | Component | Verified upstream terms | Implication / remaining review |
 | --- | --- | --- |
-| Original MAiDE-up | [Hub card](https://huggingface.co/datasets/MichiganNLP/MAiDE-up) labels MIT; [upstream license](https://raw.githubusercontent.com/MichiganNLP/multilingual_reviews_deception/master/LICENSE) is MIT | Attribute the authors and preserve applicable notices. The license document refers to software; confirm rights for inherited hotel metadata and any source-text overlap rather than treating the tag as clearance for all third-party content. |
-| Aya Expanse | [Model card](https://huggingface.co/CohereLabs/aya-expanse-8B) and [Cohere agreement](https://cohere.com/cohere-labs-cc-by-nc-license): CC-BY-NC with acceptable-use terms | Review obligations for generated outputs; model-weight license is not automatically the output dataset license. |
-| Command-R7B | [Model card](https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024): CC-BY-NC and acceptable-use terms | Same unresolved output-sharing and attribution review as Aya. |
+| Original MAiDE-up | Hub card labels MIT; [upstream license](https://raw.githubusercontent.com/MichiganNLP/multilingual_reviews_deception/master/LICENSE) is MIT | Attribute the authors and preserve applicable notices. The license document refers to software; confirm rights for inherited hotel metadata and any source-text overlap rather than treating the tag as clearance for all third-party content. |
+| Aya Expanse | Model card and [Cohere agreement](https://cohere.com/cohere-labs-cc-by-nc-license): CC-BY-NC with acceptable-use terms | Review obligations for generated outputs; model-weight license is not automatically the output dataset license. |
+| Command-R7B | Model card: CC-BY-NC and acceptable-use terms | Same unresolved output-sharing and attribution review as Aya. |
 | Gemma 3 | [Gemma terms](https://ai.google.dev/gemma/terms), especially §3.3 | Google disclaims ownership of generated outputs; responsibility for subsequent use remains with users. This does not establish rights over third-party text. |
-| Llama 3.1 | [Community License](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/LICENSE) | Review acceptable-use and applicable redistribution conditions. Its output-based model-training provisions can affect downstream uses. |
-| Ministral 8B 2410 | [Official model card and embedded Mistral Research License](https://huggingface.co/mistralai/Ministral-8B-Instruct-2410): §§3.2, 4.2 | Outputs are explicitly subject to research-purpose restrictions. No unrestricted commercial license is claimed. |
-| Pangea | [Model card](https://huggingface.co/neulab/Pangea-7B-hf): Apache-2.0 | The model license alone does not prove rights to all generated text. |
-| Phi-4 | [Model card](https://huggingface.co/microsoft/phi-4): MIT | The model license alone does not establish a license for this corpus. |
-| Qwen 3.5 | [Model card](https://huggingface.co/Qwen/Qwen3.5-9B): Apache-2.0 | The model license alone does not establish a license for this corpus. |
+| Llama 3.1 | Community License | Review acceptable-use and applicable redistribution conditions. Its output-based model-training provisions can affect downstream uses. |
+| Ministral 8B 2410 | Official model card and embedded Mistral Research License: §§3.2, 4.2 | Outputs are explicitly subject to research-purpose restrictions. No unrestricted commercial license is claimed. |
+| Pangea | Model card: Apache-2.0 | The model license alone does not prove rights to all generated text. |
+| Phi-4 | Model card: MIT | The model license alone does not establish a license for this corpus. |
+| Qwen 3.5 | Model card: Apache-2.0 | The model license alone does not establish a license for this corpus. |
 
 The checks establish upstream license identities and relevant restrictions, not blanket permission to redistribute. In particular, 40 generated records exactly match human-review text in the source corpus. They are retained under their verified generation identities with contamination flags; inclusion and sharing rights require explicit owner review. Distinct generated identities with repeated text are not silently removed. Original HUMAN records are included with source attribution; original GPT-4 source records remain excluded.
 
@@ -532,8 +522,8 @@ Attribution: Oana Ignat, Xiaomeng Xu, and Rada Mihalcea, [MAiDE-up: Multilingual
 
 ## Research code
 
-The publication URL for this new research extension is not yet available. No new GitHub repository URL is asserted. The linked original MAiDE-up repository documents upstream work; it is not the code publication for this extension.
+This dataset accompanies the [evaluation code and documentation](../../README.md).
 
 ## Access and release state
 
-Owner: AIM-SCU. Existing repository: `AIM-SCU/multilingual-deception-detection-generated-reviews`. Visibility remains PRIVATE. The verified AI-only parent revision is `fee828ff8bc285b7a9eaf634b96fea2955397dc9` and remains available in repository history. The human extension is an additive update to this same repository. Redistribution rights and licensing review remain unresolved; no new dataset license is assigned. Consult the repository commit history for the extension revision.
+This branch includes the original human-written reviews and the AI-generated extension. Redistribution rights and licensing review remain unresolved. No new dataset license is assigned.
