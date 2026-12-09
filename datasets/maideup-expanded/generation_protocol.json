@@ -1,0 +1,171 @@
+{
+  "prompt_protocol": {
+    "fewshot": {
+      "enabled": true,
+      "include_length_instruction": false,
+      "include_scores": false,
+      "k": 2,
+      "use_frozen_exemplar_assignments": true
+    },
+    "generated_review_score": null,
+    "length_policy": "runtime_configurable",
+    "output_schema": {
+      "Upside_Review": "string_or_null",
+      "Downside_Review": "string_or_null"
+    },
+    "prompt_language": "English",
+    "prompt_version": "maideup_multigen_english_fewshot_v1",
+    "system_prompt": "You write realistic first-person hotel reviews.\n\nFollow the user's requested output language, hotel, city, overall sentiment, section structure, and any target-length guidance. Write naturally and fluently in the requested language, as a traveler describing one plausible hotel stay.\n\nDo not rely on or claim external knowledge about the named property. Use the examples only to understand the task, level of detail, and output format. Do not copy their wording, incidents, or property-specific details.\n\nReturn exactly one valid JSON object with exactly these two keys, in this order: \"Upside_Review\" and \"Downside_Review\".\n\nEach value must be either a non-empty JSON string or null, according to the requested section structure. Do not include a review score, markdown, explanations, reasoning, metadata, or any additional keys.",
+    "user_prompt_template": "Write one hotel review using the following specifications:\n\nOutput language: {output_language}\nHotel name: {hotel_name}\nCity: {city_name}\nOverall sentiment: {requested_sentiment_instruction}\nRequired section structure: {section_pattern_instruction}\n{optional_length_instruction}\n\nWrite a plausible first-person account of one stay. Use ordinary, realistic details that are consistent with the requested overall sentiment. Do not copy wording or specific details from the examples.\n\nReturn only the required JSON object."
+  },
+  "prompt_rendering_rules": {
+    "candidate_length_modes": {
+      "exact_sentence_count": {
+        "formula": "n",
+        "instruction_template": "Use exactly {n} sentences or short sentence-like review fragments in total across the non-null sections.",
+        "status": "analysis_only_pilot_candidate"
+      },
+      "narrow_symmetric": {
+        "formula": "lower = max(1, n - 1); upper = n + 1",
+        "instruction_template": "Use between {lower} and {upper} sentences or short sentence-like review fragments in total across the non-null sections.",
+        "status": "analysis_only_pilot_candidate"
+      },
+      "no_explicit_length": {
+        "formula": "omit optional length line entirely",
+        "instruction_template": null,
+        "status": "analysis_only_pilot_candidate"
+      },
+      "p99_capped_narrow": {
+        "formula": "effective_n = min(n, 17); lower = max(1, effective_n - 1); upper = effective_n + 1",
+        "instruction_template": "Use between {lower} and {upper} sentences or short sentence-like review fragments in total across the non-null sections.",
+        "status": "analysis_only_pilot_candidate"
+      },
+      "proportional_20pct": {
+        "formula": "tolerance = max(1, ceil(0.20 * n)); lower = max(1, n - tolerance); upper = n + tolerance",
+        "instruction_template": "Use between {lower} and {upper} sentences or short sentence-like review fragments in total across the non-null sections.",
+        "status": "analysis_only_pilot_candidate"
+      }
+    },
+    "candidate_policy_status": "All modes are analysis-only pilot candidates; no default winner or production length policy is selected.",
+    "language_names": [
+      "Chinese",
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Korean",
+      "Romanian",
+      "Russian",
+      "Spanish",
+      "Turkish"
+    ],
+    "required_sentiment_section_audit_cells": [
+      "POS × both_present",
+      "POS × upside_only",
+      "POS × downside_only",
+      "NEG × both_present",
+      "NEG × upside_only",
+      "NEG × downside_only"
+    ],
+    "section_pattern_instructions": {
+      "both_present": "Set both \"Upside_Review\" and \"Downside_Review\" to non-empty strings. Use \"Upside_Review\" for favorable aspects and \"Downside_Review\" for unfavorable aspects.",
+      "downside_only": "Set \"Upside_Review\" to null and set \"Downside_Review\" to a non-empty string. Because only one section is requested, the non-null field must contain the complete review and reflect the requested overall sentiment.",
+      "upside_only": "Set \"Upside_Review\" to a non-empty string and set \"Downside_Review\" to null. Because only one section is requested, the non-null field must contain the complete review and reflect the requested overall sentiment."
+    },
+    "sentiment_instructions": {
+      "NEG": "Negative overall. The unfavorable aspects should outweigh any favorable points. If an upside section is required, it may contain a limited positive observation without changing the overall negative experience.",
+      "POS": "Positive overall. The favorable aspects should outweigh any drawbacks. If a downside section is required, it may contain a limited or minor criticism without changing the overall positive experience."
+    },
+    "single_section_semantics": "Single-section fields are structural containers inherited from the source schema. Their field names do not override the requested overall sentiment.",
+    "version": "maideup_prompt_rendering_rules_v1"
+  },
+  "decoding_configuration": {
+    "decoding_config_id": "maideup_multigen_shared_sampling_v1",
+    "do_sample": true,
+    "max_new_tokens": 1024,
+    "min_new_tokens": 0,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "temperature": 0.9,
+    "top_k": 0,
+    "top_p": 0.95,
+    "use_cache": true
+  },
+  "selected_length_policy": {
+    "mode": "narrow_symmetric",
+    "lower": "max(1, n-1)",
+    "upper": "n+1",
+    "n": "Source target sentence or sentence-like fragment count"
+  },
+  "models": {
+    "aya_expanse_8b": {
+      "backend_fingerprint_sha256": "67fefb94066a6da0d32921a037d81a67f1f4c6c5d7afbfb8955caa9908943ba0",
+      "backend_key": "aya_expanse_8b",
+      "detected_identity": "CohereLabs/aya-expanse-8B",
+      "display_name": "Aya Expanse 8B",
+      "loader_family": "causal_lm"
+    },
+    "command_r7b": {
+      "backend_fingerprint_sha256": "633ed66259d8a21dc4ded83ea255f32bd5377933d6ff313b67147fcfe4f2a2a5",
+      "backend_key": "command_r7b",
+      "detected_identity": "CohereLabs/c4ai-command-r7b-12-2024",
+      "display_name": "Command-R7B 12-2024",
+      "loader_family": "causal_lm"
+    },
+    "gemma3_12b": {
+      "backend_fingerprint_sha256": "2f5d4548f761f33e3cfebe06fe381c96d297d430cb50df873ddde1a78c604348",
+      "backend_key": "gemma3_12b",
+      "detected_identity": "google/gemma-3-12b-it",
+      "display_name": "Gemma3-12B-IT",
+      "loader_family": "image_text_to_text"
+    },
+    "llama31_8b_instruct": {
+      "backend_fingerprint_sha256": "37f1b5b3d8097e5d87a9f4feef2864d79f04271554ef06f85862f5be67644ea8",
+      "backend_key": "llama31_8b_instruct",
+      "detected_identity": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "display_name": "Meta-Llama-3.1-8B-Instruct",
+      "loader_family": "causal_lm"
+    },
+    "ministral_8b": {
+      "backend_fingerprint_sha256": "ee54159bcf5cde848010a2c8b5cbd345e9053b5d29046081bb727e3842fe9e48",
+      "backend_key": "ministral_8b",
+      "detected_identity": "mistralai/Ministral-8B-Instruct-2410",
+      "display_name": "Ministral-8B-Instruct-2410",
+      "loader_family": "causal_lm"
+    },
+    "qwen35_9b": {
+      "backend_fingerprint_sha256": "51dffa494747ba54b2d832a01dda7f167644377b18437c0a5593689267e05d4e",
+      "backend_key": "qwen35_9b",
+      "detected_identity": "Qwen/Qwen3.5-9B",
+      "display_name": "Qwen3.5-9B",
+      "loader_family": "image_text_to_text"
+    },
+    "pangea_7b": {
+      "backend_key": "pangea_7b",
+      "detected_identity": "neulab/Pangea-7B-hf",
+      "display_name": "Pangea-7B-HF",
+      "backend_fingerprint_sha256": "fc41f443217b57a51b767bcc1e9321a929df44ecfb052dc41fd216efe8151625",
+      "checkpoint_revision": "b53e887e55c8ed18e233c598510248272f0ba39e"
+    },
+    "phi_4": {
+      "backend_key": "phi_4",
+      "detected_identity": "microsoft/phi-4",
+      "display_name": "Phi-4",
+      "backend_fingerprint_sha256": "cdc50b56290723830e140ebfc6bded29dc0b56697f22876d553dee18c93957ab",
+      "checkpoint_revision": "187ef0342fff0eb3333be9f00389385e95ef0b61"
+    }
+  },
+  "runtime_configuration_counts": [
+    {
+      "runtime_config_id": "maideup_multigen_runtime_v3",
+      "backend_native_chat_config_id": "maideup_backend_native_chat_v1",
+      "reviews": 59257
+    },
+    {
+      "runtime_config_id": "maideup_multigen_runtime_v5",
+      "backend_native_chat_config_id": "maideup_backend_native_chat_v2",
+      "reviews": 20410
+    }
+  ],
+  "selection_policy": "Frozen selected terminal generations; earliest compliant valid selection within each recorded provenance family; no additional generations or retries in this export."
+}

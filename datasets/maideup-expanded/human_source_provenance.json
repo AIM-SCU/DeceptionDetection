@@ -1,0 +1,317 @@
+{
+  "documentation_schema": "maideup_human_source_provenance_v1",
+  "source_dataset": "MichiganNLP/MAiDE-up",
+  "source_dataset_url": "https://huggingface.co/datasets/MichiganNLP/MAiDE-up",
+  "upstream_code_url": "https://github.com/MichiganNLP/multilingual_reviews_deception",
+  "attribution": "Oana Ignat, Xiaomeng Xu, and Rada Mihalcea. MAiDE-up: Multilingual Deception Detection of AI-generated Hotel Reviews. 2025.",
+  "paper_url": "https://aclanthology.org/2025.findings-naacl.88/",
+  "population": "The exact original human population used in the frozen research release; not newly collected, resampled, translated, deduplicated, or reconstructed from prompts.",
+  "human_review_count": 9985,
+  "per_language_counts": {
+    "Chinese": 985,
+    "English": 1000,
+    "French": 1000,
+    "German": 1000,
+    "Italian": 1000,
+    "Korean": 1000,
+    "Romanian": 1000,
+    "Russian": 1000,
+    "Spanish": 1000,
+    "Turkish": 1000
+  },
+  "language_codes": {
+    "Chinese": "zh",
+    "English": "en",
+    "French": "fr",
+    "German": "de",
+    "Italian": "it",
+    "Korean": "ko",
+    "Romanian": "ro",
+    "Russian": "ru",
+    "Spanish": "es",
+    "Turkish": "tr"
+  },
+  "original_GPT4_records_included": false,
+  "authoritative_source_files": [
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Chinese.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Chinese",
+      "language_code": "zh",
+      "row_count": 985,
+      "sentiment_disagreement_count": 1,
+      "sha256": "121b79601ad9245d2d8c5462385062968d2fb7fb0026ec220656b7f4bbeeb5be",
+      "size_bytes": 239164,
+      "source_sentiment_counts": {
+        "NEG": 485,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_English.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "English",
+      "language_code": "en",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 0,
+      "sha256": "aca0dfb0a940a526893f94fc11c03b1d33db5692f4a81ceff373955c83100dc0",
+      "size_bytes": 321219,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_French.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "French",
+      "language_code": "fr",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 1,
+      "sha256": "50d8b093fe8687dfe3e2e2684f5e764dfe1aa09a4aa88538833b87237ac85b9a",
+      "size_bytes": 295807,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_German.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "German",
+      "language_code": "de",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 0,
+      "sha256": "54875bfad103c6ecde8bc8d30758ec5d38a6be2c9c27a1b3e4b8dcd674335891",
+      "size_bytes": 322798,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Italian.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Italian",
+      "language_code": "it",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 0,
+      "sha256": "f0abad33fba3add5e080a21db3ee1f43925d9f6b94ea4da13d2fc051e289d77a",
+      "size_bytes": 290788,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Korean.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Korean",
+      "language_code": "ko",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 1,
+      "sha256": "8e34f5d059ce60f5f0ac0109b1cd700bd0ef9749c4062c56af54e810314be413",
+      "size_bytes": 370631,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Romanian.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Romanian",
+      "language_code": "ro",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 1,
+      "sha256": "ea6166efd356b3642e30ad13314b8b7bb1ee3933146fb5820708bb5caf9276a2",
+      "size_bytes": 290140,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Russian.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Russian",
+      "language_code": "ru",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 0,
+      "sha256": "192731546945adecc374c966bbf76e85a6b2582b6def324b185116c11d6bb75d",
+      "size_bytes": 558569,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Spanish.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Spanish",
+      "language_code": "es",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 0,
+      "sha256": "abcd15aa98240deec32b789f58755244233595a3af3026a2c2d236dbd215d298",
+      "size_bytes": 279163,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    },
+    {
+      "delimiter": ",",
+      "encoding": "UTF-8 without BOM",
+      "filename": "real_Turkish.csv",
+      "header": [
+        "Language",
+        "City Name",
+        "Hotel Name",
+        "Upside_Review",
+        "Downside_Review",
+        "Review_Score",
+        "Sentiment"
+      ],
+      "language": "Turkish",
+      "language_code": "tr",
+      "row_count": 1000,
+      "sentiment_disagreement_count": 1,
+      "sha256": "c4bb1bfa7742bfb0420241bfffc1f3108703901ff13aa7d0cd3e42f19bbdffc1",
+      "size_bytes": 254161,
+      "source_sentiment_counts": {
+        "NEG": 500,
+        "POS": 500
+      }
+    }
+  ],
+  "frozen_human_corpus_sha256": "6647da9ccfa99d370edfe99d75dabd2d922643e0137b5a0e9e0bcd09c09704b8",
+  "frozen_split_mapping_sha256": "e87c3d8a5397bf80d32f479da2b55161f2a334804e567114e3fb566dce9c269b",
+  "frozen_mixed_release_corpus_sha256": "e54e321600e6edd52aa88db0626bce3d06f7818f3163a467092019511c4f1c66",
+  "existing_identifiers": {
+    "target_id": "Unmodified human_review_id from the frozen research source.",
+    "record_id": "Unmodified human::<human_review_id> from the frozen release.",
+    "source_data_row_index": "Unmodified one-based CSV data row position; original CSV has no native review-ID column."
+  },
+  "csv_field_mapping": {
+    "Language": "language",
+    "City Name": "city_name",
+    "Hotel Name": "hotel_name",
+    "Upside_Review": "Upside_Review",
+    "Downside_Review": "Downside_Review",
+    "Review_Score": "review_score",
+    "Sentiment": "sentiment"
+  },
+  "normalized_field_mapping": {
+    "human_review_id": "target_id",
+    "language_code": "Reversible language_codes mapping in this document",
+    "upside_review": "Upside_Review",
+    "downside_review": "Downside_Review",
+    "other_fields": "Same names and unchanged values"
+  },
+  "reversible_csv_transform": "Exactly empty section cells map to null; invert null to empty string. Canonical integer score strings map to JSON integers; invert with str(review_score). Every nonempty string is preserved verbatim. Verified by comparing all seven reconstructed CSV cells for all 9,985 rows.",
+  "split_mapping": {
+    "split": "original_split",
+    "section_pattern": "section_pattern",
+    "counts": {
+      "validation": 998,
+      "test": 998,
+      "train": 7989
+    },
+    "policy": "Existing frozen assignments retained; no reassignment."
+  },
+  "source_label_policy": "HUMAN only, verified from the frozen mixed release, normalized corpus, and real_<Language>.csv files; no GPT-4 records admitted.",
+  "diagnostics": "All frozen duplicate, contamination, benchmark eligibility fields retained; duplicates are not removed and five sentiment/score disagreements are preserved.",
+  "generation_metadata": "Generation-only fields are null for HUMAN. Human section_pattern is inherited from the frozen split mapping.",
+  "licensing_status": "Redistribution rights and licensing review remain unresolved. No license is assigned to this combined dataset. The original Hub MIT tag is not asserted to clear third-party hotel-review text. Private publication is user-authorized with review pending.",
+  "generated_data_parent_revision": "fee828ff8bc285b7a9eaf634b96fea2955397dc9"
+}

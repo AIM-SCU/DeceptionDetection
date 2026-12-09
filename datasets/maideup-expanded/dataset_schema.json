@@ -1,0 +1,651 @@
+{
+  "publication_schema_id": "maideup_human_generated_reviews_hf_projection_v2",
+  "source_schema_id": "maideup_multigen_v2_final_review_row_v1",
+  "fields": [
+    {
+      "allowed_values": [
+        "maideup_multigen_v2_final_review_row_v1"
+      ],
+      "field_name": "schema_version",
+      "nullable": false,
+      "semantics": "Original frozen source row schema identifier, preserved. The publication projection is described by dataset_schema.json.",
+      "type": "string"
+    },
+    {
+      "field_name": "record_id",
+      "nullable": false,
+      "semantics": "Stable human::<target> or generated::<backend>::<target> identity",
+      "type": "string"
+    },
+    {
+      "field_name": "target_id",
+      "nullable": false,
+      "semantics": "Stable human-source target identity",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "HUMAN",
+        "GENERATED"
+      ],
+      "field_name": "detector_label",
+      "nullable": false,
+      "semantics": "Binary detector ground-truth label",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "qwen35_9b",
+        "gemma3_12b",
+        "llama31_8b_instruct",
+        "ministral_8b",
+        "aya_expanse_8b",
+        "command_r7b",
+        "phi_4",
+        "pangea_7b"
+      ],
+      "field_name": "backend",
+      "nullable": true,
+      "semantics": "Frozen generator identity; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "Chinese",
+        "English",
+        "French",
+        "German",
+        "Italian",
+        "Korean",
+        "Romanian",
+        "Russian",
+        "Spanish",
+        "Turkish"
+      ],
+      "field_name": "language",
+      "nullable": false,
+      "semantics": "Human source language",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "NEG",
+        "POS"
+      ],
+      "field_name": "sentiment",
+      "nullable": false,
+      "semantics": "Source-data sentiment, not a generated-review score",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "field_name": "original_split",
+      "nullable": false,
+      "semantics": "Frozen target split",
+      "type": "string"
+    },
+    {
+      "field_name": "source_file",
+      "nullable": false,
+      "semantics": "Authoritative human source file",
+      "type": "string"
+    },
+    {
+      "field_name": "source_data_row_index",
+      "nullable": false,
+      "semantics": "Authoritative source row index",
+      "type": "integer"
+    },
+    {
+      "field_name": "hotel_name",
+      "nullable": false,
+      "semantics": "Source hotel metadata",
+      "type": "string"
+    },
+    {
+      "field_name": "city_name",
+      "nullable": false,
+      "semantics": "Source location metadata",
+      "type": "string"
+    },
+    {
+      "field_name": "review_score",
+      "nullable": false,
+      "semantics": "Human source review score; never a generated-review score",
+      "type": "number"
+    },
+    {
+      "allowed_values": [
+        "NEG",
+        "POS"
+      ],
+      "field_name": "score_derived_sentiment",
+      "nullable": false,
+      "semantics": "Sentiment derived from the human source score",
+      "type": "string"
+    },
+    {
+      "field_name": "sentiment_disagreement",
+      "nullable": false,
+      "semantics": "Whether source sentiment disagrees with score-derived sentiment",
+      "type": "boolean"
+    },
+    {
+      "field_name": "Upside_Review",
+      "nullable": true,
+      "semantics": "Canonical unmodified upside section",
+      "type": "string"
+    },
+    {
+      "field_name": "Downside_Review",
+      "nullable": true,
+      "semantics": "Canonical unmodified downside section",
+      "type": "string"
+    },
+    {
+      "field_name": "rendered_review_text",
+      "nullable": false,
+      "semantics": "Frozen renderer output over canonical sections",
+      "type": "string"
+    },
+    {
+      "field_name": "rendered_review_sha256",
+      "nullable": false,
+      "semantics": "SHA-256 of UTF-8 rendered_review_text",
+      "type": "string"
+    },
+    {
+      "allowed_values": [
+        "accepted"
+      ],
+      "field_name": "terminal_generation_status",
+      "nullable": true,
+      "semantics": "Terminal generation status; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "field_name": "selected_attempt_number",
+      "nullable": true,
+      "semantics": "Earliest valid selected generation attempt; null for HUMAN",
+      "type": "integer"
+    },
+    {
+      "field_name": "selected_request_id",
+      "nullable": true,
+      "semantics": "Selected terminal request; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "field_name": "selected_seed",
+      "nullable": true,
+      "semantics": "Selected generation seed; null for HUMAN",
+      "type": "integer"
+    },
+    {
+      "field_name": "raw_sha256",
+      "nullable": true,
+      "semantics": "Selected raw model-output hash; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "field_name": "candidate_sha256",
+      "nullable": true,
+      "semantics": "Losslessly normalized candidate hash; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "field_name": "normalization_applied",
+      "nullable": true,
+      "semantics": "Whether lossless serialization normalization was applied; null for HUMAN",
+      "type": "boolean"
+    },
+    {
+      "field_name": "generation_provenance_family",
+      "nullable": true,
+      "semantics": "Frozen terminal generation provenance family; null for HUMAN",
+      "type": "string"
+    },
+    {
+      "field_name": "exact_duplicate_group_id",
+      "nullable": true,
+      "semantics": "Frozen Step-5A exact duplicate group reference",
+      "type": "string"
+    },
+    {
+      "field_name": "normalized_duplicate_group_id",
+      "nullable": true,
+      "semantics": "Frozen Step-5A conservative-normalized group reference",
+      "type": "string"
+    },
+    {
+      "field_name": "benchmark_global_contamination_flag",
+      "nullable": false,
+      "semantics": "True iff target is in the frozen 118-target global blacklist",
+      "type": "boolean"
+    },
+    {
+      "field_name": "contamination_reasons",
+      "nullable": false,
+      "semantics": "Frozen Rule-A/Rule-B reasons",
+      "type": "array[string]"
+    },
+    {
+      "field_name": "benchmark_eligible",
+      "nullable": false,
+      "semantics": "Global contamination-policy eligibility; always false for blacklisted targets",
+      "type": "boolean"
+    },
+    {
+      "field_name": "backend_benchmark_eligible",
+      "nullable": true,
+      "semantics": "Generated row eligibility for its backend; null for HUMAN",
+      "type": "boolean"
+    },
+    {
+      "field_name": "per_backend_eligibility",
+      "nullable": false,
+      "semantics": "Frozen Step-5B backend eligibility map applicable to this row",
+      "type": "object[string,boolean]"
+    },
+    {
+      "field_name": "matched_core_eligibility",
+      "nullable": false,
+      "semantics": "Membership in the frozen all-eight-backend target core",
+      "type": "boolean"
+    },
+    {
+      "allowed_values": [
+        "human_reviews_v1",
+        "eight_backend_terminal_generation_index_v1"
+      ],
+      "field_name": "source_manifest_identity",
+      "nullable": false,
+      "semantics": "Logical frozen source layer",
+      "type": "string"
+    },
+    {
+      "field_name": "prompt_version",
+      "semantics": "English generation prompt protocol identifier.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "decoding_config_id",
+      "semantics": "Shared generation sampling configuration identifier.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "runtime_config_id",
+      "semantics": "Selected generation runtime configuration identifier.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "model_fingerprint",
+      "semantics": "SHA-256 fingerprint of the local checkpoint metadata, not a model-weights hash.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "message_bundle_sha256",
+      "semantics": "Hash of the selected request message bundle; exemplar texts are not included.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "section_pattern",
+      "semantics": "Frozen human section pattern for HUMAN; required generated section structure for GENERATED: both_present, upside_only, or downside_only.",
+      "nullable": true,
+      "human_semantics": "Frozen human split section pattern."
+    },
+    {
+      "field_name": "length_mode",
+      "semantics": "Selected length policy, narrow_symmetric.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "input_token_count",
+      "semantics": "Input length in generator-specific tokenizer tokens.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "generated_token_count",
+      "semantics": "Recorded effective generated token count.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "max_new_tokens",
+      "semantics": "Shared maximum continuation length, 1024 tokens.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "max_new_tokens_reached",
+      "semantics": "Recorded continuation-cap flag; structural acceptance is separately verified.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "finish_reason",
+      "semantics": "Recorded model generation stopping reason.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "backend_native_chat_config_id",
+      "semantics": "Model-native chat formatting configuration identifier.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "seed_control_mode",
+      "semantics": "Recorded seeded random-number control implementation.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "torch_version",
+      "semantics": "PyTorch version recorded for the selected generation.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "transformers_version",
+      "semantics": "Transformers version recorded for the selected generation.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    },
+    {
+      "field_name": "model_id",
+      "semantics": "Generator repository identity verified against frozen model records; research casing retained.",
+      "nullable": true,
+      "human_semantics": "Not applicable to original HUMAN source records; null."
+    }
+  ],
+  "removed_source_fields": [
+    "selected_source_artifact",
+    "selected_source_shard"
+  ],
+  "added_fields": [
+    "model_id",
+    "prompt_version",
+    "decoding_config_id",
+    "runtime_config_id",
+    "model_fingerprint",
+    "message_bundle_sha256",
+    "section_pattern",
+    "length_mode",
+    "input_token_count",
+    "generated_token_count",
+    "max_new_tokens",
+    "max_new_tokens_reached",
+    "finish_reason",
+    "backend_native_chat_config_id",
+    "seed_control_mode",
+    "torch_version",
+    "transformers_version"
+  ],
+  "review_text_policy": "Exact Unicode strings and null values preserved; no text normalization or deduplication.",
+  "class_semantics": {
+    "HUMAN": "Original frozen MAiDE-up human source population; backend and generation metadata are null.",
+    "GENERATED": "Existing 79,667 selected model outputs; their bytes and paths are unchanged."
+  },
+  "human_source_field_mapping": "See human_source_provenance.json. Human target_id preserves human_review_id; original_split preserves frozen split.",
+  "generated_schema_compatibility": "Existing generated row keys, values, types, and source schema_version remain unchanged.",
+  "huggingface_features": {
+    "schema_version": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "record_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "target_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "detector_label": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "backend": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "language": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "sentiment": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "original_split": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_file": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_data_row_index": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "hotel_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "city_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "review_score": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "score_derived_sentiment": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "sentiment_disagreement": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "Upside_Review": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "Downside_Review": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "rendered_review_text": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "rendered_review_sha256": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "terminal_generation_status": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "selected_attempt_number": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "selected_request_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "selected_seed": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "raw_sha256": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "candidate_sha256": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "normalization_applied": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "generation_provenance_family": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "exact_duplicate_group_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "normalized_duplicate_group_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "benchmark_global_contamination_flag": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "contamination_reasons": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "benchmark_eligible": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "backend_benchmark_eligible": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "per_backend_eligibility": {
+      "qwen35_9b": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "gemma3_12b": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "llama31_8b_instruct": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "ministral_8b": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "aya_expanse_8b": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "command_r7b": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "phi_4": {
+        "dtype": "bool",
+        "_type": "Value"
+      },
+      "pangea_7b": {
+        "dtype": "bool",
+        "_type": "Value"
+      }
+    },
+    "matched_core_eligibility": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "source_manifest_identity": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prompt_version": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "decoding_config_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_config_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "model_fingerprint": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "message_bundle_sha256": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "section_pattern": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "length_mode": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input_token_count": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "generated_token_count": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "max_new_tokens": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "max_new_tokens_reached": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "finish_reason": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "backend_native_chat_config_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "seed_control_mode": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "torch_version": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "transformers_version": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "model_id": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "loader_type_policy": "Explicit nullable types are supplied for every config to avoid all-null inference and backend-specific struct inference. Loading fills absent per-backend struct keys with null; source JSONL bytes are preserved."
+}
